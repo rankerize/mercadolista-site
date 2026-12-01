@@ -7,3 +7,4 @@ __pycache__/
 node_modules/
 .astro/
 firebase-debug.log
+.env.local

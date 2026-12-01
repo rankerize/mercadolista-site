@@ -24,6 +24,18 @@ import {
   onSnapshot,
 } from 'firebase/firestore';
 import { auth, db, googleProvider } from './firebase';
+import {
+  SUPABASE_MODE,
+  SUPABASE_PENDING_MESSAGE,
+  supabaseLoginWithGoogle,
+  supabaseLogout,
+  supabaseSubscribeAuth,
+} from './supabaseAuth';
+
+/** En modo Supabase las listas y perfiles aún no existen: nunca deben tocar Firebase. */
+function assertNotSupabase(): void {
+  if (SUPABASE_MODE) throw new Error(SUPABASE_PENDING_MESSAGE);
+}
 
 export interface ListItemData {
   nombre: string;
@@ -75,16 +87,19 @@ export interface UserProfileData {
 }
 
 export async function loginWithGoogle(): Promise<User> {
+  if (SUPABASE_MODE) return (await supabaseLoginWithGoogle()) as User;
   const result = await signInWithPopup(auth, googleProvider);
   return result.user;
 }
 
 export async function loginWithEmail(email: string, pass: string): Promise<User> {
+  assertNotSupabase();
   const result = await signInWithEmailAndPassword(auth, email, pass);
   return result.user;
 }
 
 export async function registerWithEmail(nombre: string, email: string, pass: string): Promise<User> {
+  assertNotSupabase();
   const result = await createUserWithEmailAndPassword(auth, email, pass);
   if (result.user) {
     await updateProfile(result.user, { displayName: nombre });
@@ -93,16 +108,19 @@ export async function registerWithEmail(nombre: string, email: string, pass: str
 }
 
 export async function logoutUser(): Promise<void> {
+  if (SUPABASE_MODE) return supabaseLogout();
   await signOut(auth);
 }
 
 export function subscribeAuth(callback: (user: User | null) => void) {
+  if (SUPABASE_MODE) return supabaseSubscribeAuth((user) => callback(user as unknown as User | null));
   return onAuthStateChanged(auth, callback);
 }
 
 const LISTS_COLLECTION = 'shared_lists';
 
 export async function getListById(listId: string): Promise<SavedList | null> {
+  if (SUPABASE_MODE) return null;
   try {
     const docRef = doc(db, LISTS_COLLECTION, listId);
     const snap = await getDoc(docRef);
@@ -132,6 +150,7 @@ export async function getListById(listId: string): Promise<SavedList | null> {
 }
 
 export async function getUserLists(userId: string, userEmail?: string | null): Promise<SavedList[]> {
+  if (SUPABASE_MODE) return [];
   const listsMap = new Map<string, SavedList>();
   const listsRef = collection(db, LISTS_COLLECTION);
 
@@ -282,6 +301,7 @@ export async function saveUserList(
   listId?: string,
   userProfile?: { displayName?: string | null; email?: string | null }
 ): Promise<SavedList> {
+  assertNotSupabase();
   const listsRef = collection(db, LISTS_COLLECTION);
   const myName = userProfile?.displayName || userProfile?.email?.split('@')[0] || 'Tú';
   const myEmail = userProfile?.email || '';
@@ -352,6 +372,7 @@ export async function saveUserList(
 }
 
 export async function joinSharedList(listId: string, user: User): Promise<boolean> {
+  if (SUPABASE_MODE) return false;
   try {
     const docRef = doc(db, LISTS_COLLECTION, listId);
     const collabInfo: CollaboratorInfo = {
@@ -375,6 +396,7 @@ export async function joinSharedList(listId: string, user: User): Promise<boolea
 }
 
 export async function shareListWithEmail(listId: string, targetEmail: string): Promise<void> {
+  assertNotSupabase();
   const cleanEmail = targetEmail.toLowerCase().trim();
   const docRef = doc(db, LISTS_COLLECTION, listId);
   await updateDoc(docRef, {
@@ -384,6 +406,7 @@ export async function shareListWithEmail(listId: string, targetEmail: string): P
 }
 
 export async function deleteUserList(userId: string, listId: string, isOwner = true): Promise<void> {
+  assertNotSupabase();
   const docRef = doc(db, LISTS_COLLECTION, listId);
   if (isOwner) {
     await deleteDoc(docRef);
@@ -396,6 +419,7 @@ export async function deleteUserList(userId: string, listId: string, isOwner = t
 }
 
 export function subscribeList(listId: string, callback: (list: SavedList | null) => void) {
+  if (SUPABASE_MODE) return () => {};
   const docRef = doc(db, LISTS_COLLECTION, listId);
   return onSnapshot(
     docRef,
@@ -430,6 +454,7 @@ export function subscribeList(listId: string, callback: (list: SavedList | null)
 }
 
 export async function toggleItemBought(listId: string, itemIndex: number, comprado: boolean): Promise<void> {
+  assertNotSupabase();
   const docRef = doc(db, LISTS_COLLECTION, listId);
   const snap = await getDoc(docRef);
   if (!snap.exists()) return;
@@ -449,6 +474,10 @@ export function subscribeUserLists(
   userEmail: string | null | undefined,
   callback: (lists: SavedList[]) => void
 ): () => void {
+  if (SUPABASE_MODE) {
+    callback([]);
+    return () => {};
+  }
   const listsRef = collection(db, LISTS_COLLECTION);
   const listsMap = new Map<string, SavedList>();
 
@@ -545,6 +574,7 @@ export function subscribeUserLists(
  * Obtiene los datos del perfil de usuario (direcciones, teléfono, ciudad principal).
  */
 export async function getUserProfile(uid: string): Promise<UserProfileData | null> {
+  if (SUPABASE_MODE) return null;
   try {
     const profileRef = doc(db, 'user_profiles', uid);
     const snap = await getDoc(profileRef);
@@ -560,6 +590,7 @@ export async function getUserProfile(uid: string): Promise<UserProfileData | nul
  * Guarda o actualiza los datos del perfil de usuario (dirección principal, secundaria, teléfono, ciudad).
  */
 export async function saveUserProfile(uid: string, profile: Partial<UserProfileData>): Promise<void> {
+  assertNotSupabase();
   const profileRef = doc(db, 'user_profiles', uid);
   await setDoc(
     profileRef,
