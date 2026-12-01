@@ -19,6 +19,15 @@ Este documento contiene la arquitectura, convenciones y decisiones de diseño cl
 
 ---
 
+## 🟢 Migración a Supabase (en curso)
+
+Antes de tocar autenticación, datos o el VPS, lee [`docs/SUPABASE.md`](docs/SUPABASE.md).
+**Producción sigue en Firebase.** Supabase solo se usa en desarrollo local para el inicio de sesión
+(`PUBLIC_AUTH_PROVIDER=supabase` en `.env.local`). No cargues datos reales en Supabase, no
+desbloquees `/mcp` y no apliques cambios a la base sin confirmación del usuario.
+
+---
+
 ## 🔐 Autenticación y Base de Datos (Firebase)
 
 Los usuarios y las listas viven en Firebase. El proyecto es `mercadologo`.

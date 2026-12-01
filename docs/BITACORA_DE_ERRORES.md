@@ -69,3 +69,50 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
   Se detuvo el proceso y se relanzó el servidor dev con `BypassSandbox: true` para habilitar el socket TCP hacia los servicios externos. Con esto, las llamadas a `searchStores` respondieron inmediatamente con más de 320 productos por consulta.
 * **Regla Preventiva:**
   Los comandos de servidor dev que requieran scraping en tiempo real de tiendas externas deben ejecutarse siempre fuera del aislamiento de red (`BypassSandbox: true`).
+
+---
+
+### ERR-005: SSH al VPS se queda colgado al autenticar
+* **Fecha:** 2026-11-30
+* **Componente:** Infraestructura / SSH
+* **Síntoma:** `ssh vps-fala` no devolvía nada; el registro detallado se detenía en `Next authentication method: publickey`.
+* **Causa Raíz:** hipótesis: el agente SSH de macOS no respondía. Sin el agente, la misma clave entró de inmediato.
+* **Solución:** `ssh -o IdentityAgent=none vps-fala`.
+* **Regla Preventiva:** ante un SSH colgado, probar sin el agente antes de tocar claves o servidor.
+* **Estado:** mitigado.
+
+### ERR-006: Se concluyó por error que Supabase no estaba publicado en internet
+* **Fecha:** 2026-11-30
+* **Componente:** Infraestructura / Traefik
+* **Síntoma:** no había etiquetas de Traefik en los contenedores y se informó que no se había encontrado una ruta pública.
+* **Causa Raíz:** la ruta está en un archivo, `/docker/traefik/dynamic/supabase.yml`, no en etiquetas de Docker.
+* **Solución:** se probó la URL pública y se revisó el directorio dinámico.
+* **Regla Preventiva:** para saber qué está expuesto, probar la URL y revisar tanto etiquetas como archivos de Traefik.
+* **Estado:** resuelto. La exposición pública de Studio sigue vigente.
+
+### ERR-007: Una prueba remota pareció terminar bien sin haberse ejecutado
+* **Fecha:** 2026-11-30
+* **Componente:** Scripts / zsh
+* **Síntoma:** las pruebas del asistente devolvieron `código: 0` sin salida y la huella remota salió vacía.
+* **Causa Raíz:** zsh no divide en palabras una variable sin comillas; `perl -e '... exec @ARGV'` recibió un comando inválido y terminó con código 0.
+* **Solución:** se usó una función de shell, `exec @ARGV or die`, y se compararon las huellas SHA-256.
+* **Regla Preventiva:** no dar por buena una operación remota solo por el código de salida; comprobar la salida o la huella.
+* **Estado:** resuelto.
+
+### ERR-008: Secreto de Google expuesto en una conversación
+* **Fecha:** 2026-11-30
+* **Componente:** Seguridad / OAuth
+* **Síntoma:** el JSON de credenciales (`client_secret_***.json`) se adjuntó a un chat con un asistente.
+* **Causa Raíz:** el flujo pedía manejar el ID y el secreto a mano y resultó confuso.
+* **Solución:** el asistente `configurar-google.sh --json` lee el archivo sin mostrarlo. **El secreto aún no se ha cambiado.**
+* **Regla Preventiva:** nunca adjuntar archivos de credenciales a un chat; si ocurre, cambiar el secreto.
+* **Estado:** abierto.
+
+### ERR-009: Comandos para el VPS ejecutados en el Mac y credenciales en el proyecto equivocado
+* **Fecha:** 2026-11-30
+* **Componente:** Proceso / instrucciones
+* **Síntoma:** `grep: /opt/supabase/.env: No such file or directory`; Google Cloud abierto en `mercadologo-falabella` y, después, «Necesitas acceso adicional» en `mercadologo`.
+* **Causa Raíz:** no quedaba claro dónde ejecutar cada comando; había dos proyectos de nombre parecido y varias cuentas de Google abiertas.
+* **Solución:** comandos que se ejecutan en el equipo local y consultan el VPS; selección de la cuenta y verificación del ID de proyecto; el asistente rechaza clientes de otro proyecto.
+* **Regla Preventiva:** dar un solo paso cada vez, decir en qué máquina se ejecuta y verificar el ID del proyecto. No pedir que se muestren claves desde el chat.
+* **Estado:** resuelto.

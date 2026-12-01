@@ -4,6 +4,8 @@ Comparador de precios en tiempo real para compras en Colombia (supermercados, te
 
 Construido en **Astro 5 (SSR)** con Node.js y TypeScript. Los usuarios y las listas compartidas viven en **Firebase** (Auth + Firestore), proyecto `mercadologo`.
 
+Hay una migración a Supabase en curso (producción sigue en Firebase): ver [`docs/SUPABASE.md`](docs/SUPABASE.md).
+
 El detalle de la arquitectura está en [`AGENTS.md`](AGENTS.md) y en `Documentacion/mercadolista-handoff.md`.
 
 ---

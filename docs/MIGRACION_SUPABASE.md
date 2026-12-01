@@ -1,5 +1,7 @@
 # Migración de listas y usuarios: Firebase → Supabase
 
+Guía general del montaje: [SUPABASE.md](SUPABASE.md).
+
 **Estado (2026-11-30):** las pruebas pasaron con `rollback` y después la migración **se aplicó**
 en el Supabase del VPS. Las tablas están vacías. Producción sigue usando Firebase y no se ha
 cambiado código de la aplicación.
@@ -77,6 +79,7 @@ Configuración vista en el `.env` del VPS (2026-11-30):
 - [ ] **Quitar `http://localhost:3001/**`** de `ADDITIONAL_REDIRECT_URLS` antes de producción.
 - [ ] **URL del sitio:** `SITE_URL` apunta a `https://srv1760223.hstgr.cloud`; debe apuntar a la web
       y deben añadirse las URL de redirección permitidas.
+- [ ] **Studio:** es público en internet; revisar su clave y quién la tiene.
 - [ ] **Registro:** `DISABLE_SIGNUP=false` con la API pública. Decidir límites antes de abrirlo.
 - [x] `ENABLE_EMAIL_AUTOCONFIRM=false`. Debe seguir así: las invitaciones por correo dependen de ello.
 - [ ] **Copias de seguridad** automáticas, fuera del VPS, con una restauración probada.
@@ -87,7 +90,7 @@ Configuración vista en el `.env` del VPS (2026-11-30):
 
 1. ~~Probar la migración con `rollback`~~ (hecho el 2026-11-30).
 2. ~~Aplicarla~~ (hecho el 2026-11-30). Falta probar la API con cuentas ficticias.
-3. Configurar Google y correo.
+3. Configurar Google (hecho el 2026-11-30) y correo.
 4. Adaptar la app en una rama, detrás de un interruptor; Firebase sigue siendo el valor por defecto.
 5. Exportar de Firebase (cuentas y Firestore) y ensayar la importación.
    - Los exportados contienen datos personales y hashes de contraseñas: **nunca van a Git**.

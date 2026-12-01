@@ -90,3 +90,45 @@ En esta jornada se realizaron optimizaciones críticas de UX móvil, monetizaci�
 2. Afinar el sticky header en móvil para ocultar la fila de búsqueda suavemente al hacer scroll hacia abajo y mostrarla al hacer scroll hacia arriba (scroll direction detector).
 3. Evaluar la adición de lazy-loading de imágenes en la grilla PLP para maximizar el puntaje en Google PageSpeed Insights.
 4. Monitorear impresiones de Google AdSense tras la indexación de las nuevas páginas.
+
+---
+
+## 2026-11-30 — Supabase autoalojado: tablas, entrada con Google y primera copia
+
+Guía completa para el equipo: [`SUPABASE.md`](SUPABASE.md).
+
+### Objetivos cumplidos
+- Revisión del Supabase del VPS.
+- Tablas y permisos de listas y usuarios: probados con `rollback` y aplicados (vacíos).
+- Entrada con Google en Supabase: probada desde la app local.
+- Modo Supabase local; Firebase sigue por defecto. 33 pruebas pasaron.
+- Una copia cifrada manual. **Restauración sin probar.**
+
+### Cambios en el VPS
+- `/opt/supabase/.env`: nombre de Studio, variables de Google y retorno a `localhost:3001`.
+- `/opt/supabase/docker-compose.yml`: activadas cuatro líneas de Google.
+- Copias previas en `/opt/supabase/`: `.env.bak-nombre-20261130`, `.env.bak-google-*` y `docker-compose.yml.bak-google-*`.
+- Contenedores recreados: solo `supabase-studio` y `supabase-auth`.
+- Base: migración `20261130000000_listas_y_usuarios` aplicada con `psql`. 1 usuario de prueba creado al entrar con Google.
+- Nuevos: `/opt/supabase-admin/configurar-google.sh`, `/opt/backups/supabase/supabase-backup.sh` y la copia `supabase-20261201T003239Z.tar`.
+- Durante una revisión se lanzó un contenedor temporal de `postgres:16-alpine` sin red, con `--rm`; no era necesario.
+
+### Fuera del VPS
+- Google Cloud `mercadologo`: cliente OAuth `Mercado Lista - Supabase`. No se editó el cliente que ya existía.
+- Backblaze B2: tres buckets reportados como creados; sin verificar.
+- Mac: instalado `age` 1.3.2; llave privada de las copias fuera del repositorio.
+
+### Zonas protegidas (lo que NO se tocó)
+- La web publicada, Firebase Auth y los datos de Firestore.
+- Las demás aplicaciones del VPS y la configuración de Traefik.
+- La rama `feat/sinonimos-categorias`.
+
+### Estado del repositorio
+- Rama `feat/supabase-auth`, creada desde `main` en un worktree aparte.
+- No se tocó `main`. Para saber si la rama ya está en el remoto: `git ls-remote --heads origin feat/supabase-auth`.
+
+### Errores y fricciones
+- ERR-005 a ERR-009 en [`BITACORA_DE_ERRORES.md`](BITACORA_DE_ERRORES.md). ERR-008 sigue abierto.
+
+### Pendientes
+Lista en la sección 8 de [`SUPABASE.md`](SUPABASE.md). Lo primero: cambiar el secreto de Google (César) y ensayar la restauración. Para el producto, lo siguiente es conectar las listas con datos de prueba.
