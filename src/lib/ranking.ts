@@ -1,5 +1,5 @@
 import type { Offer, StoreOutcome } from './types';
-import { categoryMatches, cop, relevance, requiredMatchRatio, unitPrice } from './normalize';
+import { categoryMatches, cop, normalize, relevance, requiredMatchRatio, tokenMatches, tokens, unitPrice } from './normalize';
 import { findBestCategoryHelp } from './collectionTaxonomy';
 import { alternatesFor, isAccessoryHead } from './categorySynonyms';
 
@@ -173,18 +173,42 @@ function matchScore(query: string, alternates: string[], offer: Offer): number {
   return score;
 }
 
-export function buildReport(query: string, outcomes: StoreOutcome[]): Record<string, any> {
+// La búsqueda libre exige todas las palabras (o dos tercios). Las páginas de categoría
+// aceptan la mitad: la taxonomía usa términos que no siempre aparecen en el título.
+export type MatchMode = 'search' | 'category';
+const CATEGORY_MATCH_RATIO = 0.5;
+
+// Palabras genéricas que no describen el producto ("líquidos y accesorios" busca líquidos).
+const CATEGORY_GENERIC = new Set(['accesorios', 'accesorio', 'productos', 'producto', 'varios', 'otros', 'otras', 'general']);
+
+// El título debe nombrar el sustantivo principal (p. ej. "zapatos" en "zapatos para tenis").
+// Solo modificadores (p. ej. "perros" en "collares para perros") traía comida y juguetes.
+function headMatches(query: string, offer: Offer): boolean {
+  const content = tokens(query).filter((t) => !CATEGORY_GENERIC.has(t));
+  const head = (content.length > 0 ? content : tokens(query))[0];
+  if (!head) return true;
+  const blob = `${offer.name} ${offer.brand || ''}`;
+  const productTokens = new Set(tokens(blob));
+  const productText = normalize(blob);
+  if (tokenMatches(head, productTokens, productText)) return true;
+  // Singular o plural: «tiras» y «tira», «zapatos» y «zapato».
+  const singular = head.endsWith('s') && head.length >= 4 ? head.slice(0, -1) : null;
+  return singular !== null && tokenMatches(singular, productTokens, productText);
+}
+
+export function buildReport(query: string, outcomes: StoreOutcome[], mode: MatchMode = 'search'): Record<string, any> {
   const allOffers = outcomes.flatMap((o) => o.offers);
   const collected = dedupe(allOffers);
 
   const alternates = alternatesFor(query);
-  const scored: [Offer, number, boolean][] = collected.map((offer) => [
-    offer,
-    matchScore(query, alternates, offer),
-    categoryMatches(query, offer.categories, offer.name),
-  ]);
+  const scored: [Offer, number, boolean][] = collected.map((offer) => {
+    let score = matchScore(query, alternates, offer);
+    // En categorías, un producto parcial debe nombrar el sustantivo principal.
+    if (mode === 'category' && score < 1 && !headMatches(query, offer)) score = 0;
+    return [offer, score, categoryMatches(query, offer.categories, offer.name)];
+  });
 
-  const threshold = requiredMatchRatio(query);
+  const threshold = mode === 'category' ? CATEGORY_MATCH_RATIO : requiredMatchRatio(query);
   let strict = scored.filter((item) => item[1] > 0 && item[1] + 1e-9 >= threshold);
   let relaxed = false;
 

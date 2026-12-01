@@ -96,7 +96,7 @@ let verdict: any = null;
 
 try {
   const outcomes = await searchWithAlternates(query, city, 20);
-  const report = buildReport(query, outcomes);
+  const report = buildReport(query, outcomes, 'category');
   const rawOffers = report?.offers ?? [];
   liveOffers = [...rawOffers].sort((a, b) => (a.price || 0) - (b.price || 0)).slice(0, 48);
   verdict = report?.verdict ?? null;

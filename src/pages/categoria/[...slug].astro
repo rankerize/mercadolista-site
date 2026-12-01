@@ -119,7 +119,7 @@ if (node.query) {
       setTimeout(() => reject(new Error('SSR timeout')), 4000)
     );
     const outcomes = (await Promise.race([searchPromise, timeoutPromise])) as any;
-    report = buildReport(node.query, outcomes);
+    report = buildReport(node.query, outcomes, 'category');
   } catch {
     // Si da timeout o error en SSR, no bloqueamos la renderización:
     // El cliente hidratará automáticamente en tiempo real con /api/buscar

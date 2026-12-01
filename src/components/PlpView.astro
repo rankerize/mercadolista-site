@@ -837,7 +837,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         if (noResultsBox) noResultsBox.style.display = 'none';
 
         try {
-          const res = await fetch(`/api/buscar?q=${encodeURIComponent(q)}&ciudad=${encodeURIComponent(c)}`);
+          const res = await fetch(`/api/buscar?q=${encodeURIComponent(q)}&ciudad=${encodeURIComponent(c)}&modo=categoria`);
           if (!res.ok) throw new Error('Error al consultar precios en vivo');
           const report = await res.json();
           renderOffers(report);

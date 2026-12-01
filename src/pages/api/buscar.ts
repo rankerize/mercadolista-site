@@ -35,7 +35,8 @@ export const GET: APIRoute = async ({ request, url }) => {
   try {
     const city = findCity(ciudadParam);
     const outcomes = await searchWithAlternates(query, city, RESULTADOS_POR_TIENDA);
-    const report = buildReport(query, outcomes);
+    const mode = url.searchParams.get('modo') === 'categoria' ? 'category' : 'search';
+    const report = buildReport(query, outcomes, mode);
     report.city = { id: city.id, name: city.name };
 
     return new Response(JSON.stringify(report), {

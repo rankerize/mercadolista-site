@@ -618,3 +618,69 @@ describe('Sinónimos de categoría', () => {
     expect(merged[0].error).toBeFalsy();
   });
 });
+
+describe('Modo categoría', () => {
+  const offer = (name: string) => ({
+    store_id: 'exito',
+    store_name: 'Éxito',
+    name,
+    brand: null,
+    price: 10000,
+    list_price: null,
+    url: `https://example.com/${encodeURIComponent(name)}`,
+    image: null,
+    ean: null,
+    categories: [],
+  });
+  const outcomes = [
+    { store_id: 'exito', store_name: 'Éxito', kind: 'x', offers: [offer('Té Verde Orgánico Caja')] },
+  ];
+
+  // Con un resultado que cumple todas las palabras, la búsqueda libre no cae al modo relajado.
+  const mixed = [
+    {
+      store_id: 'exito',
+      store_name: 'Éxito',
+      kind: 'x',
+      offers: [offer('Té Verde Orgánico Caja'), offer('Desayuno con té premium'), offer('Desayuno de avena')],
+    },
+  ];
+
+  it('en categorías exige el sustantivo principal aunque falte un modificador', () => {
+    // «Té Verde» nombra solo el modificador «té», así que se descarta; «Desayuno de avena» sí.
+    const names = buildReport('desayunos té', mixed, 'category').offers.map((o: any) => o.name);
+    expect(names.sort()).toEqual(['Desayuno con té premium', 'Desayuno de avena']);
+  });
+
+  it('mantiene el criterio estricto en la búsqueda libre', () => {
+    expect(buildReport('desayunos té', mixed).offers.length).toBe(1);
+  });
+});
+
+describe('Modo categoría: sustantivo principal', () => {
+  const offer = (name: string) => ({
+    store_id: 'exito',
+    store_name: 'Éxito',
+    name,
+    brand: null,
+    price: 10000,
+    list_price: null,
+    url: `https://example.com/${encodeURIComponent(name)}`,
+    image: null,
+    ean: null,
+    categories: [],
+  });
+  const outcomes = [
+    {
+      store_id: 'exito',
+      store_name: 'Éxito',
+      kind: 'x',
+      offers: [offer('Muñeca Pearl con Accesorios'), offer('Líquido para máquina de humo 90ml')],
+    },
+  ];
+
+  it('exige el sustantivo principal en categorías', () => {
+    const names = buildReport('líquidos y accesorios', outcomes, 'category').offers.map((o: any) => o.name);
+    expect(names).toEqual(['Líquido para máquina de humo 90ml']);
+  });
+});
