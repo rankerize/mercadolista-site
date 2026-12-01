@@ -62,6 +62,12 @@ import ShowcaseBanner from '../components/ShowcaseBanner.astro';
     </header>
 
     <main>
+      <div class="hero-actions">
+        <button type="button" class="hero-action" data-open="tab-list">🛒 Crear mi lista</button>
+        <button type="button" class="hero-action" data-open="search-camera-btn">📷 Buscar con foto</button>
+        <a class="hero-action hero-action--ghost" href="/asistente">✨ Planear una receta</a>
+      </div>
+
       <div class="tabs" role="tablist">
         <button type="button" id="tab-local" class="tab is-active" data-mode="local" role="tab" aria-selected="true">
           Que Quieres comprar
@@ -234,6 +240,17 @@ import ShowcaseBanner from '../components/ShowcaseBanner.astro';
       <!-- Módulo Vitrina "Encontrar de una" (Imagen 2) -->
       <ShowcaseBanner />
 
+      <section class="home-cta-band" aria-labelledby="home-cta-title">
+        <div class="home-cta-band__copy">
+          <h2 id="home-cta-title">Compra con una lista y ahorra en cada producto</h2>
+          <p>Te decimos en qué tienda sale más barato cada producto. Inicia sesión con Google para guardar tu lista y compartirla por WhatsApp.</p>
+        </div>
+        <div class="home-cta-band__actions">
+          <button type="button" class="hero-action" data-open="tab-list">Empezar mi lista</button>
+          <a class="hero-action hero-action--ghost" href="/categoria">Explorar categorías</a>
+        </div>
+      </section>
+
       <p id="status" class="status" role="status"></p>
       <section id="results" class="results" hidden></section>
       <ShareModal />
@@ -261,6 +278,12 @@ import ShowcaseBanner from '../components/ShowcaseBanner.astro';
     <AssistantChatWidget />
 
     <script src="../scripts/app.ts"></script>
+
+    <script>
+      document.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => {
+        el.addEventListener('click', () => document.getElementById(el.dataset.open ?? '')?.click());
+      });
+    </script>
 
     <style>
       .home-cats {
@@ -291,6 +314,74 @@ import ShowcaseBanner from '../components/ShowcaseBanner.astro';
         background: var(--stamp, #e7f6ee);
         border-color: var(--pine, #0e6a45);
         color: var(--pine, #0e6a45);
+      }
+      .hero-actions,
+      .home-cta-band__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 0.75rem 0 1rem;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.55rem 1rem;
+        border: 1px solid var(--pine, #0e6a45);
+        border-radius: 999px;
+        background: var(--pine, #0e6a45);
+        color: #fff;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .hero-action:hover {
+        background: var(--pine-deep, #0a4f33);
+      }
+      .hero-action--ghost {
+        background: transparent;
+        color: var(--pine, #0e6a45);
+      }
+      .hero-action--ghost:hover {
+        background: var(--stamp, #e7f6ee);
+        color: var(--pine, #0e6a45);
+      }
+      .home-cta-band {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 1.5rem 0;
+        padding: 1.25rem;
+        border: 1px solid var(--line, #e3d9c8);
+        border-radius: 14px;
+        background: var(--stamp, #e7f6ee);
+      }
+      .home-cta-band__copy {
+        flex: 1 1 280px;
+      }
+      .home-cta-band h2 {
+        margin: 0 0 0.35rem;
+        font-family: Fraunces, Georgia, serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--ink, #1d1a16);
+      }
+      .home-cta-band p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted, #6b6558);
+        line-height: 1.45;
+      }
+      .home-cta-band__actions {
+        margin-top: 0;
       }
     </style>
   </body>
