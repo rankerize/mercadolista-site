@@ -1,6 +1,6 @@
 ---
 import '../../styles/styles.css';
-import { searchStores } from '../../lib/providers';
+import { searchWithAlternates } from '../../lib/providers';
 import { buildReport } from '../../lib/ranking';
 import { findCity } from '../../lib/cities';
 import Nav from '../../components/Nav.astro';
@@ -23,7 +23,7 @@ const city = findCity(Astro.url.searchParams.get('ciudad') || 'bogota');
 // Precios en vivo para el render inicial; si tarda, el cliente consulta /api/buscar
 let report: Record<string, any> | null = null;
 try {
-  const searchPromise = searchStores(query, city);
+  const searchPromise = searchWithAlternates(query, city);
   const timeoutPromise = new Promise<never>((_, reject) =>
     setTimeout(() => reject(new Error('SSR timeout')), 4000)
   );

@@ -9,7 +9,7 @@ import {
   getCollectionSeo,
   getRootDepartments,
 } from '../../lib/collectionTaxonomy';
-import { searchStores } from '../../lib/providers';
+import { searchWithAlternates } from '../../lib/providers';
 import { buildReport } from '../../lib/ranking';
 import { findCity } from '../../lib/cities';
 import { cop } from '../../lib/normalize';
@@ -95,7 +95,7 @@ let liveOffers: any[] = [];
 let verdict: any = null;
 
 try {
-  const outcomes = await searchStores(query, city, 20);
+  const outcomes = await searchWithAlternates(query, city, 20);
   const report = buildReport(query, outcomes);
   const rawOffers = report?.offers ?? [];
   liveOffers = [...rawOffers].sort((a, b) => (a.price || 0) - (b.price || 0)).slice(0, 48);

@@ -1,0 +1,32 @@
+import { normalize, tokens } from './normalize';
+
+interface CategoryRule {
+  // Búsquedas alternas. Un producto cuenta como coincidencia si cumple cualquiera de ellas.
+  alternates: string[];
+  // Palabras con las que empieza el título de un accesorio (bolso, trípode…).
+  // Si el título empieza así, no es el producto de la categoría aunque mencione la cámara.
+  accessoryHeads: string[];
+}
+
+// La clave es la consulta de la taxonomía (node.query), normalizada.
+const RULES: Record<string, CategoryRule> = {
+  'camaras profesionales': {
+    alternates: ['camara reflex', 'camara sin espejo'],
+    accessoryHeads: [
+      'bolso', 'bolsa', 'funda', 'estuche', 'mochila', 'correa', 'microfono', 'micro',
+      'monitor', 'tripode', 'flash', 'lente', 'lentes', 'filtro', 'filtros',
+      'cargador', 'bateria', 'baterias', 'soporte', 'adaptador', 'gimbal', 'estabilizador',
+    ],
+  },
+};
+
+export function alternatesFor(query: string): string[] {
+  return RULES[normalize(query)]?.alternates ?? [];
+}
+
+export function isAccessoryHead(query: string, name: string): boolean {
+  const heads = RULES[normalize(query)]?.accessoryHeads;
+  if (!heads) return false;
+  const first = tokens(name)[0];
+  return first !== undefined && heads.includes(first);
+}

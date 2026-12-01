@@ -1,6 +1,6 @@
 ---
 import '../../styles/styles.css';
-import { searchStores } from '../../lib/providers';
+import { searchWithAlternates } from '../../lib/providers';
 import { buildReport } from '../../lib/ranking';
 import { findCity } from '../../lib/cities';
 import { getKeywordCollection } from '../../lib/keywordCollections';
@@ -29,7 +29,7 @@ const city = findCity(Astro.url.searchParams.get('ciudad') || 'bogota');
 let report: Record<string, any> | null = null;
 if (collection) {
   try {
-    const searchPromise = searchStores(query, city);
+    const searchPromise = searchWithAlternates(query, city);
     const timeoutPromise = new Promise<never>((_, reject) =>
       setTimeout(() => reject(new Error('SSR timeout')), 4000)
     );

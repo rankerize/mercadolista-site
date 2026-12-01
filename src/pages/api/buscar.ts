@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { findCity } from '../../lib/cities';
-import { searchStores } from '../../lib/providers';
+import { searchWithAlternates } from '../../lib/providers';
 import { buildReport } from '../../lib/ranking';
 import { checkRateLimit, rateLimitResponse } from '../../lib/rateLimit';
 
@@ -34,7 +34,7 @@ export const GET: APIRoute = async ({ request, url }) => {
 
   try {
     const city = findCity(ciudadParam);
-    const outcomes = await searchStores(query, city, RESULTADOS_POR_TIENDA);
+    const outcomes = await searchWithAlternates(query, city, RESULTADOS_POR_TIENDA);
     const report = buildReport(query, outcomes);
     report.city = { id: city.id, name: city.name };
 

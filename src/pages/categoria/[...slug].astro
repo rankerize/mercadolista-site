@@ -9,7 +9,7 @@ import {
   getCollectionSeo,
   getCollectionBreadcrumbItems,
 } from '../../lib/collectionTaxonomy';
-import { searchStores } from '../../lib/providers';
+import { searchWithAlternates } from '../../lib/providers';
 import { buildReport } from '../../lib/ranking';
 import { findCity } from '../../lib/cities';
 import { cop } from '../../lib/normalize';
@@ -114,7 +114,7 @@ let errorMsg: string | null = null;
 
 if (node.query) {
   try {
-    const searchPromise = searchStores(node.query, city);
+    const searchPromise = searchWithAlternates(node.query, city);
     const timeoutPromise = new Promise<never>((_, reject) =>
       setTimeout(() => reject(new Error('SSR timeout')), 4000)
     );

@@ -2,6 +2,7 @@ import type { City, Offer, StoreOutcome } from '../types';
 import { type VtexStoreConfig, searchVtex } from './vtex';
 import { type AlgoliaStoreConfig, searchAlgolia } from './algolia';
 import { type FalabellaStoreConfig, searchFalabella } from './falabella';
+import { alternatesFor } from '../categorySynonyms';
 
 export type StoreDef =
   | ({ type: 'vtex' } & VtexStoreConfig)
@@ -61,4 +62,28 @@ export async function searchStores(query: string, city: City, limit = 16): Promi
   });
 
   return Promise.all(tasks);
+}
+
+// Busca la consulta principal y sus sinónimos de categoría, y une los resultados por tienda.
+export async function searchWithAlternates(query: string, city: City, limit = 16): Promise<StoreOutcome[]> {
+  const queries = [query, ...alternatesFor(query)];
+  const lists = await Promise.all(queries.map((q) => searchStores(q, city, limit)));
+  return mergeOutcomes(lists);
+}
+
+export function mergeOutcomes(lists: StoreOutcome[][]): StoreOutcome[] {
+  const byStore = new Map<string, StoreOutcome>();
+  for (const outcomes of lists) {
+    for (const outcome of outcomes) {
+      const current = byStore.get(outcome.store_id);
+      if (!current) {
+        byStore.set(outcome.store_id, { ...outcome, offers: [...outcome.offers] });
+        continue;
+      }
+      current.offers.push(...outcome.offers);
+      if (current.offers.length > 0) current.error = null;
+      else if (outcome.error) current.error = outcome.error;
+    }
+  }
+  return [...byStore.values()];
 }

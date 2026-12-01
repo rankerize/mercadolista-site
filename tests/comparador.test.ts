@@ -10,7 +10,8 @@ import {
   isAccessoryMismatch,
 } from '../src/lib/normalize';
 import { findCity } from '../src/lib/cities';
-import { storeCatalog } from '../src/lib/providers';
+import { storeCatalog, mergeOutcomes } from '../src/lib/providers';
+import { alternatesFor } from '../src/lib/categorySynonyms';
 import { buildReport } from '../src/lib/ranking';
 import { buildUnitReport } from '../src/lib/units';
 import { searchCategories, CATEGORIES } from '../src/lib/catalog';
@@ -567,5 +568,53 @@ describe('TaxCo Enterprise Collection Taxonomy Tests', () => {
         expect(s.icono.length).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('Sinónimos de categoría', () => {
+  const offer = (store_id: string, name: string, price: number) => ({
+    store_id,
+    store_name: store_id,
+    name,
+    brand: null,
+    price,
+    list_price: null,
+    url: `https://example.com/${store_id}`,
+    image: null,
+    ean: null,
+    categories: [],
+  });
+
+  it('usa sinónimos solo para consultas curadas', () => {
+    expect(alternatesFor('cámaras profesionales').length).toBeGreaterThan(0);
+    expect(alternatesFor('leche entera')).toEqual([]);
+  });
+
+  it('acepta títulos que usan el sinónimo y no la consulta literal', () => {
+    const outcomes = [
+      { store_id: 'exito', store_name: 'Éxito', kind: 'tecnologia', offers: [offer('exito', 'Cámara Réflex Canon EOS 7D Mark II', 5000000)] },
+      { store_id: 'falabella', store_name: 'Falabella', kind: 'tecnologia', offers: [offer('falabella', 'Cámara profesional Nikon D850', 6000000)] },
+    ];
+    const report = buildReport('cámaras profesionales', outcomes);
+    const stores = report.offers.map((o: any) => o.store_id).sort();
+    expect(stores).toEqual(['exito', 'falabella']);
+  });
+
+  it('mantiene el filtro estricto para consultas sin sinónimos', () => {
+    const outcomes = [
+      { store_id: 'exito', store_name: 'Éxito', kind: 'tecnologia', offers: [offer('exito', 'Cámara Réflex Canon EOS 7D Mark II', 5000000)] },
+    ];
+    const report = buildReport('televisor profesional', outcomes);
+    expect(report.offers.length).toBe(0);
+  });
+
+  it('une resultados de la misma tienda y limpia el error si hubo ofertas', () => {
+    const merged = mergeOutcomes([
+      [{ store_id: 'exito', store_name: 'Éxito', kind: 'x', offers: [], error: 'Éxito: timeout' }],
+      [{ store_id: 'exito', store_name: 'Éxito', kind: 'x', offers: [offer('exito', 'Cámara', 1)] }],
+    ]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].offers).toHaveLength(1);
+    expect(merged[0].error).toBeFalsy();
   });
 });

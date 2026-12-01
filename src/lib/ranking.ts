@@ -1,6 +1,7 @@
 import type { Offer, StoreOutcome } from './types';
 import { categoryMatches, cop, relevance, requiredMatchRatio, unitPrice } from './normalize';
 import { findBestCategoryHelp } from './collectionTaxonomy';
+import { alternatesFor, isAccessoryHead } from './categorySynonyms';
 
 function offerPayload(offer: Offer, score: number, categoryHit: boolean): Record<string, any> {
   const measured = unitPrice(offer.name, offer.price);
@@ -158,13 +159,28 @@ export function paymentNote(offers: Offer[]): string | null {
   return `${text}.`;
 }
 
+// Puntaje de coincidencia. Si la consulta principal no alcanza su umbral, un sinónimo
+// de categoría que sí lo alcance cuenta como coincidencia completa (1).
+function matchScore(query: string, alternates: string[], offer: Offer): number {
+  const score = relevance(query, offer.name, offer.brand);
+  if (alternates.length === 0) return score;
+  if (score > 0 && score + 1e-9 >= requiredMatchRatio(query)) return score;
+  if (isAccessoryHead(query, offer.name)) return score;
+  for (const alternate of alternates) {
+    const alt = relevance(alternate, offer.name, offer.brand);
+    if (alt > 0 && alt + 1e-9 >= requiredMatchRatio(alternate)) return 1;
+  }
+  return score;
+}
+
 export function buildReport(query: string, outcomes: StoreOutcome[]): Record<string, any> {
   const allOffers = outcomes.flatMap((o) => o.offers);
   const collected = dedupe(allOffers);
 
+  const alternates = alternatesFor(query);
   const scored: [Offer, number, boolean][] = collected.map((offer) => [
     offer,
-    relevance(query, offer.name, offer.brand),
+    matchScore(query, alternates, offer),
     categoryMatches(query, offer.categories, offer.name),
   ]);
 
