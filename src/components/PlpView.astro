@@ -2,6 +2,7 @@
 import CategoryHuincha, { type HuinchaItem } from './CategoryHuincha.astro';
 import CategorySeoFaq from './CategorySeoFaq.astro';
 import { cop } from '../lib/normalize';
+import { SUPABASE_MODE } from '../lib/supabaseAuth';
 
 interface Crumb {
   name: string;
@@ -218,6 +219,11 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                   >
                     ➕ Agregar a lista
                   </button>
+                  {SUPABASE_MODE && (
+                    <button type="button" class="btn-follow" data-city={city.id} data-follow={JSON.stringify({ store_id: verdict.store_id, store_name: verdict.store_name, name: verdict.name, brand: verdict.brand, ean: verdict.ean, url: verdict.url, image: verdict.image, price: verdict.price })}>
+                      🔔 Seguir producto
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -481,6 +487,11 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                     >
                       ➕
                     </button>
+                  {SUPABASE_MODE && (
+                    <button type="button" class="btn-follow" data-city={city.id} data-follow={JSON.stringify({ store_id: o.store_id, store_name: o.store_name, name: o.name, brand: o.brand, ean: o.ean, url: o.url, image: o.image, price: o.price })}>
+                      🔔 Seguir producto
+                    </button>
+                  )}
                   </div>
                 </article>
               );
@@ -513,6 +524,10 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 <script>
       import { openCatAddModal } from '../scripts/catAddToList';
       import { escapeHtml } from '../lib/normalize';
+      import { SUPABASE_MODE } from '../lib/supabaseAuth';
+      import { followButtonMarkup, initFollowButtons } from '../scripts/followButton';
+
+      if (SUPABASE_MODE) initFollowButtons();
 
       // Contenedor principal con metadatos
       const pageContainer = document.getElementById('cat-page-container');
@@ -675,6 +690,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                   >
                     ➕ Agregar a lista
                   </button>
+                  ${SUPABASE_MODE ? followButtonMarkup(v, currentCity) : ''}
                 </div>
               </div>
             `;
@@ -817,6 +833,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                 >
                   ➕
                 </button>
+                  ${SUPABASE_MODE ? followButtonMarkup(o, currentCity) : ''}
               </div>
             </article>
           `;

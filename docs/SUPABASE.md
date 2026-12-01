@@ -12,6 +12,8 @@ Empieza aquí. Estado a **2026-11-30** (en el VPS algunas marcas son UTC y dicen
 | Entrar con Google en Supabase | ✅ Probado en la app local |
 | Tablas y permisos de listas y usuarios | ✅ Aplicados, vacíos (hay 1 usuario de prueba) |
 | Listas y perfiles en la app con Supabase | ❌ Sin hacer |
+| Seguir un producto y «Mis productos» | ✅ Probado guardando desde la app local. No está en producción |
+| Revisión automática de precios y avisos | ❌ Sin hacer |
 | Registro y recuperación con contraseña | ❌ Sin hacer (falta correo SMTP) |
 | Migración de datos desde Firebase | ❌ Sin hacer |
 | Copia de seguridad | ⚠️ Una copia manual en el VPS; restauración sin probar |
@@ -74,6 +76,36 @@ Navegador ──HTTPS──> https://srv1760223.hstgr.cloud
 | `public.list_invites` | Invitaciones por correo | No |
 | `public.list_share_links` | Token de `/?listaId=…` | No |
 | `private.firebase_user_map` | Relación de cuentas para la migración | No |
+
+
+### Seguimiento de productos
+
+Migración [`20261201000000_productos_seguidos.sql`](../supabase/migrations/20261201000000_productos_seguidos.sql),
+con [pruebas](../supabase/tests/productos_seguidos_test.sql). Aplicada con `psql`; tampoco debe
+volver a ejecutarse.
+
+| Tabla | Contenido |
+|---|---|
+| `public.tracked_products` | Oferta que sigue cada persona: tienda, nombre, URL, ciudad y precio inicial (máximo 100) |
+| `public.price_history` | Precios con fecha. La persona solo lee; hoy solo se guarda el precio inicial |
+
+- Código: `src/lib/tracking.ts`, `src/scripts/followButton.ts` y la página `/seguidos`
+  (responde 404 fuera del modo local).
+- No hay botón en compras internacionales.
+- El precio inicial lo envía el navegador: sirve a quien lo sigue, no como dato verificado.
+- Pendiente: revisor periódico (con `service_role`, solo en servidor, agrupando por URL y ciudad
+  y limitando la frecuencia hacia las tiendas) y avisos.
+
+Productos más seguidos, sin datos personales (en el SQL Editor):
+
+```sql
+select url, min(product_name) as producto, min(store_name) as tienda,
+       count(distinct user_id) as personas
+from public.tracked_products
+group by url
+order by personas desc
+limit 20;
+```
 
 - Funciones: `join_list(token)`, `leave_list(id)`, `rotate_share_link(id)`.
 - Las seis tablas de `public` tienen RLS. El rol `anon` no tiene permisos sobre ellas.

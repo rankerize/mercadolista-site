@@ -132,3 +132,10 @@ Guía completa para el equipo: [`SUPABASE.md`](SUPABASE.md).
 
 ### Pendientes
 Lista en la sección 8 de [`SUPABASE.md`](SUPABASE.md). Lo primero: cambiar el secreto de Google (César) y ensayar la restauración. Para el producto, lo siguiente es conectar las listas con datos de prueba.
+
+### Adición del 2026-11-30 — seguimiento de productos (primer paso)
+- Copia previa en el VPS: `supabase-20261201T015117Z.tar` (huella correcta; restauración sin probar).
+- Migración `20261201000000_productos_seguidos`: pruebas con `rollback` correctas y después aplicada. Dos tablas vacías.
+- Verificado: RLS, `anon` sin permisos (la API pública responde 401), contenedores `healthy`, 46 pruebas.
+- Botón revisado en la página de resultados, también en tamaño móvil. Después, el usuario confirmó que seguir un producto funciona; en la base quedó 1 producto con su precio inicial en el historial. «Dejar de seguir» no se ha probado desde la app.
+- No se tocó Firebase ni la web publicada.

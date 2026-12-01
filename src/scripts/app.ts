@@ -13,6 +13,8 @@ import {
   type ListItemData,
 } from '../lib/firebaseAuth';
 import { initShareModal } from './shareModal';
+import { SUPABASE_MODE } from '../lib/supabaseAuth';
+import { createFollowButton, initFollowButtons } from './followButton';
 import {
   CATEGORIES,
   searchCatalog,
@@ -350,6 +352,13 @@ function cityNote(report: any): HTMLElement {
   return el('p', 'city-note', `Precios para ${name}`);
 }
 
+/** «Seguir producto»: solo en el modo de prueba con Supabase. */
+function addFollowButton(container: HTMLElement, offer: any) {
+  if (!SUPABASE_MODE) return;
+  initFollowButtons();
+  container.append(createFollowButton(offer, citySelect.value || 'bogota'));
+}
+
 function renderStores(stores: any[]) {
   const panel = el('section', 'panel');
   panel.append(el('h3', null, 'Tiendas consultadas'));
@@ -439,6 +448,7 @@ function render(report: any) {
     });
   });
   copy.append(addVerdictBtn);
+  addFollowButton(copy, verdict);
 
   card.append(copy);
   results.append(card);
@@ -487,6 +497,7 @@ function render(report: any) {
         });
       });
       right.append(addBtn);
+      addFollowButton(right, offer);
 
       row.append(left, right);
       list.append(row);
@@ -535,6 +546,7 @@ function render(report: any) {
         });
       });
       info.append(addBtn);
+      addFollowButton(info, offer);
 
       const price = el('div', 'money');
       price.append(el('strong', null, money(offer.price)));
@@ -637,6 +649,7 @@ function renderUnit(report: any) {
     });
   });
   copy.append(addVerdictBtn);
+  addFollowButton(copy, verdict);
 
   card.append(copy);
   results.append(card);
@@ -688,6 +701,7 @@ function renderUnit(report: any) {
       });
     });
     info.append(addBtn);
+    addFollowButton(info, offer);
     const price = el('div', 'money');
     price.append(el('strong', null, moneyExact(offer.unit_price)));
     price.append(el('span', null, `por ${offer.unit_label}`));

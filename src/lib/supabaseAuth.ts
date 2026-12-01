@@ -30,7 +30,7 @@ export function toAppUser(user: SupabaseUser): AppUser {
 
 let clientPromise: Promise<SupabaseClient> | null = null;
 
-function getClient(): Promise<SupabaseClient> {
+export function getSupabaseClient(): Promise<SupabaseClient> {
   if (!clientPromise) {
     const url = import.meta.env.PUBLIC_SUPABASE_URL;
     const anonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
@@ -46,7 +46,7 @@ function getClient(): Promise<SupabaseClient> {
 }
 
 export async function supabaseLoginWithGoogle(): Promise<never> {
-  const client = await getClient();
+  const client = await getSupabaseClient();
   const { error } = await client.auth.signInWithOAuth({
     provider: 'google',
     options: {
@@ -60,7 +60,7 @@ export async function supabaseLoginWithGoogle(): Promise<never> {
 }
 
 export async function supabaseLogout(): Promise<void> {
-  const client = await getClient();
+  const client = await getSupabaseClient();
   const { error } = await client.auth.signOut({ scope: 'local' });
   if (error) throw error;
 }
@@ -70,7 +70,7 @@ export function supabaseSubscribeAuth(callback: (user: AppUser | null) => void):
   let unsubscribe = () => {};
   let lastUid: string | null | undefined;
 
-  getClient()
+  getSupabaseClient()
     .then((client) => {
       if (cancelled) return;
       const { data } = client.auth.onAuthStateChange((_event, session) => {

@@ -1,0 +1,105 @@
+---
+// «Mis productos»: solo existe en el modo de prueba local con Supabase.
+import '../styles/styles.css';
+import { SUPABASE_MODE } from '../lib/supabaseAuth';
+
+if (!SUPABASE_MODE) {
+  return new Response('No encontrado', { status: 404 });
+}
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Mis productos · Mercado Lista</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-bar">
+        <a href="/" class="brand-header"><span class="brand-name">Mercado Lista</span></a>
+        <a href="/">← Volver a buscar</a>
+      </div>
+      <h1>Mis productos</h1>
+      <p class="lead">Versión de prueba. Todavía no se revisan los precios automáticamente.</p>
+    </header>
+    <main class="legal-container">
+      <p id="tracked-status" role="status">Cargando…</p>
+      <button type="button" id="tracked-login" hidden>Entrar con Google</button>
+      <div id="tracked-list"></div>
+    </main>
+
+    <script>
+      import { listTracked, unfollow, latestPrice, isWebUrl, type TrackedProduct } from '../lib/tracking';
+      import { supabaseLoginWithGoogle } from '../lib/supabaseAuth';
+
+      const status = document.getElementById('tracked-status')!;
+      const list = document.getElementById('tracked-list')!;
+      const login = document.getElementById('tracked-login') as HTMLButtonElement;
+      const money = (v: number) => '$' + Math.round(Number(v)).toLocaleString('es-CO');
+
+      // Todo se escribe con textContent: son datos que llegan de las tiendas.
+      function make<K extends keyof HTMLElementTagNameMap>(tag: K, text = '') {
+        const node = document.createElement(tag);
+        if (text) node.textContent = text;
+        return node;
+      }
+
+      function card(product: TrackedProduct) {
+        const box = make('section');
+        box.className = 'legal-card';
+        box.append(make('h2', product.product_name));
+        box.append(make('p', `${product.store_name} · ${product.city}`));
+        const since = new Date(product.created_at).toLocaleDateString('es-CO');
+        box.append(make('p', `Al seguirlo (${since}): ${money(product.initial_price)}`));
+        box.append(make('p', `Último precio guardado: ${money(latestPrice(product))}`));
+        if (isWebUrl(product.url)) {
+          const link = make('a', 'Ver en la tienda');
+          link.href = product.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          box.append(link, document.createTextNode(' · '));
+        }
+        const remove = make('button', 'Dejar de seguir');
+        remove.type = 'button';
+        remove.addEventListener('click', async () => {
+          if (!window.confirm('¿Dejar de seguir este producto? Se borra su historial de precios.')) return;
+          remove.disabled = true;
+          try {
+            await unfollow(product.id);
+            await load();
+          } catch (err) {
+            remove.disabled = false;
+            status.textContent = err instanceof Error ? err.message : 'No se pudo quitar.';
+          }
+        });
+        box.append(remove);
+        return box;
+      }
+
+      async function load() {
+        try {
+          const products = await listTracked();
+          list.replaceChildren();
+          login.hidden = products !== null;
+          if (products === null) {
+            status.textContent = 'Inicia sesión para ver tus productos.';
+            return;
+          }
+          status.textContent = products.length
+            ? `Sigues ${products.length} producto(s).`
+            : 'Todavía no sigues productos. Busca uno y pulsa «Seguir producto».';
+          list.append(...products.map(card));
+        } catch (err) {
+          status.textContent = err instanceof Error ? err.message : 'No se pudieron cargar.';
+        }
+      }
+
+      login.addEventListener('click', () => void supabaseLoginWithGoogle());
+      void load();
+    </script>
+  </body>
+</html>
