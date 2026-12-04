@@ -15,7 +15,7 @@ import { alternatesFor } from '../src/lib/categorySynonyms';
 import { buildReport } from '../src/lib/ranking';
 import { buildUnitReport } from '../src/lib/units';
 import { searchCategories, CATEGORIES } from '../src/lib/catalog';
-import { findBestCategoryHelp } from '../src/lib/collectionTaxonomy';
+import { findBestCategoryHelp, getCollectionNode } from '../src/lib/collectionTaxonomy';
 import {
   toSlug,
   findCategoryMatch,
@@ -713,5 +713,12 @@ describe('Sinónimos: instalación de casa inteligente', () => {
     ];
     const names = buildReport('instalación de casa inteligente', outcomes, 'category').offers.map((o: any) => o.name);
     expect(names).toEqual(['Controlador Casa Inteligente Zigbee']);
+  });
+});
+
+describe('Corrección de término: tutos de bebé', () => {
+  it('busca tetinas en el nodo de tutos de bebé', () => {
+    const node = getCollectionNode('mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/tutos-de-bebe');
+    expect(node?.query).toBe('tetinas');
   });
 });

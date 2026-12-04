@@ -32,6 +32,8 @@ const data = (raw?.default || raw) as {
 // Términos de búsqueda que reemplazan el generado por el árbol TaxCo
 const QUERY_OVERRIDES: Record<string, string> = {
   'tecnologia/telefonia/celulares-y-telefonos': 'celulares',
+  // «tutos» no aparece en ningún título de las tiendas; «tetinas» sí (25 ofertas precisas).
+  'mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/tutos-de-bebe': 'tetinas',
 };
 
 for (const [slugPath, query] of Object.entries(QUERY_OVERRIDES)) {
