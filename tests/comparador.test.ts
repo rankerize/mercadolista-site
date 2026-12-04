@@ -722,3 +722,12 @@ describe('Corrección de término: tutos de bebé', () => {
     expect(node?.query).toBe('tetinas');
   });
 });
+
+describe('Nombre visible: tetinas', () => {
+  it('muestra Tetinas y conserva el slug de la URL', () => {
+    const node = getCollectionNode('mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/tutos-de-bebe');
+    expect(node?.name).toBe('Tetinas');
+    expect(node?.breadcrumb.at(-1)).toBe('Tetinas');
+    expect(node?.slugPath).toBe('mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/tutos-de-bebe');
+  });
+});

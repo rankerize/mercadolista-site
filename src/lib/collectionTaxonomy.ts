@@ -43,6 +43,20 @@ for (const [slugPath, query] of Object.entries(QUERY_OVERRIDES)) {
   }
 }
 
+// Nombres visibles que reemplazan el del árbol TaxCo. El slug no cambia, así la URL sigue igual.
+const NAME_OVERRIDES: Record<string, string> = {
+  'mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/tutos-de-bebe': 'Tetinas',
+};
+
+for (const [slugPath, name] of Object.entries(NAME_OVERRIDES)) {
+  const id = data.pathToId[slugPath];
+  if (id && data.nodes[id]) {
+    const node = data.nodes[id];
+    node.name = name;
+    node.breadcrumb = [...node.breadcrumb.slice(0, -1), name];
+  }
+}
+
 // Aliases para compatibilidad con las 8 categorías históricas
 const LEGACY_ALIASES: Record<string, string> = {
   lacteos: 'alimentos-y-bebidas',
