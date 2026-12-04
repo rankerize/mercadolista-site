@@ -10,6 +10,11 @@ interface CategoryRule {
 
 // La clave es la consulta de la taxonomía (node.query), normalizada.
 const RULES: Record<string, CategoryRule> = {
+  // La categoría es un servicio de instalación, pero las tiendas venden los equipos.
+  'instalacion de casa inteligente': {
+    alternates: ['casa inteligente'],
+    accessoryHeads: [],
+  },
   'camaras profesionales': {
     alternates: ['camara reflex', 'camara sin espejo'],
     accessoryHeads: [

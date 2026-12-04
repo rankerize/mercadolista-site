@@ -684,3 +684,34 @@ describe('Modo categoría: sustantivo principal', () => {
     expect(names).toEqual(['Líquido para máquina de humo 90ml']);
   });
 });
+
+describe('Sinónimos: instalación de casa inteligente', () => {
+  it('usa «casa inteligente» como búsqueda alterna', () => {
+    expect(alternatesFor('instalación de casa inteligente')).toEqual(['casa inteligente']);
+  });
+
+  it('encuentra equipos que nombran la casa inteligente', () => {
+    const offer = (name: string) => ({
+      store_id: 'exito',
+      store_name: 'Éxito',
+      name,
+      brand: null,
+      price: 10000,
+      list_price: null,
+      url: `https://example.com/${encodeURIComponent(name)}`,
+      image: null,
+      ean: null,
+      categories: [],
+    });
+    const outcomes = [
+      {
+        store_id: 'exito',
+        store_name: 'Éxito',
+        kind: 'x',
+        offers: [offer('Controlador Casa Inteligente Zigbee'), offer('Enchufe Wifi Smart')],
+      },
+    ];
+    const names = buildReport('instalación de casa inteligente', outcomes, 'category').offers.map((o: any) => o.name);
+    expect(names).toEqual(['Controlador Casa Inteligente Zigbee']);
+  });
+});
