@@ -1,0 +1,5011 @@
+{
+  "generado_en": "2026-12-01T02:00:28.051Z",
+  "ciudad": "bogota",
+  "ingredientes": {
+    "gramos:espagueti": {
+      "busqueda": "espagueti",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Olimpica Espagueti 250 G",
+          "precio": 1100,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-espag-olimpica-250g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta La Muñeca Espagueti 200 G",
+          "precio": 1690,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-spaguetti-la-muñeca-200-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Pugliese Espagueti 250 G",
+          "precio": 1750,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-espaguetis-pugliese-250-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta La Muñeca Espagueti 250 G",
+          "precio": 2300,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-spaguetti-la-mu-eca-250-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta La Muñeca Espagueti 500 G",
+          "precio": 4200,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-spaguetti-la-mu-eca-500-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Pugliese Espagueti 1 Kg",
+          "precio": 5550,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-espag-pugliese-1-kg/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta La Muñeca Espagueti 1 Kg",
+          "precio": 6690,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-espag-la-munec-1-kg/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Barilla Espagueti #5 500 G",
+          "precio": 7900,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-espaguetti-barilla-5-500-g-8076800195057--1272918/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Doria Espagueti sin Gluten 250 G",
+          "precio": 9990,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-espagueti-doria-sin-gluten-250-g-7702085002926-1234589/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Conzazoni Espagueti 1000 G",
+          "precio": 13100,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-espag-conzazoni-1000-g/p"
+        }
+      ]
+    },
+    "gramos:carne molida": {
+      "busqueda": "carne molida",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Carne Molida de Pollo 500 Gr",
+          "precio": 5290,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/carne-molida-pollo-friko-500g-12002453/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pimpo rollo FRIKO carne molida de pollo (500  gr)",
+          "precio": 7200,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/carne-molida-de-pollo-friko-500-gr-3127410/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Carne Molida Cerdo 500 G Red Cut/Fazenda",
+          "precio": 11450,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/carne-molida-cerdo-500g-redcut-fazenda-12006291/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Carne molida TAEQ de cerdo (450  gr)",
+          "precio": 12300,
+          "cantidad": 450,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/carne-de-cerdo-molida-taeq-450-gr-3189186/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Carne molida La Fazenda x 500g",
+          "precio": 12400,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/carne-molida-la-fazendax-500g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Carne Molida de Ternera Congelada Ternerata 500g",
+          "precio": 14990,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/carne-molida-de-ternera-congelada-ternerata-500g-346017/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Carne Molida de Cerdo PRACTICERDO  (500  gr)",
+          "precio": 16000,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/carne-molida-de-cerdo-practicerdo-500-gr-509575/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Carne de pavo PAVOS DEL CAMPO molida (500  gr)",
+          "precio": 18200,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/carne-molida-de-pavo-pavos-del-campo-500-gr-3114636/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Carne molida de pavo Pavos Del Campo congelada x500g",
+          "precio": 18990,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/carne-molida-congelada-pavos-del-campo-x-500gr-3554551/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Carne molida Magra Llano Alto x 450g",
+          "precio": 24300,
+          "cantidad": 450,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/molida-especial-map-97-3-sagal-x450g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Carne Molida de Cordero Congelada Carnero Gourmet 500g",
+          "precio": 31980,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/carne-molida-de-cordero-congelada-carnero-gourmet-500g-346020/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Carne Molida Res Especial En Bandeja x500g",
+          "precio": 34980,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/carne-molida-especial-de-res-93-libre-de-grasa-x-500g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Carne Molida De Res (97/3) Tf Baja En Grasa Al Vacio x500G",
+          "precio": 48400,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/molida-res--97-3--tf-baja-en-grasa-al-vacio/p"
+        }
+      ]
+    },
+    "gramos:pasta de tomate": {
+      "busqueda": "pasta de tomate",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Olimpica de Tomate 200 G",
+          "precio": 2800,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-de-tomate-olimpica-doy-pack-200-g-7701008143081--1245558/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Pasta de Tomate Zev 200 Grs",
+          "precio": 2800,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/pasta-de-tomate-zev-200g-12000264/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasta de Tomate La Constancia doypack x 200g",
+          "precio": 2960,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasta-de-tomate-dp-x-200g-constancia/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasta de tomate Fruco x200g",
+          "precio": 3584,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasta-de-tomate-fruco-x-200-g-presentacion-economica/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Al'fresco de Tomate 200 G",
+          "precio": 3800,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-de-tomate-alfresco-doy-pack-200-g-7702061262542--1434194/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pasta de tomate FRESCAMPO doy pack (200  gr)",
+          "precio": 4720,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/pasta-tomate-frescampo-doy-pack-200-gr-3214237/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pasta de tomate FRESCAMPO doy pack (200  gr)",
+          "precio": 5000,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/pasta-tomate-frescampo-doy-pack-200-gr-3214237/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pasta de tomate SAN JORGE doy pack (200  gr)",
+          "precio": 5542,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/pasta-san-jorge-200-gr-276699/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pasta de tomate SAN JORGE doy pack (200  gr)",
+          "precio": 5850,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/pasta-san-jorge-200-gr-276699/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasta Tomate San Jorge Doy Pack X 200g",
+          "precio": 5912,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasta-tomate-san-jorge-doy-pack-x-200g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Al'fresco de Tomate 250 G",
+          "precio": 6480,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-tomate-alfresco-250-g-7702061262504-58320/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pasta de tomate LA CORUNA en frasco (250  gr)",
+          "precio": 6830,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/pasta-de-tomate-la-coruna-x250-835293/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta La Coruña de Tomate 250 G",
+          "precio": 6850,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-de-tomate-la-coruna-250-g-7702312340043--84324/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pasta de tomate LA CORUNA en frasco (250  gr)",
+          "precio": 7200,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/pasta-de-tomate-la-coruna-x250-835293/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pasta de tomate LA CONSTANCIA 100% natural (200  gr)",
+          "precio": 7560,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/pasta-tomate-200-gr-175861/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pasta de tomate FRUCO baja en sal (200  gr)",
+          "precio": 8890,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/pasta-tomate-doypack-200-gr-112497/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Fruco de Tomate 200 G",
+          "precio": 8890,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-de-tomate-fruco-doy-pack-200-g-7702047028247--715144/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pasta de tomate FRUCO baja en sal (200  gr)",
+          "precio": 9400,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/pasta-tomate-doypack-200-gr-112497/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Pasta de Tomate 200GR",
+          "precio": 10100,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/143098169/Pasta-de-Tomate-Fruco-200GR"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa Hunts pasta tomate x170g",
+          "precio": 10872,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-hunts-pasta-tomate-x170g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pasta Hunt's de Tomate 170 G",
+          "precio": 11300,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pasta-de-tomate-hunts-170-g-27000388150--1311508/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pasta de tomate HUNTS 100% natural (170  gr)",
+          "precio": 12250,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/pasta-de-tomate-lata-73451/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pasta de tomate HUNTS sin sal (170  gr)",
+          "precio": 13600,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/pasta-tomate-sin-sal-hunts-170-gr-3085964/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pasta de tomate HUNTS 100% natural (170  gr)",
+          "precio": 13900,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/pasta-de-tomate-lata-73451/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pasta de tomate HUNTS sin sal (170  gr)",
+          "precio": 14300,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/pasta-tomate-sin-sal-hunts-170-gr-3085964/p"
+        }
+      ]
+    },
+    "unidades:cebolla": {
+      "busqueda": "cebolla",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Cebolla Roja   1  und",
+          "precio": 940,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/cebolla-roja-unidad-170530/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Cebolla Roja   1  und",
+          "precio": 1040,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/cebolla-roja-unidad-170530/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Cebolla Blanca  1  und",
+          "precio": 1220,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/cebolla-blanca-unidad-956928/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Cebolla Blanca   1  und",
+          "precio": 1600,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/cebolla-bca-unidad-sel-carulla-919780/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Cebolla Puerro  1  und",
+          "precio": 3940,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/cebolla-puerro-unidad-171262/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Papas Crujientes Crema Y Cebolla Monterojo 2paq X6unds",
+          "precio": 43920,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/129889562/Papas-Crujientes-Crema-Y-Cebolla-Monterojo-2paq-X6unds"
+        }
+      ]
+    },
+    "unidades:ajo": {
+      "busqueda": "ajo",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Ajo Malla 3 Unidades",
+          "precio": 1100,
+          "cantidad": 3,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/ajo-malla-3-und-100g-12002709/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Tostadas con Ajo 14 Und 90 G",
+          "precio": 2300,
+          "cantidad": 14,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/tostadas-con-ajo-horneaditos-14-und-90g-12000692/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Baguettina De Ajo  1  und",
+          "precio": 2900,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/baguettina-ajo-preco-x-130gr-c-1-und-36851/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Baguettina De Ajo  1  und",
+          "precio": 2900,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/baguettina-ajo-preco-x-130gr-c-1-und-36851/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Ajo nacional  1  und",
+          "precio": 3980,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/ajo-rosado-786136/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Ajo nacional  1  und",
+          "precio": 4020,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/ajo-rosado-786136/p"
+        }
+      ]
+    },
+    "gramos:queso parmesano": {
+      "busqueda": "queso parmesano",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso parmesano Colanta bolsa x40g",
+          "precio": 4792,
+          "cantidad": 40,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-parmesano-bolsa-x-40-g-colanta/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso parmesano  COLANTA rallado fresco semiblando (40  gr)",
+          "precio": 5240,
+          "cantidad": 40,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/parmesano-colanta-40-gr-419963/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Colanta Parmesano 40 G",
+          "precio": 5400,
+          "cantidad": 40,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/qso-parmes-colanta-40-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso parmesano rallado alpina 40 g",
+          "precio": 5890,
+          "cantidad": 40,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/queso-parmesano-rallado-alpina-40-g-7702001012022-2007749/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Snack alpina queso deshidratado parmesano 23g",
+          "precio": 5900,
+          "cantidad": 23,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/snack-alpina-qso-deshid-parmesano-23g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso Parmesano ALPINA rallado   (40  gr)",
+          "precio": 5910,
+          "cantidad": 40,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-parmesano-180451/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Queso Parmesano ALPINA rallado   (40  gr)",
+          "precio": 6300,
+          "cantidad": 40,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/queso-parmesano-180451/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso parmesano EXITO MARCA PROPIA madurado (100  gr)",
+          "precio": 6950,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-parmesano-exito-marca-propia-100-gr-3088957/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Queso Parmesano Latti 100 Grs",
+          "precio": 6950,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/queso-parmesano-latti-100g-12000139/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "QUESO PARMESANO 100G CENTURION",
+          "precio": 9100,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/qso-centurion-tipo-parmesano-100g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso parmesano Colácteos x100g",
+          "precio": 9832,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-parmesano-colacteos-x-100-g/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Queso Parmesano Kraft X 85 G",
+          "precio": 9990,
+          "cantidad": 85,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/queso-parmesano-kraft-x-85g-12006855/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso Kraft Parmesano Granulado 85g",
+          "precio": 10712,
+          "cantidad": 85,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-kraft-parmesano-granulado-85g-381687/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso parmesano Colanta bolsa x100g",
+          "precio": 11272,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-parmesano-bolsa-x-100-g-colanta/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso Parmesano ALPINA rallado   (100  gr)",
+          "precio": 11772,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-parmesano-x-100g-61408/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Queso Parmesano ALPINA rallado   (100  gr)",
+          "precio": 12155,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/queso-parmesano-x-100g-61408/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso KRAFT parmesano rallado   (85  gr)",
+          "precio": 12250,
+          "cantidad": 85,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-parmesano-pet-x-85-gramo-kraft-85-gr-418636/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso parmesano  COLANTA rallado madurado (100  gr)",
+          "precio": 12800,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-tipo-parmesano-x-100-gr-923901/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Colanta Parmesano 100 G",
+          "precio": 12800,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/qso-parmes-colanta-100-g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Queso parmesano  COLANTA rallado madurado (100  gr)",
+          "precio": 13000,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/queso-tipo-parmesano-x-100-gr-923901/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso parmesano rallado alpina 100 g",
+          "precio": 13350,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/queso-parmesano-rallado-alpina-100-g-7702001012053-2007746/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Queso KRAFT parmesano rallado   (85  gr)",
+          "precio": 13800,
+          "cantidad": 85,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/queso-parmesano-pet-x-85-gramo-kraft-85-gr-418636/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso Parmesano Rallado Alpina 100g",
+          "precio": 13850,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-parmesano-rallado-alpina-100g-0008186/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa Mutti tomate queso parmesano reggiano x400g",
+          "precio": 14620,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-mutti-tomate-queso-parmesano-reggiano-x400g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso Kraft Parmesano Rallado 170g",
+          "precio": 15112,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-kraft-parmesano-rallado-170g-402777/p"
+        }
+      ]
+    },
+    "mililitros:aceite vegetal": {
+      "busqueda": "aceite vegetal",
+      "formato": "mililitros",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite OLEOCALI vegetal multiusos (250  ml)",
+          "precio": 3870,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/aceite-vegetal-oleocali-250-ml-495080/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite OLEOCALI vegetal multiusos (250  ml)",
+          "precio": 4000,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/aceite-vegetal-oleocali-250-ml-495080/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite FRESCAMPO vegetal multiusos (900  ml)",
+          "precio": 6750,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/aceite-vegetal-frescampo-900-ml-3082930/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite FRESCAMPO vegetal multiusos (900  ml)",
+          "precio": 6750,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/aceite-vegetal-frescampo-900-ml-3082930/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Aceite Medalla de Oro Mezcla Vegetal 900 Ml",
+          "precio": 6750,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/aceite-medalla-oro-mezc-veget-900-ml/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Aceite Vegetal Imatá 900 Ml",
+          "precio": 6750,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.d1.com.co/aceite-vegetal-imata-12004358/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Cuisine&Co Mezcla Vegetal x900Ml",
+          "precio": 7890,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/aceite-cuisine-co-mezcla-vegetal-x900ml/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite OLEOCALI vegetal multiusos (900  ml)",
+          "precio": 11550,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/mezcla-oleocali-aceites-vegetales-comestibles-900-ml-3179793/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite OLEOCALI vegetal multiusos (900  ml)",
+          "precio": 11800,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/mezcla-oleocali-aceites-vegetales-comestibles-900-ml-3179793/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite SUPERFUDS Vegetal  (180  ml)",
+          "precio": 13200,
+          "cantidad": 180,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/aceite-superfuds-vegetal-180-ml-3256741/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite SUPERFUDS Vegetal  (180  ml)",
+          "precio": 13400,
+          "cantidad": 180,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/aceite-superfuds-vegetal-180-ml-3256741/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "ACEITE GOURMET VEGETAL AIR FRYER 180ML",
+          "precio": 13990,
+          "cantidad": 180,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/aceite-gourmet-vegetal-air-fryer-180ml/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Aceite Vegetal Imatá 3.000 Ml",
+          "precio": 19490,
+          "cantidad": 3000,
+          "unidad": "mililitro",
+          "url": "https://www.d1.com.co/aceite-vegetal-imata-12004359/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite FRESCAMPO vegetal multiusos (3000  ml)",
+          "precio": 19950,
+          "cantidad": 3000,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/aceite-vegetal-frescampo-3000-ml-3082931/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Aceite Medalla de Oro Mezcla Vegetal 3 Lt",
+          "precio": 20490,
+          "cantidad": 3000,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/aceite-medalla-oro-mezc-3-l-7701008624894-2195130/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Aceite Medalla de Oro Mezcla Vegetal 3000 Ml",
+          "precio": 20490,
+          "cantidad": 3000,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/aceite-medalla-oro-mezc-veget-3000-ml/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Cuisine&Co Mezcla Vegetal x3000Ml",
+          "precio": 21890,
+          "cantidad": 3000,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/aceite-cuisine-co-mezcla-vegetal-x3000ml/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Aceite LAVANDA vitamina E aceite vegetal de cacay x 120ml",
+          "precio": 22900,
+          "cantidad": 120,
+          "unidad": "mililitro",
+          "url": "https://www.falabella.com.co/falabella-co/product/143321766/Aceite-LAVANDA-vitamina-E-aceite-vegetal-de-cacay-x-120ml"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Aceite ROMERO vitamina E Y aceite vegetal de cacay x 120ml",
+          "precio": 22900,
+          "cantidad": 120,
+          "unidad": "mililitro",
+          "url": "https://www.falabella.com.co/falabella-co/product/143420443/Aceite-ROMERO-vitamina-E-Y-aceite-vegetal-de-cacay-x-120ml"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Aceite ALMENDRAS vitamina E aceite vegetal cacay x 120ml",
+          "precio": 22900,
+          "cantidad": 120,
+          "unidad": "mililitro",
+          "url": "https://www.falabella.com.co/falabella-co/product/143420415/Aceite-ALMENDRAS-vitamina-E-aceite-vegetal-cacay-x-120ml"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Aceite NARANJA vitamina E aceite vegetal cacay x 120ml",
+          "precio": 22900,
+          "cantidad": 120,
+          "unidad": "mililitro",
+          "url": "https://www.falabella.com.co/falabella-co/product/143420175/Aceite-NARANJA-vitamina-E-aceite-vegetal-cacay-x-120ml"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Aceite RICINO con vitamina E aceite vegetal cacay 120ml",
+          "precio": 22900,
+          "cantidad": 120,
+          "unidad": "mililitro",
+          "url": "https://www.falabella.com.co/falabella-co/product/143420534/Aceite-RICINO-con-vitamina-E-aceite-vegetal-cacay-120ml"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Aceite EUCALIPTO con vitamina E aceite vegetal cacay 120ml",
+          "precio": 22900,
+          "cantidad": 120,
+          "unidad": "mililitro",
+          "url": "https://www.falabella.com.co/falabella-co/product/143324066/Aceite-EUCALIPTO-con-vitamina-E-aceite-vegetal-cacay-120ml"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Riquísimo vegetal x1900ml",
+          "precio": 22990,
+          "cantidad": 1900,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/aceite-riquisimo-vegetal-x1900ml/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Olivetto Mezcla Vegetal Oliva Freir 900ml",
+          "precio": 23334,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/ac-olivetto-para-freir-12x900-ml-412321/p"
+        }
+      ]
+    },
+    "gramos:tocineta": {
+      "busqueda": "tocineta",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Tocineta Mega Piggins 50 Gr",
+          "precio": 1950,
+          "cantidad": 50,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/tocineta-mega-piggins-50g-12003745/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasabocas Vicky Tocineta Original 55g",
+          "precio": 2472,
+          "cantidad": 55,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasabocas-vicky-tocineta-original-55g-430233/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasabocas Vicky Tocineta BBQ 55g",
+          "precio": 2472,
+          "cantidad": 55,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasabocas-vicky-tocineta-bbq-55g-430231/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Congelado Para Perro Dogsy Paleta Sabor A Tocineta 90gr",
+          "precio": 4900,
+          "cantidad": 90,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/151083109/alimento-congelado-para-perro-dogsy-paleta-sabor-a-tocineta-90gr"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Congelado Para Perro Dogsy Vaso De Helado Sabror A Tocineta 150gr",
+          "precio": 5500,
+          "cantidad": 150,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/151083114/alimento-congelado-para-perro-dogsy-vaso-de-helado-sabror-a-tocineta-150gr"
+        },
+        {
+          "tienda": "Easy",
+          "nombre": "Nuggets Rellenos Tocineta Perros x160g",
+          "precio": 6320,
+          "cantidad": 160,
+          "unidad": "gramo",
+          "url": "https://www.easy.com.co/delicaprichos-perro-160gr/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Tocineta FRICAR  (125  gr)",
+          "precio": 6680,
+          "cantidad": 125,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/tocineta-fricar-125-gr-3249648/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Tocineta EKONO ahumada (150  gr)",
+          "precio": 6900,
+          "cantidad": 150,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/tocineta-ahumada-ekono-150-gr-3179597/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Tocineta CARNELLY ahumada (150  gr)",
+          "precio": 6900,
+          "cantidad": 150,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/tocineta-ahumada-carnelly-150-gr-3161052/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Snack Para Perro Sheltie Tocineta 85g",
+          "precio": 7900,
+          "cantidad": 85,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/151062272/snack-para-perro-sheltie-tocineta-85g"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Tocineta Sandwich Viande 200 Gr",
+          "precio": 9300,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/tocineta-sandwich-viande-200g-12000770/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Tocineta Rica 120 G",
+          "precio": 10500,
+          "cantidad": 120,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/tocineta-rica-x-120g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Tocineta Colanta Seleccionada 135 G",
+          "precio": 11150,
+          "cantidad": 135,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/tocineta-colanta-seleccionada-135gr/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Tocineta de cerdo Berna ahumada x200g",
+          "precio": 11281,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/tocineta-berna-cerdo-ahumada-x200g-pn/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Tocineta PORCHI ahumada (150  gr)",
+          "precio": 13800,
+          "cantidad": 150,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/tocineta-tajada-porchi-150-gr-3106838/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Tocineta PORCHI ahumada (150  gr)",
+          "precio": 14300,
+          "cantidad": 150,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/tocineta-tajada-porchi-150-gr-3106838/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "SALCHICHA RANCHERA QSO/TOCINETA 204G",
+          "precio": 15100,
+          "cantidad": 204,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/salchicha-ranchera-qso-tocineta-204g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Tocineta Madrilena Ahumada 250g",
+          "precio": 15157,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/tocineta-madrilena-ahumada-250g-375282/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Pinchos con Tocineta Brasset 540 G",
+          "precio": 17990,
+          "cantidad": 540,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/pinchos-con-tocineta-brasset-540g-12001705/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Snack Para Perro Tocineta Y Mantequilla De Mani 180g",
+          "precio": 18900,
+          "cantidad": 180,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/118869704/snack-para-perro-tocineta-y-mantequilla-de-mani-happy-tails-180g"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Tocineta ZENU ahumada (200  gr)",
+          "precio": 20200,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/tocineta-ahumada-de-cerdo-x-200-g-603461/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "SALCHICHA CON TOCINETA CASABLANCA 520G",
+          "precio": 21500,
+          "cantidad": 520,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/salchicha-con-tocineta-casablanca-520g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa Delcasino Vegana Tocineta 360g",
+          "precio": 21912,
+          "cantidad": 360,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-delcasino-vegana-tocineta-360g-389755/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Tocineta BERNA ahumada (400  gr)",
+          "precio": 25900,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/tocineta-ahumada-berna-400-gr-3137301/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Tocineta KOLLER tajada (200  gr)",
+          "precio": 27950,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/tocineta-tajada-koller-200-gr-3242633/p"
+        }
+      ]
+    },
+    "mililitros:crema de leche": {
+      "busqueda": "crema de leche",
+      "formato": "mililitros",
+      "candidatos": [
+        {
+          "tienda": "Carulla",
+          "nombre": "Crema ALPINA Leche Semientera Uat (170  ml)",
+          "precio": 5040,
+          "cantidad": 170,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/crema-alpina-leche-semientera-uat-170-ml-3262808/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Crema de leche PARMALAT semientera uht (200  ml)",
+          "precio": 5363,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/crema-parmalat-semientera-200-ml-3198967/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "CREMA LECHE PARMALAT 200 ML",
+          "precio": 5990,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/crema-leche-parmalat-200-ml/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Crema de leche FINESSE caja (200  ml)",
+          "precio": 6792,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/crema-leche-finesse-semientera-195164/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Crema De Leche Finesse Semi Entero 200ml",
+          "precio": 6792,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/crema-de-leche-finesse-semi-entero-200ml-0217786/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Crema de leche FINESSE caja (200  ml)",
+          "precio": 7200,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/crema-leche-finesse-semientera-195164/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Crema de leche finesse semi entero 200 ml",
+          "precio": 8490,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/crema-leche-finesse-sem-ent-200-ml-7702001072026-840427/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "CREMA LECHE PARMALAT 800 ML",
+          "precio": 18990,
+          "cantidad": 800,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/crema-leche-parmalat-800-ml/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Crema de leche PARMALAT semientera (800  ml)",
+          "precio": 20400,
+          "cantidad": 800,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/crema-parmalat-leche-semientera-800-ml-3173629/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Crema Leche Alpina Semientera 1100ml",
+          "precio": 21192,
+          "cantidad": 1100,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/crema-leche-alpina-semientera-1100ml-3483197/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Crema leche alpina semientera 1100ml",
+          "precio": 26350,
+          "cantidad": 1100,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/crem-leche-alpina-semientera-1100ml/p"
+        }
+      ]
+    },
+    "unidades:huevos": {
+      "busqueda": "huevos",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Olímpica",
+          "nombre": "CONF FINI HUEVOS FRITOS 12UND 80G",
+          "precio": 5790,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/conf-fini-huevos-fritos-12und-80g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Huevos de codorniz Yarumal x24und",
+          "precio": 7032,
+          "cantidad": 24,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/huevos-de-codorniz-yarumal-x24-und/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Huevo Tipo Aa Sol Naciente 12 Und",
+          "precio": 7490,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/huevo-tipo-aa-sol-naciente-12-und-12000291/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Huevos de codorniz Zambrano x32und",
+          "precio": 9192,
+          "cantidad": 32,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/huevos-de-codorniz-zambranox-32-und/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Huevos AAA rojos Nápoles x12und",
+          "precio": 9272,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/huevo-rosado-aaa-x-12-napoles-0083048/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Huevo Kikes Rojo AA X12 Unds",
+          "precio": 11300,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/huevo-aa-rojo-pet-kikes-12un-7707304621360-1353937/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Huevos AA  rojo (12  und)",
+          "precio": 13500,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/huevo-organico-rojo-aa-x-12-unidades-389550/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Huevo Tipo A Sol Naciente 30 Und",
+          "precio": 14490,
+          "cantidad": 30,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/huevo-tipo-a-sol-naciente-30-und-12000344/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "HUEVO X 30 UNDS TIPO A",
+          "precio": 16800,
+          "cantidad": 30,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/huevo-x-30-un-t-a/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Huevos de codorniz Yarumal x60und",
+          "precio": 16872,
+          "cantidad": 60,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/huevos-de-codorniz-yarumal-x-60-und/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Huevos AA SMN rojo (30  und)",
+          "precio": 17900,
+          "cantidad": 30,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/aa-rojo-de-30-amarr-avicola-triple-a-30-und-662450/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Huevo Santa Reyes Gallina Feliz X18 Unds",
+          "precio": 24200,
+          "cantidad": 18,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/huevo-santa-reyes-gallina-feliz-18-und-7702420180104-1005396/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Huevo Kikes Rojo AA X30 Unds",
+          "precio": 26890,
+          "cantidad": 30,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/huevo-aa-rojo-pet-kikes-30un-7707304621100-1353948/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Canasta Organizadora de Huevos Negra Tipo Gallina 30 Huevos",
+          "precio": 30300,
+          "cantidad": 30,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/148258037/Canasta-huevos-gallina-plastificado-negro"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Canasta Organizadora de Huevos Dorada Tipo Gallina 30 Huevos",
+          "precio": 30300,
+          "cantidad": 30,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/148258640/Canasta-huevos-gallina-pintado-dorado"
+        },
+        {
+          "tienda": "Alkosto",
+          "nombre": "Set x3 Huevos Sorpresa JURASSIC WORLD Captivz",
+          "precio": 59950,
+          "cantidad": 3,
+          "unidad": "unidad",
+          "url": "https://www.alkosto.com/set-x3-huevos-sorpresa-jurassic-world-captivz/p/0840148215351"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Cocina Rápida Para Huevos 12 Huevos",
+          "precio": 224990,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/cocina-rapida-para-huevos-12-huevos-100415500-mp/p"
+        }
+      ]
+    },
+    "unidades:tortillas de trigo": {
+      "busqueda": "tortillas de trigo",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Tortillas TIA ROSA trigo x10und (250  gr)",
+          "precio": 6310,
+          "cantidad": 10,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/tortilla-de-trigo-10-x-250gr-759597/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Tortillas TIA ROSA trigo x10und (250  gr)",
+          "precio": 6500,
+          "cantidad": 10,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/tortilla-de-trigo-10-x-250gr-759597/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Tortilla Tia Rosa Trigo 10und 250g",
+          "precio": 7390,
+          "cantidad": 10,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/tortilla-tia-rosa-trigo-10und-250g-0963185/p"
+        }
+      ]
+    },
+    "gramos:queso mozzarella": {
+      "busqueda": "queso mozzarella",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso  mozzarella  FRESCAMPO tajado (250  gr)",
+          "precio": 6560,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-mozzarella-frescampo-tajado-250-gr-3252108/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso  mozzarella  FRESCAMPO entero (250  gr)",
+          "precio": 6560,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-mozzarella-frescampo-entero-250-gr-3252106/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Queso Mozzarella Tajado X 250 G Latti",
+          "precio": 8990,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/queso-mozzarella-tajado-latti-12006207/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Delikamy Mozzarella Tajado 250 G",
+          "precio": 9350,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/queso-mozzarella-delikamy-tajado-250-g-7707314340244-1638547/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Colácteos Mozzarella 200 G",
+          "precio": 10450,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/queso-mozarella-colacorrienteos-taj-200g-7702434201185-107438/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso Mozzarella FRESCAMPO Tajado (400  gr)",
+          "precio": 10500,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-mozzarella-frescampo-tajado-400-gr-3246353/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Queso Mozzarella Bloque Latti 400 Grs",
+          "precio": 10500,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/queso-mozzarella-bloque-latti-400g-12000164/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso mozzarella TAEQ bloque (230  gr)",
+          "precio": 10600,
+          "cantidad": 230,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-taeq-reducido-en-grasa-230-gr-3202999/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso mozzarella Colanta x250g",
+          "precio": 10632,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-mozarella-x-250-g-colanta/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Queso Latti Mozzarella X 300 Gr Rallado",
+          "precio": 10950,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/queso-latti-mozzarella-x-300gr-rallado-12005591/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso mozzarella Colanta tajado x250g",
+          "precio": 11592,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-mozzarella-tajado-x-250-g-colanta/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso mozzarella Colanta búfala x250g",
+          "precio": 11832,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-colanta-mozzarella-bufala-x-250-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Colanta Mozzarella 250 G",
+          "precio": 12400,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/qso-mozar-colanta-250-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Colanta Mozzarella Tajado 250 G",
+          "precio": 12900,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/qso-mozar-colanta-taj-250-g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso mozzarella Superior rallado x300g",
+          "precio": 13512,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-mozzarella-rallado-superior-x-300-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Colanta Mozzarella Búfala 250 G",
+          "precio": 13700,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/qso-colanta-mozzarella-bufala-250g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso Mozzarella CENTURION Bloque (600  gr)",
+          "precio": 15900,
+          "cantidad": 600,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-mozzarella-centurion-bloque-600-gr-3255200/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso mozzarella PRESIDENT tajado (200  gr)",
+          "precio": 15900,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/president-mozzarella-tajado-908622/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Queso Mozzarella CENTURION Bloque (600  gr)",
+          "precio": 15900,
+          "cantidad": 600,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/queso-mozzarella-centurion-bloque-600-gr-3255200/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Ciliegine Mozzarella Búfala 250 G",
+          "precio": 16200,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/queso-mozarella-bufala-ciliegine-250g-7707279500042-1427042/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Queso mozzarella DEL VECCHIO bloque (250  gr)",
+          "precio": 16300,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/queso-del-vecchio-fresco-pasta-hilada-semiduro-250-gr-3185289/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso mozzarella Violife vegano rayado x200g",
+          "precio": 16472,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-violife-mozzarella-vegano-rayado-x200g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso mozzarella CARULLA tajado (400  gr)",
+          "precio": 16600,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-mozzarella-tajado-carulla-400-gr-3093347/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso mozzarella Colanta x450g",
+          "precio": 18312,
+          "cantidad": 450,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-mozarella-x-450-g-colanta/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso mozzarella BORDEN palitos (200  gr)",
+          "precio": 18550,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-borden-mozzarella-fresco-semiduro-200-gr-3214874/p"
+        }
+      ]
+    },
+    "unidades:aguacate": {
+      "busqueda": "aguacate",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Carulla",
+          "nombre": "Aguacate Hass   1  und",
+          "precio": 2200,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/aguacate-hass-unidad-sel-carul-919796/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aguacate Und  1  und",
+          "precio": 5940,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/aguacate-lorena-unidad-305408/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Llamadientes Aquacool Aguacate X2 Unds",
+          "precio": 43128,
+          "cantidad": 2,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/llamadientes-aquacool-aguacate-x2-unds-20141662/p"
+        }
+      ]
+    },
+    "unidades:tomate chonto": {
+      "busqueda": "tomate chonto",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Carulla",
+          "nombre": "Tomate Chonto   1  und",
+          "precio": 960,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/tomate-chonto-unidad-sel-carul-919757/p"
+        }
+      ]
+    },
+    "unidades:cebolla morada": {
+      "busqueda": "cebolla morada",
+      "formato": "unidades",
+      "candidatos": []
+    },
+    "unidades:limon": {
+      "busqueda": "limon",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Limón Tahití  1  und",
+          "precio": 520,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/limon-tahiti-unidad-956930/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Limón Tahití  1  und",
+          "precio": 580,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/limon-tahiti-unidad-956930/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Platanitos Limón 6 Un Kythos 168 G",
+          "precio": 5950,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/platanitos-limon-6-un-kythos-168-g-12007451/p"
+        },
+        {
+          "tienda": "Easy",
+          "nombre": "Incienso Limoncillo Caja x 25",
+          "precio": 7920,
+          "cantidad": 25,
+          "unidad": "unidad",
+          "url": "https://www.easy.com.co/incienso-limoncillo-caja-x-25/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Limon Mandarino Organico  1  und",
+          "precio": 8680,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/limon-mandarino-organico-malla-1-und-648632/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Limon Mandarino Organico  1  und",
+          "precio": 8680,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/limon-mandarino-organico-malla-1-und-648632/p"
+        },
+        {
+          "tienda": "Easy",
+          "nombre": "Bolsa basura aroma limón 15 lt 40 un. Eterna",
+          "precio": 11920,
+          "cantidad": 40,
+          "unidad": "unidad",
+          "url": "https://www.easy.com.co/bolsa-basura-aroma-limon-15-lt-40-un-eterna-1517416/p"
+        }
+      ]
+    },
+    "gramos:carne de res": {
+      "busqueda": "carne de res",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Húmeda Para Perro Deli Dog Trozos Carne Res 100g",
+          "precio": 3300,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/118848348/alimento-humedo-para-perro-deli-dog-trozos-carne-res-chunky-100g"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Alimento Chunky Delidog con trozos de carne de res x100g",
+          "precio": 3390,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/chunky-delidog-trozos-de-carne-de-res-x-100-grs/p"
+        },
+        {
+          "tienda": "Easy",
+          "nombre": "Comida húmeda perro carne de res x300g Wow Can",
+          "precio": 3668,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.easy.com.co/comida-humeda-perro-carne-de-res-x300g-wow-can-1479753/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Perro Congelado Carne Res 300g",
+          "precio": 3900,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/149083305/alimento-perro-congelado-carne-res-300g-wow-can"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Ramen MARUCHAN sabor a carne de res (85  gr)",
+          "precio": 4050,
+          "cantidad": 85,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/sopa-maruchan-sobre-sabor-a-ca-option-85-gr-1001035/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Sopa Maruchan Ramen Sabor Carne Res 85 G",
+          "precio": 4090,
+          "cantidad": 85,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/sopa-maruchan-sob-carne-res-85-g-41789002922-1607796/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Ramen MARUCHAN sabor a carne de res (85  gr)",
+          "precio": 4400,
+          "cantidad": 85,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/sopa-maruchan-sobre-sabor-a-ca-option-85-gr-1001035/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Húmeda Para Perro Deli Dog Trozos Carne Res 250g",
+          "precio": 5800,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/118835348/alimento-humedo-para-perro-deli-dog-trozos-carne-res-chunky-250g"
+        },
+        {
+          "tienda": "Easy",
+          "nombre": "Galleta para perro carne de res x300g Wow Can",
+          "precio": 5964,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.easy.com.co/galleta-para-perro-carne-de-res-x300g-wow-can-1479749/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Húmeda Perro Carne De Res 300g",
+          "precio": 6500,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/133702916/alimento-humedo-perro-carne-de-res-300g-wow-can"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Perro Congelado Carne Res 500g",
+          "precio": 6700,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/149083300/alimento-perro-congelado-carne-res-500g-wow-can"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Sopa instantánea Maruchan sabor carne de res x64g",
+          "precio": 7032,
+          "cantidad": 64,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/sopa-sabor-a-carne-de-res-maruchan-x-64g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Alimento Wow Can cocinado con carne de Res para Perro x300g",
+          "precio": 7100,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/wow-can-cocinado-carne-de-res-300g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Sopa MARUCHAN sabor a carne de res vaso (64  gr)",
+          "precio": 7675,
+          "cantidad": 64,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/sopa-sabor-a-carne-788464/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Sopa MARUCHAN sabor a carne de res vaso (64  gr)",
+          "precio": 8160,
+          "cantidad": 64,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/sopa-sabor-a-carne-788464/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Sopa Maruchan Instantánea Sabor Carne De Res 64 G",
+          "precio": 8190,
+          "cantidad": 64,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/sopa-maruchan-vaso-s-carne-res-64-g-41789001925-1206015/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Snack Para Perro Menú Natural Carne De Res 300g",
+          "precio": 9700,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/118873993/snack-para-perro-menu-natural-carne-de-res-chunky-300g"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Agility Gold Canine 100 Gr Sabor A Trozos De Carne De Res",
+          "precio": 9900,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/agility-gold-canine-100-gr-sabor-a-trozos-de-carne-de-res-104571625-mp/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Galleta para perro carne de res x300g Wow Can",
+          "precio": 10650,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/galleta-para-perro-carne-de-res-x300g-wow-can-20142967/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salchichón Chunky para perros sabor a carne de res x300g",
+          "precio": 15490,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salchichon-para-perros-menu-natural-chunky-carne-de-res-x300g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Chile Con Carne Res Zenu x 440g.",
+          "precio": 15992,
+          "cantidad": 440,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/chile-con-carne-res-zenu-x-440g/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Snack para perro apetit horneadas carne res y perejil 200g para todas las razas",
+          "precio": 17900,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/149913902/snack-para-perro-apetit-horneadas-carne-res-y-perejil-200g-para-todas-las-razas"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "RES CARNE MOLID MAGRA LLANO ALTO 450g",
+          "precio": 24800,
+          "cantidad": 450,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/res-carne-molid-magra-llano-alto-450g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Carne Molida Res Especial En Bandeja x500g",
+          "precio": 34980,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/carne-molida-especial-de-res-93-libre-de-grasa-x-500g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Bife de chorizo RANCHERA carne de res (500  gr)",
+          "precio": 42980,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/bife-de-chorizo-637159/p"
+        }
+      ]
+    },
+    "gramos:costilla de cerdo": {
+      "busqueda": "costilla de cerdo",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Ramen Sabor Costilla De Cerdo  MERCATUS 9  (105  gr)",
+          "precio": 9030,
+          "cantidad": 105,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/ramen-sabor-costilla-de-cerdo-mercatus-9-105-gr-3262364/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Costilla Cerdo Cong Red Cut X 500 Gr",
+          "precio": 11850,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/costilla-cerdo-cong-redcut-x-500-gr-12008982-/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Costilla cerdo Berna ahumada x450g",
+          "precio": 18557,
+          "cantidad": 450,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/costilla-berna-cerdo-ahumada-x450g-pn/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Costilla de cerdo baby back en bandeja 1kg",
+          "precio": 22980,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/costilla-de-cerdo-baby-back-en-bandeja/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Costilla de Cerdo Familiar en Bandeja x2kg",
+          "precio": 27930,
+          "cantidad": 2000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/costilla-de-cerdo-familiar-en-bandeja-x2kg/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Costilla COLANTA de cerdo ahumada preasada (500  gr)",
+          "precio": 32900,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/costillas-ahumada-colanta-500-gr-3141764/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Costilla de Cerdo Ranchera Ahumadas 500 G",
+          "precio": 53400,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/costilla-ahum-ranchera-cerdo-500-g-7701101320310-853020/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Costilla de cerdo BBQ Del Primo Foods  (700  gr)",
+          "precio": 69950,
+          "cantidad": 700,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/costilla-de-cerdo-bbq-del-primo-foods-700-gr-3208303/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Costilla de cerdo Del Primo Foods BBQ especial (900  gr)",
+          "precio": 87990,
+          "cantidad": 900,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/costilla-cerdo-bbq-especial-sm-1-gramo-146790/p"
+        }
+      ]
+    },
+    "unidades:chorizo": {
+      "busqueda": "chorizo",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Jumbo",
+          "nombre": "Chorizo Rica Ideal 4Und 200g",
+          "precio": 6392,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/chorizo-rica-ideal-4und-200g-437742/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Chorizo Zenu Ternera 5Und 250g",
+          "precio": 9992,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/chorizo-zenu-ternera 5und-250g-439418/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Chorizo Rica Ideal 8Und 400g",
+          "precio": 13192,
+          "cantidad": 8,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/chorizo-rica-ideal-8und-400g-437776/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Chorizo KOLLER x4und",
+          "precio": 87900,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/chorizo-919741/p"
+        }
+      ]
+    },
+    "gramos:papa criolla": {
+      "busqueda": "papa criolla",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "PAPA CRIOLLA FREIR EXITO MARCA PROPIA 1000  gr",
+          "precio": 10960,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/papa-criolla-freir-1000g-9210/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Papa Criolla FRESCAMPO 1000  gr",
+          "precio": 13280,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/papa-criolla-ekono-1000g-824255/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Papa Criolla Mini x 1000 gr",
+          "precio": 14180,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/papa-criolla-mini-x-500-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Papa Criolla 1,5 Kg",
+          "precio": 15900,
+          "cantidad": 1500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/papa-criolla-por-1-5-kg-7701008008380/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Papa Criolla EXITO MARCA PROPIA 1000  gr",
+          "precio": 16880,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/papa-criolla-1000g-9270/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Papa Criolla x500gr",
+          "precio": 16880,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/papa-criolla-x-500-g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Papa Criolla x 1500gr",
+          "precio": 18990,
+          "cantidad": 1500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/papa-criolla-x-1500-g/p"
+        }
+      ]
+    },
+    "unidades:platano maduro": {
+      "busqueda": "platano maduro",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Carulla",
+          "nombre": "Platano Maduro Caru   1 und",
+          "precio": 2300,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/platano-maduro-unidad-sel-caru-919770/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Platano Maduro sw Unidad  1  UNIDAD",
+          "precio": 4480,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/platano-maduro-sw-1-unidad-3027078/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Platano Vitad maduro x6und x24g c/u",
+          "precio": 7139,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/platano-vitad-maduro-x6und-x24g-c-u/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Plátano maduro Farah tajadas x25und x500g",
+          "precio": 11912,
+          "cantidad": 25,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/platano-farah-maduro-tajadas-x25und-x500g/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Platanos Maduros Vitad Pack 6unds x24g c/u",
+          "precio": 12990,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/143770408/platanos-maduros-vitad-pack-6unds-x24g-c-u"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Plátano Maduro 100% Natural Natuchips 12 Unidades X 336g",
+          "precio": 19520,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/platano-maduro-100-natural-natuchips-12-unidades-x-336g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Paquete Pasabocas Natuchips Plátano Maduro X12 und 336Gramos",
+          "precio": 24200,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/pasaboca-natuchips-platan-madur-x12-336-g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Plátanos Maduros Artesanales Docena 12 Und X 50 Gr C.U",
+          "precio": 39900,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/platanos-maduros-artesanales-docena-12-und-x-50-gr-cu-102734484-mp/p"
+        }
+      ]
+    },
+    "gramos:pechuga de pollo": {
+      "busqueda": "pechuga de pollo",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Jumbo",
+          "nombre": "Jamón pechuga de pollo Pietrán x230g",
+          "precio": 14872,
+          "cantidad": 230,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/jamon-pietran-pechuga-pollo-tajado-x230g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Jamón PIETRAN pechuga de pollo (230  gr)",
+          "precio": 19600,
+          "cantidad": 230,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/jamon-de-pollo-pietran-x-230g-416889/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Jamón PIETRAN pechuga de pollo (230  gr)",
+          "precio": 20200,
+          "cantidad": 230,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/jamon-de-pollo-pietran-x-230g-416889/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pechuga de Pollo con Piel x1200g",
+          "precio": 22980,
+          "cantidad": 1200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pechuga-de-pollo-con-piel-x1200g-0771892/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pechuga de Pollo Sin Piel Jumbo x900g",
+          "precio": 22980,
+          "cantidad": 900,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pechuga-de-pollo-sin-piel-jumbo-x900g-0771893/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pechuga de Pollo x600g",
+          "precio": 25980,
+          "cantidad": 600,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pechuga-de-pollo-x600g-0696688/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pechuga de Pollo Campesino Bucanero x900g",
+          "precio": 26980,
+          "cantidad": 900,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pechuga-de-pollo-campesino-bucanero-x900g-0696700/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Filete de Pechuga de Pollo Jumbo x900g",
+          "precio": 28980,
+          "cantidad": 900,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/filete-de-pechuga-de-pollo-jumbo-x900g-0771887/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Trozos de pechuga de pollo KERRIKO apanados (400  gr)",
+          "precio": 33300,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/trozos-de-pechuga-kerriko-pollo-apanados-400-gr-3271865/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Filete de Pechuga de Pollo Friko Línea Ligera x900g",
+          "precio": 43990,
+          "cantidad": 900,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/filete-de-pechuga-de-pollo-friko-linea-ligera-x900g-3479716/p"
+        }
+      ]
+    },
+    "gramos:papa pastusa": {
+      "busqueda": "papa pastusa",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Jumbo",
+          "nombre": "Papa parda pastusa x500gr",
+          "precio": 5980,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/papa-parda-pastusa-granel-x-500-g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Papa Olimpica Pastusa 1,5 Kg",
+          "precio": 6900,
+          "cantidad": 1500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/papa-olimpica-pastusa-1-5-kg-7701008005273-5207/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Papa Olimpica Pastusa Parejo 2,5 Kg",
+          "precio": 8600,
+          "cantidad": 2500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/papa-olimpica-pastusa-parej-2-5-kg-7701008008342-4348/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Papa pastusa x 2500gr",
+          "precio": 16780,
+          "cantidad": 2500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/papa-pastusa-x-2500-g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "PAPA PASTUSA EXITO MARCA PROPIA 3000  gr",
+          "precio": 17940,
+          "cantidad": 3000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/papa-pastusa-885563/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "PAPA PASTUSA HLG BOLSA X5 KG",
+          "precio": 18900,
+          "cantidad": 5000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/papa-pastusa-hlg-bolsa-x5-kg/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Papa Olimpica Pastusa 5 Kg",
+          "precio": 20800,
+          "cantidad": 5000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/papa-olimpica-pastusa-5-kg-7701008005297-5223/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Papa pastusa x5000gr",
+          "precio": 34490,
+          "cantidad": 5000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/papa-pastusa-x-5000-g/p"
+        }
+      ]
+    },
+    "unidades:mazorca": {
+      "busqueda": "mazorca",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Mazorca  1  und",
+          "precio": 2540,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/mazorca-unidad-283521/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Mazorca  1  und",
+          "precio": 2560,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/mazorca-unidad-283521/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Mazorca Dulce  1  und",
+          "precio": 4720,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/mazorca-dulce-unidad-170505/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Envuelto Mazorca Ricomaiz 400 G X5 Unds",
+          "precio": 12400,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/envuelto-mazorca-ricomaiz-5-un-400-g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Mazorca Dulce  1  und",
+          "precio": 12540,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/mazorca-dulce-unidad-170505/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Sujetador De Mazorca Maiz Set 8 Und Press 77504 Amarillo",
+          "precio": 18490,
+          "cantidad": 8,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/sujetador-de-mazorca-x8-pzas-press-77504-amarillo-100129737-mp/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Sujetador De Mazorca Maiz Set 8 Unidades 77504 Amarillo",
+          "precio": 18490,
+          "cantidad": 8,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/117765565/Sujetador-De-Mazorca-Maiz-Set-8-Unidades-PRESS-77504-Amarillo"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Set x 6 pincho para mazorca",
+          "precio": 29950,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/set-x-6-pincho-para-mazorca-124230223/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Set X 6 Pincho Para Mazorca AMBIENTE GOURMET 13234",
+          "precio": 29950,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/set-x-6-pincho-para-mazorca-ambiente-gourmet-marca-exclusi-13234-756190/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Set X 6 Pincho Para Mazorca AMBIENTE GOURMET 13234",
+          "precio": 29950,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/set-x-6-pincho-para-mazorca-ambiente-gourmet-marca-exclusi-13234-756190/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Set x 6 pincho para mazorca",
+          "precio": 29950,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/set-x-6-pincho-para-mazorca-20123584/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Set x 6 pincho para mazorca",
+          "precio": 29950,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/set-x-6-pincho-para-mazorca-1002394251/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Set x 6 pinchos para mazorca",
+          "precio": 29950,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/143302774/Set-x-6-pinchos-para-mazorca-Ambiente-Gourmet"
+        }
+      ]
+    },
+    "gramos:alcaparras": {
+      "busqueda": "alcaparras",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Alcaparras en Vinagre Ainoa 125 G",
+          "precio": 3990,
+          "cantidad": 125,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/alcaparras-en-vinagre-ainoa-125g-12000417/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Alcaparras FRESCAMPO en vinagre (65  gr)",
+          "precio": 5290,
+          "cantidad": 65,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/alcaparras-en-vinagre-frescampo-125-gr-3088098/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Alcaparras AL FRESCO en vinagre (70  gr)",
+          "precio": 5580,
+          "cantidad": 70,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/alcaparras-frasco-125-gr-49647/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Alcaparras FRESCAMPO en vinagre (65  gr)",
+          "precio": 5700,
+          "cantidad": 65,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/alcaparras-en-vinagre-frescampo-125-gr-3088098/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Alcaparras LA CORUNA en vinagre (65  gr)",
+          "precio": 5870,
+          "cantidad": 65,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/alcaparra-en-vinagre-x-125-grs-834267/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Alcaparras AL FRESCO en vinagre (70  gr)",
+          "precio": 5900,
+          "cantidad": 70,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/alcaparras-frasco-125-gr-49647/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Alcaparras La Coruña Vinagre Drenado 65g",
+          "precio": 6790,
+          "cantidad": 65,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/alcaparras-la-coruna-vinagre-drenado-65g-21303/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Alcaparras Carbonell Drenado 60g c/u",
+          "precio": 7672,
+          "cantidad": 60,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/alcaparras-carbonell-drenado-60g-c-u-143946/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Alcaparras FRESCAMPO en vinagre (130  gr)",
+          "precio": 8120,
+          "cantidad": 130,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/alcaparras-en-vinagre-frescampo-250-gr-3088099/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Alcaparras FRESCAMPO en vinagre (130  gr)",
+          "precio": 8300,
+          "cantidad": 130,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/alcaparras-en-vinagre-frescampo-250-gr-3088099/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Alcaparras AZIENDA en vinagre bolsa (250  gr)",
+          "precio": 8750,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/alcaparra-azienda-bolsa-250-gr-3243443/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Alcaparras en Vinagre X 250g",
+          "precio": 8900,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/154888098/alcaparras-en-vinagre-la-coruna-x-250g"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Alcaparras LA CORUNA en vinagre (130  gr)",
+          "precio": 9020,
+          "cantidad": 130,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/alcaparra-en-vinagre-250-gr-475686/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Alcaparras LORETO enteras (240  gr)",
+          "precio": 11900,
+          "cantidad": 240,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/alcaparras-loreto-enteras-240-gr-3214770/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Alcaparras La Coruña Vinagre Drenado 130g",
+          "precio": 13580,
+          "cantidad": 130,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/alcaparras-la-coruna-vinagre-drenado-130g-21304/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Alcaparras En Vinagre La Coruña Frasco 250 g.",
+          "precio": 19890,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/124217706/Alcaparras-En-Vinagre-La-Coruna-Frasco-250-g."
+        }
+      ]
+    },
+    "gramos:arroz": {
+      "busqueda": "arroz",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Arroz Económico Albar 450 Grs",
+          "precio": 1450,
+          "cantidad": 450,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/arroz-economico-albar-450-grs-12007351/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Arroz FRESCAMPO blanco (454  gr)",
+          "precio": 1490,
+          "cantidad": 454,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/arroz-blanco-frescampo-454-gr-3064268/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "ARROZ  O 500 GRS",
+          "precio": 1680,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/arroz--o-500-grs/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arroz Estándar Albar 500 Grs",
+          "precio": 1750,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/arroz-estandar-albar-500grs-12000051/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arroz Diana 500 G",
+          "precio": 1990,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/arroz-diana-500g-12002073/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Arroz Sabrosón 500 G",
+          "precio": 2100,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/arroz-sabroson-500-gr-7707105805013-2000023/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Arroz Diana 500 G",
+          "precio": 2150,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/arroz-diana-500-gr-7702511000014-518231/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arroz Diana Blanco 500g",
+          "precio": 2390,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/arroz-diana-blanco-500g-28204/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arroz Roa x1kg",
+          "precio": 3480,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/arroz-roa-x-1kg/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arroz Premium Albar 1000 Grs",
+          "precio": 4100,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/arroz-premium-albar-1000-grs-12000083/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Arroz Sabrosón 1 Kg",
+          "precio": 4150,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/arroz-sabroson-1-kg-7707105805020-2000035/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Arroz DIANA integral (1000  gr)",
+          "precio": 4500,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/arroz-integral-898114/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arroz Integral Diana 1.000 G",
+          "precio": 4500,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/arroz-integral-diana-1000g-12003653/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arroz Diana blanco x1kg",
+          "precio": 4690,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/arroz-diana-x-1-kg/p"
+        },
+        {
+          "tienda": "Easy",
+          "nombre": "Pote Delidog Pollo Arroz Vegetales 156gr",
+          "precio": 4720,
+          "cantidad": 156,
+          "unidad": "gramo",
+          "url": "https://www.easy.com.co/pote-delidog-pollo-arroz-vegetales-156gr/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arroz Económico Albar 2000 Grs",
+          "precio": 5550,
+          "cantidad": 2000,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/arroz-economico-albar-2000grs-12002541/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Arroz ARROZ 10 blanco clasificado y seleccionado (1000  gr)",
+          "precio": 5950,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/arroz-blanco-1000-gr-256366/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Arroz ROA integral (1000  gr)",
+          "precio": 6180,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/arroz-integral-1000-gr-255874/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Arroz ARROZ 10 blanco clasificado y seleccionado (1000  gr)",
+          "precio": 6300,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/arroz-blanco-1000-gr-256366/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arroz Achocolatado Fiocco 320 Grs",
+          "precio": 6490,
+          "cantidad": 320,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/arroz-achocolatado-fiocco-320g-12000393/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arroz Sabor A Coco Diana 1.000 G",
+          "precio": 6490,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/arroz-sabor-coco-diana-1000g-12004677/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Arroz PLATINO blanco (1000  gr)",
+          "precio": 6600,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/arroz-tipo-gourmet-352857/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Arroz ROA integral (1000  gr)",
+          "precio": 6600,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/arroz-integral-1000-gr-255874/p"
+        },
+        {
+          "tienda": "Easy",
+          "nombre": "Cascarilla De Arroz Cruda (1 Kg)",
+          "precio": 7920,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.easy.com.co/cascarilla-de-arroz-cruda-x-1kg/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Arroz FRESCAMPO blanco (2500  gr)",
+          "precio": 8500,
+          "cantidad": 2500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/arroz-blanco-frescampo-2500-gr-3161047/p"
+        }
+      ]
+    },
+    "gramos:verduras mixtas": {
+      "busqueda": "verduras mixtas",
+      "formato": "gramos",
+      "candidatos": []
+    },
+    "unidades:pimenton": {
+      "busqueda": "pimenton",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Pimentón  1  und",
+          "precio": 2400,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/pimenton-unidad-170015/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pimentón  1  und",
+          "precio": 2640,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/pimenton-unidad-170015/p"
+        }
+      ]
+    },
+    "unidades:pan de hamburguesa": {
+      "busqueda": "pan de hamburguesa",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Pan Hamburguesa Horneaditos 4 Und 320 G",
+          "precio": 2600,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/pan-hamburguesa-horneaditos-4-und-320g-12000049/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pan Cuisine & Co Hamburguesa x6und x400g",
+          "precio": 3832,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/pan-cuisine-co-hamburguesa-x6und-x400g-pn/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pan Hamburguesa Bimbo Ajonjoli X4und 210g",
+          "precio": 4790,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/pan-hamburguesa-bimbo-ajonjoli-x4und-210g-0473634/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pan Hamburguesa BIMBO con anjonjolí x4und (210  gr)",
+          "precio": 4990,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/pan-hamburguesa-bimbollos-210-gr-616699/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pan Hamburguesa BIMBO con anjonjolí x4und (210  gr)",
+          "precio": 5200,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/pan-hamburguesa-bimbollos-210-gr-616699/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pan Santa Clara de Hamburguesa Paquete 400 G X6 Unds",
+          "precio": 6250,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.olimpica.com/pan-hamburguesa-santa-clara-400-g-7702766098057--874241/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pan Hamburguesa BIMBO Super x4und (350  gr)",
+          "precio": 7000,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/pan-super-hamburguesa-x-4-unds-97742/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pan Hamburguesa 6 Und",
+          "precio": 7190,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/pan-hamburguesa-6-und-26054/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pan Hamburguesa BIMBO Super x4und (350  gr)",
+          "precio": 7950,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/pan-super-hamburguesa-x-4-unds-97742/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pan Hamburguesa BIMBO dorado x4und (360  gr)",
+          "precio": 8190,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/pan-hamburguesa-dorado-bimbo-360-gramo-264260/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pan Hamburguesa Bimbo dorado 4und 90g",
+          "precio": 8190,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/pan-hamburguesa-bimbo-dorado-4und-90g-3409901/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pan Hamburguesa BIMBO dorado x4und (360  gr)",
+          "precio": 8600,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/pan-hamburguesa-dorado-bimbo-360-gramo-264260/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pan hamburguesa Artesanon 4und 360gr",
+          "precio": 9090,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/pan-hamburguesa-artesanon-4und-360gr-0956944/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pan Hamburguesa PAN ARTESANO artesano x4und (360  gr)",
+          "precio": 10100,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/pan-hamburguesa-artesano-751976/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pan Hamburguesa BIMBO super ajonjolí x6und (525  gr)",
+          "precio": 10100,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/super-hamburguesa-ajonjoli-6p-525g-bim-34167/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pan hamburguesa Bimbo de Ajonjoli 6und 525g",
+          "precio": 10460,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/pan-hamburguesa-bimbo-de-ajonjoli-6und-525g-3355040/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pan Hamburguesa PAN ARTESANO artesano x4und (360  gr)",
+          "precio": 10500,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/pan-hamburguesa-artesano-751976/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pan Hamburguesa BIMBO super ajonjolí x6und (525  gr)",
+          "precio": 10700,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/super-hamburguesa-ajonjoli-6p-525g-bim-34167/p"
+        }
+      ]
+    },
+    "gramos:carne para hamburguesa": {
+      "busqueda": "carne para hamburguesa",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Olímpica",
+          "nombre": "Carne de Hamburguesa Tofu Burger Apetei 200 G",
+          "precio": 16800,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/burger-tofu-apetei-200g-7709021089171-5076463/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Embutido Carne Para Hamburguesa Congelada Angus Azul 450 G",
+          "precio": 33980,
+          "cantidad": 450,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/embutido-carn-hamb-cong-angus-azul-450g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "CARNE HAMBURGUESA PREMIUM BUFALO BUFALERITOS  (450  gr)",
+          "precio": 34800,
+          "cantidad": 450,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/carne-hamburguesa-premium-bufalo-450-gr-3197283/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Carne hamburguesa ANGUS AZUL fresca (500  gr)",
+          "precio": 43000,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/carne-hamburguesa-angus-azul-aberdeen-500-gr-3077134/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Embutido Carne Para Hamburguesa Congelada Angus Azul 750 G",
+          "precio": 57800,
+          "cantidad": 750,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/embutido-carn-hamb-cong-angus-azul-750g/p"
+        }
+      ]
+    },
+    "gramos:queso cheddar": {
+      "busqueda": "queso cheddar",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Olímpica",
+          "nombre": "Salsa Medalla de Oro Queso Cheddar para Untar 200 G",
+          "precio": 4990,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/salsa-medalla-oro-queso-chedd-doy-pack-200-g-7701008627154--2119124/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasta cup noodles queso cheddar x69g",
+          "precio": 6312,
+          "cantidad": 69,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasta-cup-noodles-queso-cheddar-x69g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa Bary queso cheddar x 200g",
+          "precio": 6952,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-bary-queso-cheddar-x200g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "SALSA QUESO CHEDDAR DOY PACK BARY 200  gr",
+          "precio": 8080,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/salsa-queso-cheddar-doy-pack-392317/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "SALSA QUESO CHEDDAR DOY PACK BARY 200  gr",
+          "precio": 8640,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/salsa-queso-cheddar-doy-pack-392317/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Papas Pringles Queso Cheddar X 71g",
+          "precio": 8920,
+          "cantidad": 71,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/papas-pringles-queso-cheddar-x-71g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa Azteca queso cheddar doypack x200g",
+          "precio": 10360,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-azteca-queso-cheddar-doypackx200g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Salsa Queso Cheddar  ZAFRAN 200  gr",
+          "precio": 11025,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/salsa-queso-cheddar-zafran-200-gr-3149885/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Salsa Azteca de Queso Cheddar 200 G",
+          "precio": 12550,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/salsa-azteca-queso-tipo-cheddar-doy-pack-200-g-7707203590323--814307/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso Cheddar Doy Pack AZTECA 200  gr",
+          "precio": 12950,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-cheddar-doy-pack-418219/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasta El Dorado Coditos Quinoa Queso Cheddar x200grs",
+          "precio": 14312,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasta-el-dorado-coditos-quinoa-queso-cheddar-x200grs/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso PRESIDENT tipo cheddar tajado (200  gr)",
+          "precio": 14900,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/president-cheddar-tajado-908624/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso cheddar tajado x 200 g colanta",
+          "precio": 15032,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-cheddar-tajado-x-200-g-colanta/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Queso Crema President Cheddar 125 G",
+          "precio": 15600,
+          "cantidad": 125,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/queso-crema-cheddar-pesident-125g-3228023050469-1043168/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Queso PRESIDENT tipo cheddar tajado (200  gr)",
+          "precio": 15900,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/president-cheddar-tajado-908624/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Queso Kraft Cheddar Huevos 226g",
+          "precio": 16232,
+          "cantidad": 226,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/queso-kraft-cheddar-huevos-226g-402779/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso Violife imitación cheddar tajado (200  gr)",
+          "precio": 17807,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/alim-base-coco-imitac-cheddar-tajado-violife-200-gr-3100370/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Queso cheddar KRAFT rallado mezclado con queso suizo (226.796  gr)",
+          "precio": 19000,
+          "cantidad": 226796,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/queso-rallado-kraft-cheddar-y-suizo-para-huevos-226796-gr-3227009/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Lonchitas De Queso Cheddar Centurion Green Line Cuña x200g",
+          "precio": 49590,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/lonchitas-de-queso-cheddar-centurion-green-line-x-100g/p"
+        }
+      ]
+    },
+    "unidades:lechuga": {
+      "busqueda": "lechuga",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Lechuga Batavia  1  und",
+          "precio": 5260,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/lechuga-batavia-unidad-752130/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Lechuga Batavia  1  und",
+          "precio": 5400,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/lechuga-batavia-unidad-752130/p"
+        }
+      ]
+    },
+    "gramos:salsa de tomate": {
+      "busqueda": "salsa de tomate",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de Tomate Fruco Doypack 190g",
+          "precio": 2558,
+          "cantidad": 190,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-tomate-fruco-doypack-190g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Salsa de tomate BARY doy pack (170  gr)",
+          "precio": 2900,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/salsa-de-tomate-doypack-170gr-bary-170-gr-511060/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de Tomate Fruco Doypack 400g",
+          "precio": 4446,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-tomate-fruco-doypack-400g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Salsa Olimpica de Tomate 500 G",
+          "precio": 4490,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/salsa-tom-olimpica-dp-500g/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Salsa de Tomate Zev 500 Grs",
+          "precio": 4490,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/salsa-de-tomate-zev-500g-12000266/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Salsa de tomate FRUCO doy pack (190  gr)",
+          "precio": 4920,
+          "cantidad": 190,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/salsa-de-tomate-doy-pack-604519/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Sardinas SELECTO en salsa de tomate (80  gr)",
+          "precio": 5000,
+          "cantidad": 80,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/sardina-selecto-en-salsa-de-tomate-155-gr-3193494/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de Tomate 400gr Frugal",
+          "precio": 5112,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-tomate-400gr-frugal-411860/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de Tomate Fruco Squeeze 380G",
+          "precio": 5339,
+          "cantidad": 380,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-tomate-fruco-squeeze-380g-435907/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Salsa de tomate NATUCAMPO premium (200  gr)",
+          "precio": 5580,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/salsa-natucampo-premium-200-gr-3200225/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Salsa de Tomate x 200g",
+          "precio": 5900,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/154962282/salsa-de-tomate-san-jorge-x-200g"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Salsa de Tomate x 170g Doypack",
+          "precio": 5900,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/142988355/Salsa-de-Tomate-San-Jorge-x-170g-Doypack"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Fruco Botella Salsa de Tomate 400g",
+          "precio": 5963,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-tomate-fruco-400g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Salsa de tomate NATUCAMPO premium (200  gr)",
+          "precio": 6000,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/salsa-natucampo-premium-200-gr-3200225/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de Tomate Fruco Doypack 600g",
+          "precio": 6220,
+          "cantidad": 600,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-tomate-fruco-doypack-600g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Salsa de tomate FRUCO doy pack (400  gr)",
+          "precio": 6262,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/salsa-tomate-doypack-400-gr-428893/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Salsa de tomate FRUCO doy pack (400  gr)",
+          "precio": 6262,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/salsa-tomate-doypack-400-gr-428893/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de tomate x1000g constancia",
+          "precio": 6396,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-tomate-dp-1000g-constancia/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Salsa de Tomate Fruco Doypack (190 g)",
+          "precio": 6590,
+          "cantidad": 190,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/salsa-de-tomate-fruco-doy-pack-190-g-7702047038765--2038604/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pescado Peskar Salsa de Tomate 425 G",
+          "precio": 6590,
+          "cantidad": 425,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/conserva-pescad-peskar-s-tom-oval-425g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa Fruco Tomate Suprema 380g",
+          "precio": 6626,
+          "cantidad": 380,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-fruco-tomate-suprema-380g-452039/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Salsa de tomate BARY doy pack (400  gr)",
+          "precio": 6720,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/salsa-de-tomate-doy-pack-489379/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de Tomate Bary x400grs",
+          "precio": 6792,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-tomate-bary-x400grs/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Pescado Van Camp's Salsa de Tomate 225 G",
+          "precio": 7190,
+          "cantidad": 225,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/pescad-conserv-van-camp-s-salsa-tom-225g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Salsa de Tomate San Jorge Doy Pack 500 G",
+          "precio": 7900,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/salsa-tomate-san-jorge-d-pack-500g/p"
+        }
+      ]
+    },
+    "unidades:arepa": {
+      "busqueda": "arepa",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Arepa Amarilla Masmai 5 Und",
+          "precio": 1990,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/arepa-amarilla-masmai-5-und-12006922/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arepa de Queso 5 Und Masmaí 400 Grs",
+          "precio": 3250,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/arepa-de-queso-masmai-5-und-400g-12000025/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Arepa Amarilla Troja X 5Und  DE LA TROJA arepa de Maíz Amarillo (450  gr)",
+          "precio": 3390,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/arepa-maiz-amarillo-de-la-troja-450-gr-3139685/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arepa de Yuca 4 Und Masmaí 240 Grs",
+          "precio": 4350,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/arepa-de-yuca-masmai-4-und-240g-12000309/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Arepa Extra Queso 4 Un Masmaí 480 Gr",
+          "precio": 6550,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.d1.com.co/arepa-extra-queso-4-und-masmai-480-g-12007490/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arepa de Maíz Crunch Microondas Sary x12 Und x360grs",
+          "precio": 8872,
+          "cantidad": 12,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/arepa-de-maiz-crunch-microondas-sary-x12-und-x360grs/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Arepas blancas SARY de maíz extra gruesas x10und (1200  gr)",
+          "precio": 12300,
+          "cantidad": 10,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/arepa-extragruesas-paq-x-10-unds-197918/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Arepas de queso SARY súper especiales x5und (400  gr)",
+          "precio": 12900,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/arepa-de-queso-super-especial-x-5-unds-x-400-gr-115722/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arepa Joyfuds Yuca Sin Queso 5 Und 500g",
+          "precio": 13992,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/arepa-joyfuds-yuca-sin-queso-5-und-500g-394957/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arepa La Cajonera masa buñuelo x5und x210g",
+          "precio": 14190,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/arepa-cajonera-masa-bunuelo-x5und-x210g-pn/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Arepas de queso SARY rellenas x4 und (380  gr)",
+          "precio": 14300,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/arepa-maiz-rellena-queso-paq-x-4-und-61005/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arepa de huevo K-Listo x4und x600g",
+          "precio": 17912,
+          "cantidad": 4,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/arepa-k-listo-huevo-x4und-x600g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arepa Sary yuca Queso x10 Und x700grs",
+          "precio": 22990,
+          "cantidad": 10,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/arepa-sary-yuca-queso-x10-und-x700grs-3636936/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Arepa de huevo Mister Tru grande congelada x5und x850g",
+          "precio": 28712,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/arepa-mister-tru-huevo-grande-congelada-x-5-und-x-850-g/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Parrilla Arepas x2 Antiadherente Acero",
+          "precio": 54900,
+          "cantidad": 2,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/155632600/parrilla-arepas-kalley-x2-antiadherente-acero"
+        }
+      ]
+    },
+    "gramos:avena": {
+      "busqueda": "avena",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Avena Molida TONING 200  gr",
+          "precio": 2160,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/avena-molida-toning-200-gramo-325954/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Avena Molida TONING 200  gr",
+          "precio": 2300,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/avena-molida-toning-200-gramo-325954/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Avena Hojuela  DISPRONAT 250  gr",
+          "precio": 2472,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/avena-hojuela-dispronat-250-gr-3187699/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Avena Alpina x250g",
+          "precio": 3432,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/avena-vaso-x-250g-alpina/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Avena Finesse 250g",
+          "precio": 3616,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/avena-finesse-250g-0030268/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Mezcla de Avena para Pancakes 300 Gr",
+          "precio": 3990,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/mezcla-avena-pancakes-natri-300g-12004126/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Avena Original 280g",
+          "precio": 3992,
+          "cantidad": 280,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/avena-original-280g-3524247/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Avena Quaker hojuelas x400g",
+          "precio": 4104,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/avena-hojuela-quaker-x400gr/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Avena Finesse 280g",
+          "precio": 4312,
+          "cantidad": 280,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/avena-finesse-280g-3458437/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Avena Finesse 250 g",
+          "precio": 4500,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/bebida-finesse-con-lecheavena-250-g-7702001084999-136751/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Avena  FINESSE vaso (250  gr)",
+          "precio": 4900,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/avena-con-leche-descremada-x-250-gr-733743/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Avena Molida Bolsa x 200g",
+          "precio": 4900,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/133096815/Avena-Quaker-Molida-Bolsa-x-200g"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Avena Quaker Hojuelas 400 G",
+          "precio": 5100,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/avena-quaker-hojuelas-bolsa-400-g-7702193100927-1571448/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Jabón Tocador Avena Nf 110 G 3 U",
+          "precio": 5200,
+          "cantidad": 110,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/jabon-natural-feeling-110g-3-und-12005520/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Avena Medalla de Oro 1000 G",
+          "precio": 5400,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/avena-medalla-oro-1000g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Avena  FINESSE botella (280  gr)",
+          "precio": 5500,
+          "cantidad": 280,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/beb-cleche-y-avena-finesse-280-gr-3039492/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Gta Integral Avena Yogur Crokan 168 G",
+          "precio": 5990,
+          "cantidad": 168,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/galleta-integral-avena-yogur-crokan-168g-12002809/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Avena QUAKER De Fresa (180  gr)",
+          "precio": 6830,
+          "cantidad": 180,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/frescavena-sabor-a-fresa-x-180-gr-980939/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Galletas VITAD de avena (120  gr)",
+          "precio": 7630,
+          "cantidad": 120,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/galletas-avena-sin-culpa-x4-vitad-120-gr-3153460/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Avena Quaker Hojuelas 1100 G",
+          "precio": 8230,
+          "cantidad": 1100,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/avena-quaker-hojuela-bsa-1100g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Avena Original Natural 1000g",
+          "precio": 8872,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/avena-original-natural-1000g-3524498/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Avena Hojuelas Bolsa x 400g",
+          "precio": 8900,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/133096756/Avena-Quaker-Hojuelas-Bolsa-x-400g"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Avena Molida Bolsa x 400g",
+          "precio": 8900,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/133096851/Avena-Quaker-Molida-Bolsa-x-400g"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "AVENA MOLIDA QUAKER 350  gr",
+          "precio": 9400,
+          "cantidad": 350,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/avena-molida-original-doy-pack-x-300-g-88291/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Avena Hojuelas QUIKELY 1000  gr",
+          "precio": 10100,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/avena-hojuelas-quikely-1000-gr-486221/p"
+        }
+      ]
+    },
+    "mililitros:leche deslactosada": {
+      "busqueda": "leche deslactosada",
+      "formato": "mililitros",
+      "candidatos": [
+        {
+          "tienda": "Jumbo",
+          "nombre": "Leche deslactosada Alpina x200ml",
+          "precio": 2232,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/leche-deslactosada-alpina-x-200-ml/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Leche Alquería Deslactosada 180 Ml",
+          "precio": 2700,
+          "cantidad": 180,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/leche-uht-alqueria-deslc-t-pisma-180ml-7702177020128-2035208/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Leche deslactosada ALPINA caja (200  ml)",
+          "precio": 3200,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/leche-deslactosad-caja-131175/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Leche Deslactosada Bolsa UHT Latti 900 Ml",
+          "precio": 3200,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.d1.com.co/leche-deslactosada-bolsa-uht-latti-900ml-12005757/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Leche deslactosada Máxima bolsa x900ml",
+          "precio": 3290,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/leche-maxima-deslactosada-bolsa-x-900-ml/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Leche deslactosada Colanta pasteurizada x1000ml",
+          "precio": 3672,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/leche-pasteurizada-deslactosada-colanta-x-1000-ml/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Leche deslactosada FRESCAMPO semidescremada UHT (900  ml)",
+          "precio": 3750,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/leche-deslactosada-frescampo-semi-deslc-tpack-900-ml-3226746/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Leche Deslactosada Tetrapak UHT Latti 900 Ml",
+          "precio": 3750,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.d1.com.co/leche-deslac-tetrapak-uht-latti-900ml-12000245/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Leche Deslactosada Descremada Tetrapak 900 Ml",
+          "precio": 3950,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.d1.com.co/leche-deslacto-descrema-tetrapak-900ml-12001742/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Leche deslactosada Colanta bolsa x1000ml",
+          "precio": 4792,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/leche-colanta-deslactosada-bolsa-uht-x-1000ml/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Leche deslactosada PROLECHE larga vida (1000  ml)",
+          "precio": 5170,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/leche-proleche-semidescremada-deslactosada-ua-1000-ml-3212693/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Leche deslactosada COLANTA semidescremada (900  ml)",
+          "precio": 5340,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/deslactosada-bolsa-627375/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Leche deslactosada COLANTA semidescremada (900  ml)",
+          "precio": 5400,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/deslactosada-bolsa-627375/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Leche deslactosada COLANTA semidescremada (1000  ml)",
+          "precio": 5540,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/leche-uht-deslactosada-colanta-1000-ml-3069106/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Leche deslactosada COLANTA semidescremada (1000  ml)",
+          "precio": 5600,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/leche-uht-deslactosada-colanta-1000-ml-3069106/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Leche Colanta Deslactosada 1,1 Lt",
+          "precio": 5790,
+          "cantidad": 1100,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/leche-colanta-deslactosada-11-l-7702129003407-1571920/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Leche deslactosada COLANTA semidescremada (1100  ml)",
+          "precio": 5870,
+          "cantidad": 1100,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/leche-semidescremada-deslactosada-maxilitro-x-11-litros-627372/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Leche Colanta Deslactosada 1000 ml",
+          "precio": 6090,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/leche-colanta-semidescr-edge-1000ml/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Leche deslactosada COLANTA semidescremada (1100  ml)",
+          "precio": 6100,
+          "cantidad": 1100,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/leche-semidescremada-deslactosada-maxilitro-x-11-litros-627372/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Leche deslactosada Alpina bolsa x1100ml",
+          "precio": 6152,
+          "cantidad": 1100,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/leche-alpina-deslactosada-bolsa-x-1100ml/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Leche Deslactosada Alqueria 1L Caja",
+          "precio": 6312,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/leche-deslactosada-alqueria-tetrapack-1l-0199265/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Leche deslactosada ALPINA bolsa (1100  ml)",
+          "precio": 7070,
+          "cantidad": 1100,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/leche-deslactosada-en-bolsa-x-11-litros-957266/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Leche deslactosada ALPINA bolsa (1100  ml)",
+          "precio": 7300,
+          "cantidad": 1100,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/leche-deslactosada-en-bolsa-x-11-litros-957266/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Leche deslactosada Alpina x1L",
+          "precio": 7376,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/leche-alpina-deslactosada-x-1l/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Leche Deslactosada Alqueria 1L Caja",
+          "precio": 7390,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/leche-uht-alqueria-deslactosada-caja-1-l-7702177004234-797975/p"
+        }
+      ]
+    },
+    "unidades:banano": {
+      "busqueda": "banano",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Banano   1  und",
+          "precio": 980,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/banano-unidad-937109/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Banano   1  und",
+          "precio": 980,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/banano-unidad-937109/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Hoja de Banano x 1 103cm",
+          "precio": 19900,
+          "cantidad": 1,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/158039584/hoja-de-banano-x-1-103cm"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Barra Zubu Frutos Banano Cacao 6Und 30g",
+          "precio": 25832,
+          "cantidad": 6,
+          "unidad": "unidad",
+          "url": "https://www.jumbocolombia.com/barra-zubu-frutos-banano-cacao-6und-30g-377282/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "PACK X3 UNIDADES HOJA DE BANANO 103CM",
+          "precio": 47900,
+          "cantidad": 3,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/154723369/hoja-de-banano-x-1-103cm"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "PACK X3 UNIDADES HOJA DE BANANO 115CM",
+          "precio": 50900,
+          "cantidad": 3,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/154723367/hoja-de-banano-x-1-115cm"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Acondicionador x2 Banano y Romero",
+          "precio": 82990,
+          "cantidad": 2,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/138989126/Anyeluz-Acondicionador-x2-Banano-y-Romero"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Shampoo Manzanilla y Banano X2",
+          "precio": 88999,
+          "cantidad": 2,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/143118803/Shampoo-Manzanilla-y-Banano-X2-Anyeluz"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Shampoo X2 coctel de frutas y Banano",
+          "precio": 88999,
+          "cantidad": 2,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/142623254/Shampoo-X2-coctel-de-frutas-y-Banano-Anyeluz"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Kit X2 Banano Y Cebolla",
+          "precio": 91990,
+          "cantidad": 2,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/138987606/Kit-X2-Banano-Y-Cebolla-Anyeluz"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "X2 Shampoo Banano y cebollla",
+          "precio": 96990,
+          "cantidad": 2,
+          "unidad": "unidad",
+          "url": "https://www.falabella.com.co/falabella-co/product/138989309/Anyeluz-X2-Shampoo-Banano-y-cebollla"
+        }
+      ]
+    },
+    "gramos:lentejas": {
+      "busqueda": "lentejas",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Olímpica",
+          "nombre": "Lenteja Olimpica 500 G",
+          "precio": 1950,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/lenteja-olimpica--500-g-7701008001374-2000171/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Snack ESNATOS lentejas naturales (35  gr)",
+          "precio": 3416,
+          "cantidad": 35,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/snack-lentejas-naturales-x-40-gr-948826/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Lenteja Olimpica 1 Kg",
+          "precio": 3800,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/lenteja-olimpica-1-kg-7701008001367-990477/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Lentejas Diana seleccionadas x1000g",
+          "precio": 6110,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/lentejas-diana-seleccionadas-x1000g-3427909/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Lentejas Con Zanahoria Y Papa SAN JORGE 300  gr",
+          "precio": 6262,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/lentejas-san-jorge-con-zanahoria-y-papa-300-gr-3178734/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Lentejas Con Zanahoria Y Papa SAN JORGE 300  gr",
+          "precio": 6600,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/lentejas-san-jorge-con-zanahoria-y-papa-300-gr-3178734/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Snack Ekii Chips Lentejas Tomate Paprika 80g",
+          "precio": 7032,
+          "cantidad": 80,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/snack-ekii-chips-lentejas-tomate-paprika-80g-439780/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Snack Ekii Lentejas Espinaca Queso Crema 80g",
+          "precio": 7032,
+          "cantidad": 80,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/snack-ekii-lentejas-espinaca-queso-crema-80g-439791/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Lentejas San Jorge Zanahoria Papa x300grs",
+          "precio": 7790,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/lentejas-san-jorge-zanahoria-papa-x300grs/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Harina Bio Plaza lentejas x500g",
+          "precio": 8185,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/harina-bio-plaza-lentejas-x500g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Lenteja San Jorge Con Zanahoria 300 G",
+          "precio": 8350,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/lenteja-san-jorge-c-zanahoria-papa-300g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Lentejas Cocidas Extra EL CORTE INGLÉS MARCA EXCLUSIV 400  gr",
+          "precio": 9900,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/lentejas-cocidas-extra-164574/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Lentejas Cocidas Extra EL CORTE INGLÉS MARCA EXCLUSIV 400  gr",
+          "precio": 9900,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/lentejas-cocidas-extra-164574/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Lentejas Rojas Prodelagro 500 G",
+          "precio": 11150,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/lenteja-roj-fithub-prodelagro-500g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pastas PASTAS EL DORADO lentejas rojas coditos (250  gr)",
+          "precio": 11175,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/coditos-lentejas-rojas-860348/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pastas PASTAS EL DORADO lentejas rojas coditos (250  gr)",
+          "precio": 11550,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/coditos-lentejas-rojas-860348/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasta El Dorado spaghetti lentejas rojas arroz x250g",
+          "precio": 12232,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasta-el-dorado-spaghetti-lentejasrojas-arrozx250g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Pasta el dorado coditos lentejas sin gluten Oliva x 250 g",
+          "precio": 12552,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/pasta-el-dorado-coditos-lentejas-sin-gluten-oliva-x-250-g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pastas DORIA sin gluten codos, arroz y lentejas (220  gr)",
+          "precio": 16250,
+          "cantidad": 220,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/pastas-sin-gluten-codos-arroz-y-lentejas-doria-220-gr-3140027/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Pastas TAEQ sedani de lentejas y arroz (250  gr)",
+          "precio": 17600,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/sedanini-lentejas-y-arroz-taeq-250-gr-3149900/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Pastas TAEQ sedani de lentejas y arroz (250  gr)",
+          "precio": 17600,
+          "cantidad": 250,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/sedanini-lentejas-y-arroz-taeq-250-gr-3149900/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Cazuela Lentejas Tradicional  PURO VERDE 400  gr",
+          "precio": 18900,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/cazuela-lentejas-tradicional-puro-verde-400-gr-3112480/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Cazuela Lentejas Tradicional  PURO VERDE 400  gr",
+          "precio": 19200,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/cazuela-lentejas-tradicional-puro-verde-400-gr-3112480/p"
+        }
+      ]
+    },
+    "gramos:camarones": {
+      "busqueda": "camarones",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Húmeda Para Gato Plasir Trozos De Trucha Y Camarón 100gr",
+          "precio": 4500,
+          "cantidad": 100,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/128230199/alimento-humedo-para-gato-plasir-trozos-de-trucha-y-camaron-100gr"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Comida Húmeda Camaron Sh 180g",
+          "precio": 22900,
+          "cantidad": 180,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/118851982/alimento-humedo-camaron-sh-temptation-180g"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Camarón Precocido Mediano 300g Vitamar",
+          "precio": 32900,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/camaron-precocido-mediano-300g-vitamar-305496/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Camarón Precocido Grande 300g Vitamar",
+          "precio": 37900,
+          "cantidad": 300,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/camaron-precocido-grande-300g-vitamar-305497/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Camarón ANTILLANA tití precocido (400  gr)",
+          "precio": 40800,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/camaron-titi-precocido-x-500gr-918577/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Camarón ANTILLANA tití precocido (400  gr)",
+          "precio": 40800,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/camaron-titi-precocido-x-500gr-918577/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Camarón Pcd 91/110 Pesco x 400 Gr",
+          "precio": 43000,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/camaron-pcd-91-110-pesco-x-400-gr/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Camarón crudo Cuisine&Co 36/40 x400g",
+          "precio": 44400,
+          "cantidad": 16000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/camaron-pdc-36-40-x-400g-cuisine---co/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Camarón Antillana Mega Tigre Precocido 500 G",
+          "precio": 47145,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/maisc-camaon-megatige-antillana-500g-7700695119980-14531/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Camarón Frigogher Tigre 500 G",
+          "precio": 49329,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/camaron-tige-figoghe-500g-7702866081959-13842/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Camarón Pesco Tigre Precocido 400 G",
+          "precio": 55524,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/marisco-camaron-tigre-pesco-precocido-41-50-400g-7700921000310-11903/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Camarón Pesco Extra Jumbo 350 G",
+          "precio": 57078,
+          "cantidad": 350,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/maisco-camaon-exta-jumbo-pesco-350g-7700921000976-14575/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Camaron Tigre Frutos Del Mar x 700G Peso Neto",
+          "precio": 67400,
+          "cantidad": 700,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/camaron-tigre-frutos-del-mar-x-700g-peso-neto/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Camarón Vitamar Grande Precocido 650 G",
+          "precio": 73868,
+          "cantidad": 650,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/marisc-camaron-cult-vitama-prec-gde-650g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Camarón Ancla & Viento Precocido 700 G",
+          "precio": 75962,
+          "cantidad": 700,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/marisco-camaron-71-90-precocido-700g-ancla--7707192034174-13068/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Camarón Pesco Tigre 700 G",
+          "precio": 87911,
+          "cantidad": 700,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/marisc-camaron-tigre-pesco-ppd-41-50-700g-7700921000327-13109/p"
+        }
+      ]
+    },
+    "gramos:mayonesa": {
+      "busqueda": "mayonesa",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Mayonesa con Mostaza Zev 200 Grs",
+          "precio": 3550,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/salsa-mayomostaza-zev-200g-12000322/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Papas Onditas Mayonesa Kythos 115 Gr",
+          "precio": 3750,
+          "cantidad": 115,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/papas-onditas-mayonesa-kythos-115g-12003607/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Mayonesa Line Zev X500 Gr",
+          "precio": 3990,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/mayonesa-line-zev-500-g-12008323/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "SALSA MAYONESA OLIMPICA DP 500G",
+          "precio": 4890,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/salsa-mayonesa-olimpica-dp-500g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Papas MARGARITA onduladas mayonesa (105  gr)",
+          "precio": 4900,
+          "cantidad": 105,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/papa-ondulada-mayonesa-familia-172448/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Papas Rizadas mayonesa x105g",
+          "precio": 5208,
+          "cantidad": 105,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/papas-rizadas-mayonesa-x105g/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Mayonesa Tradicional Zev 400 G",
+          "precio": 5650,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/mayonesa-tradicional-zev-400-g-12007528/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Salsa Mayonesa con Chipotle 350 G",
+          "precio": 6300,
+          "cantidad": 350,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/salsa-mayonesa-chipotle-mash-350g-12004647/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de Mayonesa Fruco Doypack 190g",
+          "precio": 6712,
+          "cantidad": 190,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-mayonesa-fruco-doypack-190g/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "MAYONESA HEINZ DPACK 170G",
+          "precio": 6790,
+          "cantidad": 170,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/mayonesa-heinz-dpack-170g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Mayonesa NATUCAMPO premium (200  gr)",
+          "precio": 7520,
+          "cantidad": 200,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/mayonesa-premium-natucampo-salsa-mayonesa-200-gr-3195624/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Mayonesa BARY doy pack (380  gr)",
+          "precio": 7600,
+          "cantidad": 380,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/salsa-bary-salsa-380-gr-3191784/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "MAYONESA ADEREZOS X 380G",
+          "precio": 7990,
+          "cantidad": 380,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/mayonesa-aderezos-x-380g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Salsa de Mayonesa Fruco Doypack 120g",
+          "precio": 7992,
+          "cantidad": 120,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/salsa-de-mayonesa-fruco-doypack-120g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Mayonesa FRUCO doy pack (190  gr)",
+          "precio": 8180,
+          "cantidad": 190,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/mayonesa-doy-pack-604524/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Mayonesa Fruco Doypack (190 g)",
+          "precio": 8190,
+          "cantidad": 190,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/mayonesa-fruco-doy-pack-190-g-7702047038758--2038605/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Mayonesa BARY botella (415  gr)",
+          "precio": 9412,
+          "cantidad": 415,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/mayonesa-baja-grasa-y-calorias-bary-415-gr-3088421/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Mayonesa Fruco 400 Grs",
+          "precio": 9490,
+          "cantidad": 400,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/mayonesa-fruco-400g-12006976/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "MAYONESA HEINZ DOYPACK 340G",
+          "precio": 9850,
+          "cantidad": 340,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/mayonesa-heinz-doypack-340g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Mayonesa FRUCO doy pack (380  gr)",
+          "precio": 9900,
+          "cantidad": 380,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/mayonesa-doy-pack-606330/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "MAYONESA BARY D/PACK 380G",
+          "precio": 10600,
+          "cantidad": 380,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/mayonesa-bary-d-pack-380g/p"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Mayonesa artesanal 140GR",
+          "precio": 11300,
+          "cantidad": 140,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/143098448/Fruco-mayonesa-artesanal-140GR"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Salsa Mayonesa x 380g",
+          "precio": 11900,
+          "cantidad": 380,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/154958749/salsa-mayonesa-san-jorge-x-380g"
+        },
+        {
+          "tienda": "Falabella",
+          "nombre": "Salsa Mayonesa Squeeze X 330g",
+          "precio": 11900,
+          "cantidad": 330,
+          "unidad": "gramo",
+          "url": "https://www.falabella.com.co/falabella-co/product/154586164/salsa-mayonesa-fruco-squeeze-x-330g"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "MAYONESA BARY 700G",
+          "precio": 11990,
+          "cantidad": 700,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/mayonesa-bary-700g/p"
+        }
+      ]
+    },
+    "unidades:galletas saltinas": {
+      "busqueda": "galletas saltinas",
+      "formato": "unidades",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Galletas SALTINAS doré x 3 tacos  (315  gr)",
+          "precio": 8570,
+          "cantidad": 3,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/galletas-saltinas-3-tacos-dore-315-gr-3173199/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Galletas SALTINAS original x5 tacos (450  gr)",
+          "precio": 8700,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/galletas-saltinas-5-tacos-450-gr-3173196/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Galletas SALTINAS doré x 3 tacos  (315  gr)",
+          "precio": 9400,
+          "cantidad": 3,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/galletas-saltinas-3-tacos-dore-315-gr-3173199/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Galletas SALTINAS mantequilla x3 tacos (288  gr)",
+          "precio": 9700,
+          "cantidad": 3,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/galletas-saltinas-3-tacos-mantequilla-288-gr-3173140/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Galletas SALTINAS doré x 5 tacos  (525  gr)",
+          "precio": 12950,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.exito.com/galletas-saltinas-5-tacos-dore-525-gr-3173197/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Galletas SALTINAS doré x 5 tacos  (525  gr)",
+          "precio": 14000,
+          "cantidad": 5,
+          "unidad": "unidad",
+          "url": "https://www.carulla.com/galletas-saltinas-5-tacos-dore-525-gr-3173197/p"
+        }
+      ]
+    },
+    "unidades:pan tajado": {
+      "busqueda": "pan tajado",
+      "formato": "unidades",
+      "candidatos": []
+    },
+    "mililitros:aceite de oliva": {
+      "busqueda": "aceite de oliva",
+      "formato": "mililitros",
+      "candidatos": [
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite de Oliva FRESCAMPO Aceite de Oliva (250  ml)",
+          "precio": 10950,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/aceite-de-oliva-frescampo-aceite-250-ml-3264047/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite de Oliva FRESCAMPO Aceite de Oliva (250  ml)",
+          "precio": 11100,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/aceite-de-oliva-frescampo-aceite-250-ml-3264047/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Premier oliva extra virgen x250ml",
+          "precio": 13127,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/aceite-de-oliva-extra-virgen-premier-x-250ml/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "ACEITE OLIVA SELECTO 250ML",
+          "precio": 15990,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/aceite-oliva-selecto-250ml/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite de oliva BORGES extra virgen (250  ml)",
+          "precio": 16650,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/aceite-oliva-extra-virgen-486354/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Aceite Oliva Extravir Castell D F 500 Ml",
+          "precio": 16950,
+          "cantidad": 500,
+          "unidad": "mililitro",
+          "url": "https://www.d1.com.co/aceite-oliva-extravirgen-castell-de-ferro-12000330/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Aceite de Canola y Oliva Don Olio 900 Ml",
+          "precio": 17500,
+          "cantidad": 900,
+          "unidad": "mililitro",
+          "url": "https://www.d1.com.co/aceite-de-canola-y-oliva-don-olio-900-ml-12007743/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Aceite Sublime de Oliva 250 Ml",
+          "precio": 20990,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/aceite-oliva-sublime-botella-250-ml-8410270043409-648357/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Ybarra oliva x1L",
+          "precio": 22314,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/aceite-de-oliva-puro-ybarra-pet-x-1-l/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Olivetto Oliva Extravirgen Multivarietal 450ml",
+          "precio": 24414,
+          "cantidad": 450,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/aceite-olivetto-oliva-extravirgen-multivarietal-450ml-428691/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite de oliva OLIVETTO vegetal (450  ml)",
+          "precio": 24900,
+          "cantidad": 450,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/mezcla-olivetto-aceites-vegetales-aceite-oliva-450-ml-3230760/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite de oliva OLIVETTO vegetal (450  ml)",
+          "precio": 25200,
+          "cantidad": 450,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/mezcla-olivetto-aceites-vegetales-aceite-oliva-450-ml-3230760/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite de oliva BERTOLLI extra virgen (500  ml)",
+          "precio": 27800,
+          "cantidad": 500,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/aceite-oliva-extra-virgen-213747/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "ACEITE MONTICELLO OLIVA 250ml",
+          "precio": 27990,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/aceite-monticello-oliva-250ml/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Ybarra oliva extra virgen x1L",
+          "precio": 28794,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/aceite-de-oliva-extra-virgen-ybarra-x-1-lt/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Babaria Crema Corporal Hidratante Aceite De Oliva 250ml",
+          "precio": 30800,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/babaria-crema-corporal-hidratante-aceite-de-oliva-250ml-1002398057/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite de oliva SELECTO extra virgen (500  ml)",
+          "precio": 32000,
+          "cantidad": 500,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/aceite-selecto-extra-virgen-250-ml-3201145/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite de oliva MONTICELLO extra virgen (250  ml)",
+          "precio": 32400,
+          "cantidad": 250,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/aceite-de-oliva-virgen-extra-203624/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Aceite de oliva FRESCAMPO extra virgen (1000  ml)",
+          "precio": 32450,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.carulla.com/aceite-oliva-frescampo-extra-virgen-1000-ml-3224779/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Aceite Oliva Extravir Castell D F 1000 Ml",
+          "precio": 32450,
+          "cantidad": 1000,
+          "unidad": "mililitro",
+          "url": "https://www.d1.com.co/aceite-oliva-extravirgen-castell-de-ferro-12003659/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Carbonell oliva spray x200ml",
+          "precio": 32990,
+          "cantidad": 200,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/aceite-carbonell-oliva-sabor-spray-x200ml/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Aceite Sublime oliva Español x500ml",
+          "precio": 35000,
+          "cantidad": 500,
+          "unidad": "mililitro",
+          "url": "https://www.jumbocolombia.com/sublime-aceite-de-oliva-x-500-ml/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Babaria Leche Corporal  con Aceite de  Oliva 400ml",
+          "precio": 35600,
+          "cantidad": 400,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/babaria-leche-corporal--con-aceite-de--oliva-400ml-1002382178/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Aceite Olitalia de Oliva 500 Ml",
+          "precio": 35950,
+          "cantidad": 500,
+          "unidad": "mililitro",
+          "url": "https://www.olimpica.com/aceite-oliva-olitalia-500-ml-8007150902996-1301959/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Aceite de oliva OLITALIA orujo (500  ml)",
+          "precio": 36900,
+          "cantidad": 500,
+          "unidad": "mililitro",
+          "url": "https://www.exito.com/aceite-oliva-500ml-or-olitalia-500-cm3-492032/p"
+        }
+      ]
+    },
+    "gramos:frijol cargamanto": {
+      "busqueda": "frijol cargamanto",
+      "formato": "gramos",
+      "candidatos": [
+        {
+          "tienda": "D1",
+          "nombre": "Fríjol Cargamanto Blanco el Estío 500 Gr",
+          "precio": 4990,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/frijol-cargamanto-blanco-el-estio-500g-12000040/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Frijol Olimpica Cargamanto Rojo 500 G",
+          "precio": 6200,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/frijol-olimpica--cargamanto-rojo--500-g-7701008008236-2000084/p"
+        },
+        {
+          "tienda": "D1",
+          "nombre": "Fríjol Cargamanto Rojo el Estío 500 Grs",
+          "precio": 6200,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.d1.com.co/frijol-cargamanto-rojo-el-estio-500g-12000041/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Frijol FRESCAMPO cargamanto rosado (500  gr)",
+          "precio": 6790,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/frijol-cargamanto-rosado-837328/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Frijol Maritza cargamanto premium x500g",
+          "precio": 6872,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/frijol-maritza-cargamanto-premium-x500g/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Frijol Cuisine&Co cargamanto rojo x500g",
+          "precio": 6890,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/frijol-cuisine-co-cargamanto-rojo-x500g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Frijol FRESCAMPO cargamanto rosado (500  gr)",
+          "precio": 7200,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/frijol-cargamanto-rosado-837328/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Frijol ABURRA cargamanto rojo (500  gr)",
+          "precio": 7890,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/frijol-cargamanto-rojo-aburra-500-gr-3160856/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Frijol DIANA cargamanto (500  gr)",
+          "precio": 7947,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/frijol-cargamanto-diana-500-gr-51449/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "FRIJOL DIANA CARGAMANTO ROJO 500G",
+          "precio": 8400,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/frijol-diana-cargamanto-rojo-500g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Frijol ABURRA cargamanto rojo (500  gr)",
+          "precio": 8430,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/frijol-cargamanto-rojo-aburra-500-gr-3160856/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Frijol FRESCAMPO cargamanto blanco (500  gr)",
+          "precio": 9090,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/frijol-cargamanto-blanco-837332/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Frijol DIANA cargamanto (500  gr)",
+          "precio": 9350,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/frijol-cargamanto-diana-500-gr-51449/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Frijol Diana cargamanto rojo x500g",
+          "precio": 9450,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/frijol-diana-cargamanto-rojo-x-500g/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Frijol FRESCAMPO cargamanto blanco (500  gr)",
+          "precio": 9600,
+          "cantidad": 500,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/frijol-cargamanto-blanco-837332/p"
+        },
+        {
+          "tienda": "Olímpica",
+          "nombre": "Frijol Olimpica Cargamanto Rojo 1 Kg",
+          "precio": 12250,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.olimpica.com/frijol-olimpica-cargamanto-rojo-1kg-7701008008243-999047/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Frijol Cuisine&Co cargamanto rojo x1000g",
+          "precio": 12990,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/frijol-cuisine-co-cargamanto-rojo-x1000g/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Frijol FRESCAMPO cargamanto rosado (1000  gr)",
+          "precio": 13250,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/frijol-cargamanto-rosado-837382/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Frijol FRESCAMPO cargamanto rosado (1000  gr)",
+          "precio": 13700,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/frijol-cargamanto-rosado-837382/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Frijol FRESCAMPO cargamanto blanco (1000  gr)",
+          "precio": 17850,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/frijol-cargamanto-blanco-837383/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Frijol FRESCAMPO cargamanto blanco (1000  gr)",
+          "precio": 18800,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/frijol-cargamanto-blanco-837383/p"
+        },
+        {
+          "tienda": "Jumbo",
+          "nombre": "Frijoles Diana cargamanto seleccionados x1000g",
+          "precio": 19900,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.jumbocolombia.com/frijoles-diana-cargamanto-seleccionados-x1000g-3427908/p"
+        },
+        {
+          "tienda": "Éxito",
+          "nombre": "Frijol ABURRA cargamanto (1000  gr)",
+          "precio": 20900,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.exito.com/frijol-cargamanto-blanco-aburr-aburra-1000-gr-474984/p"
+        },
+        {
+          "tienda": "Carulla",
+          "nombre": "Frijol ABURRA cargamanto (1000  gr)",
+          "precio": 20900,
+          "cantidad": 1000,
+          "unidad": "gramo",
+          "url": "https://www.carulla.com/frijol-cargamanto-blanco-aburr-aburra-1000-gr-474984/p"
+        }
+      ]
+    }
+  }
+}
