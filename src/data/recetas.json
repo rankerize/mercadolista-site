@@ -1,0 +1,645 @@
+[
+  {
+    "id": "pasta-bolonesa-casera",
+    "keywords": [
+      "pasta bolonesa",
+      "pasta boloñesa",
+      "espaguetis bolonesa",
+      "espagueti bolonesa",
+      "bolognese",
+      "boloñesa"
+    ],
+    "receta": "Pasta Boloñesa Casera",
+    "descripcion": "Espaguetis en salsa boloñesa tradicional con carne de res, tomate y queso parmesano.",
+    "basePorciones": 2,
+    "consejo": "Para una salsa más jugosa, sofríe la carne con un toque de cebolla y ajo antes de agregar la salsa de tomate.",
+    "ingredientes": [
+      {
+        "nombre": "Pasta espagueti",
+        "cantidadBase": 250,
+        "formato": "gramos",
+        "notas": "Pasta tradicional",
+        "busqueda": "espagueti"
+      },
+      {
+        "nombre": "Carne molida de res",
+        "cantidadBase": 350,
+        "formato": "gramos",
+        "notas": "Carne magra molida",
+        "busqueda": "carne molida"
+      },
+      {
+        "nombre": "Pasta de tomate",
+        "cantidadBase": 200,
+        "formato": "gramos",
+        "notas": "Base de salsa",
+        "busqueda": "pasta de tomate"
+      },
+      {
+        "nombre": "Cebolla cabezona",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "notas": "Para el sofrito",
+        "busqueda": "cebolla"
+      },
+      {
+        "nombre": "Diente de ajo",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "ajo"
+      },
+      {
+        "nombre": "Queso parmesano",
+        "cantidadBase": 50,
+        "formato": "gramos",
+        "notas": "Para espolvorear",
+        "busqueda": "queso parmesano"
+      },
+      {
+        "nombre": "Aceite vegetal",
+        "cantidadBase": 50,
+        "formato": "mililitros",
+        "busqueda": "aceite vegetal"
+      }
+    ]
+  },
+  {
+    "id": "pasta-carbonara-cremosa",
+    "keywords": [
+      "carbonara",
+      "pasta carbonara",
+      "espagueti carbonara",
+      "alfredo"
+    ],
+    "receta": "Pasta Carbonara Cremosa",
+    "descripcion": "Espaguetis con tocineta crocante, huevo, crema de leche y queso parmesano.",
+    "basePorciones": 2,
+    "consejo": "Dora la tocineta a fuego medio sin aceite extra para que suelte su propia grasa natural.",
+    "ingredientes": [
+      {
+        "nombre": "Pasta espagueti",
+        "cantidadBase": 250,
+        "formato": "gramos",
+        "busqueda": "espagueti"
+      },
+      {
+        "nombre": "Tocineta ahumada",
+        "cantidadBase": 150,
+        "formato": "gramos",
+        "busqueda": "tocineta"
+      },
+      {
+        "nombre": "Crema de leche",
+        "cantidadBase": 200,
+        "formato": "mililitros",
+        "busqueda": "crema de leche"
+      },
+      {
+        "nombre": "Huevos AA",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "huevos"
+      },
+      {
+        "nombre": "Queso parmesano",
+        "cantidadBase": 50,
+        "formato": "gramos",
+        "busqueda": "queso parmesano"
+      }
+    ]
+  },
+  {
+    "id": "noche-de-tacos-caseros",
+    "keywords": [
+      "tacos",
+      "fajitas",
+      "burritos",
+      "mexicana",
+      "tacos de carne"
+    ],
+    "receta": "Noche de Tacos Caseros",
+    "descripcion": "Tacos con carne sazonada, queso fundido, pico de gallo y guacamole fresco.",
+    "basePorciones": 2,
+    "consejo": "Calienta las tortillas en una sartén seca durante 20 segundos por lado para que queden suaves y flexibles.",
+    "ingredientes": [
+      {
+        "nombre": "Tortillas de trigo",
+        "cantidadBase": 8,
+        "formato": "unidades",
+        "busqueda": "tortillas de trigo"
+      },
+      {
+        "nombre": "Carne molida de res",
+        "cantidadBase": 350,
+        "formato": "gramos",
+        "busqueda": "carne molida"
+      },
+      {
+        "nombre": "Queso mozzarella tajado",
+        "cantidadBase": 150,
+        "formato": "gramos",
+        "busqueda": "queso mozzarella"
+      },
+      {
+        "nombre": "Aguacate hass",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "aguacate",
+        "excluir": [
+          "llamadient"
+        ]
+      },
+      {
+        "nombre": "Tomate chonto",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "tomate chonto"
+      },
+      {
+        "nombre": "Cebolla morada",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "cebolla morada"
+      },
+      {
+        "nombre": "Limón",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "limon"
+      }
+    ]
+  },
+  {
+    "id": "asado-parrillada-colombiana",
+    "keywords": [
+      "asado",
+      "bbq",
+      "parrillada",
+      "carne asada"
+    ],
+    "receta": "Asado / Parrillada Colombiana",
+    "descripcion": "Cortes de carne para asar, costilla, chorizo santarrosano, papas saladas y plátano maduro.",
+    "basePorciones": 2,
+    "consejo": "Sazona la carne solo con sal gruesa 10 minutos antes de ponerla a la parrilla para conservar todos sus jugos.",
+    "ingredientes": [
+      {
+        "nombre": "Carne de res para asar",
+        "cantidadBase": 500,
+        "formato": "gramos",
+        "busqueda": "carne de res"
+      },
+      {
+        "nombre": "Costilla de cerdo",
+        "cantidadBase": 400,
+        "formato": "gramos",
+        "busqueda": "costilla de cerdo"
+      },
+      {
+        "nombre": "Chorizo",
+        "cantidadBase": 4,
+        "formato": "unidades",
+        "busqueda": "chorizo"
+      },
+      {
+        "nombre": "Papa criolla",
+        "cantidadBase": 500,
+        "formato": "gramos",
+        "busqueda": "papa criolla"
+      },
+      {
+        "nombre": "Plátano maduro",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "platano maduro"
+      },
+      {
+        "nombre": "Aguacate",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "aguacate",
+        "excluir": [
+          "llamadient"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ajiaco-santafereno-tipico",
+    "keywords": [
+      "ajiaco",
+      "ajiaco santafereño"
+    ],
+    "receta": "Ajiaco Santafereño Típico",
+    "descripcion": "Sopa tradicional bogotana con pechuga de pollo, tres tipos de papa, mazorca, alcaparras y crema.",
+    "basePorciones": 2,
+    "consejo": "La papa criolla debe cocinarse hasta deshacerse para darle el espesor cremoso característico al ajiaco.",
+    "ingredientes": [
+      {
+        "nombre": "Pechuga de pollo",
+        "cantidadBase": 500,
+        "formato": "gramos",
+        "busqueda": "pechuga de pollo"
+      },
+      {
+        "nombre": "Papa criolla",
+        "cantidadBase": 500,
+        "formato": "gramos",
+        "busqueda": "papa criolla"
+      },
+      {
+        "nombre": "Papa pastusa",
+        "cantidadBase": 500,
+        "formato": "gramos",
+        "busqueda": "papa pastusa"
+      },
+      {
+        "nombre": "Mazorca",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "mazorca"
+      },
+      {
+        "nombre": "Crema de leche",
+        "cantidadBase": 200,
+        "formato": "mililitros",
+        "busqueda": "crema de leche"
+      },
+      {
+        "nombre": "Alcaparras",
+        "cantidadBase": 100,
+        "formato": "gramos",
+        "busqueda": "alcaparras"
+      },
+      {
+        "nombre": "Aguacate",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "aguacate",
+        "excluir": [
+          "llamadient"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arroz-con-pollo-criollo",
+    "keywords": [
+      "arroz con pollo"
+    ],
+    "receta": "Arroz con Pollo Criollo",
+    "descripcion": "Arroz sazonado con pechuga de pollo desmechada, verduras campesinas y pasta de tomate.",
+    "basePorciones": 2,
+    "consejo": "Usa el mismo caldo en el que cocinaste la pechuga de pollo para cocinar el arroz y triplicar el sabor.",
+    "ingredientes": [
+      {
+        "nombre": "Pechuga de pollo",
+        "cantidadBase": 400,
+        "formato": "gramos",
+        "busqueda": "pechuga de pollo"
+      },
+      {
+        "nombre": "Arroz blanco",
+        "cantidadBase": 350,
+        "formato": "gramos",
+        "busqueda": "arroz"
+      },
+      {
+        "nombre": "Verduras campesina mixta",
+        "cantidadBase": 250,
+        "formato": "gramos",
+        "busqueda": "verduras mixtas"
+      },
+      {
+        "nombre": "Pimentón rojo",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "pimenton"
+      },
+      {
+        "nombre": "Cebolla cabezona",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "cebolla"
+      },
+      {
+        "nombre": "Pasta de tomate",
+        "cantidadBase": 100,
+        "formato": "gramos",
+        "busqueda": "pasta de tomate"
+      }
+    ]
+  },
+  {
+    "id": "hamburguesas-caseras-gourmet",
+    "keywords": [
+      "hamburguesas",
+      "hamburguesa"
+    ],
+    "receta": "Hamburguesas Caseras Gourmet",
+    "descripcion": "Hamburguesas con carne de res jugosa, tocineta crocante, queso cheddar, lechuga y tomate fresco.",
+    "basePorciones": 2,
+    "consejo": "No aplastes la carne mientras se cocina en la sartén para evitar que pierda sus jugos.",
+    "ingredientes": [
+      {
+        "nombre": "Pan de hamburguesa",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "pan de hamburguesa"
+      },
+      {
+        "nombre": "Carne para hamburguesa",
+        "cantidadBase": 300,
+        "formato": "gramos",
+        "busqueda": "carne para hamburguesa"
+      },
+      {
+        "nombre": "Queso cheddar tajado",
+        "cantidadBase": 100,
+        "formato": "gramos",
+        "busqueda": "queso cheddar"
+      },
+      {
+        "nombre": "Tocineta ahumada",
+        "cantidadBase": 100,
+        "formato": "gramos",
+        "busqueda": "tocineta"
+      },
+      {
+        "nombre": "Tomate chonto",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "tomate chonto"
+      },
+      {
+        "nombre": "Lechuga crespa",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "lechuga"
+      },
+      {
+        "nombre": "Salsa de tomate",
+        "cantidadBase": 200,
+        "formato": "gramos",
+        "busqueda": "salsa de tomate"
+      }
+    ]
+  },
+  {
+    "id": "desayuno-saludable-fit",
+    "keywords": [
+      "desayuno fit",
+      "desayuno saludable",
+      "desayuno",
+      "fit"
+    ],
+    "receta": "Desayuno Saludable & Fit",
+    "descripcion": "Desayuno balanceado con huevos revueltos, tostadas o arepas, aguacate y avena.",
+    "basePorciones": 2,
+    "consejo": "Acompaña con fruta fresca de temporada para obtener energía limpia durante toda la mañana.",
+    "ingredientes": [
+      {
+        "nombre": "Huevos AA",
+        "cantidadBase": 4,
+        "formato": "unidades",
+        "busqueda": "huevos"
+      },
+      {
+        "nombre": "Arepa de maíz",
+        "cantidadBase": 4,
+        "formato": "unidades",
+        "busqueda": "arepa"
+      },
+      {
+        "nombre": "Aguacate hass",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "aguacate",
+        "excluir": [
+          "llamadient"
+        ]
+      },
+      {
+        "nombre": "Avena en hojuelas",
+        "cantidadBase": 250,
+        "formato": "gramos",
+        "busqueda": "avena"
+      },
+      {
+        "nombre": "Leche deslactosada",
+        "cantidadBase": 1000,
+        "formato": "mililitros",
+        "busqueda": "leche deslactosada"
+      },
+      {
+        "nombre": "Banano",
+        "cantidadBase": 3,
+        "formato": "unidades",
+        "busqueda": "banano"
+      }
+    ]
+  },
+  {
+    "id": "lentejas-caseras-con-arroz",
+    "keywords": [
+      "lentejas",
+      "sopa de lentejas"
+    ],
+    "receta": "Lentejas Caseras con Arroz",
+    "descripcion": "Lentejas guisadas con plátano maduro, tocino o chorizo, acompañadas de arroz blanco.",
+    "basePorciones": 2,
+    "consejo": "Remoja las lentejas 30 minutos antes para que se cocinen más rápido y queden perfectamente tiernas.",
+    "ingredientes": [
+      {
+        "nombre": "Lentejas",
+        "cantidadBase": 250,
+        "formato": "gramos",
+        "busqueda": "lentejas"
+      },
+      {
+        "nombre": "Arroz blanco",
+        "cantidadBase": 250,
+        "formato": "gramos",
+        "busqueda": "arroz"
+      },
+      {
+        "nombre": "Plátano maduro",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "platano maduro"
+      },
+      {
+        "nombre": "Tomate chonto",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "tomate chonto"
+      },
+      {
+        "nombre": "Cebolla cabezona",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "cebolla"
+      },
+      {
+        "nombre": "Chorizo",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "chorizo"
+      }
+    ]
+  },
+  {
+    "id": "ceviche-de-camaron-colombiano",
+    "keywords": [
+      "ceviche",
+      "ceviche de camaron",
+      "camarones"
+    ],
+    "receta": "Ceviche de Camarón Colombiano",
+    "descripcion": "Camarones en salsa rosada con cebolla morada, limón y cilantro, acompañados de galletas de soda.",
+    "basePorciones": 2,
+    "consejo": "Pasa la cebolla morada por agua tibia con sal antes de mezclarla para quitarle el picor fuerte.",
+    "ingredientes": [
+      {
+        "nombre": "Camarones precocidos",
+        "cantidadBase": 350,
+        "formato": "gramos",
+        "busqueda": "camarones"
+      },
+      {
+        "nombre": "Salsa de tomate",
+        "cantidadBase": 150,
+        "formato": "gramos",
+        "busqueda": "salsa de tomate"
+      },
+      {
+        "nombre": "Mayonesa",
+        "cantidadBase": 100,
+        "formato": "gramos",
+        "busqueda": "mayonesa"
+      },
+      {
+        "nombre": "Limón",
+        "cantidadBase": 3,
+        "formato": "unidades",
+        "busqueda": "limon"
+      },
+      {
+        "nombre": "Cebolla morada",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "cebolla morada"
+      },
+      {
+        "nombre": "Galletas de soda saltinas",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "galletas saltinas"
+      }
+    ]
+  },
+  {
+    "id": "ensalada-cesar-con-pollo",
+    "keywords": [
+      "ensalada cesar",
+      "ensalada césar",
+      "ensalada de pollo",
+      "ensalada"
+    ],
+    "receta": "Ensalada César con Pollo",
+    "descripcion": "Lechuga fresca, filetes de pechuga dorada, queso parmesano y aderezo césar.",
+    "basePorciones": 2,
+    "consejo": "Dora la pechuga a la plancha con pimienta y córtala en tiras una vez tibia para que no se seque.",
+    "ingredientes": [
+      {
+        "nombre": "Pechuga de pollo",
+        "cantidadBase": 350,
+        "formato": "gramos",
+        "busqueda": "pechuga de pollo"
+      },
+      {
+        "nombre": "Lechuga crespa",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "lechuga"
+      },
+      {
+        "nombre": "Queso parmesano",
+        "cantidadBase": 60,
+        "formato": "gramos",
+        "busqueda": "queso parmesano"
+      },
+      {
+        "nombre": "Pan tajado blanco",
+        "cantidadBase": 4,
+        "formato": "unidades",
+        "notas": "Para croutons",
+        "busqueda": "pan tajado"
+      },
+      {
+        "nombre": "Aceite de oliva",
+        "cantidadBase": 50,
+        "formato": "mililitros",
+        "busqueda": "aceite de oliva"
+      }
+    ]
+  },
+  {
+    "id": "bandeja-paisa-tradicional",
+    "keywords": [
+      "bandeja paisa",
+      "frijoles",
+      "frijolada"
+    ],
+    "receta": "Bandeja Paisa Tradicional",
+    "descripcion": "Fríjoles con carne molida, chicharrón, huevo frito, arroz blanco, tajada de maduro y aguacate.",
+    "basePorciones": 2,
+    "consejo": "Añade una pizca de panela y comino a los fríjoles durante la cocción para lograr el toque paisa auténtico.",
+    "ingredientes": [
+      {
+        "nombre": "Frijol rojo cargamanto",
+        "cantidadBase": 350,
+        "formato": "gramos",
+        "busqueda": "frijol cargamanto"
+      },
+      {
+        "nombre": "Carne molida de res",
+        "cantidadBase": 300,
+        "formato": "gramos",
+        "busqueda": "carne molida"
+      },
+      {
+        "nombre": "Arroz blanco",
+        "cantidadBase": 300,
+        "formato": "gramos",
+        "busqueda": "arroz"
+      },
+      {
+        "nombre": "Huevos AA",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "huevos"
+      },
+      {
+        "nombre": "Plátano maduro",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "platano maduro"
+      },
+      {
+        "nombre": "Aguacate",
+        "cantidadBase": 1,
+        "formato": "unidades",
+        "busqueda": "aguacate",
+        "excluir": [
+          "llamadient"
+        ]
+      },
+      {
+        "nombre": "Arepa de maíz",
+        "cantidadBase": 2,
+        "formato": "unidades",
+        "busqueda": "arepa"
+      }
+    ]
+  }
+]
