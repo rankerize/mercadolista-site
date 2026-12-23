@@ -1,0 +1,114 @@
+// Carga en la base LOCAL de prueba lo que dejó sync-vtex.mjs.
+// Uso: node scripts/catalogo/cargar-local.mjs <carpeta> [contenedor]
+//
+// Se puede repetir sin duplicar. Todo va en una transacción: si algo falla, no queda nada a medias.
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { TIENDAS_VTEX } from './tiendas.mjs';
+
+const [dir, container = 'catalogo-fase0'] = process.argv.slice(2);
+if (!dir) {
+  console.error('Falta la carpeta con productos.csv y resumen.json');
+  process.exit(1);
+}
+const summary = JSON.parse(readFileSync(join(dir, 'resumen.json'), 'utf8'));
+const csv = readFileSync(join(dir, 'productos.csv'), 'utf8');
+
+const text = (value) => (value == null ? 'null' : `'${String(value).replace(/'/g, "''")}'`);
+const store = text(summary.tienda);
+const city = text(summary.ciudad);
+const problems = [summary.bloqueo, ...summary.fallos, ...summary.huecos.map((h) => `hueco en precios ${h.rango.join(' a ')}`)].filter(Boolean);
+
+const sql = `
+begin;
+-- Jumbo pone códigos internos en el campo EAN, y unían productos distintos (una camiseta de
+-- niño con un conjunto de niña). Solo vale un GTIN con dígito de control correcto y que no
+-- sea de uso interno de la tienda. UPC y EAN-13 quedan en la misma forma de 13 dígitos.
+create function pg_temp.gtin(code text) returns text language sql immutable as $$
+  select case
+    when code !~ '^([0-9]{8}|[0-9]{12,14})$' then null
+    when length(code) = 8 and code ~ '^[02]' then null
+    when length(code) > 8 and lpad(code, 14, '0') ~ '^0(2|02|04)' then null
+    when (select sum(substr(lpad(code, 14, '0'), i, 1)::int * case when i % 2 = 1 then 3 else 1 end)
+          from generate_series(1, 14) i) % 10 <> 0 then null
+    when length(code) = 8 then code
+    else regexp_replace(lpad(code, 14, '0'), '^0', '')
+  end
+$$;
+create temp table carga (
+  sku text, ean text, nombre text, marca text, vendedor text,
+  url text, imagen text, precio numeric, precio_lista numeric, producto_id uuid
+) on commit drop;
+copy carga (sku, ean, nombre, marca, vendedor, url, imagen, precio, precio_lista) from stdin with (format csv);
+${csv}\\.
+update carga set ean = pg_temp.gtin(ean);
+analyze carga;
+
+insert into tiendas (id, nombre, motor, sitio)
+values (${store}, ${text(TIENDAS_VTEX[summary.tienda].nombre)}, 'vtex', ${text(TIENDAS_VTEX[summary.tienda].sitio)})
+on conflict (id) do nothing;
+
+-- Con EAN: el producto se comparte entre tiendas.
+insert into productos (ean, nombre, marca)
+select distinct on (ean) ean, nombre, marca from carga where ean is not null order by ean, sku
+on conflict (ean) do nothing;
+update carga c set producto_id = p.id from productos p where p.ean = c.ean;
+
+-- Sin EAN: se conserva el producto que ya tenía la oferta, o se crea uno propio.
+update carga c set producto_id = o.producto_id
+from ofertas o where c.producto_id is null and o.tienda_id = ${store} and o.sku = c.sku;
+update carga set producto_id = gen_random_uuid() where producto_id is null;
+insert into productos (id, nombre, marca)
+select producto_id, nombre, marca from carga where ean is null
+on conflict (id) do nothing;
+
+insert into ofertas (producto_id, tienda_id, sku, vendedor, nombre_tienda, url, imagen, activa, visto_en)
+select producto_id, ${store}, sku, vendedor, nombre, url, imagen, precio is not null, ${text(summary.fin)} from carga
+on conflict (tienda_id, sku) do update set
+  producto_id = excluded.producto_id, vendedor = excluded.vendedor, nombre_tienda = excluded.nombre_tienda,
+  url = excluded.url, imagen = excluded.imagen, activa = excluded.activa, visto_en = excluded.visto_en;
+
+insert into precios (oferta_id, ciudad, precio, precio_lista, medido_en)
+select o.id, ${city}, c.precio, c.precio_lista, ${text(summary.fin)}
+from carga c join ofertas o on o.tienda_id = ${store} and o.sku = c.sku
+where c.precio is not null
+on conflict (oferta_id, ciudad) do update set
+  precio = excluded.precio, precio_lista = excluded.precio_lista, medido_en = excluded.medido_en;
+-- Sin estadísticas al día, este borrado tarda minutos al cargar la segunda tienda.
+analyze carga;
+analyze ofertas;
+analyze precios;
+-- Lo que ya no se vende en la ciudad no conserva un precio viejo.
+delete from precios p using ofertas o, carga c
+where p.oferta_id = o.id and o.tienda_id = ${store} and o.sku = c.sku and p.ciudad = ${city} and c.precio is null;
+
+-- Cada pasada se salta unos pocos productos al cambiar de página, y no siempre los mismos:
+-- faltar una noche no significa que ya no se venda.
+${summary.completa ? `
+with retiradas as (
+  update ofertas set activa = false
+  where tienda_id = ${store} and activa and visto_en < ${text(summary.fin)}::timestamptz - interval '3 days'
+  returning id
+)
+delete from precios where oferta_id in (select id from retiradas);` : '-- Pasada incompleta: no se retira nada.'}
+
+insert into sincronizaciones (tienda_id, inicio, fin, estado, filas, error)
+values (${store}, ${text(summary.inicio)}, ${text(summary.fin)}, ${text(summary.completa ? 'completa' : 'incompleta')},
+  (select count(*) from carga), ${text(problems.length ? problems.join(' | ').slice(0, 2000) : null)});
+commit;
+
+select (select count(*) from productos) as productos,
+       (select count(*) from ofertas where tienda_id = ${store}) as ofertas,
+       (select count(*) from ofertas where tienda_id = ${store} and activa) as activas,
+       (select count(*) from precios) as precios;
+`;
+
+const res = spawnSync(
+  'docker',
+  ['exec', '-i', container, 'psql', '-U', 'postgres', '-d', 'postgres', '-X', '-q', '-v', 'ON_ERROR_STOP=1'],
+  { input: sql, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+);
+process.stdout.write(res.stdout || '');
+process.stderr.write(res.stderr || '');
+process.exit(res.status ?? 1);
