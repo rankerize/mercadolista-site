@@ -1,0 +1,109 @@
+---
+// Portada: un producto y lo que cuesta en cada tienda.
+import { pesos, type ProductoHome } from '../lib/homePrecios';
+
+interface Props {
+  productos: ProductoHome[];
+  fecha: string;
+}
+const { productos, fecha } = Astro.props;
+const menor = (p: ProductoHome) => p.precios[0].precio;
+const mayor = (p: ProductoHome) => p.precios.at(-1)!.precio;
+---
+
+<aside class="duelo" aria-label="El mismo producto en varias tiendas">
+  {productos.map((p, i) => (
+    <div class="duelo-panel" data-panel={p.ean} hidden={i > 0}>
+      <div class="duelo-top">
+        <img src={p.imagen} alt="" width="150" height="150" loading={i === 0 ? 'eager' : 'lazy'} />
+        <div>
+          <p class="duelo-nombre">{p.nombre}</p>
+          <p class="duelo-dif">{pesos(mayor(p) - menor(p))} de diferencia</p>
+        </div>
+      </div>
+      <ul class="duelo-filas">
+        {p.precios.map((o) => (
+          <li class:list={{ gana: o.precio === menor(p) }}>
+            <a href={o.url} target="_blank" rel="noopener nofollow">
+              <span>{o.nombre}</span>
+              <span aria-hidden="true"><span class="duelo-barra" style={`width:${(o.precio / mayor(p)) * 100}%`}></span></span>
+              <span class="duelo-precio">{pesos(o.precio)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  {productos.length > 1 && (
+    <div class="duelo-elegir" role="group" aria-label="Ver otro producto">
+      {productos.map((p, i) => (
+        <button type="button" data-ver={p.ean} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={p.nombre}>
+          <img src={p.imagen} alt="" width="52" height="52" loading="lazy" />
+        </button>
+      ))}
+    </div>
+  )}
+  <p class="duelo-fecha">Precios de Bogotá, {fecha}</p>
+</aside>
+
+<script>
+  const caja = document.querySelector('.duelo');
+  caja?.addEventListener('click', (e) => {
+    const boton = (e.target as HTMLElement).closest<HTMLElement>('[data-ver]');
+    if (!boton) return;
+    caja.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== boton.dataset.ver; });
+    caja.querySelectorAll('[data-ver]').forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+  });
+</script>
+
+<style>
+  .duelo {
+    min-width: 0;
+    padding: 1.3rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    font-variant-numeric: tabular-nums;
+  }
+  .duelo p { margin: 0; }
+  .duelo-top { display: grid; grid-template-columns: 140px 1fr; gap: 1.1rem; align-items: center; }
+  .duelo-top img { width: 140px; height: 140px; object-fit: contain; mix-blend-mode: multiply; }
+  .duelo-nombre { font-size: 1.12rem; font-weight: 600; line-height: 1.3; min-height: 2.6em; display: flex; align-items: end; }
+  .duelo .duelo-dif { margin-top: 0.4rem; color: var(--pine); font-weight: 600; }
+  .duelo-filas { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+  .duelo-filas a {
+    display: grid;
+    grid-template-columns: 4.8rem 1fr 6rem;
+    gap: 0.7rem;
+    align-items: center;
+    min-height: 2.2rem;
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .duelo-filas a:hover span:first-child { text-decoration: underline; }
+  .duelo-barra { display: block; height: 20px; border-radius: 5px; background: #ddd4c3; }
+  .duelo-precio { text-align: right; }
+  .gana a { color: var(--pine); font-weight: 600; }
+  .gana .duelo-barra { background: var(--pine); }
+  .duelo-elegir { display: flex; gap: 0.5rem; margin-top: 0.9rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .duelo-elegir button {
+    flex: 1;
+    min-width: 0;
+    height: 60px;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .duelo-elegir button[aria-pressed='true'] { border: 2px solid var(--pine); padding: 4px; }
+  .duelo-elegir img { width: 100%; height: 100%; object-fit: contain; }
+  .duelo .duelo-fecha { margin-top: 0.75rem; color: var(--muted); font-size: 0.88rem; }
+  @media (max-width: 480px) {
+    .duelo { padding: 1rem; }
+    .duelo-top { grid-template-columns: 104px 1fr; gap: 0.9rem; }
+    .duelo-top img { width: 104px; height: 104px; }
+    .duelo-filas a { grid-template-columns: 4.4rem 1fr 5.6rem; gap: 0.6rem; }
+  }
+</style>

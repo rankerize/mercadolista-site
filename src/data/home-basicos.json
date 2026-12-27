@@ -1,0 +1,621 @@
+{
+  "medido_en": "2026-12-27T20:00:43.508Z",
+  "basicos": [
+    {
+      "id": "leche-litro",
+      "nombre": "Leche entera",
+      "medida": "1 litro",
+      "buscar": "leche entera",
+      "opciones": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Leche FRESCAMPO entera UHT bolsa maxilitro (1100 ml)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38573555-400-400/Leche-FRESCAMPO-Uht-Entera-1100-ml-3750919_a.jpg?v=639330071460170000",
+          "precio": 3850,
+          "url": "https://www.exito.com/leche-frescampo-uht-entera-1100-ml-3225370/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Leche FRESCAMPO entera UHT bolsa maxilitro (1100 ml)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28246445-400-400/Leche-FRESCAMPO-Uht-Entera-1100-ml-3750919_a.jpg?v=639330071454070000",
+          "precio": 3850,
+          "url": "https://www.carulla.com/leche-frescampo-uht-entera-1100-ml-3225370/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Leche Entera Colanta Pasteurizada x1lt",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/927649-400-400/7702129001052-1.jpg?v=639155856925430000",
+          "precio": 4590,
+          "url": "https://www.jumbocolombia.com/leche-entera-colanta-pasteurizada-x1lt-0019171/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "Leche Colanta Uht Entera 1000 Ml",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1423491-400-400/7702129003551.jpg?v=638815560628070000",
+          "precio": 5450,
+          "url": "https://www.olimpica.com/leche-uht-colanta-entera-1000ml/p"
+        }
+      ]
+    },
+    {
+      "id": "huevos-aa",
+      "nombre": "Huevos AA",
+      "medida": "30 unidades",
+      "buscar": "huevos",
+      "opciones": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Huevos AA PROMOCION rojo (30 und)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38597661-400-400/OFHUEVO-ROJO-AA-X-30-PROMOCION-30-und-1263343_a.jpg?v=639330290629270000",
+          "precio": 17010,
+          "url": "https://www.exito.com/ofhuevo-rojo-aa-x-30-promocion-30-und-907664/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Huevos AA SMN rojo (30 und)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28227084-400-400/AA-ROJO-DE-30-AMARR-AVICOLA-TRIPLE-A-30-und-429693_a.jpg?v=639329862029030000",
+          "precio": 17900,
+          "url": "https://www.carulla.com/aa-rojo-de-30-amarr-avicola-triple-a-30-und-662450/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Huevos AA rojos Santa Reyes x30und",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/817955-400-400/7702420910015-1.jpg?v=638877715242100000",
+          "precio": 17990,
+          "url": "https://www.jumbocolombia.com/huevo-aa-rojo-x30-unidades-santa-reyes/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "Huevo Nápoles Rojo AA X30 Unds",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/645420-400-400/7700624102038.jpg?v=638948477213470000",
+          "precio": 26290,
+          "url": "https://www.olimpica.com/huevo-napoles-aar-x30-vitafilado-7700624102038-2037326/p"
+        }
+      ]
+    },
+    {
+      "id": "pan",
+      "nombre": "Pan tajado",
+      "medida": "450 a 500 g",
+      "buscar": "pan tajado",
+      "opciones": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Pan tajado FRESCAMPO blanco (450 gr)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38634065-400-400/Pan-FRESCAMPO-450-gr-3848252_a.jpg?v=639330546258100000",
+          "precio": 2980,
+          "url": "https://www.exito.com/pan-frescampo-450-gr-3252766/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Pan tajado FRESCAMPO blanco (450 gr)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28287281-400-400/Pan-FRESCAMPO-450-gr-3848252_a.jpg?v=639330546245530000",
+          "precio": 2980,
+          "url": "https://www.carulla.com/pan-frescampo-450-gr-3252766/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "Pan Olimpica Tajado Blanco Tradicional 450 G",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1472066-400-400/2299068.png?v=638585424128870000",
+          "precio": 3270,
+          "url": "https://www.olimpica.com/pan-taj-bco-tradic-olimpica-450g/p"
+        },
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Pan Tajado Integral Horneaditos 450 G",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/202079-400-400/pan-tajado-integral-horneaditos-450gr-12004887-01.png.png?v=639179702021200000",
+          "precio": 3650,
+          "url": "https://www.d1.com.co/pan-tajado-integral-horneaditos-450g-12004887/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Pan Tajado Bimbo Integral Semillas 460g",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/923148-400-400/7705326756381-1.png?v=639142985476900000",
+          "precio": 7890,
+          "url": "https://www.jumbocolombia.com/pan-tajado-bimbo-integral-semillas-460g-3741053/p"
+        }
+      ]
+    },
+    {
+      "id": "huevos-aaa",
+      "nombre": "Huevos AAA",
+      "medida": "30 unidades",
+      "buscar": "huevos aaa",
+      "opciones": [
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Huevo Cuisine & Co AAA blanco x 30 un",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/946451-400-400/7703616413815-1.jpg?v=639223115779230000",
+          "precio": 18990,
+          "url": "https://www.jumbocolombia.com/huevo-cuisine---co-aaa-blanco-x-30-un--445151/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Huevos AAA PROMOCION rojo (30 und)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38596668-400-400/HUEVO-ROJO-X-30-AAA-1513316_a.jpg?v=639330279356900000",
+          "precio": 19900,
+          "url": "https://www.exito.com/huevo-rojo-x-30-aaa-376388/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Huevos AAA PROMOCION rojo (30 und)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28260561-400-400/HUEVO-ROJO-X-30-AAA-1513316_a.jpg?v=639330279336470000",
+          "precio": 19900,
+          "url": "https://www.carulla.com/huevo-rojo-x-30-aaa-376388/p"
+        }
+      ]
+    },
+    {
+      "id": "arroz",
+      "nombre": "Arroz blanco",
+      "medida": "500 g",
+      "buscar": "arroz",
+      "opciones": [
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Arroz EXITO MARCA PROPIA blanco (500 gr)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28265747-400-400/Arroz-Blanco-EXITO-MARCA-PROPIA-500-gr-3181789_a.jpg?v=639330362222600000",
+          "precio": 1650,
+          "url": "https://www.carulla.com/arroz-blanco-exito-marca-propia-500-gr-3064267/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "ARROZ O 500 GRS",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1488537-400-400/7707105817016.jpg?v=638627258712800000",
+          "precio": 1700,
+          "url": "https://www.olimpica.com/arroz--o-500-grs/p"
+        },
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Arroz Estándar Albar 500 Grs",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198876-400-400/arroz-blanco-albar-500gr-12000051-01.png.png?v=639179628615900000",
+          "precio": 1750,
+          "url": "https://www.d1.com.co/arroz-estandar-albar-500grs-12000051/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Arroz EXITO MARCA PROPIA blanco (500 gr)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38602599-400-400/Arroz-Blanco-EXITO-MARCA-PROPIA-500-gr-3181789_a.jpg?v=639330362233570000",
+          "precio": 1760,
+          "url": "https://www.exito.com/arroz-blanco-exito-marca-propia-500-gr-3064267/p"
+        }
+      ]
+    },
+    {
+      "id": "huevos-a",
+      "nombre": "Huevos tipo A",
+      "medida": "30 unidades",
+      "buscar": "huevos",
+      "opciones": [
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Huevo Tipo A Sol Naciente 30 Und",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199498-400-400/huevo-tipo-a-sol-naciente-30und-12000344-01.png.png?v=639179641011170000",
+          "precio": 14490,
+          "url": "https://www.d1.com.co/huevo-tipo-a-sol-naciente-30-und-12000344/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Huevos A SMN rojo (30 und)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38529262-400-400/Huevo-Rojo-A-X-30-Insuperable-1032680_a.jpg?v=639329795168030000",
+          "precio": 15490,
+          "url": "https://www.exito.com/huevo-rojo-a-x-30-insuperable-742696/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "HUEVO X 30 UNDS TIPO A",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2506180-400-400/7706772100469.webp?v=639291445536800000",
+          "precio": 16490,
+          "url": "https://www.olimpica.com/huevo-x-30-un-t-a/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Huevos A rojos Santa Reyes x30und",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/817956-400-400/7702420912033-1.jpg?v=638877715410230000",
+          "precio": 23590,
+          "url": "https://www.jumbocolombia.com/huevo-gigante-a-rojo-santa-reyes-x-30-und/p"
+        }
+      ]
+    },
+    {
+      "id": "aceite",
+      "nombre": "Aceite de girasol",
+      "medida": "900 ml",
+      "buscar": "aceite girasol",
+      "opciones": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Aceite de girasol FRESCAMPO botella (900 ml)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38628024-400-400/Aceite-de-Girasol-FRESCAMPO-900-ml-3355100_a.jpg?v=639330504065470000",
+          "precio": 7990,
+          "url": "https://www.exito.com/aceite-de-girasol-frescampo-900-ml-3113563/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Aceite de girasol FRESCAMPO botella (900 ml)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28281615-400-400/Aceite-de-Girasol-FRESCAMPO-900-ml-3355100_a.jpg?v=639330504053800000",
+          "precio": 7990,
+          "url": "https://www.carulla.com/aceite-de-girasol-frescampo-900-ml-3113563/p"
+        },
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Aceite de Girasol Don Olio 900 Ml",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/201943-400-400/aceite-de-girasol-don-olio-900ml-12004357-01.png.png?v=639337310098700000",
+          "precio": 7990,
+          "url": "https://www.d1.com.co/aceite-girasol-don-olio-12004357/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "ACEITE BONLIFE GIRASOL 900ML",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2491850-400-400/7707335288358_1.jpg?v=639275904217030000",
+          "precio": 11790,
+          "url": "https://www.olimpica.com/aceite-bonlife-girasol-900ml/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Aceite Oleocali girasol x900ml",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/192262-400-400/7701018065991.jpg?v=637814018773000000",
+          "precio": 15290,
+          "url": "https://www.jumbocolombia.com/aceite-girasol-oleocali-x-900-cc/p"
+        }
+      ]
+    },
+    {
+      "id": "leche-900",
+      "nombre": "Leche entera",
+      "medida": "900 ml",
+      "buscar": "leche entera",
+      "opciones": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Leche FRESCAMPO entera UHT bolsa (900 ml)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38573557-400-400/Leche-FRESCAMPO-Uht-Entera-900-ml-3750921_a.jpg?v=639330071489430000",
+          "precio": 3150,
+          "url": "https://www.exito.com/leche-frescampo-uht-entera-900-ml-3225372/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Leche FRESCAMPO entera UHT bolsa (900 ml)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28246447-400-400/Leche-FRESCAMPO-Uht-Entera-900-ml-3750921_a.jpg?v=639330071483500000",
+          "precio": 3150,
+          "url": "https://www.carulla.com/leche-frescampo-uht-entera-900-ml-3225372/p"
+        },
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Leche Entera Bolsa UHT Latti 900 Ml",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/208162-400-400/leche-entera-bolsa-uht-latti-900ml-12000094-1.png?v=639307853716030000",
+          "precio": 3150,
+          "url": "https://www.d1.com.co/leche-entera-bolsa-uht-latti-900ml-12000094/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Leche Entera Máxima Bolsa x900ml",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/630772-400-400/7703616190181-1.jpg?v=638526802292870000",
+          "precio": 3190,
+          "url": "https://www.jumbocolombia.com/leche-entera-maxima-bolsa-x900ml-0906769/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "Leche Olimpica Entera 900 Ml",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1409127-400-400/7701008836822.jpg?v=638815556574130000",
+          "precio": 3500,
+          "url": "https://www.olimpica.com/leche-uht-olimpica-entera-tetrapack-900ml-7701008836822-2154211/p"
+        }
+      ]
+    },
+    {
+      "id": "azucar",
+      "nombre": "Azúcar",
+      "medida": "1 kg",
+      "buscar": "azucar",
+      "opciones": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Azúcar FRESCAMPO blanco (1000 gr)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38563794-400-400/Azucar-Blanco-Especial-FRESCAMPO-1000-gr-3310415_a.jpg?v=639329964128900000",
+          "precio": 3190,
+          "url": "https://www.exito.com/azucar-blanco-especial-frescampo-1000-gr-3096355/p"
+        },
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Azúcar Blanca 1000 Grs",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/204384-400-400/azucar-blanca-1000-grs-12000249.png?v=639190439827730000",
+          "precio": 3390,
+          "url": "https://www.d1.com.co/azucar-blanca-1000g-12000249/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "AZUCAR BLANCA OLIMPICA X 1KG",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2522854-400-400/7701008661387.jpg?v=639310470190770000",
+          "precio": 4100,
+          "url": "https://www.olimpica.com/azucar-blanca-olimpica-x-1kg/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Azúcar Manuelita alta pureza x1kg",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/900044-400-400/7702406000143-1.jpg?v=639100520619970000",
+          "precio": 4632,
+          "url": "https://www.jumbocolombia.com/azucar-manuelita-alta-pureza-x-1-kilo/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Azúcar MANUELITA alta pureza (1000 gr)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28210497-400-400/Azucar-Alta-Pureza-1-kg-21986_a.jpg?v=639329782533470000",
+          "precio": 4760,
+          "url": "https://www.carulla.com/azucar-alta-pureza-1-kg-64924/p"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "nombre": "Café molido",
+      "medida": "500 g",
+      "buscar": "cafe molido",
+      "opciones": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Café AGUILA ROJA molido (500 gr)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38610662-400-400/Cafe-Molido-500-gr-13528_a.jpg?v=639330439390170000",
+          "precio": 19350,
+          "url": "https://www.exito.com/cafe-molido-500-gr-50368/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Café AGUILA ROJA molido (500 gr)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28272943-400-400/Cafe-Molido-500-gr-13528_a.jpg?v=639330439381200000",
+          "precio": 19350,
+          "url": "https://www.carulla.com/cafe-molido-500-gr-50368/p"
+        },
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Café Tostado/Molido Viejo Molino 500 Grs",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199098-400-400/cafe-tostado-y-molido-viejo-molino-500g-12000184-01.png.png?v=639179633287930000",
+          "precio": 19450,
+          "url": "https://www.d1.com.co/cafe-tostado-molido-viejo-molino-12000184/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "Café Medalla de Oro Molido 500 G",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2388481-400-400/7701008506237_1.jpg?v=639128954587970000",
+          "precio": 19900,
+          "url": "https://www.olimpica.com/cafe-medalla-oro-mol-500-g/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Café Máxima tostado molido x500g",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/626914-400-400/7703616067513-1.jpg?v=638509483905800000",
+          "precio": 25490,
+          "url": "https://www.jumbocolombia.com/cafe-maxima-tostado-molido-x500g-3532812/p"
+        }
+      ]
+    },
+    {
+      "id": "lentejas",
+      "nombre": "Lentejas",
+      "medida": "500 g",
+      "buscar": "lenteja",
+      "opciones": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "Lenteja Olimpica 500 G",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2354806-400-400/7701008001374.jpg?v=639071317918770000",
+          "precio": 1560,
+          "url": "https://www.olimpica.com/lenteja-olimpica--500-g-7701008001374-2000171/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Lenteja FRESCAMPO granos seleccionados (500 gr)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38594390-400-400/Lenteja-1121547_a.jpg?v=639330243521130000",
+          "precio": 1590,
+          "url": "https://www.exito.com/lenteja-837337/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Lenteja FRESCAMPO granos seleccionados (500 gr)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28258401-400-400/Lenteja-1121547_a.jpg?v=639330243510430000",
+          "precio": 1590,
+          "url": "https://www.carulla.com/lenteja-837337/p"
+        },
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Lenteja el Estío 500 Grs",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198845-400-400/lenteja-el-estio-500grs-12000042-01.png.png?v=639179627775400000",
+          "precio": 1590,
+          "url": "https://www.d1.com.co/lenteja-el-estio-500g-12000042/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Lenteja Diana x500g",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/975024-400-400/7702511002933-1.jpg?v=639294083025700000",
+          "precio": 2750,
+          "url": "https://www.jumbocolombia.com/lenteja-diana-x-500g/p"
+        }
+      ]
+    },
+    {
+      "id": "panela",
+      "nombre": "Panela pulverizada",
+      "medida": "500 g",
+      "buscar": "panela pulverizada",
+      "opciones": [
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Panela Pulverizada el Refugio X 500 G",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/200590-400-400/panela-pulverizada-el-refugio-500gr-12002415-01.png.png?v=639179664183870000",
+          "precio": 3990,
+          "url": "https://www.d1.com.co/panela-pulverizada-el-refugio-500g-12002415/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "PANELA MEDALLA DE ORO PULVERIZADA 500 G",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2317586-400-400/7700136627654.jpg?v=638990725143430000",
+          "precio": 5050,
+          "url": "https://www.olimpica.com/panela-medalla-de-oro-pulverizada-500-g/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Panela Fonce pulverizada natural x500g",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/201846-400-400/7709439551086.jpg?v=637814155224570000",
+          "precio": 5960,
+          "url": "https://www.jumbocolombia.com/panela-fonce-pulverizada-natural-x500g/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Panela Pulverizada FRESCAMPO 500 gr",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28286910-400-400/Panela-Pulverizada-FRESCAMPO-500-gr-3791912_a.jpg?v=639330543162730000",
+          "precio": 6300,
+          "url": "https://www.carulla.com/panela-pulverizada-frescampo-500-gr-3238128/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Panela Pulverizada DONA PANELA 500 gr",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38595119-400-400/Panela-Pulverizada-X-500-gr-468982_a.jpg?v=639330252404870000",
+          "precio": 6390,
+          "url": "https://www.exito.com/panela-pulverizada-x-500-gr-587189/p"
+        }
+      ]
+    },
+    {
+      "id": "spaghetti",
+      "nombre": "Espaguetis",
+      "medida": "500 g",
+      "buscar": "spaghetti",
+      "opciones": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Pastas PAN spaghetti (500 gr)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38631596-400-400/Pastas-PAN-Alimenticias-Spaghetti-500-gr-3669668_a.jpg?v=639330526415700000",
+          "precio": 2512,
+          "url": "https://www.exito.com/pastas-pan-alimenticias-spaghetti-500-gr-3204668/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Pasta spaghetti Pastas La Muñeca x500g",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/478797-400-400/7702020113014.jpg?v=638173657448100000",
+          "precio": 3160,
+          "url": "https://www.jumbocolombia.com/pasta-spaghetti-pastas-la-muneca-x-500g/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "PASTA SPAGHETTI FERRARA 500G",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1857918-400-400/7709539834843.jpg?v=638839750676900000",
+          "precio": 3990,
+          "url": "https://www.olimpica.com/pasta-spaghetti-ferrara-500g/p"
+        },
+        {
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Spaghetti Deliziare 500 G",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199332-400-400/spaghetti-deliziare-500gr-12000286-01.png.png?v=639179637916800000",
+          "precio": 3990,
+          "url": "https://www.d1.com.co/spaghetti-deliziare-500g-12000286/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Pastas LA MUNECA spaghetti (500 gr)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28213108-400-400/Espaguetti-La-Muneca-500-gr-25273_a.jpg?v=639329800831370000",
+          "precio": 4500,
+          "url": "https://www.carulla.com/espaguetti-la-muneca-500-gr-459650/p"
+        }
+      ]
+    },
+    {
+      "id": "mantequilla",
+      "nombre": "Mantequilla",
+      "medida": "250 g",
+      "buscar": "mantequilla",
+      "opciones": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "Mantequilla Colanta sin Sal Barra 250 G",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1423073-400-400/7702129030250.jpg?v=638963040446400000",
+          "precio": 16200,
+          "url": "https://www.olimpica.com/mantequilla-colanta-250-g-7702129030250-80805/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Mantequilla COLANTA sin sal esparcible (250 gr)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28211529-400-400/Mantequilla-Sin-Sal-Barra-X-250-gr-20590_a.jpg?v=639329789785470000",
+          "precio": 16500,
+          "url": "https://www.carulla.com/mantequilla-sin-sal-barra-x-250-gr-61169/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "producto": "Mantequilla Dejamu Sin Sal x250grs",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/769097-400-400/7707365175192-1.jpg?v=638779242959030000",
+          "precio": 17490,
+          "url": "https://www.jumbocolombia.com/mantequilla-dejamu-sin-sal-x250grs-3635861/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Mantequilla ALPINA con sal (250 gr)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38528503-400-400/Mantequilla-C-Sal-1054130_a.jpg?v=639329789924000000",
+          "precio": 17935,
+          "url": "https://www.exito.com/mantequilla-c-sal-752444/p"
+        }
+      ]
+    }
+  ]
+}

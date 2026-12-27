@@ -1,0 +1,72 @@
+---
+// Categorías del home con foto real de un producto.
+import productos from '../data/home-productos.json';
+
+const CON_FOTO: [string, string, string][] = [
+  ['Mercado', '7702511000038', '/categoria/alimentos-y-bebidas'],
+  ['Aseo', '7500435160544', '/categoria/aseo-y-limpieza'],
+  ['Celulares', '0195951409382', '/categoria/tecnologia/telefonia/celulares-y-telefonos'],
+  ['Televisores', '6942351427744', '/categoria/tecnologia/televisores-y-video'],
+  ['Electrohogar', '7704353446654', '/categoria/electrohogar'],
+  ['Cocina', '7702073030535', '/categoria/cocina-y-bano'],
+  ['Belleza y salud', '7501007528434', '/categoria/belleza-higiene-y-salud'],
+  ['Bebé', '7701021147585', '/categoria/mundo-bebe'],
+  ['Juguetes', '0194735178285', '/categoria/ninos-y-jugueteria'],
+  ['Mascotas', '7702521104825', '/categoria/mascotas'],
+  ['Audio', '1200130019463', '/categoria/tecnologia/audio'],
+  ['Morrales y viaje', '7500569086055', '/categoria/maleteria-y-viajes'],
+];
+const OTRAS: [string, string][] = [
+  ['Computadores', '/categoria/tecnologia/computadores'],
+  ['Videojuegos', '/categoria/tecnologia/zona-gamer'],
+  ['Audífonos', '/categoria/tecnologia/audio/audifonos'],
+  ['Muebles', '/categoria/muebles-y-organizacion'],
+  ['Colchones', '/categoria/dormitorio/colchones'],
+  ['Hogar', '/categoria/decohogar'],
+  ['Deportes', '/categoria/deportes-y-aire-libre'],
+  ['Llantas', '/categoria/automotriz/rines-y-llantas/llantas'],
+  ['Navidad', '/categoria/decohogar/decoracion/navidad'],
+  ['Todas las categorías', '/categoria'],
+];
+const foto = (ean: string) => productos.find((p) => p.ean === ean)?.imagen;
+---
+
+<section class="home-seccion" aria-labelledby="home-cats-title">
+  <h2 id="home-cats-title">¿Qué vas a comprar?</h2>
+  <ul class="hcats">
+    {CON_FOTO.map(([nombre, ean, url]) => (
+      <li>
+        <a href={url}>
+          <span><img src={foto(ean)} alt="" width="120" height="104" loading="lazy" /></span>
+          {nombre}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <ul class="hcats-otras">
+    {OTRAS.map(([nombre, url]) => <li><a href={url}>{nombre}</a></li>)}
+  </ul>
+</section>
+
+<style>
+  ul { list-style: none; margin: 1.2rem 0 0; padding: 0; }
+  .hcats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.9rem; }
+  .hcats a { display: block; color: inherit; font-weight: 500; line-height: 1.25; text-align: center; text-decoration: none; }
+  .hcats span {
+    display: block;
+    aspect-ratio: 1.15;
+    margin-bottom: 0.5rem;
+    padding: 9%;
+    background: #e9eee3;
+    border-radius: 16px;
+    transition: background 0.2s;
+  }
+  .hcats a:hover span { background: #d8e6d5; }
+  .hcats img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .hcats-otras { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+  .hcats-otras a { display: inline-block; padding: 0.4rem 0; color: var(--pine); font-weight: 500; text-underline-offset: 3px; }
+  @media (max-width: 720px) {
+    .hcats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem 0.6rem; }
+    .hcats a { font-size: 0.86rem; }
+  }
+</style>

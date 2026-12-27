@@ -9,8 +9,34 @@ import CookieBanner from '../components/CookieBanner.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../components/GoogleAdSense.astro';
 import AssistantChatWidget from '../components/AssistantChatWidget.astro';
-import CategoryBanner from '../components/CategoryBanner.astro';
-import ShowcaseBanner from '../components/ShowcaseBanner.astro';
+import HomeDuelo from '../components/HomeDuelo.astro';
+import HomeCategorias from '../components/HomeCategorias.astro';
+import HomeCanasta from '../components/HomeCanasta.astro';
+import HomeVitrina from '../components/HomeVitrina.astro';
+import HomePortales from '../components/HomePortales.astro';
+import HomeBasicos from '../components/HomeBasicos.astro';
+import HomeFichas from '../components/HomeFichas.astro';
+import { basicosHome } from '../lib/basicosHome';
+import { fechaCorta } from '../lib/copiaDiaria';
+import { portalesHome } from '../lib/portalesHome';
+import { vitrinasHome } from '../lib/vitrinasHome';
+import { comparable, preciosHome, TIENDAS_HOME } from '../lib/homePrecios';
+
+const PORTADA = ['7707284458406', '0840493602639', '7702073030535', '7500435160544'];
+const CANASTA = ['7702511000038', '7702406000150', '7702367001029', '7707284458406', '7701018076430', '7702001163083', '7500435160544', '7509546000350'];
+const VITRINA: [string, string[]][] = [
+  ['Mercado', ['7707284458406', '7702406000150', '7701018076430', '7702001012138']],
+  ['Tecnología', ['0840493602639', '8806099025175', '6942351427843', '8806097046462']],
+  ['Hogar', ['7704353446654', '7702561724182', '7702073030535', '7704353489859']],
+  ['Cuidado personal y bebé', ['7501007528434', '7500435116886', '7702010631795', '7701021147585']],
+];
+
+const [datos, portales, vitrinas, basicos] = await Promise.all([preciosHome(), portalesHome(), vitrinasHome(), basicosHome()]);
+const fechaVitrinas = vitrinas && fechaCorta(vitrinas.medido_en);
+const elegir = (eans: string[]) => eans.map((ean) => datos?.productos.get(ean)).filter(comparable);
+const portada = elegir(PORTADA);
+const canasta = CANASTA.map((ean) => datos?.productos.get(ean)).filter((p) => p !== undefined && TIENDAS_HOME.every((id) => p.precios.some((o) => o.tienda === id)));
+const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(eans) })).filter((g) => g.productos.length > 0);
 ---
 
 <!doctype html>
@@ -51,36 +77,17 @@ import ShowcaseBanner from '../components/ShowcaseBanner.astro';
   <body>
     <Nav />
 
-    <header class="top hero">
-      <div class="hero-copy">
-        <h1 class="hero-kicker">Comparador de precios</h1>
-        <h2 class="hero-title">¿Dónde conviene comprarlo?</h2>
-        <p class="lead" id="lead">
-          Compara el precio publicado en tiendas de Colombia y te dice en cuál está el más bajo.
-        </p>
-      </div>
-    </header>
-
     <main>
-      <div class="hero-actions">
-        <button type="button" class="hero-action" data-open="tab-list">🛒 Crear mi lista</button>
-        <button type="button" class="hero-action" data-open="search-camera-btn">📷 Buscar con foto</button>
-        <a class="hero-action hero-action--ghost" href="/asistente">✨ Planear una receta</a>
-      </div>
+      <div class:list={['home-top', { 'home-top--duelo': portada.length > 0 }]}>
+      <div class="home-buscar">
+      <h1 class="home-titulo">El mismo producto no cuesta lo mismo en todas partes</h1>
+      <p class="lead" id="lead">Escribe qué necesitas y te mostramos en qué tienda está más barato hoy.</p>
 
       <div class="tabs" role="tablist">
-        <button type="button" id="tab-local" class="tab is-active" data-mode="local" role="tab" aria-selected="true">
-          Que Quieres comprar
-        </button>
-        <button type="button" id="tab-unit" class="tab" data-mode="unit" role="tab" aria-selected="false">
-          Compra x Unidad
-        </button>
-        <button type="button" id="tab-list" class="tab" data-mode="list" role="tab" aria-selected="false">
-          Lista de Compras
-        </button>
-        <button type="button" id="tab-intl" class="tab" data-mode="intl" role="tab" aria-selected="false">
-          Compras Internacionales
-        </button>
+        <button type="button" id="tab-local" class="tab is-active" data-mode="local" role="tab" aria-selected="true">Un producto</button>
+        <button type="button" id="tab-unit" class="tab" data-mode="unit" role="tab" aria-selected="false">Por unidad</button>
+        <button type="button" id="tab-list" class="tab" data-mode="list" role="tab" aria-selected="false">Lista de compras</button>
+        <button type="button" id="tab-intl" class="tab" data-mode="intl" role="tab" aria-selected="false">Internacional</button>
       </div>
 
       <form id="search-form" class="search">
@@ -118,7 +125,7 @@ import ShowcaseBanner from '../components/ShowcaseBanner.astro';
                   id="query"
                   name="q"
                   type="search"
-                  placeholder="Ej. leche entera colanta, arroz roa, televisor 55..."
+                  placeholder="Ej. leche entera colanta, arroz roa, televisor 55"
                   autocomplete="off"
                   required
                   minlength="2"
@@ -234,25 +241,55 @@ import ShowcaseBanner from '../components/ShowcaseBanner.astro';
         <div class="examples" id="examples" style="display: none !important;" hidden></div>
       </form>
 
-      <!-- Banner de Categorías Retail (Imagen 1) -->
-      <CategoryBanner />
-
-      <!-- Módulo Vitrina "Encontrar de una" (Imagen 2) -->
-      <ShowcaseBanner />
-
-      <section class="home-cta-band" aria-labelledby="home-cta-title">
-        <div class="home-cta-band__copy">
-          <h2 id="home-cta-title">Compra con una lista y ahorra en cada producto</h2>
-          <p>Te decimos en qué tienda sale más barato cada producto. Inicia sesión con Google para guardar tu lista y compartirla por WhatsApp.</p>
-        </div>
-        <div class="home-cta-band__actions">
-          <button type="button" class="hero-action" data-open="tab-list">Empezar mi lista</button>
-          <a class="hero-action hero-action--ghost" href="/categoria">Explorar categorías</a>
-        </div>
-      </section>
+      </div>
+      {datos && portada.length > 0 && <HomeDuelo productos={portada} fecha={datos.fecha} />}
+      </div>
 
       <p id="status" class="status" role="status"></p>
       <section id="results" class="results" hidden></section>
+
+      {basicos && <HomeBasicos basicos={basicos.basicos} fecha={fechaCorta(basicos.medido_en)} />}
+      <HomeCategorias />
+      {vitrinas && vitrinas.iphone.length > 0 && (
+        <HomeFichas
+          id="iphone-18"
+          destacada
+          titulo="iPhone 18: cuánto cuesta en cada tienda"
+          nota={`Equipos nuevos vendidos por la propia tienda, en el color más barato. ${fechaVitrinas}.`}
+          grupos={[{ nombre: 'iPhone 18', fichas: vitrinas.iphone, verTodos: { texto: 'Buscar más iPhone 18', url: '/search/?query=iphone%2018' } }]}
+        />
+      )}
+      {vitrinas && (
+        <HomeFichas
+          id="por-categoria"
+          titulo="Celulares, televisores y más: entra directo al producto"
+          nota={`Toca una tienda para ir directo al producto. Precios de Bogotá, ${fechaVitrinas}.`}
+          grupos={[
+            { nombre: 'Celulares', fichas: vitrinas.celulares, verTodos: { texto: 'Ver todos los celulares', url: '/categoria/tecnologia/telefonia/celulares-y-telefonos' } },
+            { nombre: 'Televisores', fichas: vitrinas.televisores, verTodos: { texto: 'Ver todos los televisores', url: '/categoria/tecnologia/televisores-y-video' } },
+            { nombre: 'Televisores 32"', fichas: vitrinas.tv32, verTodos: { texto: 'Buscar más televisores de 32"', url: '/search/?query=televisor%2032%20pulgadas' } },
+            { nombre: 'Portátiles', fichas: vitrinas.portatiles, verTodos: { texto: 'Ver todos los computadores', url: '/categoria/tecnologia/computadores' } },
+            { nombre: 'Neveras', fichas: vitrinas.neveras, verTodos: { texto: 'Buscar más neveras', url: '/search/?query=nevera' } },
+            { nombre: 'Lavadoras', fichas: vitrinas.lavadoras, verTodos: { texto: 'Buscar más lavadoras', url: '/search/?query=lavadora' } },
+          ].filter((g) => g.fichas.length > 0)}
+        />
+      )}
+      {datos && canasta.length > 3 && <HomeCanasta productos={canasta} fecha={datos.fecha} />}
+      {portales.length > 0 && <HomePortales portales={portales} />}
+      {datos && vitrina.length > 0 && <HomeVitrina grupos={vitrina} fecha={datos.fecha} />}
+
+      <section class="home-dos">
+        <div>
+          <h2>Dinos qué quieres cocinar</h2>
+          <p>El asistente arma los ingredientes, las cantidades y el costo.</p>
+          <a class="home-boton" href="/asistente">Planear una receta</a>
+        </div>
+        <div>
+          <h2>Haz el mercado entre dos</h2>
+          <p>Guarda tu lista con Google y compártela por WhatsApp. Los cambios se ven al momento en los dos celulares.</p>
+          <button type="button" class="home-boton" data-open="tab-list">Crear una lista</button>
+        </div>
+      </section>
       <ShareModal />
       <AddToListModal />
     </main>
@@ -281,108 +318,69 @@ import ShowcaseBanner from '../components/ShowcaseBanner.astro';
 
     <script>
       document.querySelectorAll<HTMLElement>('[data-open]').forEach((el) => {
-        el.addEventListener('click', () => document.getElementById(el.dataset.open ?? '')?.click());
+        el.addEventListener('click', () => {
+          document.getElementById(el.dataset.open ?? '')?.click();
+          document.querySelector('.home-buscar .tabs')?.scrollIntoView({ block: 'start' });
+        });
       });
     </script>
 
     <style>
-      .home-cats {
-        display: flex;
-        gap: 0.5rem;
-        overflow-x: auto;
-        scrollbar-width: none;
-        padding: 0.5rem 0 0.75rem;
-        margin-top: 0.25rem;
+      .home-top { margin-top: clamp(1.25rem, 3vw, 2.75rem); }
+      .home-buscar { min-width: 0; }
+      .home-titulo {
+        margin: 0 0 0.9rem;
+        font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+        font-weight: 640;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+        text-wrap: balance;
       }
-      .home-cats::-webkit-scrollbar { display: none; }
-      .home-cat-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        padding: 0.3rem 0.75rem;
-        border: 1px solid var(--line, #e3d9c8);
-        border-radius: 999px;
-        font-size: 0.8rem;
-        font-weight: 500;
-        text-decoration: none;
-        color: var(--ink, #1d1a16);
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: background 0.12s, border-color 0.12s, color 0.12s;
+      .home-buscar .tabs { justify-content: flex-start; scroll-margin-top: 7rem; }
+      .home-buscar .tab { padding-inline: 0.9rem; }
+      .home-buscar :global(.search-btn-submit) { min-height: 46px; }
+      @media (max-width: 980px) { .home-top :global(.duelo) { margin-top: 1.25rem; } }
+
+      /* Portada en dos columnas solo al buscar un producto: la lista y los filtros necesitan todo el ancho. */
+      @media (min-width: 981px) {
+        .home-top--duelo:has(#tab-local.is-active) {
+          display: grid;
+          grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+          gap: 2.5rem;
+          align-items: center;
+        }
+        .home-top--duelo:has(#tab-local.is-active) :global(.city-picker) { width: 128px; }
+        .home-top--duelo:has(#tab-local.is-active) :global(.search-btn-submit) { padding-inline: 1.1rem; }
       }
-      .home-cat-chip:hover {
-        background: var(--stamp, #e7f6ee);
-        border-color: var(--pine, #0e6a45);
-        color: var(--pine, #0e6a45);
+      .home-top:not(:has(#tab-local.is-active)) :global(.duelo) { display: none; }
+
+      :global(.home-seccion) { margin-top: clamp(2.5rem, 5vw, 4rem); }
+      :global(.home-seccion > h2),
+      .home-dos h2 {
+        margin: 0;
+        font-family: Fraunces, Georgia, serif;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-weight: 640;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
       }
-      .hero-actions,
-      .home-cta-band__actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin: 0.75rem 0 1rem;
-      }
-      .hero-actions {
-        justify-content: center;
-      }
-      .hero-action {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        padding: 0.55rem 1rem;
-        border: 1px solid var(--pine, #0e6a45);
-        border-radius: 999px;
-        background: var(--pine, #0e6a45);
+      .home-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; margin: clamp(2.5rem, 5vw, 4rem) 0 2rem; }
+      .home-dos > div { padding: clamp(1.3rem, 3vw, 2rem); background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+      .home-dos h2 { font-size: 1.5rem; }
+      .home-dos p { margin: 0.5rem 0 1.1rem; color: var(--muted); }
+      .home-boton {
+        display: inline-block;
+        padding: 0.7rem 1.2rem;
+        background: var(--pine);
+        border: 0;
+        border-radius: 10px;
         color: #fff;
         font: inherit;
-        font-size: 0.9rem;
-        font-weight: 500;
+        font-weight: 600;
         text-decoration: none;
         cursor: pointer;
-        transition: background 0.15s ease, color 0.15s ease;
       }
-      .hero-action:hover {
-        background: var(--pine-deep, #0a4f33);
-      }
-      .hero-action--ghost {
-        background: transparent;
-        color: var(--pine, #0e6a45);
-      }
-      .hero-action--ghost:hover {
-        background: var(--stamp, #e7f6ee);
-        color: var(--pine, #0e6a45);
-      }
-      .home-cta-band {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        margin: 1.5rem 0;
-        padding: 1.25rem;
-        border: 1px solid var(--line, #e3d9c8);
-        border-radius: 14px;
-        background: var(--stamp, #e7f6ee);
-      }
-      .home-cta-band__copy {
-        flex: 1 1 280px;
-      }
-      .home-cta-band h2 {
-        margin: 0 0 0.35rem;
-        font-family: Fraunces, Georgia, serif;
-        font-size: 1.25rem;
-        font-weight: 600;
-        color: var(--ink, #1d1a16);
-      }
-      .home-cta-band p {
-        margin: 0;
-        font-size: 0.9rem;
-        color: var(--muted, #6b6558);
-        line-height: 1.45;
-      }
-      .home-cta-band__actions {
-        margin-top: 0;
-      }
+      .home-boton:hover { background: var(--pine-deep); }
     </style>
   </body>
 </html>

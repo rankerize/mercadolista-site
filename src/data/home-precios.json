@@ -1,0 +1,731 @@
+{
+  "medido_en": "2026-12-27T20:00:31.418Z",
+  "precios": {
+    "7707284458406": [
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 39480,
+        "url": "https://www.exito.com/cafe-molido-cumbre-juan-valdez-454-gr-3027175/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 42480,
+        "url": "https://www.carulla.com/cafe-molido-cumbre-juan-valdez-454-gr-3027175/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 49400,
+        "url": "https://www.jumbocolombia.com/cafe-juan-valdez-cumbre-molido-454gr/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 55650,
+        "url": "https://www.olimpica.com/cafe-juan-valdez-cumbre-molido-454g-7707284458406-2206453/p"
+      }
+    ],
+    "7704353489859": [
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 278175,
+        "url": "https://www.olimpica.com/horno-microondas-haceb-0-7---20l-pl-push/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 309315,
+        "url": "https://www.exito.com/microondas-haceb-07-20l-inox-9003706-3261426/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 309315,
+        "url": "https://www.carulla.com/microondas-haceb-07-20l-inox-9003706-3261426/p"
+      },
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 319900,
+        "url": "https://www.alkosto.com/horno-microondas-haceb-07-pies-20-litros-plata-push/p/7704353489859"
+      }
+    ],
+    "7500435160544": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 33225,
+        "url": "https://www.jumbocolombia.com/detergente-liquido-ariel-doble-poder-concentrado-de-1-8l/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 42990,
+        "url": "https://www.olimpica.com/detergente-liquido-ariel-limpieza-profunda-1-8l-jabon-3-en-1/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 44300,
+        "url": "https://www.exito.com/detergente-liquido-ariel-18-ml-3115462/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 46600,
+        "url": "https://www.carulla.com/detergente-liquido-ariel-18-ml-3115462/p"
+      }
+    ],
+    "7702511000038": [
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 11475,
+        "url": "https://www.olimpica.com/arroz-diana-3-kg-7702511000038-518233/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 14400,
+        "url": "https://www.exito.com/arroz-blanco-bolsa-x-3000g-878679/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 14400,
+        "url": "https://www.jumbocolombia.com/arroz-diana-x-3-kg/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 14600,
+        "url": "https://www.carulla.com/arroz-blanco-bolsa-x-3000g-878679/p"
+      }
+    ],
+    "7702406000150": [
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 9900,
+        "url": "https://www.olimpica.com/azucar-manuelita-poliet-2-5-kg/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 11592,
+        "url": "https://www.jumbocolombia.com/azucar-manuelita-alta-pureza-x-2-5-kilo/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 15100,
+        "url": "https://www.exito.com/azucar-blanc-manuelita-2500-gr-305993/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 15300,
+        "url": "https://www.carulla.com/azucar-blanc-manuelita-2500-gr-305993/p"
+      }
+    ],
+    "7702367001029": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 13080,
+        "url": "https://www.jumbocolombia.com/atun-van-camps-aceite-lomito-3und-52g-c-u-drenado-21359/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 15500,
+        "url": "https://www.exito.com/lomitos-de-atun-en-aceite-tripack-117627/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 15500,
+        "url": "https://www.carulla.com/lomitos-de-atun-en-aceite-tripack-117627/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 15990,
+        "url": "https://www.olimpica.com/atun-van-camp-s-aceite-3x80g/p"
+      }
+    ],
+    "7701018076430": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 44175,
+        "url": "https://www.jumbocolombia.com/aceite-premier-girasol-x2700ml/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 58300,
+        "url": "https://www.olimpica.com/aceite-premier-girasol-2700ml/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 58900,
+        "url": "https://www.exito.com/aceite-girasol-premier-2700-ml-3139673/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 60100,
+        "url": "https://www.carulla.com/aceite-girasol-premier-2700-ml-3139673/p"
+      }
+    ],
+    "7702001163083": [
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 8467,
+        "url": "https://www.olimpica.com/beb-alpina-avena-original-natural-1000g/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 11290,
+        "url": "https://www.jumbocolombia.com/avena-original-natural-1000g-3524498/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 11450,
+        "url": "https://www.exito.com/bebida-avena-original-alpina-95057-ml-3084954/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 11800,
+        "url": "https://www.carulla.com/bebida-avena-original-alpina-95057-ml-3084954/p"
+      }
+    ],
+    "7509546000350": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 9590,
+        "url": "https://www.jumbocolombia.com/crema-dental-colgate-triple-accion-150-ml-0605765/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 13450,
+        "url": "https://www.olimpica.com/crema-dental-colgate-triple-accion-150-ml/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 13700,
+        "url": "https://www.exito.com/crema-dental-triple-accion-x-150-ml-742540/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 13700,
+        "url": "https://www.carulla.com/crema-dental-triple-accion-x-150-ml-742540/p"
+      }
+    ],
+    "7702001012138": [
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 52400,
+        "url": "https://www.exito.com/queso-parmesano-x-500-gr-755094/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 52400,
+        "url": "https://www.carulla.com/queso-parmesano-x-500-gr-755094/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 60890,
+        "url": "https://www.olimpica.com/queso-parmesano-rallado-alpina-500-g-7702001012138-2007747/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 66410,
+        "url": "https://www.jumbocolombia.com/queso-parmesano-rallado-alpina-500g-0008218/p"
+      }
+    ],
+    "8806099025175": [
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 4699900,
+        "url": "https://www.exito.com/televisor-samsung-75-pulgadas-neo-qled-uhd-4k-smart-tv-qn75qn70hakxzl-3253065/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 4699900,
+        "url": "https://www.carulla.com/televisor-samsung-75-pulgadas-neo-qled-uhd-4k-smart-tv-qn75qn70hakxzl-3253065/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 4699900,
+        "url": "https://www.jumbocolombia.com/televisor-samsung-75-pulgadas-neo-qled-smart-tv-qn75qn70hakxzl-3746496/p"
+      },
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 4699900,
+        "url": "https://www.alkosto.com/tv-samsung-75-pulgadas-1905-cm-75qn70h-4k-uhd-mini-led/p/8806099025175"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 5977939,
+        "url": "https://www.olimpica.com/televisor-samsung-75-pulgadas-189cm-neo-qled-4k-qn75qn70h/p"
+      }
+    ],
+    "1200130019463": [
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 739900,
+        "url": "https://www.exito.com/parlantes-jbl-jblcharge6blkam-45w-negro-negro-3245759/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 739900,
+        "url": "https://www.carulla.com/parlantes-jbl-jblcharge6blkam-45w-negro-negro-3245759/p"
+      },
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 739900,
+        "url": "https://www.alkosto.com/parlante-jbl-inalambrico-bluetooth-charge-6-45w-negro/p/1200130019463"
+      }
+    ],
+    "0195951409382": [
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 5899010,
+        "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-negro-camara-48mpx/p/195951409382"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 6199000,
+        "url": "https://www.jumbocolombia.com/celular-iphone-18-pro-max-5g-12gb-ram256gb-negro-455633/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 6219900,
+        "url": "https://www.exito.com/celular-apple-iphone-18-pro-256-gb-12-gb-ram-negro-3268817/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 6219900,
+        "url": "https://www.carulla.com/celular-apple-iphone-18-pro-256-gb-12-gb-ram-negro-3268817/p"
+      }
+    ],
+    "6942351427744": [
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 799900,
+        "url": "https://www.exito.com/televisor-hisense-43-pulgadas-qled-fhd-smart-tv-43q4sv-3242627/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 799900,
+        "url": "https://www.carulla.com/televisor-hisense-43-pulgadas-qled-fhd-smart-tv-43q4sv-3242627/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 816957,
+        "url": "https://www.olimpica.com/televisor-hisense-43-pulgadas-hi-qled-fhd-43q4sv/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 829900,
+        "url": "https://www.jumbocolombia.com/televisor-hisense-43-pulgadas-qled-fhd-4k-smart-tv-43q4sv-3742193/p"
+      }
+    ],
+    "7704353446654": [
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 1619900,
+        "url": "https://www.alkosto.com/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris/p/7704353446654"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 1624285,
+        "url": "https://www.exito.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 1624285,
+        "url": "https://www.carulla.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 1631296,
+        "url": "https://www.olimpica.com/lavadora-haceb-ivy-18-kg/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 2448900,
+        "url": "https://www.jumbocolombia.com/lavadora-haceb-ivy-18kg-digital-gris-cargasup/p"
+      }
+    ],
+    "7702073030535": [
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 133520,
+        "url": "https://www.olimpica.com/olla-a-presion-imusa-aluminio-6l-smart/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 155773,
+        "url": "https://www.exito.com/olla-a-presion-imusa-smart-6-litros-27718/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 155773,
+        "url": "https://www.carulla.com/olla-a-presion-imusa-smart-6-litros-27718/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 167990,
+        "url": "https://www.jumbocolombia.com/olla-a-presion--al-ci-6-litros-smart-imusa/p"
+      }
+    ],
+    "7702561724182": [
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 61530,
+        "url": "https://www.exito.com/sarten-ultra-30-tapa-de-vidri-universal-l72418-950879/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 61530,
+        "url": "https://www.carulla.com/sarten-ultra-30-tapa-de-vidri-universal-l72418-950879/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 87900,
+        "url": "https://www.jumbocolombia.com/sarten-6-ultra-tv-30-cm-universal-3402285/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 93900,
+        "url": "https://www.olimpica.com/sarten-universal-6-ultra-tv-30cm/p"
+      }
+    ],
+    "7501007528434": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 54240,
+        "url": "https://www.jumbocolombia.com/crema-corporal-lubriderm-reparacion-intensiva-946-ml-3399165/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 81900,
+        "url": "https://www.carulla.com/cr-corporal-reparacion-intensi-869499/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 82490,
+        "url": "https://www.olimpica.com/crem-lubriderm-repar-intensiva-946ml/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 82900,
+        "url": "https://www.exito.com/cr-corporal-reparacion-intensi-869499/p"
+      }
+    ],
+    "7500435116886": [
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 27510,
+        "url": "https://www.exito.com/of-pb3-regular-x-6-und-pe-esp-914267/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 28210,
+        "url": "https://www.carulla.com/of-pb3-regular-x-6-und-pe-esp-914267/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 31990,
+        "url": "https://www.olimpica.com/maquina-de-afeitar-prestobarb3-desechable-x-6-unidades-7500435116886--2099558/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 45790,
+        "url": "https://www.jumbocolombia.com/maquina-de-afeitar-gillette-prestobarba3-6-und-3345097/p"
+      }
+    ],
+    "7702010631795": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 32844,
+        "url": "https://www.jumbocolombia.com/cepillo-de-dientes-medio-colgate-360--x5-und/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 46000,
+        "url": "https://www.exito.com/cepillo-dental-360-base-x-5-und-medio-728866/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 46000,
+        "url": "https://www.olimpica.com/cep-dent-colgate-360-x5-un-p-esp/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 46500,
+        "url": "https://www.carulla.com/cepillo-dental-360-base-x-5-und-medio-728866/p"
+      }
+    ],
+    "7701021147585": [
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 75600,
+        "url": "https://www.exito.com/panal-winny-et4-ultratri-x-50-u-560837/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 76950,
+        "url": "https://www.carulla.com/panal-winny-et4-ultratri-x-50-u-560837/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 82790,
+        "url": "https://www.olimpica.com/panal-winny-sec-etapa-4-x-50-unidades-7701021147585--910823/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 85290,
+        "url": "https://www.jumbocolombia.com/panal-winny-ult-sec-etapa-4-x-50-uni/p"
+      }
+    ],
+    "0194735178285": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 83930,
+        "url": "https://www.jumbocolombia.com/barbie-alberca-glam-con-muneca-308365/p"
+      },
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 83930,
+        "url": "https://www.alkosto.com/set-juego-barbie-piscina-con-muneca/p/194735178285"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 119900,
+        "url": "https://www.exito.com/muneca-alberca-glam-barbie-3156799/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 119900,
+        "url": "https://www.carulla.com/muneca-alberca-glam-barbie-3156799/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 119900,
+        "url": "https://www.olimpica.com/muñec-barbie-alberca-glam/p"
+      }
+    ],
+    "7702521104825": [
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 41950,
+        "url": "https://www.olimpica.com/alimento-gato-cat-chow-adulto-hog-fortde-1-5kg-7702521104825-1156561/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 43590,
+        "url": "https://www.jumbocolombia.com/cat-chow-hogarenos-forty-defense-x-1-5-kg-purina/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 43700,
+        "url": "https://www.exito.com/alimento-para-gatos-cat-chow-hogarenos-x-15-kilos-197778/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 45900,
+        "url": "https://www.carulla.com/alimento-para-gatos-cat-chow-hogarenos-x-15-kilos-197778/p"
+      }
+    ],
+    "7500569086055": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 139930,
+        "url": "https://www.jumbocolombia.com/morral-xtrem-lexington-6xt-black-412897/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 199900,
+        "url": "https://www.exito.com/morral-xtrem-3234104/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 199900,
+        "url": "https://www.carulla.com/morral-xtrem-3234104/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 199900,
+        "url": "https://www.olimpica.com/morral-lexington-6xt-negro/p"
+      }
+    ],
+    "0840493602639": [
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 499050,
+        "url": "https://www.alkosto.com/celular-motorola-g06-128gb-4g-azul-ram-4gb-bateria-5200mah/p/840493602639"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 517926,
+        "url": "https://www.olimpica.com/celular-motorola-g06-128gb-verde/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 524925,
+        "url": "https://www.exito.com/celular-motorola-moto-g06-128-gb-4-gb-ram-verde-3226182/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 524925,
+        "url": "https://www.carulla.com/celular-motorola-moto-g06-128-gb-4-gb-ram-verde-3226182/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 599900,
+        "url": "https://www.jumbocolombia.com/celular-motorola-g06-4-gb-ram-128-gb-verde-3714382/p"
+      }
+    ],
+    "6942351427843": [
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 1799900,
+        "url": "https://www.jumbocolombia.com/televisor-hisense-55-pulgadas-miniled-4k-smart-tv-55u6esv-3742195/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 1949900,
+        "url": "https://www.exito.com/televisor-hisense-55-pulgadas-uled-uhd-4k-smart-tv-55u6esv-3246405/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 1949900,
+        "url": "https://www.carulla.com/televisor-hisense-55-pulgadas-uled-uhd-4k-smart-tv-55u6esv-3246405/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 2090949,
+        "url": "https://www.olimpica.com/televisor-hisense-55-pulgadas-uled-miniled-u6esv/p"
+      }
+    ],
+    "8806097046462": [
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 260900,
+        "url": "https://www.alkosto.com/barra-sonido-samsung-hw-b400f-zl-negro/p/8806097046462"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 269900,
+        "url": "https://www.jumbocolombia.com/barra-de-sonido-samsung-hw-b400fzl-396589/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 299900,
+        "url": "https://www.exito.com/barra-de-sonido-samsung-b400fzl-24-w-20-negro-negro-3221116/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 299900,
+        "url": "https://www.carulla.com/barra-de-sonido-samsung-b400fzl-24-w-20-negro-negro-3221116/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 305745,
+        "url": "https://www.olimpica.com/barra-sonido-samsung-2ch-20w-hw-b400f-zl/p"
+      }
+    ]
+  }
+}
