@@ -1,0 +1,57 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+// @ts-expect-error módulo de scripts sin tipos
+import { crearRepartidor, esServicio, leerCsv } from '../scripts/catalogo/reparto.mjs';
+import taxco from '../src/data/taxco-tree.json';
+
+const { ubicar, porSlug } = crearRepartidor((taxco as any).nodes);
+const hoja = (titulo: string, seccion: string, categoria = '', ruta = '') => {
+  const lugar = ubicar(titulo, seccion, categoria, ruta);
+  return lugar?.nivel === 'hoja' ? lugar.nodo.slugPath.split('/').at(-1) : lugar?.nivel ?? null;
+};
+
+describe('Reparto por título', () => {
+  it('baja a la hoja cuando el título la nombra', () => {
+    expect(hoja('Arroz Diana x500g', 'alimentos-y-bebidas/despensa')).toBe('arroz');
+    expect(hoja('Champú para perro 250ml', 'mascotas/perros')).toBe('shampoo-para-perros');
+    expect(hoja('Forro Samsung A15 silicona', 'tecnologia/telefonia')).toBe('forros-y-carcasas-para-celulares');
+    expect(hoja('Celular Motorola Edge 70 256GB', 'tecnologia/telefonia/celulares-y-telefonos')).toBe('smartphones');
+  });
+
+  it('se queda en la sección si no hay una hoja clara', () => {
+    expect(hoja('Café Águila Roja x125g', 'alimentos-y-bebidas/desayunos/cafe')).toBe('seccion');
+    expect(hoja('Lenteja Diana x500g', 'alimentos-y-bebidas/despensa', 'Arroz Y Granos')).toBe('seccion');
+    expect(hoja('Crema Dental Colgate 100ml', 'belleza-higiene-y-salud/cuidado-personal', 'Cuidado Oral')).toBe('seccion');
+    expect(hoja('Escritorio Toronto Color Duna', 'muebles-y-organizacion/muebles/oficina-y-escritorio/escritorios')).toBe('seccion');
+    expect(hoja('Bicicleta GW Lynx Aluminio Rin 27.5', 'deportes-y-aire-libre/ciclismo/bicicletas')).toBe('seccion');
+    expect(ubicar('Esmalte Efecto Gel Vogue 14ml', 'belleza-higiene-y-salud').nodo.slugPath).not.toContain('snacks');
+    expect(hoja('Panel LED Redondo 18W', 'decohogar/iluminacion')).toBe('seccion');
+  });
+
+  it('usa el público que dice la categoría de la tienda', () => {
+    expect(hoja('Tenis Nike Revolution', 'calzado-y-tenis')).toBe('seccion');
+    expect(hoja('Sandalia plana ARKITECT', 'calzado-y-tenis/zapatos', '', 'Moda > Zapatos para mujer > Sandalias de mujer')).toBe('sandalias');
+    expect(ubicar('Tenis Nike LeBron Hombre', 'calzado-y-tenis').nodo.slugPath).toBe('calzado-y-tenis/tenis/tenis-hombre');
+    expect(hoja('Collar Ondas XS', 'mascotas', '', 'Mascotas > Perros > Accesorios')).toBe('collares-para-perros');
+  });
+
+  it('respeta la sección que ya es hoja y descarta las que no existen', () => {
+    expect(hoja('Queso mozzarella Colanta x250g', 'alimentos-y-bebidas/lacteos-y-frescos/quesos')).toBe('quesos');
+    expect(ubicar('Arroz', 'no/existe')).toBeNull();
+  });
+
+  it('reconoce garantías y lee CSV con comas y comillas', () => {
+    expect(esServicio('Garantía Extendida 24 Meses')).toBe(true);
+    expect(esServicio('Nevera Haceb 24 meses de garantía')).toBe(false);
+    expect(leerCsv('"1","TV 55"" LG, negro",\n2,b,c\n')).toEqual([['1', 'TV 55" LG, negro', ''], ['2', 'b', 'c']]);
+  });
+
+  it('los mapeos de tiendas solo apuntan a nodos que existen', () => {
+    const archivos = readdirSync('taxonomia').filter((f) => /^mapeo-.*-taxco\.csv$/.test(f));
+    expect(archivos.length).toBeGreaterThan(0);
+    for (const f of archivos) {
+      const rotos = leerCsv(readFileSync(`taxonomia/${f}`, 'utf8')).slice(1).filter((r: string[]) => r[2] && !porSlug.has(r[2]));
+      expect(rotos, f).toEqual([]);
+    }
+  });
+});

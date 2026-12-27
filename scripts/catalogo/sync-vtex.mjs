@@ -4,7 +4,8 @@
 // VTEX no deja pasar de _from=2500 por consulta, así que la tienda se divide por rangos de
 // precio hasta que cada uno quepa. Por categorías no sirve: en Jumbo se perdían 865
 // productos que cuelgan de la categoría madre y en Olímpica un producto está en varias.
-// No escribe en ninguna base: deja productos.csv y resumen.json para cargar-local.mjs.
+// No escribe en ninguna base: deja productos.csv y resumen.json para cargar-local.mjs, y
+// categorias-tienda.csv (sku, categoría de la tienda) para repartir.mjs.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TIENDAS_VTEX } from './tiendas.mjs';
@@ -69,15 +70,20 @@ async function setRegion() {
 
 // productId → filas del CSV. No se guarda la respuesta entera: la de Olímpica agotó 4 GB.
 const products = new Map();
+const categories = new Map(); // sku → categoría principal en la tienda
 const failures = [];
 const failedPages = [];
 const gaps = [];
 
+const scope = STORE.filtro ? `fq=${STORE.filtro}&` : '';
 const searchPath = (filter, from) =>
-  `/api/catalog_system/pub/products/search?${filter}&O=OrderByNameASC&_from=${from}&_to=${from + PAGE - 1}`;
+  `/api/catalog_system/pub/products/search?${scope}${filter}&O=OrderByNameASC&_from=${from}&_to=${from + PAGE - 1}`;
 
 const keep = (page) => {
-  for (const product of page) products.set(String(product.productId), rows(product));
+  for (const product of page) {
+    products.set(String(product.productId), rows(product));
+    for (const item of product.items || []) categories.set(item.itemId, product.categoryId);
+  }
 };
 
 async function pageThrough(filter, total) {
@@ -100,7 +106,14 @@ async function pageThrough(filter, total) {
 // Los rangos comparten el borde para no perder precios con decimales; el Map quita repetidos.
 async function crawl(low, high) {
   const filter = `fq=P:[${low}%20TO%20${high}]`;
-  const first = await get(searchPath(filter, 0));
+  let first;
+  try {
+    first = await get(searchPath(filter, 0));
+  } catch (err) {
+    // Carulla responde 500 en rangos grandes sin caché: más pequeños sí los entrega.
+    if (err instanceof BlockedError || high - low <= 1) throw err;
+    return split(low, high);
+  }
   if (!first.total) return;
   keep(first.body);
 
@@ -114,7 +127,11 @@ async function crawl(low, high) {
     gaps.push({ rango: [low, high], total: first.total, alcanzables: MAX_REACHABLE });
     return;
   }
-  // Media geométrica: hay muchos más productos baratos que caros.
+  await split(low, high);
+}
+
+// Media geométrica: hay muchos más productos baratos que caros.
+async function split(low, high) {
   const middle = Math.min(high - 1, Math.max(low + 1, Math.round(Math.sqrt((low + 1) * (high + 1)))));
   await crawl(low, middle);
   await crawl(middle, high);
@@ -178,8 +195,9 @@ try {
 
 const lines = [...products.values()].flat();
 writeFileSync(join(out, 'productos.csv'), lines.map((line) => `${line}\n`).join(''));
+writeFileSync(join(out, 'categorias-tienda.csv'), [...categories].map((row) => `${row.map(csvCell).join(',')}\n`).join(''));
 const summary = {
-  tienda: storeId, ciudad: CITY.id,
+  tienda: storeId, ciudad: CITY.id, filtro: STORE.filtro ?? null,
   inicio: started.toISOString(), fin: new Date().toISOString(),
   peticiones: requests, total_tienda: storeTotal,
   productos: products.size, skus: lines.length,

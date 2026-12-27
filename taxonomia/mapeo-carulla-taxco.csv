@@ -1,0 +1,1428 @@
+carulla_id,carulla_ruta,taxco_slugPath,confianza,origen,score
+27185656,Aseo del hogar > Ambientadores e insecticidas > Insecticidas,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes/insecticidas,auto,directo,0.775
+27185699,Aseo del hogar > Implementos para la limpieza > Bolsas de basura,aseo-y-limpieza/utensilios-de-aseo/bolsa-de-basura,auto,directo,0.82
+27185695,Aseo del hogar > Implementos para la limpieza > Cepillos,aseo-y-limpieza,revisado_corregido,directo,0.7
+27185689,Aseo del hogar > Implementos para la limpieza > Esponjas y esponjillas,aseo-y-limpieza/utensilios-de-aseo/esponjas-y-esponjillas,auto,directo,0.82
+27185694,Aseo del hogar > Implementos para la limpieza > Guantes,aseo-y-limpieza/utensilios-de-aseo/guantes,auto,directo,0.82
+27185174,Aseo del hogar > Papel Higiénico,aseo-y-limpieza/papeles/papel-higienico,auto,directo,0.775
+27185664,"Aseo del hogar > Servilletas, papeles y toallas de cocina > Limpiadores Multiusos",aseo-y-limpieza/lavalozas-y-limpiadores/limpiador-multiuso,revisado_ok,directo,0.733
+27185667,"Aseo del hogar > Servilletas, papeles y toallas de cocina > Servilletas",aseo-y-limpieza/papeles/servilletas,auto,directo,0.786
+27185171,Aseo del hogar > Suavizantes,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa/suavizantes,revisado_ok,directo,0.737
+27185114,"Bebidas, snacks y dulces > Dulces y chocolates",alimentos-y-bebidas/dulces-y-snacks/chocolates,revisado_ok,directo,0.575
+27185275,"Bebidas, snacks y dulces > Dulces y chocolates > Arequipes y obleas",alimentos-y-bebidas/dulces-y-snacks/dulces-y-caramelos,revisado_corregido,directo,
+27185277,"Bebidas, snacks y dulces > Dulces y chocolates > Chicles",alimentos-y-bebidas/dulces-y-snacks/dulces-y-caramelos/chicles,auto,directo,0.85
+27185274,"Bebidas, snacks y dulces > Dulces y chocolates > Chocolates",alimentos-y-bebidas/dulces-y-snacks/chocolates,auto,directo,0.88
+27185276,"Bebidas, snacks y dulces > Dulces y chocolates > Confitería",alimentos-y-bebidas/dulces-y-snacks/chocolates,heredado,heredado,0.575
+27185278,"Bebidas, snacks y dulces > Dulces y chocolates > Dulces típicos",alimentos-y-bebidas/dulces-y-snacks/chocolates,heredado,heredado,0.575
+27185279,"Bebidas, snacks y dulces > Dulces y chocolates > Gomitas y masmelos",alimentos-y-bebidas/dulces-y-snacks/chocolates,heredado,heredado,0.575
+27185112,"Bebidas, snacks y dulces > Frutos secos",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack/frutos-secos,auto,directo,0.88
+27185256,"Bebidas, snacks y dulces > Frutos secos > Maní y mezclas",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack/frutos-secos,heredado,heredado,0.88
+27185257,"Bebidas, snacks y dulces > Frutos secos > Nueces Y Semillas",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack/frutos-secos,heredado,heredado,0.88
+27185259,"Bebidas, snacks y dulces > Frutos secos > Pasas y ciruelas pasas",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack/frutos-secos,heredado,heredado,0.88
+27185117,"Bebidas, snacks y dulces > Galletas",alimentos-y-bebidas/dulces-y-snacks/galletas,auto,directo,0.925
+27185299,"Bebidas, snacks y dulces > Galletas > Galletas dulces",alimentos-y-bebidas/dulces-y-snacks/galletas,revisado_ok,directo,0.53
+27185300,"Bebidas, snacks y dulces > Galletas > Galletas saludables",alimentos-y-bebidas/dulces-y-snacks/galletas,revisado_ok,directo,0.53
+27185246,"Bebidas, snacks y dulces > Gaseosas y bebidas > Agua",alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/agua,revisado_ok,directo,0.737
+27185113,"Bebidas, snacks y dulces > Snacks",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack,revisado_ok,directo,0.575
+27185271,"Bebidas, snacks y dulces > Snacks > Crispetas y palomitas",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack,heredado,heredado,0.575
+27185273,"Bebidas, snacks y dulces > Snacks > Otros pasabocas",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack,heredado,heredado,0.575
+27185264,"Bebidas, snacks y dulces > Snacks > Papas Fritas",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack/papas-fritas,auto,directo,0.88
+27185265,"Bebidas, snacks y dulces > Snacks > Platanitos salados y dulces",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack,heredado,heredado,0.575
+27185266,"Bebidas, snacks y dulces > Snacks > Rosquitas y pasabocas de maíz",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack,heredado,heredado,0.575
+27185268,"Bebidas, snacks y dulces > Snacks > Tocinetas y chicharrones",alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack,heredado,heredado,0.575
+27186210,Bebés > Alimentación del bebé > Extractor y protector de lactancia,mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/protectores-de-lactancia,revisado_ok,directo,0.567
+27186208,Bebés > Alimentación del bebé > Silla de comedor,mundo-bebe/lactancia-y-alimentacion,revisado_corregido,directo,0.7
+27186212,Bebés > Alimentación del bebé > Termos,decohogar/menaje/menaje-cocina/termos,revisado_ok,directo,0.7
+27186197,Bebés > Coches y sillas de carro > Coches para bebé,mundo-bebe/coches-y-sillas/coches-para-bebe,auto,directo,0.8
+27186198,Bebés > Coches y sillas de carro > Sillas de carro para bebé,mundo-bebe/coches-y-sillas/sillas-para-carro-bebe,auto,directo,0.8
+27186206,Bebés > Cuarto del bebé > Colchones para cuna,mundo-bebe/dormitorio-bebe/cunas-y-colchones,auto,directo,0.76
+27186203,Bebés > Cuarto del bebé > Cuna para bebé,mundo-bebe/dormitorio-bebe/cunas-y-colchones/accesorios-para-cuna-bebe,revisado_ok,directo,0.51
+27186205,Bebés > Cuarto del bebé > Móviles para bebé,ninos-y-jugueteria/juguetes/juguetes-para-bebes/moviles-infantiles-para-bebe,revisado_ok,directo,0.517
+27186207,Bebés > Cuarto del bebé > Ropa de cama de bebé,mundo-bebe/ropa-para-bebe,revisado_ok,directo,0.542
+27186222,Bebés > Entretenimiento del bebé > Repuesto chupo bebé,mundo-bebe/lactancia-y-alimentacion/chupos-para-bebe,revisado_ok,directo,0.517
+27186220,Bebés > Salud y aseo del bebé > Aspirador nasal,mundo-bebe/higiene-y-salud/aspiradores-nasales,auto,directo,0.8
+27186214,Bebés > Salud y aseo del bebé > Bañera para bebé,mundo-bebe/bano-bebe/baneras-para-bebe,auto,directo,0.75
+27186218,Bebés > Salud y aseo del bebé > Pañalera,mundo-bebe/seguridad-y-paseo/panaleras,revisado_ok,directo,0.743
+27186228,Bebés > Seguridad Bebe > Monitores para bebé,mundo-bebe/seguridad-y-paseo/monitores-bebe,auto,directo,0.82
+271558567,Comidas Preparadas,alimentos-y-bebidas/comidas-preparadas,revisado_ok,directo,0.7
+271558569,Comidas Preparadas > Lista para calentar,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271558575,Comidas Preparadas > Lista para calentar > Carbohidratos,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271558576,Comidas Preparadas > Lista para calentar > Guarniciones,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271558574,Comidas Preparadas > Lista para calentar > Proteínas,alimentos-y-bebidas/comidas-preparadas,revisado_corregido,directo,0.7
+271558573,Comidas Preparadas > Lista para calentar > Refrigerados,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271558568,Comidas Preparadas > Lista para consumir,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271558572,Comidas Preparadas > Lista para consumir > Ensaladas,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271558571,Comidas Preparadas > Lista para consumir > Sándwiches,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271782189,Comidas Preparadas > Para preparar en casa,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271782193,Comidas Preparadas > Para preparar en casa > Kit de cocina,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271558570,Comidas Preparadas > Para terminar en casa,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+271558577,Comidas Preparadas > Para terminar en casa > Congelados,alimentos-y-bebidas/congelados,revisado_ok,directo,0.7
+271558578,Comidas Preparadas > Para terminar en casa > Precocida,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+27185089,Congelados,alimentos-y-bebidas/congelados,revisado_ok,directo,0.7
+27185167,Congelados > Comida Preparada,alimentos-y-bebidas/comidas-preparadas,revisado_ok,directo,0.7
+27185787,Congelados > Comida Preparada > Arroces preparados,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+27185629,Congelados > Comida Preparada > Carnes Y Pollo Preparado,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+27185630,Congelados > Comida Preparada > Comidas Típica Preparada,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+27185632,Congelados > Comida Preparada > Menú Preparados,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+27185631,Congelados > Comida Preparada > Tamales Y Envueltos,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+27185633,Congelados > Comida Preparada > Veganos Congelados,alimentos-y-bebidas/comidas-preparadas,heredado,heredado,0.7
+27185165,Congelados > Fruta Y Pulpa Congelada,alimentos-y-bebidas/congelados/frutas-congeladas,revisado_ok,directo,0.567
+27185618,Congelados > Fruta Y Pulpa Congelada > Fruta Congelada,alimentos-y-bebidas/congelados/frutas-congeladas,auto,directo,0.75
+27185163,Congelados > Hamburguesas congeladas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185612,Congelados > Hamburguesas congeladas > Hamburguesas De Pollo,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185611,Congelados > Hamburguesas congeladas > Hamburguesas De Res,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185613,Congelados > Hamburguesas congeladas > Hamburguesas Vegetarianas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185168,"Congelados > Helados, Tortas Y Postres",alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185634,"Congelados > Helados, Tortas Y Postres > Helados",alimentos-y-bebidas/congelados/helados,auto,directo,0.75
+27185785,"Congelados > Helados, Tortas Y Postres > Postres congelados",alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185635,"Congelados > Helados, Tortas Y Postres > Tortas",alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185169,Congelados > Hielo,alimentos-y-bebidas/congelados/hielo,auto,directo,0.8
+27185164,"Congelados > Papas, Yucas Y Verduras",alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185614,"Congelados > Papas, Yucas Y Verduras > Papas Congeladas",alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185617,"Congelados > Papas, Yucas Y Verduras > Patacones Congeladas",alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185616,"Congelados > Papas, Yucas Y Verduras > Verduras Congeladas",alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185615,"Congelados > Papas, Yucas Y Verduras > Yucas Congeladas",alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185166,Congelados > Pasabocas Y Panadería Congelados,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185624,Congelados > Pasabocas Y Panadería Congelados > Empanadas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185622,Congelados > Pasabocas Y Panadería Congelados > Hojuelas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185621,Congelados > Pasabocas Y Panadería Congelados > Palitos,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185623,Congelados > Pasabocas Y Panadería Congelados > Pasteles,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185625,Congelados > Pasabocas Y Panadería Congelados > Quibbes,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185627,Congelados > Pasabocas Y Panadería Congelados > Waffles Y Crepes,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185162,Congelados > Pastas Y Masas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185607,Congelados > Pastas Y Masas > Lasagnas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185610,Congelados > Pastas Y Masas > Masas Listas Congeladas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185606,Congelados > Pastas Y Masas > Pizzas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185605,Congelados > Pastas Y Masas > Raviolis Y Canelonis,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185608,Congelados > Pastas Y Masas > Tacos Y Tortillas Congeladas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185609,Congelados > Pastas Y Masas > Tamales Y Alimentos Envueltos,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+27185118,Delicatessen > Quesos,alimentos-y-bebidas/lacteos-y-frescos/quesos,revisado_ok,directo,0.7
+27185304,Delicatessen > Quesos > Quesos Esparcibles,alimentos-y-bebidas/lacteos-y-frescos/quesos,heredado,heredado,0.7
+27185301,Delicatessen > Quesos > Quesos frescos,alimentos-y-bebidas/lacteos-y-frescos/quesos,heredado,heredado,0.7
+27185303,Delicatessen > Quesos > Quesos maduros,alimentos-y-bebidas/lacteos-y-frescos/quesos,heredado,heredado,0.7
+27185302,Delicatessen > Quesos > Quesos semimaduros,alimentos-y-bebidas/lacteos-y-frescos/quesos,heredado,heredado,0.7
+27186263,Deportes > Acondicionamiento físico > Elípticas,deportes-y-aire-libre/fitness-y-gimnasio-en-casa/multigimnasio/elipticas,revisado_ok,directo,0.733
+27186506,Deportes > Artes marciales y boxeo,deportes-y-aire-libre/deportes-de-combate/artes-marciales,revisado_ok,directo,0.542
+27186418,Deportes > Artes marciales y boxeo > Accesorios de artes marciales,deportes-y-aire-libre/deportes-de-combate/artes-marciales,revisado_ok,directo,0.51
+27186416,Deportes > Artes marciales y boxeo > Guantes,deportes-y-aire-libre/deportes-de-combate/artes-marciales,revisado_corregido,directo,0.7
+27186507,Deportes > Artes marciales y boxeo > Tulas,deportes-y-aire-libre/deportes-de-combate/artes-marciales,heredado,heredado,0.542
+27186511,Deportes > Baloncesto,deportes-y-aire-libre/deportes-colectivos/baloncesto,auto,directo,0.775
+27186301,Deportes > Baloncesto > Aros baloncesto,deportes-y-aire-libre/deportes-colectivos/baloncesto,heredado,heredado,0.775
+27186300,Deportes > Baloncesto > Balones baloncesto,deportes-y-aire-libre/deportes-colectivos/baloncesto/balon-de-baloncesto,auto,directo,0.82
+27186501,Deportes > Bicicletas y Accesorios,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,auto,directo,0.775
+27186259,Deportes > Bicicletas y Accesorios > Accesorios de ciclismo,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,heredado,heredado,0.775
+27760885,Deportes > Bicicletas y Accesorios > Bicicletas BMX,deportes-y-aire-libre/ciclismo/bicicletas/bicicletas-bmx,auto,directo,0.8
+27186252,Deportes > Bicicletas y Accesorios > Bicicletas de montaña,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,heredado,heredado,0.775
+27186254,Deportes > Bicicletas y Accesorios > Bicicletas de ruta,deportes-y-aire-libre/ciclismo/bicicletas/bicicletas-ruta,auto,directo,0.8
+27186255,Deportes > Bicicletas y Accesorios > Bicicletas eléctricas - Pendiente x eliminar,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,heredado,heredado,0.775
+27186258,Deportes > Bicicletas y Accesorios > Bicicletas infantiles,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,heredado,heredado,0.775
+27186257,Deportes > Bicicletas y Accesorios > Bicicletas playeras,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,heredado,heredado,0.775
+27186256,Deportes > Bicicletas y Accesorios > Bicicletas plegables,deportes-y-aire-libre/ciclismo/bicicletas/bicicletas-plegables,auto,directo,0.8
+27186253,Deportes > Bicicletas y Accesorios > Bicicletas urbanas,deportes-y-aire-libre/ciclismo/bicicletas/bicicletas-urbanas,auto,directo,0.8
+27760888,Deportes > Bicicletas y Accesorios > Protección,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,heredado,heredado,0.775
+27760887,Deportes > Bicicletas y Accesorios > Repuestos,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas/repuestos-de-bicicleta,revisado_ok,directo,0.5
+27186503,Deportes > Camping,deportes-y-aire-libre/camping,auto,directo,0.8
+27186272,Deportes > Camping > Asadores y BBQ,deportes-y-aire-libre/camping,heredado,heredado,0.8
+27186280,"Deportes > Camping > Brújulas, navajas y cuchillos",deportes-y-aire-libre/camping,heredado,heredado,0.8
+27186271,Deportes > Camping > Carpas,deportes-y-aire-libre/camping/carpas,auto,directo,0.85
+27186274,Deportes > Camping > Cobijas y mantas camping,deportes-y-aire-libre/camping,heredado,heredado,0.8
+27186276,Deportes > Camping > Colchones y colchonetas camping,deportes-y-aire-libre/camping,heredado,heredado,0.8
+27186279,Deportes > Camping > Lámparas y linternas,deportes-y-aire-libre/camping/linternas-y-lamparas-outdoor,revisado_ok,directo,0.617
+27186275,Deportes > Camping > Muebles de camping,deportes-y-aire-libre/camping,heredado,heredado,0.8
+27186277,Deportes > Camping > Neveras térmicas,deportes-y-aire-libre/camping,heredado,heredado,0.8
+27186281,Deportes > Camping > Otros accesorios de Camping,deportes-y-aire-libre/camping/accesorios-camping,revisado_ok,directo,0.617
+27186273,Deportes > Camping > Sleeping,deportes-y-aire-libre/camping,heredado,heredado,0.8
+27186278,Deportes > Camping > Termos térmicos,deportes-y-aire-libre/camping,heredado,heredado,0.8
+27186505,Deportes > Deportes acuáticos,deportes-y-aire-libre/deportes-acuaticos,auto,directo,0.8
+27186287,Deportes > Deportes acuáticos > Buceo,deportes-y-aire-libre/deportes-acuaticos/buceo,auto,directo,0.85
+27186285,Deportes > Deportes acuáticos > Inflables acuáticos,deportes-y-aire-libre/deportes-acuaticos,heredado,heredado,0.8
+27186286,Deportes > Deportes acuáticos > Natación,deportes-y-aire-libre/deportes-acuaticos/natacion,auto,directo,0.85
+27186288,Deportes > Deportes acuáticos > Piscinas,deportes-y-aire-libre/deportes-acuaticos,heredado,heredado,0.8
+27186508,Deportes > Futbol,deportes-y-aire-libre/deportes-colectivos/futbol,auto,directo,0.775
+27186292,Deportes > Futbol > Balones Fútbol,deportes-y-aire-libre/deportes-colectivos/futbol/balon-de-futbol,auto,directo,0.82
+27186294,Deportes > Futbol > Mallas y porterías,deportes-y-aire-libre/deportes-colectivos/futbol,heredado,heredado,0.775
+27186293,Deportes > Futbol > Protección Fútbol,deportes-y-aire-libre/deportes-colectivos/futbol,heredado,heredado,0.775
+27186514,Deportes > Golf,deportes-y-aire-libre/otros-deportes/golf,auto,directo,0.775
+27186310,Deportes > Golf > Accesorios de golf,deportes-y-aire-libre/otros-deportes/golf,heredado,heredado,0.775
+27186308,Deportes > Golf > Carrito de golf,deportes-y-aire-libre/otros-deportes/golf,heredado,heredado,0.775
+27186309,Deportes > Golf > Palo de golf,deportes-y-aire-libre/otros-deportes/golf,heredado,heredado,0.775
+27186516,Deportes > Otros deportes,deportes-y-aire-libre/otros-deportes,auto,directo,0.8
+27186509,Deportes > Patinaje,deportes-y-aire-libre/skate-scooter-y-patines/patinaje,auto,directo,0.75
+27186295,Deportes > Patinaje > Patines,deportes-y-aire-libre/patinetas-skate-y-patines/patines,revisado_ok,directo,0.743
+27186296,Deportes > Patinaje > Patinetas,deportes-y-aire-libre/patinetas-skate-y-patines,revisado_corregido,directo,0.7
+27186297,Deportes > Patinaje > Set de patines,deportes-y-aire-libre/skate-scooter-y-patines/patinaje,heredado,heredado,0.75
+27186504,Deportes > Pesca,deportes-y-aire-libre/outdoor/pesca,auto,directo,0.775
+27186284,Deportes > Pesca > Carretes,deportes-y-aire-libre/outdoor/pesca,heredado,heredado,0.775
+27186282,Deportes > Pesca > Caña de pesca,deportes-y-aire-libre/outdoor/pesca/accesorios-para-canas-de-pesca,revisado_ok,directo,0.587
+27186283,Deportes > Pesca > Señuelos,deportes-y-aire-libre/outdoor/pesca,heredado,heredado,0.775
+27186512,Deportes > Tenis,deportes-y-aire-libre/deportes-de-raqueta/tenis,auto,directo,0.775
+27186304,Deportes > Tenis > Lanzapelotas,deportes-y-aire-libre/deportes-de-raqueta/tenis,heredado,heredado,0.775
+27186306,Deportes > Tenis > Máquina para hilar,deportes-y-aire-libre/deportes-de-raqueta/tenis,heredado,heredado,0.775
+27186305,Deportes > Tenis > Otros accesorios,deportes-y-aire-libre,revisado_corregido,directo,0.7
+27186303,Deportes > Tenis > Pelotas de tenis,deportes-y-aire-libre/deportes-de-raqueta/tenis/pelota-de-tenis,auto,directo,0.82
+27186302,Deportes > Tenis > Raquetas,deportes-y-aire-libre/deportes-de-raqueta,revisado_corregido,directo,0.7
+27186298,Deportes > Voleibol > Balones Voleibol,deportes-y-aire-libre/deportes-colectivos/voleyball/balones-de-voleibol,auto,directo,0.75
+27186299,Deportes > Voleibol > Mallas,deportes-y-aire-libre,revisado_corregido,directo,0.7
+27185087,Despensa,alimentos-y-bebidas/despensa,revisado_ok,directo,0.7
+27185141,Despensa > Aceites y vinagres,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185485,Despensa > Aceites y vinagres > Aceite de coco,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185481,Despensa > Aceites y vinagres > Aceites,alimentos-y-bebidas/despensa/aceites,auto,directo,0.76
+27185480,Despensa > Aceites y vinagres > Oliva,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185488,Despensa > Aceites y vinagres > Vinagres,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+278986018,Despensa > Anchetas y mercados básicos,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185146,"Despensa > Azúcar, panela y endulzante",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185528,"Despensa > Azúcar, panela y endulzante > Azúcar",alimentos-y-bebidas/desayunos/azucar-y-endulzante/azucar,auto,directo,0.786
+27185531,"Despensa > Azúcar, panela y endulzante > Endulzantes",alimentos-y-bebidas/desayunos/azucar-y-endulzante/endulzantes,auto,directo,0.786
+27185530,"Despensa > Azúcar, panela y endulzante > Miel",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185529,"Despensa > Azúcar, panela y endulzante > Panela",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+278986017,Despensa > Bebidas en polvo,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185138,Despensa > Café,alimentos-y-bebidas/desayunos/cafe,revisado_ok,directo,0.7
+27185467,Despensa > Café > Café en grano,alimentos-y-bebidas/desayunos/cafe/cafe-en-grano-molido,revisado_ok,directo,0.527
+27185464,Despensa > Café > Café instantáneo,alimentos-y-bebidas/desayunos/cafe/cafe-instantaneo,auto,directo,0.76
+27185460,Despensa > Café > Café molido,alimentos-y-bebidas/desayunos/cafe/cafe-en-grano-molido,revisado_ok,directo,0.527
+27185466,Despensa > Café > Crema para café,alimentos-y-bebidas/desayunos/cafe,heredado,heredado,0.7
+27185468,Despensa > Café > Cápsulas y pods,alimentos-y-bebidas/desayunos/cafe,heredado,heredado,0.7
+27185140,"Despensa > Cereales, granolas y avenas",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185478,"Despensa > Cereales, granolas y avenas > Avena en hojuelas y molida",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185477,"Despensa > Cereales, granolas y avenas > Barras De Cereal",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185474,"Despensa > Cereales, granolas y avenas > Cereales",alimentos-y-bebidas/desayunos/cereales,revisado_ok,directo,0.7
+27185479,"Despensa > Cereales, granolas y avenas > Cereales Para Bebé",mundo-bebe/lactancia-y-alimentacion/alimento-de-bebe,revisado_corregido,directo,0.7
+27185476,"Despensa > Cereales, granolas y avenas > Granolas",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185139,"Despensa > Chocolate, té e infusiones",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185472,"Despensa > Chocolate, té e infusiones > Aromáticas e infusiones",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185470,"Despensa > Chocolate, té e infusiones > Chocolate",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185471,"Despensa > Chocolate, té e infusiones > Té",alimentos-y-bebidas/desayunos/te,revisado_ok,directo,0.7
+27185150,Despensa > Compotas y papillas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185144,Despensa > Enlatados y conservas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185512,"Despensa > Enlatados y conservas > Antipasto, ají y encurtidos",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185509,"Despensa > Enlatados y conservas > Atún, sardinas y calamares",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185507,Despensa > Enlatados y conservas > Carne y pollo en lata,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185510,Despensa > Enlatados y conservas > Frijoles y granos en lata,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185513,Despensa > Enlatados y conservas > Frutas en conserva,alimentos-y-bebidas/despensa/enlatados/conservas-de-fruta,auto,directo,0.82
+27185517,Despensa > Enlatados y conservas > Otros enlatados y conservas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185505,Despensa > Enlatados y conservas > Salchichas y jamonetas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185148,Despensa > Galletas saladas e integrales,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185143,Despensa > Granos,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185496,Despensa > Granos > Arroz,alimentos-y-bebidas/despensa/arroz-legumbres-y-semillas/arroz,revisado_ok,directo,0.743
+27185498,Despensa > Granos > Arvejas Y Maíz,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185497,"Despensa > Granos > Fríjol, Garbanzo Y Lentejas",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185504,Despensa > Granos > Otros Granos,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185499,"Despensa > Granos > Quinua, linaza, chía y ajonjolí",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185149,Despensa > Harinas y mezclas para preparar,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185546,Despensa > Harinas y mezclas para preparar > Féculas y otras harinas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185539,"Despensa > Harinas y mezclas para preparar > Harina de almendras, arroz y avena",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185542,Despensa > Harinas y mezclas para preparar > Harina de trigo y maíz,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185543,Despensa > Harinas y mezclas para preparar > Mezclas para preparar,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185151,Despensa > Ingredientes para repostería,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+278986016,Despensa > Mermeladas y cremas untables,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185142,Despensa > Pastas,alimentos-y-bebidas/despensa/pastas-y-salsas/pastas,auto,directo,0.76
+27185491,Despensa > Pastas > Pasta Corta,alimentos-y-bebidas/despensa/pastas-y-salsas/pastas,heredado,heredado,0.76
+27185490,Despensa > Pastas > Pasta Larga,alimentos-y-bebidas/despensa/pastas-y-salsas/pastas,heredado,heredado,0.76
+27185145,"Despensa > Salsas, condimentos y especias",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185519,"Despensa > Salsas, condimentos y especias > Condimentos Y Especias",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185523,"Despensa > Salsas, condimentos y especias > Guacamole y salsas de queso",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185520,"Despensa > Salsas, condimentos y especias > Mayonesa",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185522,"Despensa > Salsas, condimentos y especias > Mostaza",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185526,"Despensa > Salsas, condimentos y especias > Otras salsas",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185518,"Despensa > Salsas, condimentos y especias > Sal Y Bicarbonato",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185521,"Despensa > Salsas, condimentos y especias > Salsa De Tomate",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185525,"Despensa > Salsas, condimentos y especias > Salsas De Cocina Y Bases",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+27185527,"Despensa > Salsas, condimentos y especias > Sopas Y Cremas",alimentos-y-bebidas/despensa/sopas-cremas-y-bases/sopas-y-cremas,revisado_ok,directo,0.733
+27185821,Electrodomésticos > Cocción de alimentos > Estufas portátiles,deportes-y-aire-libre/camping/estufas-portatiles,revisado_ok,directo,0.7
+27185810,Electrodomésticos > Cocción de alimentos > Freidoras,electrohogar/electrodomesticos-cocina/freidoras,auto,directo,0.76
+27185820,Electrodomésticos > Cocción de alimentos > Hornos eléctricos,electrohogar/electrodomesticos-cocina/hornos-electricos,auto,directo,0.76
+27185811,Electrodomésticos > Cocción de alimentos > Ollas multifuncionales,electrohogar/electrodomesticos-cocina/ollas-multiuso-y-arroceras/ollas-multifuncionales,revisado_ok,directo,0.737
+27185816,Electrodomésticos > Cocción de alimentos > Planchas y parrillas eléctricas,electrohogar/electrodomesticos-cocina/parrillas-electricas,revisado_ok,directo,0.527
+27185812,Electrodomésticos > Cocción de alimentos > Vaporeras,electrohogar/electrodomesticos-cocina/vaporeras,auto,directo,0.76
+27185192,Electrodomésticos > Cocinas,cocina-y-bano/cocina,revisado_ok,directo,0.7
+27185799,Electrodomésticos > Cocinas > Calentadores de agua,cocina-y-bano/bano/calentadores-de-agua,auto,directo,0.8
+27185793,Electrodomésticos > Cocinas > Campanas y extractores,cocina-y-bano/cocina,heredado,heredado,0.7
+27185796,Electrodomésticos > Cocinas > Cubiertas,cocina-y-bano/cocina,heredado,heredado,0.7
+27185794,Electrodomésticos > Cocinas > Estufas de piso y empotrables,cocina-y-bano/cocina,heredado,heredado,0.7
+27185795,Electrodomésticos > Cocinas > Hornos empotrables,electrohogar/linea-blanca/cocina/hornos-empotrables,auto,directo,0.76
+27185797,Electrodomésticos > Cocinas > Lavavajillas,electrohogar/linea-blanca/lavado/lavavajillas,revisado_ok,directo,0.7
+27185798,Electrodomésticos > Cocinas > Trituradores de alimentos,cocina-y-bano/cocina,heredado,heredado,0.7
+27185845,Electrodomésticos > Cuidado de pisos > Aspiradoras,electrohogar/aspirado-y-limpieza/aspiradoras,revisado_ok,directo,0.7
+27185848,Electrodomésticos > Cuidado de ropas > Planchas,electrohogar/linea-blanca/planchas,revisado_ok,directo,0.7
+27186542,Electrodomésticos > Cuidado de ropas > Planchas,electrohogar/linea-blanca/planchas,revisado_ok,directo,0.7
+27185200,Electrodomésticos > Cuidado personal,belleza-higiene-y-salud/cuidado-personal,revisado_ok,directo,0.7
+27185854,Electrodomésticos > Cuidado personal > Afeitadoras,belleza-higiene-y-salud/tecnologia-para-la-belleza/afeitadoras-y-cortapelos/afeitadoras,revisado_ok,directo,0.7
+27185853,Electrodomésticos > Cuidado personal > Cortadoras de pelo,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+27185855,Electrodomésticos > Cuidado personal > Depiladoras eléctricas,belleza-higiene-y-salud/tecnologia-para-la-belleza/depiladoras/depiladora-electrica,revisado_ok,directo,0.7
+27185857,Electrodomésticos > Cuidado personal > Masajeadoras,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+27185852,Electrodomésticos > Cuidado personal > Pinzas y rizadoras,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+27185850,Electrodomésticos > Cuidado personal > Plancha alisadora cabello,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+27185851,Electrodomésticos > Cuidado personal > Secadores,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+27185858,Electrodomésticos > Cuidado personal > Tonificadoras y limpiadoras,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+27185856,Electrodomésticos > Cuidado personal > Vaporizadoras,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+27185191,Electrodomésticos > Lavadoras y secadoras,electrohogar/linea-blanca/lavado/lavadoras-secadoras,revisado_ok,directo,0.7
+27185789,Electrodomésticos > Lavadoras y secadoras > Lavadoras,electrohogar/linea-blanca/lavado/lavadoras,revisado_ok,directo,0.7
+27185791,Electrodomésticos > Lavadoras y secadoras > Lavadoras secadoras,electrohogar/linea-blanca/lavado/lavadoras-secadoras,revisado_ok,directo,0.7
+27186440,Electrodomésticos > Lavadoras y secadoras > Secadoras,electrohogar/linea-blanca/lavado/lavadoras-secadoras,heredado,heredado,0.7
+27185792,Electrodomésticos > Lavadoras y secadoras > Torre de lavado,electrohogar/linea-blanca/lavado/lavadoras-secadoras,heredado,heredado,0.7
+27185827,Electrodomésticos > Máquinas especiales > Máquina de helado,electrohogar/electrodomesticos-cocina/cocina-entretenida/maquinas-de-helados,auto,directo,0.75
+27185829,Electrodomésticos > Máquinas especiales > Máquina de pan,electrohogar/electrodomesticos-cocina/maquina-de-hacer-pan,revisado_ok,directo,0.527
+27185828,Electrodomésticos > Máquinas especiales > Máquina de pastas,decohogar/menaje/menaje-cocina/maquinas-de-pasta,revisado_ok,directo,0.7
+27185834,Electrodomésticos > Preparación de Bebidas > Cafeteras,decohogar/menaje/menaje-comedor/te-y-cafe/cafeteras,revisado_ok,directo,0.7
+27185806,Electrodomésticos > Preparación de alimentos > Afiladores de cuchillos,decohogar/menaje/menaje-cocina/cuchillos-y-tablas/afilador-de-cuchillos,revisado_ok,directo,0.7
+27185801,Electrodomésticos > Preparación de alimentos > Batidoras,electrohogar/electrodomesticos-cocina/batidoras,auto,directo,0.76
+27185800,Electrodomésticos > Preparación de alimentos > Licuadoras,electrohogar/electrodomesticos-cocina/licuadoras,auto,directo,0.76
+27185804,Electrodomésticos > Preparación de alimentos > Procesadores de alimentos,electrohogar/electrodomesticos-cocina/procesadores-de-alimentos,auto,directo,0.76
+27185190,Electrodomésticos > Refrigeración,electrohogar/linea-blanca/refrigeracion,revisado_ok,directo,0.7
+27186447,Electrodomésticos > Refrigeración > Cavas de vino y cerveza,electrohogar/linea-blanca/refrigeracion,heredado,heredado,0.7
+27186446,Electrodomésticos > Refrigeración > Congeladores,electrohogar/linea-blanca/refrigeracion/congeladores,auto,directo,0.76
+27186448,Electrodomésticos > Refrigeración > Dispensadores de agua,electrohogar/electrodomesticos-cocina/dispensadores-de-agua,auto,directo,0.775
+27186449,Electrodomésticos > Refrigeración > Minibar,electrohogar/linea-blanca/refrigeracion/minibares,auto,directo,0.76
+27186451,Electrodomésticos > Refrigeración > Máquinas para hacer hielo,electrohogar/linea-blanca/refrigeracion,heredado,heredado,0.7
+27186450,Electrodomésticos > Refrigeración > Nevecones,electrohogar/linea-blanca/refrigeracion/neveras/nevecones,auto,directo,0.75
+27186445,Electrodomésticos > Refrigeración > Neveras,electrohogar/linea-blanca/refrigeracion/neveras,auto,directo,0.76
+27185840,Electrodomésticos > Ventilación y calefacción > Ventiladores,electrohogar/climatizacion/ventiladores,revisado_ok,directo,0.7
+271103796,Eventos > Disfraces Halloween > Accesorios de disfraces,ninos-y-jugueteria/juguetes/disfraces/accesorios-para-disfraces,auto,directo,0.75
+271093689,Eventos > Disfraces Halloween > Disfraces hombre,ninos-y-jugueteria/juguetes/disfraces/disfraces-hombre,auto,directo,0.75
+271093688,Eventos > Disfraces Halloween > Disfraces mujer,ninos-y-jugueteria/juguetes/disfraces/disfraces-mujer,auto,directo,0.75
+271093687,Eventos > Disfraces Halloween > Disfraces niño,ninos-y-jugueteria/juguetes/disfraces/disfraces-para-ninos,auto,directo,0.75
+27186527,Ferretería,ferreteria,revisado_ok,directo,0.7
+271084951,Ferretería > Accesorios eléctricos,ferreteria,heredado,heredado,0.7
+27186535,Ferretería > Accesorios para carros,automotriz/accesorios-para-carro,revisado_ok,directo,0.7
+27186389,Ferretería > Accesorios para carros > Autos Usados,automotriz/accesorios-para-carro,heredado,heredado,0.7
+27186387,Ferretería > Accesorios para carros > Camiones,automotriz/accesorios-para-carro,heredado,heredado,0.7
+27186386,Ferretería > Accesorios para carros > Camperos,automotriz/accesorios-para-carro,heredado,heredado,0.7
+27186384,Ferretería > Accesorios para carros > Taxis,automotriz/accesorios-para-carro,heredado,heredado,0.7
+27186388,Ferretería > Accesorios para carros > Tractores,jardin-y-terraza/maquinaria-de-jardin/accesorios-para-maquinaria-de-jardin/tractores,auto,directo,0.75
+27186536,Ferretería > Accesorios para motos,automotriz/accesorios-para-motos,revisado_ok,directo,0.7
+27186391,Ferretería > Accesorios para motos > Cascos para moto,automotriz/accesorios-para-motos/cascos-motos,auto,directo,0.85
+27186392,Ferretería > Accesorios para motos > Cuatro ruedas,automotriz/accesorios-para-motos,heredado,heredado,0.7
+27186394,Ferretería > Accesorios para motos > Otros accesorios para motos,automotriz/accesorios-para-motos/otros-accesorios-motos,auto,directo,0.85
+27186393,Ferretería > Accesorios para motos > Scooter,deportes-y-aire-libre/patinetas-skate-y-patines/scooters,revisado_ok,directo,0.7
+27186532,Ferretería > Adhesivos y pegantes,ferreteria,heredado,heredado,0.7
+27186377,Ferretería > Adhesivos y pegantes > Cintas,ferreteria,heredado,heredado,0.7
+27186376,Ferretería > Adhesivos y pegantes > Pegantes,ferreteria,heredado,heredado,0.7
+27186539,Ferretería > Baterías,ferreteria,heredado,heredado,0.7
+271084947,Ferretería > Baterías > Baterías para carro,automotriz/repuestos-y-autopartes/baterias-para-carro,revisado_ok,directo,0.7
+271084948,Ferretería > Baterías > Baterías para moto,ferreteria,heredado,heredado,0.7
+27186528,Ferretería > Complementos de ferretería,ferreteria,heredado,heredado,0.7
+27186364,Ferretería > Complementos de ferretería > Accesorios ferretería,ferreteria,heredado,heredado,0.7
+27186345,Ferretería > Complementos de ferretería > Básculas,ferreteria,heredado,heredado,0.7
+27186360,Ferretería > Complementos de ferretería > Cerrajería,ferreteria,heredado,heredado,0.7
+27186362,Ferretería > Complementos de ferretería > Elementos Seguridad,ferreteria/seguridad,revisado_ok,directo,0.5
+27186361,Ferretería > Complementos de ferretería > Escaleras,construccion/maquinarias-y-herramientas-constructor/escaleras,revisado_ok,directo,0.7
+27186357,Ferretería > Complementos de ferretería > Fijación y sujeción,ferreteria,heredado,heredado,0.7
+27186358,Ferretería > Complementos de ferretería > Repuestos hogar,ferreteria,heredado,heredado,0.7
+27186541,Ferretería > Equipo de carretera,ferreteria,heredado,heredado,0.7
+27186412,Ferretería > Equipo de carretera > Aspiradoras auto,ferreteria,heredado,heredado,0.7
+27186411,Ferretería > Equipo de carretera > Kit de carretera,ferreteria,heredado,heredado,0.7
+27186529,Ferretería > Herramientas,ferreteria,heredado,heredado,0.7
+27186365,Ferretería > Herramientas > Herramientas eléctricas,herramientas-y-maquinas/accesorios-de-herramientas-electricas,revisado_ok,directo,0.567
+27186366,Ferretería > Herramientas > Herramientas manuales,herramientas-y-maquinas/herramientas-manuales,auto,directo,0.8
+27186367,Ferretería > Herramientas > Kit de herramienta manuales,herramientas-y-maquinas/herramientas-manuales,revisado_ok,directo,0.567
+27186533,Ferretería > Iluminación,decohogar/iluminacion,revisado_ok,directo,0.7
+27186378,Ferretería > Iluminación > Bombillos LED,decohogar/iluminacion,revisado_corregido,directo,
+27186379,Ferretería > Iluminación > Bombillos ahorradores,decohogar/iluminacion,revisado_corregido,directo,
+27186380,Ferretería > Iluminación > Bombillos inteligentes,decohogar/iluminacion,revisado_corregido,directo,
+27186531,Ferretería > Jardinería,ferreteria,heredado,heredado,0.7
+27186374,Ferretería > Jardinería > Accesorios de riego,ferreteria,heredado,heredado,0.7
+27186373,Ferretería > Jardinería > Herramientas de jardinería,ferreteria,heredado,heredado,0.7
+27186372,Ferretería > Jardinería > Insumos de jardinería,ferreteria,heredado,heredado,0.7
+27186375,Ferretería > Jardinería > Materas y soportes,ferreteria,heredado,heredado,0.7
+27186540,Ferretería > Limpieza para vehículos,ferreteria,heredado,heredado,0.7
+27186405,Ferretería > Limpieza para vehículos > Accesorios de aseo,ferreteria,heredado,heredado,0.7
+27186407,Ferretería > Limpieza para vehículos > Accesorios exterior,ferreteria,heredado,heredado,0.7
+27186406,Ferretería > Limpieza para vehículos > Accesorios interior,ferreteria,heredado,heredado,0.7
+27186409,"Ferretería > Limpieza para vehículos > Aceites, lubricantes y aditivos",ferreteria,heredado,heredado,0.7
+271084949,Ferretería > Limpieza para vehículos > Ambientadores,ferreteria,heredado,heredado,0.7
+27186404,Ferretería > Limpieza para vehículos > Aseo del vehículo,ferreteria,heredado,heredado,0.7
+27186408,Ferretería > Limpieza para vehículos > Mantenimiento,ferreteria,heredado,heredado,0.7
+27186537,Ferretería > Llantas,automotriz/rines-y-llantas/llantas,revisado_ok,directo,0.7
+27186396,Ferretería > Llantas > Llantas para auto,automotriz/rines-y-llantas/llantas,heredado,heredado,0.7
+27186395,Ferretería > Llantas > Llantas para motos,automotriz/rines-y-llantas/llantas,heredado,heredado,0.7
+27186398,Ferretería > Llantas > Neumático,automotriz/rines-y-llantas/llantas,heredado,heredado,0.7
+27186534,Ferretería > Pilas,ferreteria,heredado,heredado,0.7
+27186382,Ferretería > Pilas > Extensiones,ferreteria,heredado,heredado,0.7
+27186383,Ferretería > Pilas > Otros accesorios Eléctricos,ferreteria,heredado,heredado,0.7
+27186381,Ferretería > Pilas > Pilas alcalinas,ferreteria,heredado,heredado,0.7
+27186530,Ferretería > Pinturas y aerosoles,ferreteria,heredado,heredado,0.7
+27186370,Ferretería > Pinturas y aerosoles > Aerosol,ferreteria,heredado,heredado,0.7
+27186371,Ferretería > Pinturas y aerosoles > Implementos de pintura,ferreteria,heredado,heredado,0.7
+27186369,Ferretería > Pinturas y aerosoles > Pintura Base Aceite,ferreteria,heredado,heredado,0.7
+27186368,Ferretería > Pinturas y aerosoles > Pinturas,pinturas,revisado_ok,directo,0.7
+27186538,Ferretería > Rines,automotriz/rines-y-llantas/rines,revisado_ok,directo,0.7
+27186399,Ferretería > Rines > Rines para carros,automotriz/rines-y-llantas/rines,heredado,heredado,0.7
+27186400,Ferretería > Rines > Rines para motos,automotriz/rines-y-llantas/rines,heredado,heredado,0.7
+27186340,Fiesta > Piñatería > Gorros,ninos-y-jugueteria/juguetes/disfraces,revisado_corregido,directo,0.7
+27185086,Frutas y verduras,alimentos-y-bebidas/frutas-y-verduras,revisado_ok,directo,0.7
+27185137,Frutas y verduras > Flores y plantas,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185133,Frutas y verduras > Frutas,alimentos-y-bebidas/frutas-y-verduras/frutas,auto,directo,0.85
+27185135,Frutas y verduras > Hierbas y aromáticas,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185136,Frutas y verduras > Otras hortalizas,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185454,Frutas y verduras > Otras hortalizas > Estropajo,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185452,Frutas y verduras > Otras hortalizas > Hojas de parra,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185453,Frutas y verduras > Otras hortalizas > Hojas tamal,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185457,Frutas y verduras > Otras hortalizas > Mostaza alpiste,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185455,Frutas y verduras > Otras hortalizas > Ornamentales,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185456,Frutas y verduras > Otras hortalizas > Sábila o aloe vera,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27710149,Frutas y verduras > Pulpa y fruta congelada,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+27185134,Frutas y verduras > Verduras y hortalizas,alimentos-y-bebidas/frutas-y-verduras/verduras,revisado_ok,directo,0.5
+27185937,"Hogar y decoración > Baterías, ollas y refractarias > Ollas a presión.",decohogar/menaje/menaje-cocina/ollas/ollas-a-presion,revisado_ok,directo,0.737
+27185201,Hogar y decoración > Colchones,dormitorio/colchones,revisado_ok,directo,0.7
+27185861,Hogar y decoración > Colchones > Colchones dobles,dormitorio/colchones,heredado,heredado,0.7
+27185864,Hogar y decoración > Colchones > Colchones king,dormitorio/colchones/colchon-king,auto,directo,0.775
+27185862,Hogar y decoración > Colchones > Colchones queen,dormitorio/colchones/colchon-queen,auto,directo,0.775
+27185863,Hogar y decoración > Colchones > Colchones semi King,dormitorio/colchones/colchon-king,revisado_ok,directo,0.542
+27185860,Hogar y decoración > Colchones > Colchones semidobles,dormitorio/colchones,heredado,heredado,0.7
+27185859,Hogar y decoración > Colchones > Colchones sencillos,dormitorio/colchones/colchones-sencillos,auto,directo,0.775
+27185208,Hogar y decoración > Decoración,decohogar/decoracion,revisado_ok,directo,0.7
+27185931,Hogar y decoración > Decoración > Alfombras y tapetes,decohogar/decoracion/alfombras-y-tapetes,auto,directo,0.8
+27185919,Hogar y decoración > Decoración > Artesanías,decohogar/decoracion,heredado,heredado,0.7
+27185915,Hogar y decoración > Decoración > Canastos,decohogar/decoracion,heredado,heredado,0.7
+27185918,Hogar y decoración > Decoración > Candelabros,decohogar/decoracion,heredado,heredado,0.7
+27185929,Hogar y decoración > Decoración > Cojines,decohogar/decoracion/cojines,auto,directo,0.8
+27185920,Hogar y decoración > Decoración > Cortinas y persianas,decohogar/decoracion,heredado,heredado,0.7
+27185908,Hogar y decoración > Decoración > Cuadros,decohogar/decoracion/decoracion-de-muro/cuadros,auto,directo,0.775
+27185917,Hogar y decoración > Decoración > Espejos decorativos,decohogar/decoracion,heredado,heredado,0.7
+27185910,Hogar y decoración > Decoración > Figuras,decohogar/decoracion,heredado,heredado,0.7
+27185913,Hogar y decoración > Decoración > Floreros,decohogar/decoracion,heredado,heredado,0.7
+27185916,Hogar y decoración > Decoración > Lámparas de dormitorio,decohogar/decoracion,heredado,heredado,0.7
+27785516,Hogar y decoración > Decoración > Lámparas de escritorio,decohogar/iluminacion/iluminacion-interior/lamparas/lamparas-de-escritorio,revisado_ok,directo,0.7
+27785520,Hogar y decoración > Decoración > Lámparas de exterior,decohogar/decoracion,heredado,heredado,0.7
+27815368,Hogar y decoración > Decoración > Lámparas de sala y comedor,decohogar/decoracion,heredado,heredado,0.7
+27815371,Hogar y decoración > Decoración > Plantas y materas,decohogar/decoracion,heredado,heredado,0.7
+27185912,Hogar y decoración > Decoración > Portarretratos,decohogar/decoracion,heredado,heredado,0.7
+27185911,Hogar y decoración > Decoración > Relojes decorativos,decohogar/decoracion,heredado,heredado,0.7
+27185914,Hogar y decoración > Decoración > Velas y esencias,decohogar/decoracion,heredado,heredado,0.7
+27185909,Hogar y decoración > Decoración > Vinilos Decorativos,decohogar/decoracion,heredado,heredado,0.7
+27785554,Hogar y decoración > Infantil > Decoración Infantil,dormitorio/habitacion-para-ninos/decoracion-infantil,revisado_ok,directo,0.7
+27785553,Hogar y decoración > Infantil > Lámparas Infantiles,dormitorio/habitacion-para-ninos/decoracion-infantil/lamparas-infantiles,auto,directo,0.8
+27785551,Hogar y decoración > Infantil > Mecedoras y Sillones Infantil,dormitorio/habitacion-para-ninos/muebles-infantiles/sillas-mecedoras-y-sillones-infantiles,revisado_ok,directo,0.568
+27785556,Hogar y decoración > Infantil > Ropa de cama infantil,dormitorio/habitacion-para-ninos/ropa-de-cama-infantil,revisado_ok,directo,0.7
+27185953,Hogar y decoración > Mesa > Complementos de mesa,decohogar/menaje/menaje-comedor/accesorios-de-mesa/complementos-de-mesa,revisado_ok,directo,0.743
+27185954,Hogar y decoración > Mesa > Copas y vasos,decohogar/menaje/menaje-comedor/vasos-y-copas,revisado_ok,directo,0.7
+27185952,Hogar y decoración > Mesa > Cubiertos,decohogar/menaje/menaje-comedor/cubiertos,revisado_ok,directo,0.7
+27185950,Hogar y decoración > Mesa > Vajillas,decohogar/menaje/menaje-comedor/vajillas,revisado_ok,directo,0.7
+27185207,Hogar y decoración > Muebles,muebles-y-organizacion/muebles,revisado_ok,directo,0.7
+27185906,"Hogar y decoración > Muebles > ""Pendiente eliminar - Cómodas y mesas auxiliares de terraza""",muebles-y-organizacion/muebles,heredado,heredado,0.7
+27185907,"Hogar y decoración > Muebles > ""Pendiente eliminar - Estanterías y organizadores""",muebles-y-organizacion/muebles,heredado,heredado,0.7
+27185901,"Hogar y decoración > Muebles > ""Pendiente eliminar - Mesas de terraza""",muebles-y-organizacion/muebles,heredado,heredado,0.7
+27185902,"Hogar y decoración > Muebles > ""Pendiente eliminar - Sillas para terrazas""",muebles-y-organizacion/muebles,heredado,heredado,0.7
+27185903,Hogar y decoración > Muebles > Asoleadoras,muebles-y-organizacion/muebles,heredado,heredado,0.7
+27185904,Hogar y decoración > Muebles > Comedores y Sillas Exterior,muebles-y-organizacion/muebles/muebles-de-comedor/sillas-de-comedor,revisado_ok,directo,0.527
+27785523,Hogar y decoración > Muebles > Muebles de Baño,cocina-y-bano/bano/muebles-de-bano,revisado_ok,directo,0.7
+27785521,Hogar y decoración > Muebles > Muebles de cocina,cocina-y-bano/cocina/muebles-de-cocina,revisado_ok,directo,0.7
+27185905,Hogar y decoración > Muebles > Organizadores Exterior,muebles-y-organizacion/muebles,heredado,heredado,0.7
+27185900,Hogar y decoración > Muebles > Salas de exterior,muebles-y-organizacion/muebles,heredado,heredado,0.7
+27785518,Hogar y decoración > Muebles > Sillas Gamer,muebles-y-organizacion/muebles/oficina-y-escritorio/sillas-gamer,auto,directo,0.75
+27785519,"Hogar y decoración > Muebles > Sombrillas, pergolas y parasoles",muebles-y-organizacion/muebles,heredado,heredado,0.7
+27185883,Hogar y decoración > Muebles de alcoba > Cabeceros,dormitorio/muebles-de-dormitorio/cabeceros,auto,directo,0.76
+27185882,Hogar y decoración > Muebles de alcoba > Camas y bases,dormitorio/bases-de-cama,revisado_ok,directo,0.7
+27185885,Hogar y decoración > Muebles de alcoba > Mesas de noche,dormitorio/muebles-de-dormitorio/mesas-de-noche,auto,directo,0.76
+27185205,Hogar y decoración > Muebles de comedor,muebles-y-organizacion/muebles/muebles-de-comedor,revisado_ok,directo,0.7
+27185892,Hogar y decoración > Muebles de comedor > Bifés,muebles-y-organizacion/muebles/muebles-de-comedor,heredado,heredado,0.7
+27185887,Hogar y decoración > Muebles de comedor > Juegos de comedor,muebles-y-organizacion/muebles/muebles-de-comedor/juegos-de-comedor,auto,directo,0.82
+27185888,Hogar y decoración > Muebles de comedor > Mesas de comedor,muebles-y-organizacion/muebles/muebles-de-comedor/mesas-de-comedor,auto,directo,0.82
+27185890,Hogar y decoración > Muebles de comedor > Muebles de bar,muebles-y-organizacion/muebles/muebles-de-comedor,heredado,heredado,0.7
+27185893,Hogar y decoración > Muebles de comedor > Muebles de cocina,cocina-y-bano/cocina/muebles-de-cocina,revisado_ok,directo,0.7
+27185891,Hogar y decoración > Muebles de comedor > Sillas de bar,muebles-y-organizacion/muebles/muebles-de-comedor/bar/pisos-y-sillas-de-bar,revisado_ok,directo,0.567
+27185889,Hogar y decoración > Muebles de comedor > Sillas de comedor,muebles-y-organizacion/muebles/muebles-de-comedor/sillas-de-comedor,auto,directo,0.82
+27185894,Hogar y decoración > Muebles de oficina y estudio > Escritorios,muebles-y-organizacion/muebles/oficina-y-escritorio/escritorios,auto,directo,0.786
+27185874,Hogar y decoración > Muebles de sala > Centros de entretenimiento,muebles-y-organizacion/muebles/living-sala-de-estar/muebles-de-tv-y-racks/centros-de-entretenimiento,auto,directo,0.767
+27185873,Hogar y decoración > Muebles de sala > Juego de sala,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones/juegos-de-sala,auto,directo,0.767
+27185876,Hogar y decoración > Muebles de sala > Mesas de centro y auxiliares,muebles-y-organizacion/muebles/living-sala-de-estar/mesas-centro-auxiliares-y-arrimos/mesas-de-centro-y-auxiliares,auto,directo,0.755
+27185880,Hogar y decoración > Muebles de sala > Repisas,muebles-y-organizacion/muebles/living-sala-de-estar/muebles-organizadores/repisas,auto,directo,0.775
+27185878,Hogar y decoración > Muebles de sala > Sillas reclinables,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones/sillas-reclinables,auto,directo,0.767
+27185871,Hogar y decoración > Muebles de sala > Sofá camas,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones/sofas-cama-y-futones,revisado_ok,directo,0.533
+27185872,Hogar y decoración > Muebles de sala > Sofás,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones/sofas,auto,directo,0.767
+27185214,Hogar y decoración > Navidad,decohogar/decoracion/navidad,auto,directo,0.8
+27185960,Hogar y decoración > Navidad > Decoración navidad,decohogar/decoracion/navidad,heredado,heredado,0.8
+27185958,Hogar y decoración > Navidad > Luces,decohogar/decoracion/navidad,heredado,heredado,0.8
+27185959,Hogar y decoración > Navidad > Pesebres,decohogar/decoracion/navidad/decoracion-navidena/pesebres,auto,directo,0.82
+27185957,Hogar y decoración > Navidad > Árboles de navidad,decohogar/decoracion/navidad/decoracion-navidena/arboles-de-navidad,auto,directo,0.82
+27785524,Hogar y decoración > Organizadores > Espejos de Baño,cocina-y-bano/bano/complementos-de-bano/accesorios-de-bano/espejos-de-bano,revisado_ok,directo,0.7
+27185926,Hogar y decoración > Ropa hogar > Almohadas,dormitorio/ropa-de-cama/accesorios-ropa-de-cama/almohadas,auto,directo,0.75
+27185923,Hogar y decoración > Ropa hogar > Cobijas y mantas,dormitorio/ropa-de-cama/cobijasfrazadas-y-mantas,revisado_ok,directo,0.527
+27785525,Hogar y decoración > Ropa hogar > Complementos Baño,cocina-y-bano/bano/complementos-de-bano,revisado_ok,directo,0.7
+27185925,Hogar y decoración > Ropa hogar > Duvets y plumones,dormitorio/ropa-de-cama/plumones-y-duvets,auto,directo,0.76
+27185922,Hogar y decoración > Ropa hogar > Fundas de almohadas,dormitorio/ropa-de-cama/accesorios-ropa-de-cama/fundas-para-almohadas,auto,directo,0.75
+27185921,Hogar y decoración > Ropa hogar > Juegos de cama,dormitorio/ropa-de-cama/juegos-de-cama,auto,directo,0.76
+27185927,Hogar y decoración > Ropa hogar > Protector de colchones y almohadas,dormitorio/ropa-de-cama/protector-de-colchon,revisado_ok,directo,0.527
+27785526,Hogar y decoración > Ropa hogar > Tapetes de baño,cocina-y-bano/bano/complementos-de-bano/textil-bano/tapetes-para-bano,revisado_ok,directo,0.7
+27815364,Hogar y decoración > Utensilios De Cocina y cuchillos > Utensilios De Cocina,decohogar/menaje/menaje-cocina/utensilios-de-cocina/utensilios-de-cocina,auto,directo,0.786
+27186437,Instrumentos musicales,musica-y-pasatiempos/instrumentos-musicales,revisado_ok,directo,0.7
+27186500,Instrumentos musicales > Accesorios,musica-y-pasatiempos/instrumentos-musicales,revisado_corregido,directo,0.7
+27186499,Instrumentos musicales > Amplificadores,tecnologia/audio/hi-fi/amplificadores,revisado_ok,directo,0.7
+27186498,Instrumentos musicales > Instrumentos de teclado,musica-y-pasatiempos/instrumentos-musicales,heredado,heredado,0.7
+27186496,Instrumentos musicales > Intrumentos de cuerdas,musica-y-pasatiempos/instrumentos-musicales,heredado,heredado,0.7
+27186497,Instrumentos musicales > Intrumentos de percusión,musica-y-pasatiempos/instrumentos-musicales,heredado,heredado,0.7
+27186495,Instrumentos musicales > Intrumentos de viento,musica-y-pasatiempos/instrumentos-musicales,heredado,heredado,0.7
+27186235,Juguetería > Bloques de construcción > Construcción,ninos-y-jugueteria/juguetes,revisado_corregido,directo,0.7
+27186490,Juguetería > Figuras de Acción,ninos-y-jugueteria/juguetes/figuras-de-accion-y-coleccionables/figuras-de-accion,auto,directo,0.75
+274678269,Juguetería > Figuras de Acción > Dinosaurios y animales de juguete,ninos-y-jugueteria/juguetes/figuras-de-accion-y-coleccionables/figuras-de-accion,heredado,heredado,0.75
+274678322,Juguetería > Figuras de Acción > Figuras,ninos-y-jugueteria/juguetes/figuras-de-accion-y-coleccionables/figuras-coleccionables,revisado_ok,directo,0.5
+274678262,Juguetería > Figuras de Acción > Robots y fantasía,ninos-y-jugueteria/juguetes/figuras-de-accion-y-coleccionables/figuras-de-accion,heredado,heredado,0.75
+274678294,Juguetería > Figuras de Acción > Sets y accesorios,ninos-y-jugueteria/juguetes/figuras-de-accion-y-coleccionables/figuras-de-accion,heredado,heredado,0.75
+274678339,Juguetería > Juegos de exterior,ninos-y-jugueteria/juegos-de-exterior,auto,directo,0.85
+274678326,Juguetería > Juegos de mesa,ninos-y-jugueteria/juegos-de-mesa,auto,directo,0.85
+274680658,Juguetería > Juegos de mesa > Cartas,ninos-y-jugueteria/juegos-de-mesa,heredado,heredado,0.85
+27186240,Juguetería > Juegos de mesa > Juegos didácticos y de mesa,ninos-y-jugueteria/juegos-de-mesa,revisado_corregido,directo,0.587
+274680626,Juguetería > Juegos de mesa > Rompecabezas,ninos-y-jugueteria/juguetes/rompecabezas,auto,directo,0.76
+27186493,Juguetería > Juguetes,ninos-y-jugueteria/juguetes,auto,directo,0.85
+27186245,Juguetería > Juguetes > Desarrollo y estimulación,ninos-y-jugueteria/juguetes,heredado,heredado,0.85
+274706224,Juguetería > Juguetes > Juegos de Rol,ninos-y-jugueteria/juguetes/juguetes-educativos/juguetes-didacticos/juegos-de-rol,auto,directo,0.82
+274678402,Juguetería > Juguetes > Juegos de exterior,ninos-y-jugueteria/juegos-de-exterior,auto,directo,0.8
+274680755,Juguetería > Juguetes > Juegos de plastilina y manualidades,ninos-y-jugueteria/juguetes,heredado,heredado,0.85
+27186246,Juguetería > Juguetes > Juegos de playa,ninos-y-jugueteria/juguetes,heredado,heredado,0.85
+27186242,Juguetería > Juguetes > Juegos educativos,ninos-y-jugueteria/juguetes,heredado,heredado,0.85
+27186241,Juguetería > Juguetes > Juegos electrónicos,ninos-y-jugueteria/juguetes,heredado,heredado,0.85
+27186244,Juguetería > Juguetes > Juegos musicales,ninos-y-jugueteria/juguetes,heredado,heredado,0.85
+27186243,"Juguetería > Juguetes > Lanzadores, trompos y accesorios",ninos-y-jugueteria/juguetes,heredado,heredado,0.85
+27186247,Juguetería > Juguetes > Otros juguetes,ninos-y-jugueteria/juguetes,heredado,heredado,0.85
+27186233,Juguetería > Juguetes > Peluches,ninos-y-jugueteria/juguetes/peluches,auto,directo,0.9
+27186489,Juguetería > Muñecas y accesorios,ninos-y-jugueteria/juguetes/munecas-y-accesorios,auto,directo,0.8
+274678312,Juguetería > Muñecas y accesorios > Bebés,ninos-y-jugueteria/juguetes/munecas-y-accesorios/bebes-reborn,revisado_ok,directo,0.53
+274706207,Juguetería > Muñecas y accesorios > Belleza,ninos-y-jugueteria/juguetes/munecas-y-accesorios,heredado,heredado,0.8
+27186231,Juguetería > Muñecas y accesorios > Muñecas,ninos-y-jugueteria/juguetes/munecas-y-accesorios/munecas,auto,directo,0.88
+27186232,Juguetería > Muñecas y accesorios > Sets y accesorios,ninos-y-jugueteria/juguetes/munecas-y-accesorios,heredado,heredado,0.8
+27186494,Juguetería > Vehículos,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete,revisado_corregido,directo,0.7
+27186248,Juguetería > Vehículos > Carros,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete,heredado,heredado,0.7
+27186249,Juguetería > Vehículos > Motos,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete,revisado_corregido,directo,0.7
+27186251,Juguetería > Vehículos > Otros vehículos,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete,heredado,heredado,0.7
+27186250,Juguetería > Vehículos > Pistas y sets de vehículos,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete,heredado,heredado,0.7
+274678298,Juguetería > Vehículos > Vehículos coleccionables,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete,heredado,heredado,0.7
+27186518,Libros,libros-papeleria-y-celebraciones/libros,revisado_ok,directo,0.7
+27186318,Libros > Actualidad y Política,libros-papeleria-y-celebraciones/libros/ciencias-sociales-humanidades-y-arte/historia-politica-y-actualidad,revisado_ok,directo,0.51
+27884401,Libros > Actualidad y Política > Biografía,libros-papeleria-y-celebraciones/libros/ciencias-sociales-humanidades-y-arte/historia-politica-y-actualidad,heredado,heredado,0.51
+27884402,Libros > Actualidad y Política > Política,libros-papeleria-y-celebraciones/libros/ciencias-sociales-humanidades-y-arte/historia-politica-y-actualidad,heredado,heredado,0.51
+27186317,Libros > Bienestar,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884383,Libros > Bienestar > Alimentación y nutrición,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884385,Libros > Bienestar > Autoayuda y superación,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884384,Libros > Bienestar > Espiritualidad y esoterismo,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884388,Libros > Bienestar > Padres e hijos (crianza),libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884386,Libros > Bienestar > Salud,libros-papeleria-y-celebraciones/libros,revisado_corregido,directo,0.7
+27884387,Libros > Bienestar > Sexualidad,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27186324,Libros > Escolar,ninos-y-jugueteria/escolares,revisado_ok,directo,0.7
+27884414,Libros > Escolar > Diccionarios,ninos-y-jugueteria/escolares,heredado,heredado,0.7
+27884413,Libros > Escolar > Libros de texto,ninos-y-jugueteria/escolares,heredado,heredado,0.7
+27884415,Libros > Escolar > Plan lector,ninos-y-jugueteria/escolares,heredado,heredado,0.7
+27186323,Libros > Gerencia,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884392,Libros > Gerencia > Administración,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884390,Libros > Gerencia > Economía y finanzas,libros-papeleria-y-celebraciones/libros/economia-finanzas-y-negocios,revisado_ok,directo,0.542
+27884391,Libros > Gerencia > Liderazgo,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884393,Libros > Gerencia > Mercadeo,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884389,Libros > Gerencia > Negocios y empresas,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27186322,Libros > Infantil,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884372,Libros > Infantil > Actividades,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884375,Libros > Infantil > Aprendizaje,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884373,Libros > Infantil > Coloreables,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884376,Libros > Infantil > Comics Infantiles,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884374,Libros > Infantil > Cuentos,libros-papeleria-y-celebraciones/libros/libros-infantiles/cuentos,auto,directo,0.85
+27884371,Libros > Infantil > Novelas Infantiles,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27186320,Libros > Interés General,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884412,Libros > Interés General > Arte-Arquitectura-Diseño,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884408,Libros > Interés General > Ciencias exactas,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884407,Libros > Interés General > Ciencias humanas,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884409,Libros > Interés General > Educación,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884405,Libros > Interés General > Filosofía,libros-papeleria-y-celebraciones/libros/ciencias-sociales-humanidades-y-arte/filosofia,revisado_ok,directo,0.733
+27884403,Libros > Interés General > Historia,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884410,Libros > Interés General > Medicina,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884404,Libros > Interés General > Poesía,libros-papeleria-y-celebraciones/libros/literatura-y-novelas/poesia,revisado_ok,directo,0.743
+27884411,Libros > Interés General > Psicología,libros-papeleria-y-celebraciones/libros/ciencias-sociales-humanidades-y-arte/psicologia,revisado_ok,directo,0.733
+27884406,Libros > Interés General > Religión,libros-papeleria-y-celebraciones/libros/actividades-recreacion-y-estilo-de-vida/religion,revisado_ok,directo,0.733
+27186321,Libros > Juvenil,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884378,Libros > Juvenil > Comics,libros-papeleria-y-celebraciones/libros/literatura-y-novelas/comics,auto,directo,0.75
+27884380,Libros > Juvenil > Ficción y fantasía,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884382,Libros > Juvenil > Gamers,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884377,Libros > Juvenil > Novelas Juveniles,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884379,Libros > Juvenil > Sagas,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884381,Libros > Juvenil > Youtubers e influencers,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27186314,Libros > Novela,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884362,Libros > Novela > Clásicos,libros-papeleria-y-celebraciones/libros/literatura-y-novelas/clasicos,auto,directo,0.82
+27884366,Libros > Novela > Erótica,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884368,Libros > Novela > Ficción y fantasía,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884363,Libros > Novela > Histórica,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884367,Libros > Novela > Literaria,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884365,Libros > Novela > Negra,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884364,Libros > Novela > Romántica,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884369,Libros > Novela > Suspenso,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884370,Libros > Novela > Suspenso y terror,libros-papeleria-y-celebraciones/libros/literatura-y-novelas/misterio-suspenso-y-terror,revisado_ok,directo,0.587
+27186316,Libros > Pendiente Eliminar - Autoayuda y Relaciones,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27186313,Libros > Pendiente Eliminar - Best Sellers,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27186319,Libros > Pendiente Eliminar - Colombianos,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27186315,Libros > Tiempo Libre,libros-papeleria-y-celebraciones/libros,revisado_corregido,directo,0.7
+27884398,Libros > Tiempo Libre > Cocina y recetas,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884396,Libros > Tiempo Libre > Deportes,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884397,Libros > Tiempo Libre > Gamers,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884394,Libros > Tiempo Libre > Hobbies,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884395,Libros > Tiempo Libre > Idiomas,libros-papeleria-y-celebraciones/libros/ciencias-sociales-humanidades-y-arte/idiomas,revisado_ok,directo,0.733
+27884399,Libros > Tiempo Libre > Música,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.7
+27884400,Libros > Tiempo Libre > Viajes,libros-papeleria-y-celebraciones/libros,revisado_corregido,directo,0.7
+27185426,"Lácteos, huevos y refrigerados > Carnes frías y embutidos > Hamburguesas",alimentos-y-bebidas/congelados/carnes-congeladas/res-congelado/hamburguesas,revisado_ok,directo,0.727
+27185155,"Lácteos, huevos y refrigerados > Huevos",alimentos-y-bebidas/lacteos-y-frescos/huevos,auto,directo,0.75
+27185570,"Lácteos, huevos y refrigerados > Huevos > Huevos de codorniz",alimentos-y-bebidas/lacteos-y-frescos/huevos,heredado,heredado,0.75
+27185568,"Lácteos, huevos y refrigerados > Huevos > Huevos de gallina",alimentos-y-bebidas/lacteos-y-frescos/huevos,heredado,heredado,0.75
+278627629,"Lácteos, huevos y refrigerados > Leche > Leche en polvo",alimentos-y-bebidas/lacteos-y-frescos/leche-en-polvo/leche-en-polvo,auto,directo,0.775
+27185092,Mascotas,mascotas,revisado_ok,directo,0.7
+27185187,Mascotas > Accesorios para mascotas,mascotas,heredado,heredado,0.7
+27185756,Mascotas > Accesorios para mascotas > Bozales,mascotas,heredado,heredado,0.7
+27185757,Mascotas > Accesorios para mascotas > Camas y colchonetas,mascotas,heredado,heredado,0.7
+27185760,Mascotas > Accesorios para mascotas > Casas para mascotas,mascotas,heredado,heredado,0.7
+27185754,Mascotas > Accesorios para mascotas > Comedores y bebederos,mascotas,heredado,heredado,0.7
+27185755,"Mascotas > Accesorios para mascotas > Correas, collares y arneses",mascotas,heredado,heredado,0.7
+27185759,Mascotas > Accesorios para mascotas > Juguetes para mascotas,mascotas,heredado,heredado,0.7
+27185761,Mascotas > Accesorios para mascotas > Nidos,mascotas,heredado,heredado,0.7
+27185762,Mascotas > Accesorios para mascotas > Ropa para mascotas,mascotas,heredado,heredado,0.7
+27185758,Mascotas > Accesorios para mascotas > Transporte de mascotas,mascotas,heredado,heredado,0.7
+27185186,Mascotas > Alimento para mascotas,mascotas,heredado,heredado,0.7
+27185752,Mascotas > Alimento para mascotas > Alimento medicado,mascotas,heredado,heredado,0.7
+27185750,Mascotas > Alimento para mascotas > Alimentos húmedo,mascotas/gatos/comida-y-snacks-gatos-alimento/humedo-para-gatos,revisado_ok,directo,0.587
+27185751,Mascotas > Alimento para mascotas > Alimentos seco,mascotas/gatos/comida-y-snacks-gatos/alimento-seco-para-gatos,revisado_ok,directo,0.527
+27185753,Mascotas > Alimento para mascotas > Snacks para mascotas,mascotas/otros-animales/comidas-y-snacks-mascotas,revisado_ok,directo,0.542
+27185188,Mascotas > Belleza e higiene,mascotas,heredado,heredado,0.7
+27185769,Mascotas > Belleza e higiene > Arenas y areneros,mascotas,heredado,heredado,0.7
+27185770,Mascotas > Belleza e higiene > Artículos de entrenamiento,mascotas,heredado,heredado,0.7
+27185766,Mascotas > Belleza e higiene > Baño seco para mascotas,mascotas,heredado,heredado,0.7
+27185767,Mascotas > Belleza e higiene > Cepillos para mascotas,mascotas,heredado,heredado,0.7
+27185765,Mascotas > Belleza e higiene > Colonias y perfumes para mascotas,mascotas,heredado,heredado,0.7
+27185768,Mascotas > Belleza e higiene > Corta uñas para mascotas,mascotas,heredado,heredado,0.7
+27185763,Mascotas > Belleza e higiene > Jabón para mascotas,mascotas,heredado,heredado,0.7
+27185764,Mascotas > Belleza e higiene > Shampoo y acondicionador de mascotas,mascotas,revisado_corregido,directo,0.567
+27185189,Mascotas > Medicamentos,mascotas,revisado_corregido,directo,0.7
+27185780,Mascotas > Medicamentos > Analgésicos y antinflamatorios para mascotas,mascotas,heredado,heredado,0.7
+27185781,Mascotas > Medicamentos > Antibióticos Para Mascota,mascotas,heredado,heredado,0.7
+27185771,Mascotas > Medicamentos > Dermatológicos de mascotas,mascotas,heredado,heredado,0.7
+27185772,Mascotas > Medicamentos > Desparasitantes,mascotas,heredado,heredado,0.7
+27185774,Mascotas > Medicamentos > Pulgas Y Garrapatas,mascotas,heredado,heredado,0.7
+27185776,Mascotas > Medicamentos > Salud Auditiva De La Mascota,mascotas,heredado,heredado,0.7
+27185778,Mascotas > Medicamentos > Salud Digestiva De La Mascota,mascotas,heredado,heredado,0.7
+27185775,Mascotas > Medicamentos > Salud Oral De La Mascota,mascotas,heredado,heredado,0.7
+27185779,Mascotas > Medicamentos > Salud Respiratoria Y Cardiaca De La Mascota,mascotas,heredado,heredado,0.7
+27185777,Mascotas > Medicamentos > Salud Visual De La Mascota,mascotas,heredado,heredado,0.7
+27185773,Mascotas > Medicamentos > Vitaminas Y Suplementos Para Mascotas,mascotas,heredado,heredado,0.7
+27186458,Moda y accesorios,accesorios-moda,revisado_ok,directo,0.7
+27186481,Moda y accesorios > Accesorios de moda,accesorios-moda/mas-accesorios-moda,auto,directo,0.767
+27186190,Moda y accesorios > Accesorios de moda > Bisutería,accesorios-moda/joyas/joyas-para-mujer/bisuteria,auto,directo,0.85
+27186191,Moda y accesorios > Accesorios de moda > Cinturones y correas,accesorios-moda/mas-accesorios-moda/cinturones,revisado_ok,directo,0.55
+27186193,"Moda y accesorios > Accesorios de moda > Corbatas, corbatines y tirantas",accesorios-moda/mas-accesorios-moda/corbatas-y-corbatines,revisado_ok,directo,0.667
+27186189,Moda y accesorios > Accesorios de moda > Gafas,accesorios-moda/gafas,auto,directo,1.0
+27186194,Moda y accesorios > Accesorios de moda > Gorros y sombreros,accesorios-moda/gorros,revisado_ok,directo,0.65
+27186196,Moda y accesorios > Accesorios de moda > Otros accesorios,accesorios-moda,revisado_corregido,directo,0.743
+27186192,"Moda y accesorios > Accesorios de moda > Pañoletas, bufandas y guantes",accesorios-moda/mas-accesorios-moda,heredado,heredado,0.767
+27186188,Moda y accesorios > Accesorios de moda > Relojes,accesorios-moda/relojes,auto,directo,1.0
+27186195,Moda y accesorios > Accesorios de moda > Sombrillas y paraguas,accesorios-moda/mas-accesorios-moda/sombrillas,revisado_ok,directo,0.55
+27534696,Moda y accesorios > Accesorios de moda > Tapabocas,accesorios-moda/mas-accesorios-moda,heredado,heredado,0.767
+274783562,Moda y accesorios > Disfraces,ninos-y-jugueteria/juguetes/disfraces,revisado_ok,directo,0.7
+274783630,Moda y accesorios > Disfraces > Accesorios de Disfraces,ninos-y-jugueteria/juguetes/disfraces/accesorios-para-disfraces,auto,directo,0.75
+27185964,Moda y accesorios > Disfraces > Disfraces de hombre,ninos-y-jugueteria/juguetes/disfraces/disfraces-hombre,auto,directo,0.75
+27185965,Moda y accesorios > Disfraces > Disfraces de mascotas,ninos-y-jugueteria/juguetes/disfraces,heredado,heredado,0.7
+27185963,Moda y accesorios > Disfraces > Disfraces de mujer,ninos-y-jugueteria/juguetes/disfraces/disfraces-mujer,auto,directo,0.75
+27185961,Moda y accesorios > Disfraces > Disfraces de niña,ninos-y-jugueteria/juguetes/disfraces,heredado,heredado,0.7
+27185962,Moda y accesorios > Disfraces > Disfraces de niño,ninos-y-jugueteria/juguetes/disfraces/disfraces-para-ninos,auto,directo,0.75
+27186480,Moda y accesorios > Maletas y bolsos,accesorios-moda/bolsos,revisado_ok,directo,0.65
+27186182,Moda y accesorios > Maletas y bolsos > Billeteras,accesorios-moda/bolsos/billeteras,auto,directo,0.925
+27186187,Moda y accesorios > Maletas y bolsos > Bolsos,accesorios-moda/bolsos,auto,directo,0.85
+27186183,Moda y accesorios > Maletas y bolsos > Carteras,accesorios-moda/bolsos/carteras,auto,directo,0.925
+27186185,Moda y accesorios > Maletas y bolsos > Loncheras,accesorios-moda/bolsos/loncheras,auto,directo,0.925
+27186179,Moda y accesorios > Maletas y bolsos > Maletas de viaje,maleteria-y-viajes/maletas-de-viaje,revisado_ok,directo,0.7
+27186181,Moda y accesorios > Maletas y bolsos > Maletines,maleteria-y-viajes,revisado_corregido,directo,0.733
+27186184,Moda y accesorios > Maletas y bolsos > Morrales,accesorios-moda/bolsos/morrales,auto,directo,0.925
+27186186,Moda y accesorios > Maletas y bolsos > Riñoneras,accesorios-moda/bolsos/rinoneras,auto,directo,0.925
+27186180,Moda y accesorios > Maletas y bolsos > Tulas,accesorios-moda/bolsos,heredado,heredado,0.65
+27186468,Moda y accesorios > Pijamas para hombre,moda/hombre/pijamas,revisado_corregido,directo,
+271878275,Moda y accesorios > Pijamas para hombre > Buzos Pijamas Hombre,moda/hombre/pijamas,revisado_corregido,directo,
+27186089,Moda y accesorios > Pijamas para hombre > Camisetas de pijama de hombre,moda/hombre/pijamas,revisado_corregido,directo,
+27186091,Moda y accesorios > Pijamas para hombre > Conjuntos de pijama de hombre,moda/hombre/pijamas,revisado_corregido,directo,
+27186090,Moda y accesorios > Pijamas para hombre > Pantalones de pijama de hombre,moda/hombre/pijamas,revisado_corregido,directo,
+27186088,Moda y accesorios > Pijamas para hombre > Pantaloneta de hombre,moda/hombre/pijamas,revisado_corregido,directo,
+27186463,Moda y accesorios > Pijamas para mujer,moda/mujer/pijamas-y-camisas-de-dormir,revisado_corregido,directo,
+27186055,Moda y accesorios > Pijamas para mujer > Batolas para mujer,moda/mujer/pijamas-y-camisas-de-dormir,revisado_corregido,directo,
+271878273,Moda y accesorios > Pijamas para mujer > Buzos Pijamas Mujer,moda/mujer/pijamas-y-camisas-de-dormir,revisado_corregido,directo,
+27186053,Moda y accesorios > Pijamas para mujer > Camisetas de pijama mujer,moda/mujer/pijamas-y-camisas-de-dormir,revisado_corregido,directo,
+27186056,Moda y accesorios > Pijamas para mujer > Conjuntos de pijama mujer,moda/mujer/pijamas-y-camisas-de-dormir,revisado_corregido,directo,
+27186058,Moda y accesorios > Pijamas para mujer > Levantadora y Kimonos de mujer,moda/mujer/pijamas-y-camisas-de-dormir,revisado_corregido,directo,
+27186054,Moda y accesorios > Pijamas para mujer > Pantalones de pijama mujer,moda/mujer/pijamas-y-camisas-de-dormir,revisado_corregido,directo,
+27186057,Moda y accesorios > Pijamas para mujer > Short de pijama mujer,moda/mujer/pijamas-y-camisas-de-dormir,revisado_corregido,directo,
+27186471,Moda y accesorios > Pijamas para niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186110,Moda y accesorios > Pijamas para niña > Batolas para niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186108,Moda y accesorios > Pijamas para niña > Camisetas de pijama niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186107,Moda y accesorios > Pijamas para niña > Conjuntos de pijama niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186112,Moda y accesorios > Pijamas para niña > Levantadora de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186109,Moda y accesorios > Pijamas para niña > Pantalones de pijama niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186111,Moda y accesorios > Pijamas para niña > Short de pijama niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186478,Moda y accesorios > Pijamas para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186163,Moda y accesorios > Pijamas para niño > Camisetas de pijama para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186165,Moda y accesorios > Pijamas para niño > Conjuntos de pijama para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186164,Moda y accesorios > Pijamas para niño > Pantalones de pijama para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186166,Moda y accesorios > Pijamas para niño > Pantaloneta para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186467,Moda y accesorios > Ropa Interior para Hombre,moda/hombre/ropa-interior-hombre,auto,directo,0.8
+27186083,Moda y accesorios > Ropa Interior para Hombre > Bóxer de Hombre,moda/hombre/ropa-interior-hombre,heredado,heredado,0.8
+27186087,Moda y accesorios > Ropa Interior para Hombre > Camisetas Interior de Hombre,moda/hombre/ropa-interior-hombre,heredado,heredado,0.8
+27186086,Moda y accesorios > Ropa Interior para Hombre > Medias y Calcetines de Hombre,moda/hombre/ropa-interior-hombre,heredado,heredado,0.8
+27186084,Moda y accesorios > Ropa Interior para Hombre > Pantaloncillos de Hombre,moda/hombre/ropa-interior-hombre,heredado,heredado,0.8
+27186085,Moda y accesorios > Ropa Interior para Hombre > Ropa de Control de Hombre,moda/hombre/ropa-para-hombre,revisado_ok,directo,0.587
+27186479,Moda y accesorios > Ropa de bebé,mundo-bebe/ropa-para-bebe,revisado_ok,directo,0.7
+27186169,Moda y accesorios > Ropa de bebé > Bodys y enterizos de bebé,mundo-bebe/ropa-para-bebe,heredado,heredado,0.7
+27186173,Moda y accesorios > Ropa de bebé > Buzos y chaquetas de bebé,mundo-bebe/ropa-para-bebe,heredado,heredado,0.7
+27186167,Moda y accesorios > Ropa de bebé > Camisetas y camisas de bebé,mundo-bebe/ropa-para-bebe,revisado_corregido,directo,
+27186171,Moda y accesorios > Ropa de bebé > Jeans y pantalones de bebé,mundo-bebe/ropa-para-bebe,revisado_corregido,directo,0.587
+27186170,Moda y accesorios > Ropa de bebé > Overol de bebé,mundo-bebe/ropa-para-bebe,heredado,heredado,0.7
+27186176,Moda y accesorios > Ropa de bebé > Pijamas de bebé,mundo-bebe/ropa-para-bebe,heredado,heredado,0.7
+27186175,Moda y accesorios > Ropa de bebé > Ropa Interior de bebé,mundo-bebe/ropa-para-bebe,revisado_ok,directo,0.527
+27186168,Moda y accesorios > Ropa de bebé > Sets y conjuntos de bebé,mundo-bebe/ropa-para-bebe,heredado,heredado,0.7
+27186172,Moda y accesorios > Ropa de bebé > Short y bermudas de bebé,mundo-bebe/ropa-para-bebe,revisado_corregido,directo,0.587
+27186178,Moda y accesorios > Ropa de bebé > Vestidos de baño de bebé,mundo-bebe/bano-bebe,revisado_ok,directo,0.527
+27186177,Moda y accesorios > Ropa de bebé > Vestidos de bebé,mundo-bebe/ropa-para-bebe,heredado,heredado,0.7
+27186174,Moda y accesorios > Ropa de bebé > Zapatos de bebé,mundo-bebe/ropa-para-bebe,heredado,heredado,0.7
+27186466,Moda y accesorios > Ropa deportiva hombre,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-hombre,revisado_ok,directo,0.7
+27186080,Moda y accesorios > Ropa deportiva hombre > Accesorios deportivos de hombre,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-hombre,heredado,heredado,0.7
+27186079,Moda y accesorios > Ropa deportiva hombre > Bermudas deportivas de hombre,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-hombre,heredado,heredado,0.7
+27186076,Moda y accesorios > Ropa deportiva hombre > Camisetas deportivas de hombre,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-hombre/camisetas-deportivas-hombre,auto,directo,0.812
+27186078,Moda y accesorios > Ropa deportiva hombre > Chaquetas y buzos deportivos de hombre,moda/hombre/ropa-para-hombre/chaquetas-para-hombre,revisado_ok,directo,0.53
+27186081,Moda y accesorios > Ropa deportiva hombre > Conjuntos deportivos de hombre,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-hombre/conjunto-deportivo-hombre,auto,directo,0.812
+27804268,Moda y accesorios > Ropa deportiva hombre > Pantalonetas de baño hombre,moda/hombre/ropa-para-hombre/pantalonetas-de-bano,revisado_ok,directo,0.647
+27186077,Moda y accesorios > Ropa deportiva hombre > Sudaderas y pantalones deportivos,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-hombre,heredado,heredado,0.7
+27186082,Moda y accesorios > Ropa deportiva hombre > Trajes de baño deportivos de hombre,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-hombre,heredado,heredado,0.7
+27186462,Moda y accesorios > Ropa deportiva para mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer,revisado_ok,directo,0.7
+27186052,Moda y accesorios > Ropa deportiva para mujer > Accesorios deportivos de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer,heredado,heredado,0.7
+27186041,Moda y accesorios > Ropa deportiva para mujer > Buzos deportivos de mujer,moda/mujer/ropa-mujer/hoodies-y-buzos-mujer,revisado_ok,directo,0.53
+27186043,Moda y accesorios > Ropa deportiva para mujer > Camisetas deportivas de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer/camisetas,revisado_corregido,directo,
+27186042,Moda y accesorios > Ropa deportiva para mujer > Chaquetas deportivas de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer/chaquetas-deportivas-mujer,auto,directo,0.812
+27186049,Moda y accesorios > Ropa deportiva para mujer > Conjuntos Deportivos de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer/conjunto-deportivo-mujer,auto,directo,0.812
+27186047,Moda y accesorios > Ropa deportiva para mujer > Mallas de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer,heredado,heredado,0.7
+27186046,Moda y accesorios > Ropa deportiva para mujer > Pantalones deportivos de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer/pantalones-deportivos-mujer,auto,directo,0.812
+27186051,Moda y accesorios > Ropa deportiva para mujer > Salidas de baño de mujer,moda/mujer/ropa-mujer/vestido-de-bano-y-bikinis/salidas-de-bano,revisado_ok,directo,0.579
+27186048,Moda y accesorios > Ropa deportiva para mujer > Shorts de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer/shorts-deportivos-mujer,revisado_ok,directo,0.579
+27186045,Moda y accesorios > Ropa deportiva para mujer > Sudaderas de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer,heredado,heredado,0.7
+27186044,Moda y accesorios > Ropa deportiva para mujer > Tops deportivos de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer,heredado,heredado,0.7
+27186050,Moda y accesorios > Ropa deportiva para mujer > Vestidos de baño,moda/mujer/ropa-mujer/vestido-de-bano-y-bikinis,revisado_ok,directo,0.647
+27186473,Moda y accesorios > Ropa deportiva para niña,accesorios-moda,heredado,heredado,0.7
+27186134,Moda y accesorios > Ropa deportiva para niña > Accesorios deportivos para niña,accesorios-moda,heredado,heredado,0.7
+27186125,Moda y accesorios > Ropa deportiva para niña > Camisetas deportivas para niña,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos/camisetas-deportivas-para-ninos-y-ninas,revisado_ok,directo,0.6
+27186124,Moda y accesorios > Ropa deportiva para niña > Chaquetas deportivas para niño,accesorios-moda,heredado,heredado,0.7
+27186131,Moda y accesorios > Ropa deportiva para niña > Conjuntos deportivos para niña,accesorios-moda,heredado,heredado,0.7
+27186129,Moda y accesorios > Ropa deportiva para niña > Mallas deportivas para niña,accesorios-moda,heredado,heredado,0.7
+27186128,Moda y accesorios > Ropa deportiva para niña > Pantalones deportivos para niña,accesorios-moda,heredado,heredado,0.7
+27186133,Moda y accesorios > Ropa deportiva para niña > Salidas de baño para niña,moda/mujer/ropa-mujer/vestido-de-bano-y-bikinis/salidas-de-bano,revisado_ok,directo,0.533
+27186130,Moda y accesorios > Ropa deportiva para niña > Shorts deportivos para niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/shorts-para-ninas,revisado_ok,directo,0.542
+27186127,Moda y accesorios > Ropa deportiva para niña > Sudaderas deportivas para niña,accesorios-moda,heredado,heredado,0.7
+27186126,Moda y accesorios > Ropa deportiva para niña > Tops deportivos para niña,accesorios-moda,heredado,heredado,0.7
+27186132,Moda y accesorios > Ropa deportiva para niña > Vestidos de baño para niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/vestidos-de-bano-y-bikinis-ninas,revisado_ok,directo,0.6
+27186476,Moda y accesorios > Ropa deportiva para niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos,revisado_ok,directo,0.7
+27186155,Moda y accesorios > Ropa deportiva para niño > Bermudas deportivas para niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos,heredado,heredado,0.7
+27186152,Moda y accesorios > Ropa deportiva para niño > Camisetas deportivas para niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos/camisetas-deportivas-para-ninos-y-ninas,revisado_ok,directo,0.654
+27186157,Moda y accesorios > Ropa deportiva para niño > Conjuntos deportivos para niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos,heredado,heredado,0.7
+27186156,Moda y accesorios > Ropa deportiva para niño > Mallas deportivas para niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos,heredado,heredado,0.7
+27186154,Moda y accesorios > Ropa deportiva para niño > Pantalones deportivos para niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos,heredado,heredado,0.7
+27186153,Moda y accesorios > Ropa deportiva para niño > Sudaderas deportivas para niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos,heredado,heredado,0.7
+27186158,Moda y accesorios > Ropa deportiva para niño > Trajes de baño para niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos,heredado,heredado,0.7
+27186461,Moda y accesorios > Ropa interior para mujer,moda/mujer/ropa-interior-mujer,auto,directo,0.8
+27186035,Moda y accesorios > Ropa interior para mujer > Baby Doll,moda/mujer/pijamas-y-camisas-de-dormir/baby-doll-mujer,revisado_ok,directo,0.542
+27186034,Moda y accesorios > Ropa interior para mujer > Bodies de mujer,moda/mujer/ropa-interior-mujer,heredado,heredado,0.8
+27186032,"Moda y accesorios > Ropa interior para mujer > Brasieres, top y bralettes",moda/mujer/ropa-interior-mujer/brasieres,revisado_corregido,directo,
+27186036,Moda y accesorios > Ropa interior para mujer > Corsetería,moda/mujer/ropa-interior-mujer,heredado,heredado,0.8
+27186039,Moda y accesorios > Ropa interior para mujer > Enaguas,moda/mujer/ropa-interior-mujer,heredado,heredado,0.8
+27186040,Moda y accesorios > Ropa interior para mujer > Medias veladas,moda/mujer/ropa-interior-mujer/medias-y-medias-veladas,auto,directo,0.94
+27186038,Moda y accesorios > Ropa interior para mujer > Medias y calcetines de Mujer,moda/mujer/ropa-interior-mujer,heredado,heredado,0.8
+27186033,Moda y accesorios > Ropa interior para mujer > Panties de mujer,moda/mujer/ropa-interior-mujer/panties,revisado_ok,directo,0.59
+27186037,Moda y accesorios > Ropa interior para mujer > Ropa de control de mujer,moda/mujer/ropa-interior-mujer,revisado_corregido,directo,
+27186470,Moda y accesorios > Ropa interior para niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186106,Moda y accesorios > Ropa interior para niña > Medias y calcetines de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186105,Moda y accesorios > Ropa interior para niña > Panties de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186104,Moda y accesorios > Ropa interior para niña > Tops y brasieres de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior-y-pijamas-para-ninas,revisado_corregido,directo,
+27186477,Moda y accesorios > Ropa interior para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186159,Moda y accesorios > Ropa interior para niño > Bóxer para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186162,Moda y accesorios > Ropa interior para niño > Camisetas interior para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186161,Moda y accesorios > Ropa interior para niño > Medias y calcetines para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186160,Moda y accesorios > Ropa interior para niño > Pantaloncillos para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior-y-pijamas-para-ninos,revisado_corregido,directo,
+27186464,Moda y accesorios > Ropa para hombre,moda/hombre/ropa-para-hombre,auto,directo,0.8
+27186427,Moda y accesorios > Ropa para hombre > Bermudas de hombre,moda/hombre/ropa-para-hombre,heredado,heredado,0.8
+27186420,Moda y accesorios > Ropa para hombre > Camisas de hombre,moda/hombre/ropa-para-hombre/camisas,revisado_ok,directo,0.575
+27186421,Moda y accesorios > Ropa para hombre > Camisetas de hombre,moda/hombre/ropa-para-hombre/camisetas,revisado_ok,directo,0.575
+27186422,Moda y accesorios > Ropa para hombre > Chaquetas y Buzos de hombre,moda/hombre/ropa-para-hombre/chaquetas-para-hombre,revisado_ok,directo,0.692
+27186419,Moda y accesorios > Ropa para hombre > Jeans de hombre,moda/hombre/ropa-para-hombre/pantalones-hombre/jeans-hombre,auto,directo,0.88
+27186424,Moda y accesorios > Ropa para hombre > Pantalones de hombre,moda/hombre/ropa-para-hombre/pantalones-hombre,auto,directo,0.925
+27186425,Moda y accesorios > Ropa para hombre > Pantalonetas de hombre,moda/hombre/ropa-para-hombre,heredado,heredado,0.8
+27186426,Moda y accesorios > Ropa para hombre > Trajes de Baño de hombre,moda/hombre/ropa-para-hombre,heredado,heredado,0.8
+27186423,Moda y accesorios > Ropa para hombre > Trajes de hombre,moda/hombre/ropa-para-hombre,heredado,heredado,0.8
+27186459,Moda y accesorios > Ropa para mujer,moda/mujer/ropa-mujer,auto,directo,0.8
+27186009,Moda y accesorios > Ropa para mujer > Camisas y blusas de mujer,moda/mujer/ropa-mujer/blusas-mujer,revisado_ok,directo,0.692
+27186010,Moda y accesorios > Ropa para mujer > Camisetas de mujer,moda/mujer/ropa-mujer/camisetas-mujer,auto,directo,0.925
+27186011,Moda y accesorios > Ropa para mujer > Chaquetas y buzos de mujer,moda/mujer/ropa-mujer/chaquetas-para-mujer,revisado_ok,directo,0.692
+27186019,Moda y accesorios > Ropa para mujer > Conjuntos de mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer/conjunto-deportivo-mujer,revisado_ok,directo,0.542
+27186017,Moda y accesorios > Ropa para mujer > Enterizos de mujer,moda/mujer/ropa-mujer,heredado,heredado,0.8
+27186014,Moda y accesorios > Ropa para mujer > Faldas de mujer,moda/mujer/ropa-mujer/faldas,revisado_ok,directo,0.575
+27186008,Moda y accesorios > Ropa para mujer > Jeans de mujer,moda/mujer/ropa-mujer/jeans-y-pantalones/jeans-mujer,auto,directo,0.85
+27186012,Moda y accesorios > Ropa para mujer > Kimonos o wraps de mujer,moda/mujer/ropa-mujer,heredado,heredado,0.8
+27186020,Moda y accesorios > Ropa para mujer > Leggings de mujer,moda/mujer/ropa-mujer,heredado,heredado,0.8
+271958407,Moda y accesorios > Ropa para mujer > Maternidad,moda/mujer/ropa-mujer/ropa-de-maternidad,revisado_ok,directo,0.575
+27186018,Moda y accesorios > Ropa para mujer > Overol de mujer,moda/mujer/ropa-mujer,heredado,heredado,0.8
+27186015,Moda y accesorios > Ropa para mujer > Pantalones de mujer,moda/mujer/ropa-mujer/jeans-y-pantalones/pantalones-mujer,auto,directo,0.85
+27186016,Moda y accesorios > Ropa para mujer > Shorts de mujer,moda/mujer/ropa-mujer/shorts,revisado_ok,directo,0.575
+27186013,Moda y accesorios > Ropa para mujer > Vestidos de mujer,moda/mujer/ropa-mujer,heredado,heredado,0.8
+27186469,Moda y accesorios > Ropa para niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas,revisado_ok,directo,0.7
+27186092,Moda y accesorios > Ropa para niña > Camisas y blusas de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/camisetas-y-blusas-para-ninas/blusas-nina,revisado_ok,directo,0.533
+27186093,Moda y accesorios > Ropa para niña > Camisetas de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/camisetas-y-blusas-para-ninas/camisetas-nina,revisado_corregido,directo,
+27186094,Moda y accesorios > Ropa para niña > Chaquetas y buzos de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas,heredado,heredado,0.7
+27186099,Moda y accesorios > Ropa para niña > Conjuntos de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/buzos-y-conjuntos-para-ninas,revisado_ok,directo,0.552
+27186098,Moda y accesorios > Ropa para niña > Enterizos y overoles de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas,heredado,heredado,0.7
+27186097,Moda y accesorios > Ropa para niña > Faldas de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/faldas-y-vestidos-para-ninas/faldas-nina,auto,directo,0.767
+27186101,Moda y accesorios > Ropa para niña > Jeans de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/jeans-y-pantalones-para-ninas,revisado_ok,directo,0.552
+27186095,Moda y accesorios > Ropa para niña > Kimonos o wraps de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas,heredado,heredado,0.7
+27186100,Moda y accesorios > Ropa para niña > Leggings de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas,heredado,heredado,0.7
+27186102,Moda y accesorios > Ropa para niña > Pantalones de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/jeans-y-pantalones-para-ninas,revisado_ok,directo,0.552
+27186103,Moda y accesorios > Ropa para niña > Shorts de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/shorts-para-ninas,auto,directo,0.786
+27186096,Moda y accesorios > Ropa para niña > Vestidos de niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/faldas-y-vestidos-para-ninas/vestidos-nina,auto,directo,0.767
+27186474,Moda y accesorios > Ropa para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos,revisado_ok,directo,0.7
+27186142,Moda y accesorios > Ropa para niño > Bermudas para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/bermudas-y-pantalonetas-para-ninos,revisado_ok,directo,0.567
+27186135,Moda y accesorios > Ropa para niño > Camisas para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/camisetas-y-camisas-ninos/camisas-nino,auto,directo,0.775
+27186136,Moda y accesorios > Ropa para niño > Camisetas para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/camisetas-y-camisas-ninos/camisetas-nino,revisado_corregido,directo,
+27186137,Moda y accesorios > Ropa para niño > Chaquetas y buzos para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos,heredado,heredado,0.7
+271878278,Moda y accesorios > Ropa para niño > Conjuntos para Niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/buzos-y-conjuntos-para-ninos,revisado_ok,directo,0.567
+27186138,Moda y accesorios > Ropa para niño > Jeans para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/jeans-y-pantalones-para-ninos,revisado_ok,directo,0.567
+27186140,Moda y accesorios > Ropa para niño > Pantalones para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/jeans-y-pantalones-para-ninos,revisado_ok,directo,0.567
+27186141,Moda y accesorios > Ropa para niño > Pantalonetas para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/bermudas-y-pantalonetas-para-ninos,revisado_ok,directo,0.567
+27186139,Moda y accesorios > Ropa para niño > Trajes para niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos,heredado,heredado,0.7
+27186465,Moda y accesorios > Zapatos para hombre,calzado-y-tenis/zapatos/zapatos-hombre,revisado_ok,directo,0.7
+27186069,Moda y accesorios > Zapatos para hombre > Botas de hombre,calzado-y-tenis/zapatos/zapatos-hombre/botas-hombre,auto,directo,0.8
+27186072,Moda y accesorios > Zapatos para hombre > Guayos de hombre,calzado-y-tenis/zapatos/zapatos-hombre,heredado,heredado,0.7
+27186071,Moda y accesorios > Zapatos para hombre > Mocasines de hombre,calzado-y-tenis/zapatos/zapatos-hombre/mocasines-hombre,auto,directo,0.8
+27186075,Moda y accesorios > Zapatos para hombre > Pantuflas de hombre,calzado-y-tenis/zapatos/zapatos-hombre/pantuflas-hombre,auto,directo,0.8
+271878223,Moda y accesorios > Zapatos para hombre > Plantillas y Cordones,calzado-y-tenis/zapatos/zapatos-hombre,heredado,heredado,0.7
+27186073,Moda y accesorios > Zapatos para hombre > Sandalias de hombre,calzado-y-tenis/zapatos/zapatos-hombre/sandalias-hombre,auto,directo,0.8
+27186068,Moda y accesorios > Zapatos para hombre > Tenis de hombre,calzado-y-tenis/tenis/tenis-hombre,revisado_ok,directo,0.7
+27186070,Moda y accesorios > Zapatos para hombre > Zapato Formal de hombre,calzado-y-tenis/zapatos/zapatos-hombre/zapatos-formales-hombre,auto,directo,0.8
+27186074,Moda y accesorios > Zapatos para hombre > Zapatos Acuáticos de hombre,calzado-y-tenis/zapatos/zapatos-hombre,revisado_ok,directo,0.517
+27186460,Moda y accesorios > Zapatos para mujer,calzado-y-tenis/zapatos/zapatos-mujer,revisado_ok,directo,0.7
+27186028,Moda y accesorios > Zapatos para mujer > Alpargata de mujer,calzado-y-tenis/zapatos/zapatos-mujer,heredado,heredado,0.7
+27186024,Moda y accesorios > Zapatos para mujer > Baletas de mujer,calzado-y-tenis/zapatos/zapatos-mujer/baletas-mujer,auto,directo,0.8
+27186022,Moda y accesorios > Zapatos para mujer > Botas y botines de mujer,calzado-y-tenis/zapatos/zapatos-mujer,heredado,heredado,0.7
+27186029,Moda y accesorios > Zapatos para mujer > Guayos de mujer,calzado-y-tenis/zapatos/zapatos-mujer,heredado,heredado,0.7
+27186023,Moda y accesorios > Zapatos para mujer > Mocasín de mujer,calzado-y-tenis/zapatos/zapatos-mujer,heredado,heredado,0.7
+27186027,Moda y accesorios > Zapatos para mujer > Pantuflas de mujer,calzado-y-tenis/zapatos/zapatos-mujer/pantuflas-mujer,auto,directo,0.8
+27186026,Moda y accesorios > Zapatos para mujer > Sandalias de mujer,calzado-y-tenis/zapatos/zapatos-mujer,heredado,heredado,0.7
+27186025,Moda y accesorios > Zapatos para mujer > Tacones de mujer,calzado-y-tenis/zapatos/zapatos-mujer,heredado,heredado,0.7
+27186021,Moda y accesorios > Zapatos para mujer > Tenis de mujer,calzado-y-tenis/tenis/tenis-mujer,revisado_ok,directo,0.7
+27186030,Moda y accesorios > Zapatos para mujer > Zapatos acuáticos de mujer,calzado-y-tenis/zapatos/zapatos-mujer,revisado_ok,directo,0.517
+27186031,Moda y accesorios > Zapatos para mujer > Zuecos de mujer,calzado-y-tenis/zapatos/zapatos-mujer/zuecos-mujer,auto,directo,0.8
+27186472,Moda y accesorios > Zapatos para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina,revisado_ok,directo,0.7
+27186119,Moda y accesorios > Zapatos para niña > Alpargata para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina,heredado,heredado,0.7
+27186118,Moda y accesorios > Zapatos para niña > Baletas para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina/baletas-para-nina,auto,directo,0.786
+27186115,Moda y accesorios > Zapatos para niña > Botas y botines para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina/botas-nina,revisado_ok,directo,0.552
+27186123,Moda y accesorios > Zapatos para niña > Colegiales para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina,heredado,heredado,0.7
+27186120,Moda y accesorios > Zapatos para niña > Guayos para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina,heredado,heredado,0.7
+27186116,Moda y accesorios > Zapatos para niña > Mocasín para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina,heredado,heredado,0.7
+27186117,Moda y accesorios > Zapatos para niña > Pantuflas para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina/pantuflas-nina,auto,directo,0.786
+27186114,Moda y accesorios > Zapatos para niña > Sandalias para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina/sandalias-nina,auto,directo,0.786
+27186113,Moda y accesorios > Zapatos para niña > Tenis para niña,calzado-y-tenis/tenis/tenis-infantiles/tenis-para-ninas,revisado_ok,directo,0.7
+27186121,Moda y accesorios > Zapatos para niña > Zapatos acuáticos para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina,revisado_ok,directo,0.51
+27186122,Moda y accesorios > Zapatos para niña > Zuecos para niña,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nina,heredado,heredado,0.7
+27186475,Moda y accesorios > Zapatos para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino,revisado_ok,directo,0.7
+27186145,Moda y accesorios > Zapatos para niño > Botas para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino/botas-nino,auto,directo,0.786
+27186151,Moda y accesorios > Zapatos para niño > Colegiales para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino,heredado,heredado,0.7
+27186149,Moda y accesorios > Zapatos para niño > Guayos para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino,heredado,heredado,0.7
+27186144,Moda y accesorios > Zapatos para niño > Mocasines para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino,heredado,heredado,0.7
+27186147,Moda y accesorios > Zapatos para niño > Pantuflas para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino/pantuflas-nino,auto,directo,0.786
+27186146,Moda y accesorios > Zapatos para niño > Sandalias para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino/sandalias-nino,auto,directo,0.786
+27186150,Moda y accesorios > Zapatos para niño > Tenis para niño,calzado-y-tenis/tenis/tenis-infantiles/tenis-para-ninos,revisado_ok,directo,0.7
+27186143,Moda y accesorios > Zapatos para niño > Zapato formal para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino,revisado_ok,directo,0.51
+27186148,Moda y accesorios > Zapatos para niño > Zapatos acuáticos para niño,calzado-y-tenis/zapatos/calzado-infantil/zapatos-nino,revisado_ok,directo,0.51
+271066076,Movilidad eléctrica > Bicicletas eléctricas,deportes-y-aire-libre/ciclismo/bicicletas/bicicletas-electricas,revisado_ok,directo,0.7
+271066077,Movilidad eléctrica > Scooters,deportes-y-aire-libre/patinetas-skate-y-patines/scooters,revisado_ok,directo,0.7
+27835529,Panaderia,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_corregido,directo,0.7
+27849318,Panaderia > Panadería Saludable,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185123,Panaderia > Panadería dulce,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185339,"Panaderia > Panadería dulce > Cupcakes, muffins y waffles",alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185337,"Panaderia > Panadería dulce > Donas, brownies y  rollos",alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185336,Panaderia > Panadería dulce > Galletas y lenguas dulces,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185335,Panaderia > Panadería dulce > Panadería Dulce Saludable,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185338,Panaderia > Panadería dulce > Pasteles De Dulce,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185340,Panaderia > Panadería dulce > Productos Navideños,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185122,Panaderia > Panadería empacada,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185329,Panaderia > Panadería empacada > Croissant Y Pasteles De Sal,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185328,Panaderia > Panadería empacada > Pan Aliñado Y Buffet,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185327,Panaderia > Panadería empacada > Pan Hamburguesa,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185326,Panaderia > Panadería empacada > Pan Perro,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185325,Panaderia > Panadería empacada > Pan Tajado,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185333,Panaderia > Panadería empacada > Pandequeso Y Almojabanas,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185334,Panaderia > Panadería empacada > Pandeyuca Y Palitos De Queso,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185332,Panaderia > Panadería empacada > Polvo De Bizcocho,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185331,"Panaderia > Panadería empacada > Tortillas, tacos y pan árabe",alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185330,"Panaderia > Panadería empacada > Tostadas, Calados Y Achiras",alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185121,Panaderia > Panadería fresca,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185322,Panaderia > Panadería fresca > Almojabana,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185319,Panaderia > Panadería fresca > Baguette,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185317,Panaderia > Panadería fresca > Hojaldres y típicos de queso,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185324,Panaderia > Panadería fresca > Palitos De Queso,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185323,Panaderia > Panadería fresca > Pan De Yuca,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185321,Panaderia > Panadería fresca > Panadería artesanal,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185626,Panaderia > Panadería fresca > Panadería congelada,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185316,Panaderia > Panadería fresca > Panadería tradicional,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185318,Panaderia > Panadería fresca > Panes Saludables,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185320,Panaderia > Panadería fresca > Reposteria - galletería,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185124,Panaderia > Postres y tortas,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185341,Panaderia > Postres y tortas > Postres refrigerados,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185342,Panaderia > Postres y tortas > Tortas y ponqués,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+27185356,"Pollo, Carnes y pescado > Otras carnes > Pavo",alimentos-y-bebidas/carnes/pavo,auto,directo,0.75
+27185130,"Pollo, Carnes y pescado > Pescados y mariscos",alimentos-y-bebidas/congelados/pescado-y-mariscos,revisado_ok,directo,0.7
+27185414,"Pollo, Carnes y pescado > Pescados y mariscos > Apanados congelados",alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
+27185413,"Pollo, Carnes y pescado > Pescados y mariscos > Especialidades",alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
+27185403,"Pollo, Carnes y pescado > Pescados y mariscos > Langostinos",alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
+27185402,"Pollo, Carnes y pescado > Pescados y mariscos > Mariscos",alimentos-y-bebidas/congelados/pescado-y-mariscos/mariscos,auto,directo,0.786
+27185786,"Pollo, Carnes y pescado > Pescados y mariscos > Pescados",alimentos-y-bebidas/congelados/pescado-y-mariscos/pescados,auto,directo,0.786
+27185405,"Pollo, Carnes y pescado > Pescados y mariscos > Salmón",alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
+27185125,"Pollo, Carnes y pescado > Pollo",alimentos-y-bebidas/carnes/pollo,auto,directo,0.76
+27185349,"Pollo, Carnes y pescado > Pollo > Alas",alimentos-y-bebidas/carnes/pollo,heredado,heredado,0.76
+27185347,"Pollo, Carnes y pescado > Pollo > Contramuslos",alimentos-y-bebidas/carnes/pollo,heredado,heredado,0.76
+27185345,"Pollo, Carnes y pescado > Pollo > Filetes de pollo",alimentos-y-bebidas/carnes/pollo,heredado,heredado,0.76
+27185352,"Pollo, Carnes y pescado > Pollo > Filetes especiales",alimentos-y-bebidas/carnes/pollo,heredado,heredado,0.76
+27185346,"Pollo, Carnes y pescado > Pollo > Muslo",alimentos-y-bebidas/carnes/pollo,heredado,heredado,0.76
+27185344,"Pollo, Carnes y pescado > Pollo > Pechuga",alimentos-y-bebidas/carnes/pollo,heredado,heredado,0.76
+27185348,"Pollo, Carnes y pescado > Pollo > Pernil",alimentos-y-bebidas/carnes/pollo,heredado,heredado,0.76
+27185091,Salud y belleza,belleza-higiene-y-salud,revisado_corregido,directo,0.7
+27185181,Salud y belleza > Cosméticos y maquillaje,belleza-higiene-y-salud/maquillaje,revisado_ok,directo,0.55
+27185724,Salud y belleza > Cosméticos y maquillaje > Accesorios Cosméticos,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.55
+27185726,Salud y belleza > Cosméticos y maquillaje > Fragancias Y Perfumes,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.55
+27185723,Salud y belleza > Cosméticos y maquillaje > Maquillaje,belleza-higiene-y-salud/maquillaje,auto,directo,0.82
+27185725,Salud y belleza > Cosméticos y maquillaje > Tratamientos,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.55
+27185179,Salud y belleza > Cuidado capilar,belleza-higiene-y-salud/cuidado-capilar,auto,directo,0.9
+27185709,Salud y belleza > Cuidado capilar > Accesorios Para El Cabello,belleza-higiene-y-salud/cuidado-capilar,heredado,heredado,0.9
+27185706,Salud y belleza > Cuidado capilar > Acondicionador,belleza-higiene-y-salud/cuidado-capilar/shampoo-y-acondicionador/acondicionador,auto,directo,0.871
+27185711,Salud y belleza > Cuidado capilar > Coloración,belleza-higiene-y-salud/cuidado-capilar,heredado,heredado,0.9
+27185707,Salud y belleza > Cuidado capilar > Cremas Para Peinar,belleza-higiene-y-salud/cuidado-capilar/productos-de-peinado-para-el-cabello/cremas-para-peinar-y-sprays,revisado_ok,directo,0.617
+27185710,Salud y belleza > Cuidado capilar > Fijadores Y Modeladores,belleza-higiene-y-salud/cuidado-capilar,heredado,heredado,0.9
+27185705,Salud y belleza > Cuidado capilar > Shampoo,belleza-higiene-y-salud/cuidado-capilar/shampoo-y-acondicionador/shampoo,auto,directo,0.871
+27185708,Salud y belleza > Cuidado capilar > Tratamientos Capilares,belleza-higiene-y-salud/cuidado-capilar/tratamientos-capilares,auto,directo,0.94
+27185180,Salud y belleza > Cuidado corporal,belleza-higiene-y-salud,heredado,heredado,0.7
+27185722,Salud y belleza > Cuidado corporal > Accesorios De Baño,cocina-y-bano/bano/complementos-de-bano/accesorios-de-bano,revisado_ok,directo,0.7
+27185736,Salud y belleza > Cuidado corporal > Afeitada,belleza-higiene-y-salud,heredado,heredado,0.7
+27185717,Salud y belleza > Cuidado corporal > Cremas Antipañalitis Y Vaselina,belleza-higiene-y-salud,heredado,heredado,0.7
+27185712,Salud y belleza > Cuidado corporal > Cremas De Manos Y Cuerpo,belleza-higiene-y-salud,heredado,heredado,0.7
+27185715,Salud y belleza > Cuidado corporal > Cuidado De Manos Y Pies,belleza-higiene-y-salud/cuidado-de-manos-y-pies,auto,directo,0.82
+27185716,Salud y belleza > Cuidado corporal > Desodorantes,belleza-higiene-y-salud/cuidado-personal/desodorantes,auto,directo,0.85
+27185721,Salud y belleza > Cuidado corporal > Estropajos Y Esponjas,belleza-higiene-y-salud,heredado,heredado,0.7
+27185713,Salud y belleza > Cuidado corporal > Jabones De Tocador,belleza-higiene-y-salud/cuidado-personal/jabones,revisado_ok,directo,0.5
+27185718,Salud y belleza > Cuidado corporal > Protección solar,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo/proteccion-solar-cuerpo,revisado_ok,directo,0.595
+27185720,Salud y belleza > Cuidado corporal > Repelentes,belleza-higiene-y-salud,heredado,heredado,0.7
+27185719,Salud y belleza > Cuidado corporal > Spa,belleza-higiene-y-salud,heredado,heredado,0.7
+27185714,Salud y belleza > Cuidado corporal > Talcos Para El Cuerpo Y Los Piés,belleza-higiene-y-salud,heredado,heredado,0.7
+27185182,Salud y belleza > Cuidado oral,belleza-higiene-y-salud,heredado,heredado,0.7
+27185729,Salud y belleza > Cuidado oral > Cepillos Dentales,belleza-higiene-y-salud,heredado,heredado,0.7
+27185727,Salud y belleza > Cuidado oral > Cremas Dentales,belleza-higiene-y-salud,heredado,heredado,0.7
+27185728,Salud y belleza > Cuidado oral > Enjuagues Bucales,belleza-higiene-y-salud,heredado,heredado,0.7
+27185730,Salud y belleza > Cuidado oral > Sedas Dentales,belleza-higiene-y-salud,heredado,heredado,0.7
+27185185,Salud y belleza > Droguería,belleza-higiene-y-salud,heredado,heredado,0.7
+27185749,Salud y belleza > Droguería > Dispositivos médicos,belleza-higiene-y-salud,heredado,heredado,0.7
+27185742,Salud y belleza > Droguería > Dolor,belleza-higiene-y-salud,heredado,heredado,0.7
+27185744,Salud y belleza > Droguería > Estomago,belleza-higiene-y-salud,heredado,heredado,0.7
+27185745,Salud y belleza > Droguería > Gripa-Tos,belleza-higiene-y-salud,heredado,heredado,0.7
+27185741,Salud y belleza > Droguería > Heridas,belleza-higiene-y-salud,heredado,heredado,0.7
+27185743,Salud y belleza > Droguería > Piel,belleza-higiene-y-salud/cuidado-de-la-piel,revisado_ok,directo,0.5
+27185748,Salud y belleza > Droguería > Proteínas y suplementos,belleza-higiene-y-salud,heredado,heredado,0.7
+27185746,Salud y belleza > Droguería > Salud Sexual,belleza-higiene-y-salud/salud,revisado_ok,directo,0.5
+27185747,Salud y belleza > Droguería > Vitaminas Y Suplementos,belleza-higiene-y-salud/salud/vitaminas-y-suplementos,auto,directo,0.85
+27185183,Salud y belleza > Higiene intima,belleza-higiene-y-salud,heredado,heredado,0.7
+27185734,Salud y belleza > Higiene intima > Cuidado Intimo,belleza-higiene-y-salud,heredado,heredado,0.7
+27185738,Salud y belleza > Higiene intima > Depilación,belleza-higiene-y-salud/cuidado-personal/depilacion,auto,directo,0.85
+27185737,Salud y belleza > Higiene intima > Preparacion Para La Depilación,belleza-higiene-y-salud/cuidado-personal/depilacion,revisado_ok,directo,0.5
+27185735,Salud y belleza > Higiene intima > Protección incontinencia,belleza-higiene-y-salud,heredado,heredado,0.7
+27185733,Salud y belleza > Higiene intima > Protectores Diarios,belleza-higiene-y-salud,heredado,heredado,0.7
+27185732,Salud y belleza > Higiene intima > Tampones,belleza-higiene-y-salud/cuidado-personal/cuidado-femenino/tampones,auto,directo,0.829
+27185731,Salud y belleza > Higiene intima > Toallas Higiénicas,belleza-higiene-y-salud/cuidado-personal/cuidado-femenino/toallas-higienicas,auto,directo,0.829
+27185184,Salud y belleza > Pañales y pañitos,belleza-higiene-y-salud,heredado,heredado,0.7
+27185740,Salud y belleza > Pañales y pañitos > Pañales,mundo-bebe/higiene-y-salud/panales,revisado_ok,directo,0.743
+27185739,Salud y belleza > Pañales y pañitos > Pañitos húmedos,belleza-higiene-y-salud,heredado,heredado,0.7
+27491682,Servicios,servicios-e-intangibles/servicios,revisado_ok,directo,0.7
+27902520,Servicios > Bonos Regalo,servicios-e-intangibles/servicios,heredado,heredado,0.7
+27607143,Servicios > Fidelización,servicios-e-intangibles/servicios,heredado,heredado,0.7
+271971285,Servicios > Goticas,servicios-e-intangibles/servicios,heredado,heredado,0.7
+271864464,Servicios > Netflix y otros pines,servicios-e-intangibles/servicios,heredado,heredado,0.7
+27185967,Servicios > Netflix y otros pines > Membresías,servicios-e-intangibles/servicios,heredado,heredado,0.7
+27185968,Servicios > Netflix y otros pines > Netflix,servicios-e-intangibles/servicios,heredado,heredado,0.7
+27869652,Servicios > Netflix y otros pines > Pines de licencias de Software,servicios-e-intangibles/servicios,heredado,heredado,0.7
+27185969,Servicios > Netflix y otros pines > Spotify,servicios-e-intangibles/servicios,heredado,heredado,0.7
+27185970,Servicios > Netflix y otros pines > Win Sport,servicios-e-intangibles/servicios,heredado,heredado,0.7
+27491683,Servicios > Tarjeta Regalo,servicios-e-intangibles/servicios,heredado,heredado,0.7
+27186525,Suministros médicos > Equipos movilidad,belleza-higiene-y-salud/salud/equipos-ortopedicos/equipos-de-movilidad,revisado_ok,directo,0.7
+27186352,Suministros médicos > Equipos movilidad > Accesorios movilidad,belleza-higiene-y-salud/salud/equipos-ortopedicos/equipos-de-movilidad,heredado,heredado,0.7
+27186351,Suministros médicos > Equipos movilidad > Caminadores y bastones,belleza-higiene-y-salud/salud/equipos-ortopedicos/equipos-de-movilidad,heredado,heredado,0.7
+27186349,Suministros médicos > Equipos movilidad > Muletas,belleza-higiene-y-salud/salud/equipos-ortopedicos/equipos-de-movilidad,heredado,heredado,0.7
+27186350,Suministros médicos > Equipos movilidad > Sillas de ruedas,belleza-higiene-y-salud/salud/equipos-ortopedicos/equipos-de-movilidad/silla-de-ruedas-electrica,revisado_ok,directo,0.542
+27186346,Suministros médicos > Equipos médicos > Oxímetros,belleza-higiene-y-salud/salud/monitores-de-salud/oximetros,revisado_ok,directo,0.7
+27186526,Suministros médicos > Equipos ortopédicos,belleza-higiene-y-salud/salud/equipos-ortopedicos,revisado_ok,directo,0.7
+27186356,Suministros médicos > Equipos ortopédicos > Accesorios ortopédicos,belleza-higiene-y-salud/salud/equipos-ortopedicos,heredado,heredado,0.7
+27186354,Suministros médicos > Equipos ortopédicos > Correctores de postura,belleza-higiene-y-salud/salud/equipos-ortopedicos,heredado,heredado,0.7
+27186353,Suministros médicos > Equipos ortopédicos > Fajas ortopédicas,belleza-higiene-y-salud/salud/equipos-ortopedicos/soportes-ortopedicos/fajas-ortopedicas,auto,directo,0.775
+27186355,Suministros médicos > Equipos ortopédicos > Soportes ortopédicos,belleza-higiene-y-salud/salud/equipos-ortopedicos/soportes-ortopedicos,auto,directo,0.786
+27185095,Tecnologia,tecnologia,revisado_corregido,directo,0.7
+27185996,Tecnologia > Accesorios de audio y video,tecnologia/audio/accesorios-audio,revisado_ok,directo,0.617
+271005207,Tecnologia > Accesorios de audio y video > Antenas,tecnologia/audio/accesorios-audio,revisado_corregido,directo,0.737
+271005209,Tecnologia > Accesorios de audio y video > Cables,tecnologia/computadores/accesorio-de-computacion-y-perifericos/conectividad-y-redes/cables,auto,directo,0.767
+271005210,Tecnologia > Accesorios de audio y video > Control Remoto,tecnologia/televisores-y-video/accesorios-tv/control-remoto,auto,directo,0.85
+271005211,Tecnologia > Accesorios de audio y video > Reproductores y Decodificadores,tecnologia/audio/accesorios-audio,heredado,heredado,0.617
+27185971,Tecnologia > Accesorios de audio y video > Soportes para TV,tecnologia/televisores-y-video/accesorios-tv/soportes-para-tv,auto,directo,0.85
+27186456,Tecnologia > Audio y vídeo,tecnologia/audio/hi-fi/audio-video,auto,directo,0.775
+27185995,Tecnologia > Audio y vídeo > Audio y sonido para carros,tecnologia/audio/hi-fi/audio-video,heredado,heredado,0.775
+27185993,Tecnologia > Audio y vídeo > Audífonos,tecnologia/audio/audifonos,auto,directo,0.9
+27185991,Tecnologia > Audio y vídeo > Barras de sonido,tecnologia/audio/barras-de-sonido,auto,directo,0.9
+27185998,Tecnologia > Audio y vídeo > DVD y Blu-Ray,tecnologia/televisores-y-video/dvd-y-blu-ray,auto,directo,0.85
+27185990,Tecnologia > Audio y vídeo > Equipos de sonido,tecnologia/audio/equipos-de-sonido-y-karaokes,revisado_ok,directo,0.667
+27185999,Tecnologia > Audio y vídeo > GPS,tecnologia/audio/hi-fi/audio-video,heredado,heredado,0.775
+27185989,Tecnologia > Audio y vídeo > Parlantes,tecnologia/audio/parlantes-bluetooth,revisado_ok,directo,0.55
+27185994,Tecnologia > Audio y vídeo > Reproductores y accesorios,tecnologia/audio/hi-fi/audio-video,heredado,heredado,0.775
+27185992,Tecnologia > Audio y vídeo > Teatros en casa,tecnologia/audio/hi-fi/audio-video,heredado,heredado,0.775
+27185997,Tecnologia > Audio y vídeo > Teléfonos fijos,tecnologia/audio/hi-fi/audio-video,heredado,heredado,0.775
+275008829,Tecnologia > Casa Inteligente,tecnologia,heredado,heredado,0.7
+275008833,Tecnologia > Casa Inteligente > Cerraduras y sistemas de seguridad,tecnologia,heredado,heredado,0.7
+275008830,Tecnologia > Casa Inteligente > Cámaras inteligentes,tecnologia,heredado,heredado,0.7
+275008834,Tecnologia > Casa Inteligente > Iluminación y electricidad Inteligente,tecnologia/smart-home/iluminacion-inteligente,revisado_ok,directo,0.527
+275008837,Tecnologia > Casa Inteligente > Otros dispositivos inteligentes,tecnologia,heredado,heredado,0.7
+275008835,Tecnologia > Casa Inteligente > Routers y rompemuros,tecnologia,heredado,heredado,0.7
+27186453,Tecnologia > Celulares,tecnologia/telefonia,revisado_corregido,directo,0.5
+27185975,Tecnologia > Celulares > Accesorios para celular,tecnologia/telefonia/accesorios-celulares,auto,directo,0.8
+27836263,Tecnologia > Celulares > Smartband,tecnologia/smartwatch/smartband,auto,directo,0.8
+27185972,Tecnologia > Celulares > Smartphones,tecnologia/telefonia/celulares-y-telefonos/smartphones,auto,directo,0.85
+27185974,Tecnologia > Celulares > Smartwatch,tecnologia/smartwatch,auto,directo,0.85
+27186455,Tecnologia > Computadores y tablets,tecnologia/computadores,revisado_ok,directo,0.65
+27185987,Tecnologia > Computadores y tablets > Accesorios de cómputo,tecnologia/computadores,heredado,heredado,0.65
+27185981,Tecnologia > Computadores y tablets > Computadores 2 en 1,tecnologia/computadores,auto,directo,0.8
+27186439,Tecnologia > Computadores y tablets > Computadores All in One,tecnologia/computadores,heredado,heredado,0.65
+274821177,Tecnologia > Computadores y tablets > Computadores Gaming,tecnologia/computadores,heredado,heredado,0.65
+27185983,Tecnologia > Computadores y tablets > Computadores de escritorio,tecnologia/computadores,heredado,heredado,0.65
+27185980,Tecnologia > Computadores y tablets > Computadores portátiles,tecnologia/computadores/computadores-portatiles,auto,directo,0.9
+27644175,Tecnologia > Computadores y tablets > Consumibles,tecnologia/computadores,heredado,heredado,0.65
+27186060,Tecnologia > Computadores y tablets > Licencias de Software,tecnologia/computadores/software,revisado_ok,directo,0.55
+27185985,Tecnologia > Computadores y tablets > Monitores,tecnologia/computadores/monitores-para-pc,revisado_ok,directo,0.55
+27185984,Tecnologia > Computadores y tablets > Tablets,tecnologia/computadores/tablets,auto,directo,0.9
+27185988,Tecnologia > Computadores y tablets > UPS,tecnologia/computadores,heredado,heredado,0.65
+27644174,Tecnologia > Computadores y tablets > Videoproyectores,tecnologia/computadores,heredado,heredado,0.65
+27186454,Tecnologia > Consolas y videojuegos,tecnologia,heredado,heredado,0.7
+27185979,Tecnologia > Consolas y videojuegos > Accesorios para videojuegos,tecnologia,heredado,heredado,0.7
+27185976,Tecnologia > Consolas y videojuegos > Consolas,tecnologia,heredado,heredado,0.7
+27185977,Tecnologia > Consolas y videojuegos > Consolas portátiles,tecnologia/zona-gamer/gaming/consolas-portatiles,auto,directo,0.75
+27185978,Tecnologia > Consolas y videojuegos > Videojuegos,tecnologia,heredado,heredado,0.7
+27186457,Tecnologia > Cámaras,tecnologia/fotografia/camaras-profesionales,revisado_ok,directo,0.5
+27186006,Tecnologia > Cámaras > Accesorios de fotografía,tecnologia/fotografia/accesorios-de-fotografia,auto,directo,0.8
+27725941,Tecnologia > Cámaras > Cámaras de seguridad,tecnologia/smart-home/camaras-de-seguridad-y-vigilancia/camaras-de-seguridad-exteriores,revisado_ok,directo,0.567
+27186005,Tecnologia > Cámaras > Cámaras de video,tecnologia/fotografia/camaras-de-video/camaras-de-video,auto,directo,0.85
+27186002,Tecnologia > Cámaras > Cámaras deportivas,tecnologia/fotografia/camaras-deportivas/camaras-deportivas,auto,directo,0.85
+27186004,Tecnologia > Cámaras > Cámaras digitales compactas,tecnologia/fotografia/camaras-compactas,revisado_ok,directo,0.567
+27186003,Tecnologia > Cámaras > Cámaras instantáneas,tecnologia/fotografia/camaras-instantaneas,auto,directo,0.8
+27186000,Tecnologia > Cámaras > Cámaras profesionales,tecnologia/fotografia/camaras-profesionales,auto,directo,0.8
+27186001,Tecnologia > Cámaras > Cámaras semiprofesionales,tecnologia/fotografia/camaras-semiprofesionales,auto,directo,0.8
+27725942,Tecnologia > Cámaras > Lentes,tecnologia/fotografia/accesorios-de-fotografia/lentes-filtros-y-flash/lentes,revisado_ok,directo,0.743
+27725943,Tecnologia > Cámaras > Tarjetas de memoria,tecnologia/computadores/almacenamiento/tarjetas-de-memoria,auto,directo,0.775
+27186007,Tecnologia > Drones,tecnologia/fotografia/drones-y-accesorios/drones,auto,directo,0.775
+27763277,Tecnologia > Impresión,tecnologia,heredado,heredado,0.7
+27763317,Tecnologia > Impresión > Accesorios de impresión,tecnologia,heredado,heredado,0.7
+27763321,"Tecnologia > Impresión > Cartuchos, botellas de tinta y toner",tecnologia,heredado,heredado,0.7
+27185986,Tecnologia > Impresión > Impresoras y Multifuncionales,tecnologia/computadores/impresoras-y-tintas/impresoras/impresoras-multifuncionales,auto,directo,0.76
+27763290,Tecnologia > Impresión > Scanners,tecnologia/computadores/impresoras-y-tintas/scanners,auto,directo,0.76
+27186452,Tecnologia > Televisores,tecnologia/televisores-y-video,revisado_ok,directo,0.65
+271054548,Tecnologia > Televisores > Otras marcas de televisores,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054523,Tecnologia > Televisores > Televisores AOC,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054521,Tecnologia > Televisores > Televisores Aiwa,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054522,Tecnologia > Televisores > Televisores American Generics,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054524,Tecnologia > Televisores > Televisores Caixun,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054525,Tecnologia > Televisores > Televisores Challenger,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054526,Tecnologia > Televisores > Televisores Exclusiv,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054527,Tecnologia > Televisores > Televisores Finlandek,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054528,Tecnologia > Televisores > Televisores Hisense,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054529,Tecnologia > Televisores > Televisores Hyundai,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054530,Tecnologia > Televisores > Televisores IBG,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054531,Tecnologia > Televisores > Televisores Inducol,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054532,Tecnologia > Televisores > Televisores Intec,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054533,Tecnologia > Televisores > Televisores JVC,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054534,Tecnologia > Televisores > Televisores Kaiwi,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054535,Tecnologia > Televisores > Televisores Kalley,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054536,Tecnologia > Televisores > Televisores LG,tecnologia/televisores-y-video,heredado,heredado,0.65
+271058575,Tecnologia > Televisores > Televisores Multitech,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054537,Tecnologia > Televisores > Televisores Olimpo,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054538,Tecnologia > Televisores > Televisores Panasonic,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054539,Tecnologia > Televisores > Televisores Philips,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054540,Tecnologia > Televisores > Televisores Samsung,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054541,Tecnologia > Televisores > Televisores Sankey,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054542,Tecnologia > Televisores > Televisores Simply,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054543,Tecnologia > Televisores > Televisores Sony,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054544,Tecnologia > Televisores > Televisores TCL,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054545,Tecnologia > Televisores > Televisores Vinchi,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054546,Tecnologia > Televisores > Televisores Virzo,tecnologia/televisores-y-video,heredado,heredado,0.65
+271054547,Tecnologia > Televisores > Televisores Visivo,tecnologia/televisores-y-video,heredado,heredado,0.65
+271084950,Vehículos,automotriz/vehiculos,revisado_ok,directo,0.7
+27185082,Vinos y licores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,revisado_ok,directo,0.7
+27185107,Vinos y licores > Aguardiente,alimentos-y-bebidas/bebidas-y-licores/destilados/aguardiente,auto,directo,0.76
+27185242,Vinos y licores > Aguardiente > Normal,alimentos-y-bebidas/bebidas-y-licores/destilados/aguardiente,heredado,heredado,0.76
+27185243,Vinos y licores > Aguardiente > Sin Azúcar,alimentos-y-bebidas/bebidas-y-licores/licores,revisado_corregido,directo,0.7
+27185110,Vinos y licores > Anchetas,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185245,Vinos y licores > Anchetas > Anchetas,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185106,Vinos y licores > Brandy,alimentos-y-bebidas/bebidas-y-licores/destilados/brandy,auto,directo,0.76
+27185099,Vinos y licores > Cerveza,alimentos-y-bebidas/bebidas-y-licores/cervezas,auto,directo,0.775
+27185232,Vinos y licores > Cerveza > Cerveza Light,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
+27185229,Vinos y licores > Cerveza > Cerveza artesanal,alimentos-y-bebidas/bebidas-y-licores/cervezas/cervezas-artesanales,auto,directo,0.82
+27185228,Vinos y licores > Cerveza > Cerveza importada,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
+27185230,Vinos y licores > Cerveza > Cerveza nacional,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
+27185231,Vinos y licores > Cerveza > Cerveza sin alcohol,alimentos-y-bebidas/bebidas-y-licores/cervezas/cervezas-sin-alcohol,auto,directo,0.82
+27185233,Vinos y licores > Cerveza > Refajo,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
+271076497,Vinos y licores > Cigarrillos y vapeadores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+278986183,Vinos y licores > Cigarrillos y vapeadores > Cigarrillos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+278986184,Vinos y licores > Cigarrillos y vapeadores > Vapeadores y otros,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185109,Vinos y licores > Cocteles y bases,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185103,Vinos y licores > Cognac,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185108,Vinos y licores > Cremas y aperitivos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185102,Vinos y licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185104,Vinos y licores > Mezcal,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185105,Vinos y licores > Ron,alimentos-y-bebidas/bebidas-y-licores/licores/ron,auto,directo,0.775
+27185240,Vinos y licores > Ron > Rones Premium,alimentos-y-bebidas/bebidas-y-licores/licores/ron,heredado,heredado,0.775
+27185241,Vinos y licores > Ron > Rones Super Premium,alimentos-y-bebidas/bebidas-y-licores/licores/ron,heredado,heredado,0.775
+27185239,Vinos y licores > Ron > Rones jóvenes,alimentos-y-bebidas/bebidas-y-licores/licores/ron,heredado,heredado,0.775
+27185100,Vinos y licores > Tequila,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,auto,directo,0.76
+27185235,Vinos y licores > Tequila > Oro O Joven,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,heredado,heredado,0.76
+27185238,Vinos y licores > Tequila > Tequila añejo,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,heredado,heredado,0.76
+27185234,Vinos y licores > Tequila > Tequila blanco,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,heredado,heredado,0.76
+27185236,Vinos y licores > Tequila > Tequila reposado,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,heredado,heredado,0.76
+27185237,Vinos y licores > Tequila > Tequila reserva,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,heredado,heredado,0.76
+27185097,Vinos y licores > Vinos,alimentos-y-bebidas/bebidas-y-licores/vinos,auto,directo,0.775
+27185220,Vinos y licores > Vinos > Vino De Cocina Y Sangría,alimentos-y-bebidas/bebidas-y-licores/vinos,heredado,heredado,0.775
+27185217,Vinos y licores > Vinos > Vino blanco,alimentos-y-bebidas/bebidas-y-licores/vinos/vino-blanco,auto,directo,0.85
+27185221,"Vinos y licores > Vinos > Vino de oporto, jerez y otros",alimentos-y-bebidas/bebidas-y-licores/vinos,heredado,heredado,0.775
+27185219,Vinos y licores > Vinos > Vino espumoso y champaña,alimentos-y-bebidas/bebidas-y-licores/vinos,heredado,heredado,0.775
+27185218,Vinos y licores > Vinos > Vino rosado,alimentos-y-bebidas/bebidas-y-licores/vinos,heredado,heredado,0.775
+27185216,Vinos y licores > Vinos > Vino tinto,alimentos-y-bebidas/bebidas-y-licores/vinos/vino-tinto,auto,directo,0.85
+27185101,Vinos y licores > Vodka,alimentos-y-bebidas/bebidas-y-licores/licores/vodka,auto,directo,0.775
+27185098,Vinos y licores > Whisky,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,auto,directo,0.76
+27185222,Vinos y licores > Whisky > Whisky estándar,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,heredado,heredado,0.76
+27185224,Vinos y licores > Whisky > Whisky reserva,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,heredado,heredado,0.76
+27185225,Vinos y licores > Whisky > Whiskys 15 Años,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,heredado,heredado,0.76
+27185226,Vinos y licores > Whisky > Whiskys 18 Años,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,heredado,heredado,0.76
+27185223,Vinos y licores > Whisky > Whiskys 8 Años,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,heredado,heredado,0.76
+27185227,Vinos y licores > Whisky > Whiskys premium,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,heredado,heredado,0.76
+27185090,Aseo del hogar,,sin,,0
+27185175,Aseo del hogar > Ambientadores e insecticidas,,sin,,0
+27185655,Aseo del hogar > Ambientadores e insecticidas > Ambientadores carro,,sin,,0
+27185654,Aseo del hogar > Ambientadores e insecticidas > Ambientadores hogar,,sin,,0
+27185178,"Aseo del hogar > Desechables, velas y carbón",,sin,,0
+27185701,"Aseo del hogar > Desechables, velas y carbón > Carbón y velas",,sin,,0
+27185702,"Aseo del hogar > Desechables, velas y carbón > Desechables",,sin,,0
+27185170,"Aseo del hogar > Detergentes, jabones y limpiadores",,sin,,0
+27185639,"Aseo del hogar > Detergentes, jabones y limpiadores > Blanqueadores",,sin,,0
+27185640,"Aseo del hogar > Detergentes, jabones y limpiadores > Jabón y detergente en barra",,sin,,0
+27185637,"Aseo del hogar > Detergentes, jabones y limpiadores > Jabón y detergente en polvo",,sin,,0
+27185638,"Aseo del hogar > Detergentes, jabones y limpiadores > Jabón y detergente líquido",,sin,,0
+278985807,"Aseo del hogar > Detergentes, jabones y limpiadores > Limpiadores y desinfectantes",,sin,,0
+278985819,"Aseo del hogar > Detergentes, jabones y limpiadores > Quitamanchas",,sin,,0
+27185177,Aseo del hogar > Implementos para la limpieza,,sin,,0
+27185698,Aseo del hogar > Implementos para la limpieza > Betún,,sin,,0
+27185693,Aseo del hogar > Implementos para la limpieza > Destapa Cañerías,,sin,,0
+27185696,"Aseo del hogar > Implementos para la limpieza > Escobas, recogedores y trapeadores",,sin,,0
+27185688,Aseo del hogar > Implementos para la limpieza > Paños multiusos,,sin,,0
+27185172,Aseo del hogar > Lavalozas y desengrasantes,,sin,,0
+27185176,"Aseo del hogar > Servilletas, papeles y toallas de cocina",,sin,,0
+27185672,"Aseo del hogar > Servilletas, papeles y toallas de cocina > Bolsas Multiusos",,sin,,0
+27185668,"Aseo del hogar > Servilletas, papeles y toallas de cocina > Papel aluminio y otros",,sin,,0
+27185666,"Aseo del hogar > Servilletas, papeles y toallas de cocina > Toallas de cocina",,sin,,0
+27185083,"Bebidas, snacks y dulces",,sin,,0
+27185111,"Bebidas, snacks y dulces > Gaseosas y bebidas",,sin,,0
+27185251,"Bebidas, snacks y dulces > Gaseosas y bebidas > Bebida Con Café",,sin,,0
+27185255,"Bebidas, snacks y dulces > Gaseosas y bebidas > Bebidas de cereal",,sin,,0
+27185248,"Bebidas, snacks y dulces > Gaseosas y bebidas > Gaseosas y sodas",,sin,,0
+27845745,"Bebidas, snacks y dulces > Gaseosas y bebidas > Hidratantes y energizantes",,sin,,0
+27185249,"Bebidas, snacks y dulces > Gaseosas y bebidas > Maltas y jugos",,sin,,0
+27185247,"Bebidas, snacks y dulces > Gaseosas y bebidas > Té Líquido",,sin,,0
+27186435,Bebés,,sin,,0
+27186485,Bebés > Alimentación del bebé,,sin,,0
+27186209,Bebés > Alimentación del bebé > Esterilizador y calentador,,sin,,0
+27186213,"Bebés > Alimentación del bebé > Platos, vasos y utensilios",,sin,,0
+27186211,Bebés > Alimentación del bebé > Teteros y tetinas,,sin,,0
+27186482,Bebés > Coches y sillas de carro,,sin,,0
+27186199,Bebés > Coches y sillas de carro > Cargadores para bebé,,sin,,0
+27794771,Bebés > Coches y sillas de carro > Coche Travel System,,sin,,0
+27794267,Bebés > Coches y sillas de carro > Coche compacto,,sin,,0
+27794268,Bebés > Coches y sillas de carro > Coche cuna,,sin,,0
+27794264,Bebés > Coches y sillas de carro > Coche paseador,,sin,,0
+27794269,Bebés > Coches y sillas de carro > Coche tres ruedas,,sin,,0
+27794270,Bebés > Coches y sillas de carro > Coches dobles,,sin,,0
+27186484,Bebés > Cuarto del bebé,,sin,,0
+27186204,Bebés > Cuarto del bebé > Moises para bebé,,sin,,0
+27186487,Bebés > Entretenimiento del bebé,,sin,,0
+27186221,Bebés > Entretenimiento del bebé > Chupo,,sin,,0
+27186224,Bebés > Entretenimiento del bebé > Entretenedor bebé,,sin,,0
+27186223,Bebés > Entretenimiento del bebé > Rascaencías,,sin,,0
+27186483,Bebés > Estimulación del bebé,,sin,,0
+27186200,Bebés > Estimulación del bebé > Caminadores,,sin,,0
+27186202,Bebés > Estimulación del bebé > Gimnasios y tapetes,,sin,,0
+27186201,Bebés > Estimulación del bebé > Mecedoras y columpios,,sin,,0
+27186486,Bebés > Salud y aseo del bebé,,sin,,0
+27186217,Bebés > Salud y aseo del bebé > Accesorios de aseo bebé,,sin,,0
+27186215,Bebés > Salud y aseo del bebé > Bacinillas y reductores,,sin,,0
+27186216,"Bebés > Salud y aseo del bebé > Cepillos, cortauñas y tijeras",,sin,,0
+27186219,Bebés > Salud y aseo del bebé > Termómetro y dispensador de medicina,,sin,,0
+27186488,Bebés > Seguridad Bebe,,sin,,0
+27186229,Bebés > Seguridad Bebe > Barandas,,sin,,0
+27186226,Bebés > Seguridad Bebe > Elementos protectores,,sin,,0
+27186227,Bebés > Seguridad Bebe > Lámparas para bebé,,sin,,0
+27186230,Bebés > Seguridad Bebe > Otros accesorios de seguridad,,sin,,0
+27186225,Bebés > Seguridad Bebe > Seguridad de puertas,,sin,,0
+27185084,Delicatessen,,sin,,0
+27185119,Delicatessen > Carnes maduradas y curadas,,sin,,0
+27185312,Delicatessen > Carnes maduradas y curadas > Carnes especiales,,sin,,0
+27185305,Delicatessen > Carnes maduradas y curadas > Jamones especiales,,sin,,0
+27185309,Delicatessen > Carnes maduradas y curadas > Prosciutto,,sin,,0
+27185307,Delicatessen > Carnes maduradas y curadas > Salami y pepperoni,,sin,,0
+27185306,Delicatessen > Carnes maduradas y curadas > Salchichas especiales,,sin,,0
+27185308,Delicatessen > Carnes maduradas y curadas > Salchichas y chorizos especiales,,sin,,0
+27185310,Delicatessen > Carnes maduradas y curadas > Serrano,,sin,,0
+27185311,Delicatessen > Carnes maduradas y curadas > Tablas y picadas,,sin,,0
+27185120,"Delicatessen > Encurtidos, patés y dulces",,sin,,0
+27185314,"Delicatessen > Encurtidos, patés y dulces > Dips, pates y mousses",,sin,,0
+27185315,"Delicatessen > Encurtidos, patés y dulces > Dulces y conservas",,sin,,0
+27185313,"Delicatessen > Encurtidos, patés y dulces > Encurtidos y antipastos",,sin,,0
+27186438,Deportes,,sin,,0
+27186502,Deportes > Acondicionamiento físico,,sin,,0
+27186260,Deportes > Acondicionamiento físico > Caminadoras,,sin,,0
+27186270,Deportes > Acondicionamiento físico > Complementos de gimnasia,,sin,,0
+27186262,Deportes > Acondicionamiento físico > Escaladoras,,sin,,0
+27186264,Deportes > Acondicionamiento físico > Estáticas,,sin,,0
+27186268,Deportes > Acondicionamiento físico > Gimnasio,,sin,,0
+27186266,Deportes > Acondicionamiento físico > Máquinas abdominales,,sin,,0
+27186267,Deportes > Acondicionamiento físico > Máquinas multifuncionales,,sin,,0
+27186269,Deportes > Acondicionamiento físico > Plataformas vibratorias,,sin,,0
+27186265,Deportes > Acondicionamiento físico > Spinning,,sin,,0
+27186261,Deportes > Acondicionamiento físico > Trotadoras,,sin,,0
+27186515,Deportes > Bolos,,sin,,0
+27186312,Deportes > Bolos > Accesorios de bolos,,sin,,0
+27186311,Deportes > Bolos > Bolas de bolos,,sin,,0
+27186513,Deportes > Montaña,,sin,,0
+27186307,Deportes > Montaña > Accesorios de montañismo,,sin,,0
+27186510,Deportes > Voleibol,,sin,,0
+27185093,Electrodomésticos,,sin,,0
+27185194,Electrodomésticos > Cocción de alimentos,,sin,,0
+27185814,Electrodomésticos > Cocción de alimentos > Fondue,,sin,,0
+27185818,Electrodomésticos > Cocción de alimentos > Hornos microondas,,sin,,0
+27185809,Electrodomésticos > Cocción de alimentos > Ollas de arroz,,sin,,0
+27185815,Electrodomésticos > Cocción de alimentos > Raclettes eléctricos,,sin,,0
+27185817,Electrodomésticos > Cocción de alimentos > Sanducheras y paninis,,sin,,0
+27185819,Electrodomésticos > Cocción de alimentos > Tostadoras,,sin,,0
+27185813,Electrodomésticos > Cocción de alimentos > Waffleras y creperas,,sin,,0
+271050724,Electrodomésticos > Cuidado de mascotas,,sin,,0
+271050725,Electrodomésticos > Cuidado de mascotas > Bebederos automáticos,,sin,,0
+271050726,Electrodomésticos > Cuidado de mascotas > Comederos automáticos,,sin,,0
+27185198,Electrodomésticos > Cuidado de pisos,,sin,,0
+27185847,Electrodomésticos > Cuidado de pisos > Accesorios cuidado de pisos,,sin,,0
+27185846,Electrodomésticos > Cuidado de pisos > Brilladoras,,sin,,0
+27185199,Electrodomésticos > Cuidado de ropas,,sin,,0
+27185849,Electrodomésticos > Cuidado de ropas > Máquinas de coser y bordadoras,,sin,,0
+27185195,Electrodomésticos > Máquinas especiales,,sin,,0
+27185824,Electrodomésticos > Máquinas especiales > Abrelatas eléctrico,,sin,,0
+27185830,Electrodomésticos > Máquinas especiales > Crispeteras,,sin,,0
+27185826,Electrodomésticos > Máquinas especiales > Fabricantes de algodón,,sin,,0
+27185823,Electrodomésticos > Máquinas especiales > Fuentes de chocolate,,sin,,0
+27185822,Electrodomésticos > Máquinas especiales > Hornos para pizza,,sin,,0
+27185832,Electrodomésticos > Máquinas especiales > Máquinas de yogurt,,sin,,0
+27185833,Electrodomésticos > Máquinas especiales > Máquinas para cortar carne,,sin,,0
+27185825,Electrodomésticos > Máquinas especiales > Sacacorchos eléctricos,,sin,,0
+27185831,Electrodomésticos > Máquinas especiales > Selladoras al vacío,,sin,,0
+27185196,Electrodomésticos > Preparación de Bebidas,,sin,,0
+27185836,Electrodomésticos > Preparación de Bebidas > Molinos de café,,sin,,0
+27185837,Electrodomésticos > Preparación de Bebidas > Máquinas para bebidas,,sin,,0
+27185838,Electrodomésticos > Preparación de Bebidas > Purificadores de agua,,sin,,0
+27185835,Electrodomésticos > Preparación de Bebidas > Teteras,,sin,,0
+27185193,Electrodomésticos > Preparación de alimentos,,sin,,0
+27185808,Electrodomésticos > Preparación de alimentos > Accesorios de preparacion de alimentos,,sin,,0
+27185805,Electrodomésticos > Preparación de alimentos > Cuchillos eléctricos,,sin,,0
+27185803,Electrodomésticos > Preparación de alimentos > Exprimidores,,sin,,0
+27185802,Electrodomésticos > Preparación de alimentos > Extractores,,sin,,0
+27185807,Electrodomésticos > Preparación de alimentos > Picadoras de hielo,,sin,,0
+27185197,Electrodomésticos > Ventilación y calefacción,,sin,,0
+27185839,Electrodomésticos > Ventilación y calefacción > Aires acondicionados,,sin,,0
+27185842,Electrodomésticos > Ventilación y calefacción > Calentadores de ambiente,,sin,,0
+27185841,Electrodomésticos > Ventilación y calefacción > Enfriadores de ambiente,,sin,,0
+27185844,Electrodomésticos > Ventilación y calefacción > Humidificadores de aire,,sin,,0
+27185843,Electrodomésticos > Ventilación y calefacción > Purificadores de aire,,sin,,0
+27772594,Escuela de cocina,,sin,,0
+27776660,Escuela de cocina > Chef en Línea,,sin,,0
+27776665,Escuela de cocina > Chef en Línea > Clase Comfort food,,sin,,0
+27776662,Escuela de cocina > Chef en Línea > Clase alta cocina,,sin,,0
+27776663,Escuela de cocina > Chef en Línea > Clase panaderia y pasteleria,,sin,,0
+27776664,Escuela de cocina > Chef en Línea > Clase parrilla,,sin,,0
+27776661,Escuela de cocina > Chef en Línea > Clases de cocina vegetariana,,sin,,0
+27773358,Escuela de cocina > Chef en Línea > Clases de cocina vida sana,,sin,,0
+27772616,Escuela de cocina > Cursos A la Carta,,sin,,0
+27773356,Escuela de cocina > Cursos A la Carta > A la carta temporada 1,,sin,,0
+271093672,Eventos,,sin,,0
+271093685,Eventos > Disfraces Halloween,,sin,,0
+271093690,Eventos > Disfraces Halloween > Disfraces mascotas,,sin,,0
+271093686,Eventos > Disfraces Halloween > Disfraces niña,,sin,,0
+27186520,Fiesta,,sin,,0
+27186521,Fiesta > Desechables,,sin,,0
+27186335,Fiesta > Desechables > Cubiertos desechables,,sin,,0
+27186334,Fiesta > Desechables > Platos desechables,,sin,,0
+27186336,Fiesta > Desechables > Servilletas y manteles,,sin,,0
+27186333,Fiesta > Desechables > Vasos desechables,,sin,,0
+27186522,Fiesta > Empaque de regalo,,sin,,0
+27186337,Fiesta > Empaque de regalo > Bolsas de regalo,,sin,,0
+27186338,Fiesta > Empaque de regalo > Papel de regalo,,sin,,0
+27186339,Fiesta > Empaque de regalo > Tarjetas,,sin,,0
+27186523,Fiesta > Piñatería,,sin,,0
+27186341,Fiesta > Piñatería > Decoración para piñatas,libros-papeleria-y-celebraciones/fiestas-y-celebraciones,revisado_corregido,directo,
+27186342,Fiesta > Piñatería > Relleno Piñatas,,sin,,0
+276092679,Fiesta > Piñatería > Sorpresas para fiesta,,sin,,0
+27185094,Hogar y decoración,,sin,,0
+27185210,"Hogar y decoración > Baterías, ollas y refractarias",,sin,,0
+27185939,"Hogar y decoración > Baterías, ollas y refractarias > ""Pendiente eliminar - Calderos""",,sin,,0
+27185942,"Hogar y decoración > Baterías, ollas y refractarias > ""Pendiente eliminar - Chocolateras""",,sin,,0
+27185938,"Hogar y decoración > Baterías, ollas y refractarias > ""Pendiente eliminar - Ollas""",,sin,,0
+27185941,"Hogar y decoración > Baterías, ollas y refractarias > ""Pendiente eliminar - Paellera""",,sin,,0
+27185943,"Hogar y decoración > Baterías, ollas y refractarias > ""Pendiente eliminar - Refractarias""",,sin,,0
+27185934,"Hogar y decoración > Baterías, ollas y refractarias > ""Pendiente eliminar - Sartén""",,sin,,0
+27185936,"Hogar y decoración > Baterías, ollas y refractarias > ""Pendiente eliminar - Wok""",,sin,,0
+27185940,"Hogar y decoración > Baterías, ollas y refractarias > Moldes y accesorios de reposteria",,sin,,0
+27785522,"Hogar y decoración > Baterías, ollas y refractarias > Preparacion de Café",,sin,,0
+27185933,"Hogar y decoración > Baterías, ollas y refractarias > Sartenes, ollas y baterias.",decohogar/menaje/menaje-cocina,revisado_corregido,directo,
+27185215,Hogar y decoración > Halloween,,sin,,0
+27185966,Hogar y decoración > Halloween > Decoración de halloween,,sin,,0
+27785543,Hogar y decoración > Infantil,,sin,,0
+27785550,Hogar y decoración > Infantil > Closets y Comodas Infantil,,sin,,0
+27785552,Hogar y decoración > Infantil > Muebles Auxiliares Infantil,,sin,,0
+27785555,Hogar y decoración > Infantil > Organizadores Infantiles,,sin,,0
+27785557,Hogar y decoración > Infantil > Vajillas y vasos Infantiles,,sin,,0
+27785544,Hogar y decoración > Mesa,,sin,,0
+27185956,Hogar y decoración > Mesa > Jarras y decantadores,,sin,,0
+27185955,Hogar y decoración > Mesa > Juegos de coctelería y bar,,sin,,0
+27785559,Hogar y decoración > Mesa > Manteles e individuales,,sin,,0
+27785558,Hogar y decoración > Mesa > Mugs,,sin,,0
+27185204,Hogar y decoración > Muebles de alcoba,,sin,,0
+27185884,"Hogar y decoración > Muebles de alcoba > ""Pendiente eliminar - Cómodas y zapateros""",,sin,,0
+27185881,Hogar y decoración > Muebles de alcoba > Armarios y closets,,sin,,0
+27185886,Hogar y decoración > Muebles de alcoba > Dormitorio infantil,,sin,,0
+27185206,Hogar y decoración > Muebles de oficina y estudio,,sin,,0
+27185898,Hogar y decoración > Muebles de oficina y estudio > Archivadores y Organizadores,,sin,,0
+27185896,Hogar y decoración > Muebles de oficina y estudio > Bibliotecas y Repisas,,sin,,0
+27185897,Hogar y decoración > Muebles de oficina y estudio > Cajoneras,,sin,,0
+27185899,Hogar y decoración > Muebles de oficina y estudio > Centros de computo,,sin,,0
+27185895,Hogar y decoración > Muebles de oficina y estudio > Sillas de oficina y estudio,,sin,,0
+27185203,Hogar y decoración > Muebles de sala,,sin,,0
+27185875,Hogar y decoración > Muebles de sala > Mesas de TV y sonido,,sin,,0
+27185877,Hogar y decoración > Muebles de sala > Poltronas y puff,,sin,,0
+27185879,Hogar y decoración > Muebles de sala > Sillas auxiliares y butacos,,sin,,0
+27185212,Hogar y decoración > Organizadores,,sin,,0
+27785528,Hogar y decoración > Organizadores > Basureras,,sin,,0
+27185947,Hogar y decoración > Organizadores > Organizadores alcoba y estudio,,sin,,0
+27785527,Hogar y decoración > Organizadores > Organizadores de baño,,sin,,0
+27185948,Hogar y decoración > Organizadores > Organizadores de oficina,,sin,,0
+27185949,Hogar y decoración > Organizadores > Organizadores de patio,,sin,,0
+27185945,Hogar y decoración > Organizadores > Organizadores multiusos,muebles-y-organizacion/organizacion,revisado_corregido,directo,
+27185946,Hogar y decoración > Organizadores > Organizadores para sala,,sin,,0
+27785517,Hogar y decoración > Organizadores > Papeleras Oficina,,sin,,0
+27815362,Hogar y decoración > Organizadores > Termos y botellas,,sin,,0
+27185944,"Hogar y decoración > Organizadores > recipientes, termos y botellas",,sin,,0
+27185202,Hogar y decoración > Pendiente de eliminar - Combos de colchones,,sin,,0
+27185867,"Hogar y decoración > Pendiente de eliminar - Combos de colchones > ""Pendiente eliminar - Combos de colchones dobles""",,sin,,0
+27185870,"Hogar y decoración > Pendiente de eliminar - Combos de colchones > ""Pendiente eliminar - Combos de colchones king""",,sin,,0
+27185868,"Hogar y decoración > Pendiente de eliminar - Combos de colchones > ""Pendiente eliminar - Combos de colchones queen""",,sin,,0
+27185869,"Hogar y decoración > Pendiente de eliminar - Combos de colchones > ""Pendiente eliminar - Combos de colchones semi king""",,sin,,0
+27185866,"Hogar y decoración > Pendiente de eliminar - Combos de colchones > ""Pendiente eliminar - Combos de colchones semidobles""",,sin,,0
+27185865,"Hogar y decoración > Pendiente de eliminar - Combos de colchones > ""Pendiente eliminar - Combos de colchones sencillos""",,sin,,0
+27185213,Hogar y decoración > Pendiente para eliminar - Vajillas y cristalería,,sin,,0
+27185951,"Hogar y decoración > Pendiente para eliminar - Vajillas y cristalería > ""Pendiente eliminar - Set de café y té""",,sin,,0
+27185209,Hogar y decoración > Ropa hogar,,sin,,0
+27185928,Hogar y decoración > Ropa hogar > Complementos de cama,,sin,,0
+27185924,Hogar y decoración > Ropa hogar > Edredones y sobrecamas,dormitorio/ropa-de-cama/plumon-edredones-y-cubrelechos,revisado_corregido,directo,
+27185932,Hogar y decoración > Ropa hogar > Pendiente para eliminar - Plumones,,sin,,0
+27785515,Hogar y decoración > Ropa hogar > Protector de muebles,,sin,,0
+27815369,"Hogar y decoración > Ropa hogar > Secadores, delantales y guantes",,sin,,0
+27185930,Hogar y decoración > Ropa hogar > Toallas y batas,cocina-y-bano/bano/complementos-de-bano/textil-bano,revisado_corregido,directo,
+27185211,Hogar y decoración > Utensilios De Cocina y cuchillos,,sin,,0
+27815365,Hogar y decoración > Utensilios De Cocina y cuchillos > Cuchillos,,sin,,0
+27186436,Juguetería,,sin,,0
+27186491,Juguetería > Bloques de construcción,,sin,,0
+27186236,Juguetería > Bloques de construcción > Armables,,sin,,0
+274854310,Juguetería > Bloques de construcción > Lego,,sin,,0
+27186234,Juguetería > Bloques de construcción > Set temáticos,,sin,,0
+27186492,Juguetería > Montables,,sin,,0
+27186238,"Juguetería > Montables > Carros, motos y triciclos de batería",,sin,,0
+27186237,"Juguetería > Montables > Carros, motos y triciclos de impulso",,sin,,0
+27186239,"Juguetería > Montables > Carros, motos y triciclos de pedal",,sin,,0
+274678306,Juguetería > Preescolar e infantil,,sin,,0
+27185088,"Lácteos, huevos y refrigerados",,sin,,0
+27185161,"Lácteos, huevos y refrigerados > Arepas",,sin,,0
+27185597,"Lácteos, huevos y refrigerados > Arepas > Arepas blancas y amarillas",,sin,,0
+27185599,"Lácteos, huevos y refrigerados > Arepas > Arepas de chócolo",,sin,,0
+27185601,"Lácteos, huevos y refrigerados > Arepas > Arepas de mote",,sin,,0
+27185600,"Lácteos, huevos y refrigerados > Arepas > Arepas de queso",,sin,,0
+27185603,"Lácteos, huevos y refrigerados > Arepas > Arepas de yuca",,sin,,0
+27185602,"Lácteos, huevos y refrigerados > Arepas > Arepas especiales y saludables",,sin,,0
+27185132,"Lácteos, huevos y refrigerados > Carnes frías y embutidos",,sin,,0
+27185422,"Lácteos, huevos y refrigerados > Carnes frías y embutidos > Chorizo, butifarra y longanizas",,sin,,0
+27185419,"Lácteos, huevos y refrigerados > Carnes frías y embutidos > Jamón y mortadela",,sin,,0
+27185421,"Lácteos, huevos y refrigerados > Carnes frías y embutidos > Mortadela",,sin,,0
+27185429,"Lácteos, huevos y refrigerados > Carnes frías y embutidos > Proteínas vegetarianas",,sin,,0
+27185420,"Lácteos, huevos y refrigerados > Carnes frías y embutidos > Salchicha",,sin,,0
+27185423,"Lácteos, huevos y refrigerados > Carnes frías y embutidos > Salchichón",,sin,,0
+27185424,"Lácteos, huevos y refrigerados > Carnes frías y embutidos > Tocineta",,sin,,0
+27185159,"Lácteos, huevos y refrigerados > Cremas a base de leche",,sin,,0
+27185592,"Lácteos, huevos y refrigerados > Cremas a base de leche > Crema de leche",,sin,,0
+27185593,"Lácteos, huevos y refrigerados > Cremas a base de leche > Leche condensada",,sin,,0
+27185156,"Lácteos, huevos y refrigerados > Fórmula infantil",,sin,,0
+27185152,"Lácteos, huevos y refrigerados > Leche",,sin,,0
+27185561,"Lácteos, huevos y refrigerados > Leche > Leche descremada y semidescremada",,sin,,0
+27185559,"Lácteos, huevos y refrigerados > Leche > Leche deslactosada",,sin,,0
+27185558,"Lácteos, huevos y refrigerados > Leche > Leche entera",,sin,,0
+27185160,"Lácteos, huevos y refrigerados > Mantequillas y margarinas",,sin,,0
+27185594,"Lácteos, huevos y refrigerados > Mantequillas y margarinas > Mantequillas",,sin,,0
+27185595,"Lácteos, huevos y refrigerados > Mantequillas y margarinas > Margarinas",,sin,,0
+279933600,"Lácteos, huevos y refrigerados > Nuggets, chuzos y pinchos",,sin,,0
+27185158,"Lácteos, huevos y refrigerados > Quesos y quesitos",,sin,,0
+27185590,"Lácteos, huevos y refrigerados > Quesos y quesitos > Queso Fresco",,sin,,0
+27185586,"Lácteos, huevos y refrigerados > Quesos y quesitos > Queso cremas y sueros",,sin,,0
+27185584,"Lácteos, huevos y refrigerados > Quesos y quesitos > Queso rallado",,sin,,0
+27185582,"Lácteos, huevos y refrigerados > Quesos y quesitos > Queso tajado",,sin,,0
+27185585,"Lácteos, huevos y refrigerados > Quesos y quesitos > Queso, quesito y cuajada",,sin,,0
+27185591,"Lácteos, huevos y refrigerados > Quesos y quesitos > Snacks de queso",,sin,,0
+27185157,"Lácteos, huevos y refrigerados > Yogurt y bebidas lácteas",,sin,,0
+27185574,"Lácteos, huevos y refrigerados > Yogurt y bebidas lácteas > Avena",,sin,,0
+27185580,"Lácteos, huevos y refrigerados > Yogurt y bebidas lácteas > Bebidas lácteas con adiciones",,sin,,0
+27185577,"Lácteos, huevos y refrigerados > Yogurt y bebidas lácteas > Kumis",,sin,,0
+278628902,"Lácteos, huevos y refrigerados > Yogurt y bebidas lácteas > Leches saborizadas",,sin,,0
+27185576,"Lácteos, huevos y refrigerados > Yogurt y bebidas lácteas > Yogurt griego",,sin,,0
+27185575,"Lácteos, huevos y refrigerados > Yogurt y bebidas lácteas > Yogurt y bebida funcional",,sin,,0
+271066075,Movilidad eléctrica,,sin,,0
+27186517,Papelería,,sin,,0
+27186519,Papelería > Papelería,,sin,,0
+27186329,Papelería > Papelería > Accesorios de Oficina y estudio,libros-papeleria-y-celebraciones/articulos-de-escritorio-y-papeleria,revisado_corregido,directo,
+27186327,Papelería > Papelería > Blocks,,sin,,0
+27186326,Papelería > Papelería > Cuadernos y agendas,ninos-y-jugueteria/escolares/utiles-escolares/cuadernos,revisado_corregido,directo,
+27186325,Papelería > Papelería > Escritura,libros-papeleria-y-celebraciones/articulos-de-escritorio-y-papeleria,revisado_corregido,directo,
+27186330,Papelería > Papelería > Manualidades,libros-papeleria-y-celebraciones/articulos-de-escritorio-y-papeleria,revisado_corregido,directo,
+27186332,Papelería > Papelería > Música,,sin,,0
+27186328,Papelería > Papelería > Papelería escolar y oficina,libros-papeleria-y-celebraciones/articulos-de-escritorio-y-papeleria,revisado_corregido,directo,
+27186331,Papelería > Papelería > Scrapbook,,sin,,0
+27185085,"Pollo, Carnes y pescado",,sin,,0
+27185129,"Pollo, Carnes y pescado > Búfalo, ternera y otras",,sin,,0
+27185400,"Pollo, Carnes y pescado > Búfalo, ternera y otras > Cordero",,sin,,0
+27185399,"Pollo, Carnes y pescado > Búfalo, ternera y otras > Ternera",,sin,,0
+27185128,"Pollo, Carnes y pescado > Carne de cerdo",,sin,,0
+27185387,"Pollo, Carnes y pescado > Carne de cerdo > Cañón de cerdo",,sin,,0
+27185389,"Pollo, Carnes y pescado > Carne de cerdo > Costilla de cerdo",,sin,,0
+27185390,"Pollo, Carnes y pescado > Carne de cerdo > Lomito de cerdo",,sin,,0
+27185397,"Pollo, Carnes y pescado > Carne de cerdo > Milanesa de cerdo",,sin,,0
+27185393,"Pollo, Carnes y pescado > Carne de cerdo > Pezuña",,sin,,0
+27185388,"Pollo, Carnes y pescado > Carne de cerdo > Pierna de cerdo",,sin,,0
+27185391,"Pollo, Carnes y pescado > Carne de cerdo > Tocino",,sin,,0
+27185127,"Pollo, Carnes y pescado > Carne de res",,sin,,0
+27185369,"Pollo, Carnes y pescado > Carne de res > Brazo",,sin,,0
+27185377,"Pollo, Carnes y pescado > Carne de res > Cadera",,sin,,0
+27185383,"Pollo, Carnes y pescado > Carne de res > Carne Para Asar Y Sofreir",,sin,,0
+27185381,"Pollo, Carnes y pescado > Carne de res > Chochozuela",,sin,,0
+27185375,"Pollo, Carnes y pescado > Carne de res > Costilla Y Cola",,sin,,0
+27185372,"Pollo, Carnes y pescado > Carne de res > Milanesa",,sin,,0
+27185373,"Pollo, Carnes y pescado > Carne de res > Molida De Res Y Hamburguesas",,sin,,0
+27185364,"Pollo, Carnes y pescado > Carne de res > Morrillo",,sin,,0
+27185386,"Pollo, Carnes y pescado > Carne de res > Otros Cortes",,sin,,0
+27185368,"Pollo, Carnes y pescado > Carne de res > Pecho",,sin,,0
+27185363,"Pollo, Carnes y pescado > Carne de res > Posta",,sin,,0
+27185359,"Pollo, Carnes y pescado > Carne de res > Solomito",,sin,,0
+27185365,"Pollo, Carnes y pescado > Carne de res > Tabla",,sin,,0
+27185366,"Pollo, Carnes y pescado > Carne de res > Tableado",,sin,,0
+27185126,"Pollo, Carnes y pescado > Otras carnes",,sin,,0
+27186544,Suministros médicos,,sin,,0
+27186524,Suministros médicos > Equipos médicos,,sin,,0
+27186347,Suministros médicos > Equipos médicos > Accesorios médicos,,sin,,0
+27186543,Suministros médicos > Equipos médicos > Básculas,,sin,,0
+27186344,Suministros médicos > Equipos médicos > Camas y camillas,,sin,,0
+27458601,Suministros médicos > Equipos médicos > Monitores,,sin,,0
+27186343,Suministros médicos > Equipos médicos > Tensiómetros,,sin,,0

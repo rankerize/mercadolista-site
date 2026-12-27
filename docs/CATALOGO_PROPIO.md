@@ -1,6 +1,6 @@
 # Catálogo propio de Mercado Lista
 
-Estado: fases 0 y 1 (Jumbo) probadas, y fase 2 empezada con Olímpica, en una base local (contenedor `catalogo-fase0`, Postgres 17).
+Estado: fases 0 y 1 (Jumbo) probadas, y fase 2 en curso con Olímpica, Éxito y Carulla, en una base local (contenedor `catalogo-fase0`, Postgres 17).
 Ningún cambio en bases de datos remotas.
 
 ## Problema
@@ -197,6 +197,71 @@ node scripts/catalogo/cargar-local.mjs <carpeta>        # los carga en la base l
 - Por resolver antes de que la web lea del catálogo: Olímpica vende 5 verduras por kilo y
   por unidad con el mismo enlace (un limón a $110, el kilo a $6.400), y publica algún
   precio absurdo (una lata de maíz a $100.000).
+
+### Resultados de la fase 2: Éxito (Bogotá, 2026-12-23)
+
+- Éxito informa 1.055.051 productos: 768.692 sin precio, unos 243.000 de vendedores
+  externos y 43.211 que vende directamente. **Se copian solo los propios** (`filtro` en
+  `tiendas.mjs`). Traer los externos serían unas seis veces más peticiones, cerca de dos
+  horas al ritmo actual.
+- 43.146 de 43.211 productos (99,85 %), 77.997 referencias, 55.056 disponibles en Bogotá.
+  944 peticiones en 19 minutos y medio, sin fallos ni bloqueos.
+- Con las tres tiendas: 21.943 productos están en dos o más, y 7.414 en las tres.
+  Disponibles hoy en Bogotá: 15.089 en dos o más, 3.799 en las tres. En una muestra de 16
+  presentes en las tres, el producto coincide; en algunos la tienda escribe otro peso (un
+  yogur de 141,5 ml frente a 150 g). Solo 5 difieren más de 5 veces en precio, y dos de
+  esos parecen un código de barras mal puesto por la tienda.
+- Referencias disponibles en Bogotá. La última columna dice cuántas de las que hoy muestra
+  la web son de Éxito mismo; el resto son de vendedores externos o no llegaron a la copia:
+
+| Búsqueda | Catálogo | Web | Web, propias de Éxito |
+|---|---|---|---|
+| leche | 293 | 20 | 10 |
+| shampoo | 267 | 36 | 2 |
+| galletas | 285 | 30 | 22 |
+| arroz | 180 | 34 | 28 |
+| detergente | 127 | 38 | 26 |
+| televisor | 243 | 35 | 2 |
+| leche entera | 40 | 36 | 36 |
+
+### Resultados de la fase 2: Carulla (Bogotá, 2026-12-27)
+
+- Informa 970.227 productos y vende directamente 44.152. Como en Éxito, se copian solo los
+  propios: 44.152 de 44.152, en 952 peticiones y 12 minutos y medio, sin fallos. Son
+  106.339 referencias, 66.167 disponibles en Bogotá.
+- Con las cuatro tiendas copiadas el mismo día (de Olímpica faltó refrescar lo que vale más
+  de $421.709), 49.128 productos disponibles están en dos o más tiendas, pero la mayoría
+  son Éxito y Carulla, que son del mismo grupo. **Entre cadenas distintas son 14.630.**
+- Éxito y Carulla comparten 41.485 productos disponibles: 30.981 al mismo precio, 9.057 más
+  caros en Carulla y 1.447 más baratos en Carulla.
+- 28 productos difieren más de 5 veces en precio (medido antes de refrescar Jumbo); en 26
+  Éxito los tiene a $1.000 o $2.000 y los que se miraron son de Halloween o Navidad.
+  Parecen saldos reales, así que un filtro de precios absurdos no debe descartarlos sin más.
+- Referencias disponibles, catálogo frente a la web publicada: vino tinto 386 / 39, galletas
+  238 / 27, televisor 236 / 25, leche 209 / 29, shampoo 136 / 29, arroz 103 / 28,
+  detergente 69 / 23, leche entera 33 / 30.
+
+### Categorías de TaxCo (Jumbo, Olímpica, Éxito y Carulla, 2026-12-27)
+
+```bash
+node scripts/catalogo/sync-vtex.mjs <tienda> <carpeta>  # ahora deja también categorias-tienda.csv
+node scripts/catalogo/repartir.mjs <carpeta>            # deja categorias-taxco.csv
+```
+
+- La categoría de la tienda fija la sección (`taxonomia/mapeo-<tienda>-taxco.csv`) y el título
+  baja a la subsección o a la hoja (`scripts/catalogo/reparto.mjs`). Ante la duda, el producto
+  se queda en la sección.
+- De 186.404 referencias disponibles en Bogotá (sin garantías extendidas), 49 % llegan a una
+  hoja, 40 % a una sección y 11 % siguen sin mapear.
+- 956 de las 2.656 hojas tienen productos; 742 tienen 3 o más, y 480 los tienen de dos o más
+  tiendas.
+- Precisión: en una muestra al azar de 100 productos, unos 5 estaban mal ubicados. Es una
+  revisión a ojo, no una medición exacta.
+- Carulla: 44.152 productos propios de 970.227 (`filtro`, igual que Éxito). Copia completa.
+- Carulla y Olímpica respondieron 500 en la primera página de un rango grande y la copia se
+  detenía; ahora el rango se divide y sigue.
+- Pendiente: `cargar-local.mjs` todavía no lee `categorias-taxco.csv`, así que
+  `productos.categoria_id` sigue vacío. Faltan D1, Easy, Alkosto, Ktronix y Falabella.
 
 ## Fases
 

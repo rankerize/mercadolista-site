@@ -1,0 +1,804 @@
+jumbo_id,jumbo_ruta,taxco_slugPath,confianza,origen,score
+2000519,Automóvil > Accesorios Para Auto > Audio Y Video,,sin,,0.7
+2000848,Automóvil > Accesorios Para Auto > Otros Accesorios para Autos,,sin,,0.504
+2000511,Automóvil > Limpieza > Aspiradoras,electrohogar/aspirado-y-limpieza/aspiradoras,auto,directo,0.775
+2000510,Automóvil > Limpieza > Hidrolavadoras,automotriz/limpieza-para-carros/hidrolavado-y-accesorios/hidrolavadoras,auto,directo,0.75
+2000512,Automóvil > Limpieza > Limpieza Interior,automotriz/limpieza-para-carros/limpieza-y-aspirado-de-interior,revisado_ok,directo,0.542
+2000500,Automóvil > Llantas,automotriz/rines-y-llantas/llantas,revisado_ok,directo,0.7
+2000507,Automóvil > Motor Y Mantenimiento > Aditivos,automotriz/liquidos-y-lubricantes/aditivos,revisado_ok,directo,0.7
+2000509,Automóvil > Motor Y Mantenimiento > Agua Desmineralizada,automotriz/liquidos-y-lubricantes/anticongelante-y-aguas/agua-desmineralizada,revisado_ok,directo,0.7
+2000508,Automóvil > Motor Y Mantenimiento > Anticongelantes Y Refrigerantes,automotriz/liquidos-y-lubricantes/anticongelante-y-aguas/anticongelantes-y-refrigerantes,revisado_ok,directo,0.7
+2000849,Automóvil > Motos y Accesorios,automotriz/accesorios-para-motos,revisado_ok,directo,0.7
+2000851,"Automóvil > Motos y Accesorios > Baterías, Llantas y Repuestos para Motos",automotriz/accesorios-para-motos/repuestos-para-motos,revisado_ok,directo,0.5
+2000850,Automóvil > Motos y Accesorios > Cascos y Accesorios para Motos,automotriz/accesorios-para-motos/cascos-motos,revisado_ok,directo,0.617
+2000852,Automóvil > Motos y Accesorios > Motos,automotriz/motos,revisado_ok,directo,0.7
+2000829,Baños,cocina-y-bano/bano,revisado_ok,directo,0.7
+2000830,Baños > Sanitarios y Lavamanos,cocina-y-bano/bano/lavamanos,revisado_ok,directo,0.5
+2000831,Baños > Sanitarios y Lavamanos > Lavamanos,cocina-y-bano/bano/lavamanos,auto,directo,0.775
+2000832,Baños > Sanitarios y Lavamanos > Sanitarios y Asientos,cocina-y-bano/bano/lavamanos,heredado,heredado,0.5
+2000833,"Baños > Tinas, Hidromasajes y Cabinas",cocina-y-bano/bano/tinas-e-hidromasajes,revisado_ok,directo,0.617
+64,Celulares > Accesorios Celulares,tecnologia/telefonia/accesorios-celulares,revisado_ok,directo,0.7
+68,Celulares > Accesorios Celulares > Cargadores y Cables,tecnologia/telefonia/accesorios-celulares/cargadores-y-cables-para-celular,revisado_ok,directo,0.617
+2000682,Celulares > Accesorios Celulares > Otros Accesorios,tecnologia/telefonia/accesorios-celulares,revisado_corregido,directo,0.743
+66,Celulares > Accesorios Celulares > Power Bank,tecnologia/telefonia/accesorios-celulares,heredado,heredado,0.7
+2000118,Celulares > Accesorios Celulares > Relojes Inteligentes,tecnologia/telefonia/accesorios-celulares,heredado,heredado,0.7
+2000261,Deportes Y Tiempo Libre > Accesorios Fitness,deportes-y-aire-libre/ejercicio-y-fitness/fitness-y-gimnasio-en-casa/accesorios-fitness,auto,directo,0.775
+2000260,Deportes Y Tiempo Libre > Accesorios Fitness > Bancos De Ejercicio,deportes-y-aire-libre/ejercicio-y-fitness/fitness-y-gimnasio-en-casa/accesorios-fitness,heredado,heredado,0.775
+2000264,"Deportes Y Tiempo Libre > Accesorios Fitness > Barras, Guantes, Pesas Y Otros",deportes-y-aire-libre/ejercicio-y-fitness/fitness-y-gimnasio-en-casa/accesorios-fitness,heredado,heredado,0.775
+132,Deportes Y Tiempo Libre > Accesorios Fitness > Bicicletas Estaticas Y Spinning,deportes-y-aire-libre/fitness-y-gimnasio-en-casa/multigimnasio/bicicleta-spinning,revisado_ok,directo,0.567
+2000265,Deportes Y Tiempo Libre > Accesorios Fitness > Básculas,deportes-y-aire-libre/ejercicio-y-fitness/fitness-y-gimnasio-en-casa/accesorios-fitness,heredado,heredado,0.775
+2000262,Deportes Y Tiempo Libre > Accesorios Fitness > Elípticas,deportes-y-aire-libre/fitness-y-gimnasio-en-casa/multigimnasio/elipticas,auto,directo,0.8
+2000266,Deportes Y Tiempo Libre > Accesorios Fitness > Monitores De Ritmo Cardiaco,deportes-y-aire-libre/ejercicio-y-fitness/fitness-y-gimnasio-en-casa/accesorios-fitness,heredado,heredado,0.775
+133,Deportes Y Tiempo Libre > Accesorios Fitness > Multifuncionales Y Fuerza,deportes-y-aire-libre/ejercicio-y-fitness/fitness-y-gimnasio-en-casa/accesorios-fitness,heredado,heredado,0.775
+2000268,Deportes Y Tiempo Libre > Accesorios Fitness > Termos,decohogar/menaje/menaje-cocina/termos,revisado_ok,directo,0.7
+131,Deportes Y Tiempo Libre > Accesorios Fitness > Trotadoras Y Caminadoras,deportes-y-aire-libre/fitness-y-gimnasio-en-casa/multigimnasio/trotadoras-y-caminadoras,auto,directo,0.8
+117,Deportes Y Tiempo Libre > Bicicletas,deportes-y-aire-libre/ciclismo/bicicletas,auto,directo,0.82
+120,Deportes Y Tiempo Libre > Bicicletas > Accesorios Para Bicicletas,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,auto,directo,0.8
+118,Deportes Y Tiempo Libre > Bicicletas > Bicicletas Adultos,deportes-y-aire-libre/ciclismo/bicicletas,heredado,heredado,0.82
+119,Deportes Y Tiempo Libre > Bicicletas > Bicicletas Infantiles,deportes-y-aire-libre/ciclismo/bicicletas,heredado,heredado,0.82
+124,Deportes Y Tiempo Libre > Camping,deportes-y-aire-libre/camping,auto,directo,0.85
+127,Deportes Y Tiempo Libre > Camping > Accesorios Camping,deportes-y-aire-libre/camping/accesorios-camping,auto,directo,0.88
+125,Deportes Y Tiempo Libre > Camping > Carpas,deportes-y-aire-libre/camping/carpas,auto,directo,0.88
+2000854,Deportes Y Tiempo Libre > Camping > Muebles de Camping,deportes-y-aire-libre/camping,heredado,heredado,0.85
+2000853,Deportes Y Tiempo Libre > Camping > Neveras y Termos,deportes-y-aire-libre/camping,heredado,heredado,0.85
+2000155,Deportes Y Tiempo Libre > Camping > Sleeping Y Colchones Inflables,deportes-y-aire-libre/camping,heredado,heredado,0.85
+2000271,Deportes Y Tiempo Libre > Maletas Y Morrales > Maletas De Viaje,maleteria-y-viajes/maletas-de-viaje,revisado_ok,directo,0.7
+2000272,Deportes Y Tiempo Libre > Maletas Y Morrales > Morrales,accesorios-moda/bolsos/morrales,revisado_ok,directo,0.7
+1000027,Deportes Y Tiempo Libre > Otros Deportes,deportes-y-aire-libre/otros-deportes,auto,directo,0.85
+2000141,Deportes Y Tiempo Libre > Otros Deportes > Balones,deportes-y-aire-libre/otros-deportes,heredado,heredado,0.85
+2000142,Deportes Y Tiempo Libre > Otros Deportes > Naúticos,deportes-y-aire-libre/otros-deportes,heredado,heredado,0.85
+2000445,Deportes Y Tiempo Libre > Otros Deportes > Otros Deportes,deportes-y-aire-libre/otros-deportes,auto,directo,0.82
+2000143,Deportes Y Tiempo Libre > Otros Deportes > Patines Y Patinetas,deportes-y-aire-libre/patinetas-skate-y-patines,revisado_ok,directo,0.587
+2000144,Deportes Y Tiempo Libre > Otros Deportes > Tenis Y Ping Pong,deportes-y-aire-libre/otros-deportes,heredado,heredado,0.85
+2000858,Deportes Y Tiempo Libre > Piscinas > Piscinas Estructurales e Inflables,jardin-y-terraza/piscinas-spa-e-inflables/piscinas-estructurales,revisado_ok,directo,0.504
+43,Electrodomésticos > Climatización,electrohogar/climatizacion,revisado_ok,directo,0.7
+44,Electrodomésticos > Climatización > Aires Acondicionados,electrohogar/climatizacion,heredado,heredado,0.7
+2000274,Electrodomésticos > Climatización > Calentadores De Ambiente,electrohogar/climatizacion,heredado,heredado,0.7
+2000879,Electrodomésticos > Climatización > Extractores de Aire,cocina-y-bano/bano/complementos-de-bano/extractores-y-ventilacion/extractores-de-aire,revisado_ok,directo,0.7
+46,Electrodomésticos > Climatización > Ventiladores,electrohogar/climatizacion/ventiladores,auto,directo,0.8
+27,Electrodomésticos > Cocina,electrohogar/electrodomesticos-cocina,revisado_corregido,directo,0.7
+2000572,Electrodomésticos > Cocina > Calentadores de Agua,cocina-y-bano/bano/calentadores-de-agua,auto,directo,0.8
+37,Electrodomésticos > Cocina > Campanas Extractoras,electrohogar/linea-blanca/cocina,revisado_corregido,directo,
+2000566,Electrodomésticos > Cocina > Dispensadores De Agua,electrohogar/electrodomesticos-cocina/dispensadores-de-agua,auto,directo,0.9
+29,Electrodomésticos > Cocina > Estufas,electrohogar/linea-blanca/cocina,revisado_corregido,directo,
+36,Electrodomésticos > Cocina > Hornos de Empotrar,electrohogar/linea-blanca/cocina,revisado_corregido,directo,
+35,Electrodomésticos > Cocina > Lavavajillas,electrohogar/linea-blanca/lavado/lavavajillas,revisado_ok,directo,0.7
+18,Electrodomésticos > Cuidado Personal,belleza-higiene-y-salud/cuidado-personal,revisado_ok,directo,0.7
+19,Electrodomésticos > Cuidado Personal > Depiladoras Eléctricas,belleza-higiene-y-salud/tecnologia-para-la-belleza/depiladoras/depiladora-electrica,revisado_ok,directo,0.7
+20,Electrodomésticos > Cuidado Personal > Maquinas De Afeitar,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+21,Electrodomésticos > Cuidado Personal > Planchas Para El Cabello,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+22,Electrodomésticos > Cuidado Personal > Secadores De Cabello,belleza-higiene-y-salud/tecnologia-para-la-belleza/secadores-de-cabello,revisado_ok,directo,0.7
+39,Electrodomésticos > Lavadoras Y Secadoras,electrohogar/linea-blanca/lavado/lavadoras-secadoras,revisado_ok,directo,0.7
+41,Electrodomésticos > Lavadoras Y Secadoras > Lavadoras,electrohogar/linea-blanca/lavado/lavadoras,revisado_ok,directo,0.7
+42,Electrodomésticos > Lavadoras Y Secadoras > Lavadoras-Secadoras,electrohogar/linea-blanca/lavado/lavadoras-secadoras,revisado_ok,directo,0.7
+40,Electrodomésticos > Lavadoras Y Secadoras > Secadoras,electrohogar/linea-blanca/lavado/lavadoras-secadoras,heredado,heredado,0.7
+1000015,Electrodomésticos > Pequeños Electrodomésticos > Accesorios y Repuestos,,sin,,0.7
+7,Electrodomésticos > Pequeños Electrodomésticos > Aspiradoras,electrohogar/aspirado-y-limpieza/aspiradoras,revisado_ok,directo,0.7
+8,Electrodomésticos > Pequeños Electrodomésticos > Batidoras,electrohogar/electrodomesticos-cocina/batidoras,auto,directo,0.775
+9,Electrodomésticos > Pequeños Electrodomésticos > Cafeteras,decohogar/menaje/menaje-comedor/te-y-cafe/cafeteras,revisado_ok,directo,0.7
+10,Electrodomésticos > Pequeños Electrodomésticos > Extractores Y Exprimidores,electrohogar/electrodomesticos-cocina/exprimidores-y-extractores,auto,directo,0.775
+2000645,Electrodomésticos > Pequeños Electrodomésticos > Freidoras De Aire,electrohogar/electrodomesticos-cocina/freidoras/freidoras-de-aire,auto,directo,0.76
+13,Electrodomésticos > Pequeños Electrodomésticos > Licuadoras,electrohogar/electrodomesticos-cocina/licuadoras,auto,directo,0.775
+3,Electrodomésticos > Pequeños Electrodomésticos > Ollas Arroceras,electrohogar/electrodomesticos-cocina/ollas-multiuso-y-arroceras,revisado_ok,directo,0.542
+2000863,Electrodomésticos > Pequeños Electrodomésticos > Parrillas Eléctricas,electrohogar/electrodomesticos-cocina/parrillas-electricas,auto,directo,0.775
+15,Electrodomésticos > Pequeños Electrodomésticos > Procesadores De Alimentos,electrohogar/electrodomesticos-cocina/procesadores-de-alimentos,auto,directo,0.775
+2000128,Electrodomésticos > Refrigeración,electrohogar/linea-blanca/refrigeracion,revisado_ok,directo,0.7
+1000008,Electrodomésticos > Refrigeración > Cavas de Vino,electrohogar/linea-blanca/refrigeracion,heredado,heredado,0.7
+2000567,Electrodomésticos > Refrigeración > Congeladores,electrohogar/linea-blanca/refrigeracion/congeladores,auto,directo,0.76
+1000035,Electrodomésticos > Refrigeración > Minibares,electrohogar/linea-blanca/refrigeracion/minibares,auto,directo,0.76
+26,Electrodomésticos > Refrigeración > Nevecones,electrohogar/linea-blanca/refrigeracion/neveras/nevecones,auto,directo,0.75
+25,Electrodomésticos > Refrigeración > Neveras,electrohogar/linea-blanca/refrigeracion/neveras,auto,directo,0.76
+2000691,Especiales > Halloween > Decoración,decohogar/decoracion,revisado_ok,directo,0.7
+2000690,Especiales > Halloween > Disfraces Niños,ninos-y-jugueteria/juguetes/disfraces/disfraces-para-ninos,revisado_ok,directo,0.7
+2000687,Especiales > Navidad,decohogar/decoracion/navidad,revisado_ok,directo,0.7
+2000692,Especiales > Navidad > Arboles,decohogar/decoracion/navidad,revisado_corregido,directo,0.7
+2000693,Especiales > Navidad > Decoración Navideña,decohogar/decoracion/navidad/decoracion-navidena,auto,directo,0.775
+2000895,Especiales > Navidad > guirnaldas navidenas,decohogar/decoracion/navidad,heredado,heredado,0.7
+2000870,Herramientas Y Ferretería > Cerrajería > Cajas Fuertes,ferreteria/seguridad/cajas-fuertes,auto,directo,0.775
+2000529,Herramientas Y Ferretería > Cerrajería > Candados,ferreteria/seguridad/candados,auto,directo,0.775
+2000890,Herramientas Y Ferretería > Ferretería,ferreteria,revisado_ok,directo,0.7
+2000894,Herramientas Y Ferretería > Ferretería > Cintas y Adhesivos,ferreteria,heredado,heredado,0.7
+2000892,Herramientas Y Ferretería > Ferretería > Herrajes,ferreteria/cerraduras-y-herrajes,revisado_ok,directo,0.5
+2000893,Herramientas Y Ferretería > Ferretería > Ropa y Accesorios de Seguridad,ferreteria/ropa-y-proteccion,revisado_corregido,directo,
+2000891,Herramientas Y Ferretería > Ferretería > Tornillos y Fijaciones,ferreteria/tornillos-clavos-y-fijaciones,revisado_ok,directo,0.617
+2000786,Herramientas Y Ferretería > Grifería para Baño,cocina-y-bano/griferias/griferia-para-bano,revisado_ok,directo,0.7
+2000838,Herramientas Y Ferretería > Grifería para Baño > Accesorios y Repuestos,cocina-y-bano/griferias,revisado_corregido,directo,0.7
+2000834,Herramientas Y Ferretería > Grifería para Baño > Duchas Eléctricas,cocina-y-bano/bano/calentadores-de-agua/duchas-electricas,revisado_ok,directo,0.743
+2000835,Herramientas Y Ferretería > Grifería para Baño > Grifería de Ducha,cocina-y-bano/griferias/griferia-para-bano/griferia-para-duchas,auto,directo,0.82
+2000836,Herramientas Y Ferretería > Grifería para Baño > Grifería de Lavamanos,cocina-y-bano/griferias/griferia-para-bano/griferia-para-lavamanos,auto,directo,0.82
+2000837,Herramientas Y Ferretería > Grifería para Baño > Regaderas y Teleduchas,cocina-y-bano/griferias/griferia-para-bano,heredado,heredado,0.7
+2000524,Herramientas Y Ferretería > Herramientas Eléctricas,herramientas-y-maquinas,revisado_corregido,directo,0.567
+2000559,Herramientas Y Ferretería > Herramientas Eléctricas > Atornilladores,herramientas-y-maquinas/herramientas-electricas-e-inalambricas/atornilladores,auto,directo,0.82
+2000884,Herramientas Y Ferretería > Herramientas Eléctricas > Compresores,herramientas-y-maquinas,heredado,heredado,0.567
+2000553,Herramientas Y Ferretería > Herramientas Eléctricas > Fresadoras Y Accesorios,herramientas-y-maquinas/accesorios-de-herramientas-electricas/accesorios-para-fresadoras,auto,directo,0.82
+2000556,Herramientas Y Ferretería > Herramientas Eléctricas > Herramientas De Banco,herramientas-y-maquinas/herramientas-electricas-e-inalambricas/herramientas-de-banco,auto,directo,0.82
+2000761,Herramientas Y Ferretería > Herramientas Eléctricas > Herramientas Neumáticas,herramientas-y-maquinas/maquinarias-y-complementos/herramientas-neumaticas,auto,directo,0.75
+2000762,Herramientas Y Ferretería > Herramientas Eléctricas > Hidrolavadoras y Accesorios,automotriz/limpieza-para-carros/hidrolavado-y-accesorios,revisado_corregido,directo,0.7
+2000563,Herramientas Y Ferretería > Herramientas Eléctricas > Inalámbricas,herramientas-y-maquinas,heredado,heredado,0.567
+2000562,Herramientas Y Ferretería > Herramientas Eléctricas > Lijadoras Y Accesorios,herramientas-y-maquinas/accesorios-de-herramientas-electricas/accesorios-para-lijadoras,auto,directo,0.82
+2000554,Herramientas Y Ferretería > Herramientas Eléctricas > Multipropósito,herramientas-y-maquinas,heredado,heredado,0.567
+2000765,Herramientas Y Ferretería > Herramientas Eléctricas > Máquina Soldadora y Accesorios,herramientas-y-maquinas/maquinarias-y-complementos/soldadoras-y-complementos/accesorios-de-soldadoras,revisado_ok,directo,0.51
+2000763,Herramientas Y Ferretería > Herramientas Eléctricas > Otras Herramientas Eléctricas,herramientas-y-maquinas,heredado,heredado,0.567
+2000555,Herramientas Y Ferretería > Herramientas Eléctricas > Para Maderas,herramientas-y-maquinas,heredado,heredado,0.567
+2000560,Herramientas Y Ferretería > Herramientas Eléctricas > Pistolas De Calor,herramientas-y-maquinas/herramientas-electricas-e-inalambricas/pistolas-de-calor,auto,directo,0.82
+2000564,Herramientas Y Ferretería > Herramientas Eléctricas > Polichadoras,herramientas-y-maquinas,heredado,heredado,0.567
+2000552,Herramientas Y Ferretería > Herramientas Eléctricas > Pulidoras Y Accesorios,herramientas-y-maquinas,heredado,heredado,0.567
+2000558,Herramientas Y Ferretería > Herramientas Eléctricas > Rotomartillos Y Demoledores,herramientas-y-maquinas/accesorios-de-herramientas-electricas/accesorios-para-rotomartillos-y-demoledores,revisado_ok,directo,0.587
+2000561,Herramientas Y Ferretería > Herramientas Eléctricas > Sierras Y Accesorios,herramientas-y-maquinas/accesorios-de-herramientas-electricas/accesorios-para-sierras,auto,directo,0.82
+2000557,Herramientas Y Ferretería > Herramientas Eléctricas > Sopladores,jardin-y-terraza/maquinaria-de-jardin/accesorios-para-maquinaria-de-jardin/sopladores,revisado_ok,directo,0.7
+2000551,Herramientas Y Ferretería > Herramientas Eléctricas > Taladros Y Accesorios,herramientas-y-maquinas/accesorios-de-herramientas-electricas/accesorios-para-taladros-y-atornilladores,revisado_ok,directo,0.587
+2000525,Herramientas Y Ferretería > Herramientas Manuales,herramientas-y-maquinas/herramientas-manuales,auto,directo,0.8
+2000540,"Herramientas Y Ferretería > Herramientas Manuales > Alicates, Caimanes Y Llaves",herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.8
+2000541,"Herramientas Y Ferretería > Herramientas Manuales > Cuchillos, Tijeras, Tenazas Y Cizallas",herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.8
+2000542,"Herramientas Y Ferretería > Herramientas Manuales > Dados, Copas Y Llaves",herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.8
+2000565,Herramientas Y Ferretería > Herramientas Manuales > Destornilladores,herramientas-y-maquinas/herramientas-manuales/destornilladores,auto,directo,0.85
+2000543,Herramientas Y Ferretería > Herramientas Manuales > Engrapadoras Y Grapas,herramientas-y-maquinas/herramientas-manuales/engrapadoras-y-grapas,auto,directo,0.85
+2000549,"Herramientas Y Ferretería > Herramientas Manuales > Flexometros, Reglas Y Escuadras",herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.8
+2000544,Herramientas Y Ferretería > Herramientas Manuales > Martillos Y Mazos,herramientas-y-maquinas/herramientas-manuales/martillos,revisado_ok,directo,0.5
+2000764,Herramientas Y Ferretería > Herramientas Manuales > Otras Herramientas Manuales,herramientas-y-maquinas/herramientas-manuales/otras-herramientas-manuales,auto,directo,0.85
+2000545,Herramientas Y Ferretería > Herramientas Manuales > Prensas,herramientas-y-maquinas/herramientas-manuales/prensas-y-sargentos,revisado_ok,directo,0.5
+2000546,Herramientas Y Ferretería > Herramientas Manuales > Remachadoras,herramientas-y-maquinas/herramientas-manuales/remachadoras,auto,directo,0.85
+2000547,"Herramientas Y Ferretería > Herramientas Manuales > Serruchos, Seguetas, Formones Y Escofinas",herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.8
+2000550,Herramientas Y Ferretería > Herramientas Manuales > Sets De Herramientas,herramientas-y-maquinas/herramientas-manuales/set-de-herramientas-manuales,revisado_ok,directo,0.617
+2000548,"Herramientas Y Ferretería > Herramientas Manuales > Sierras, Limas Y Cepillos",herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.8
+2000771,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Iluminación Exterior,decohogar/iluminacion/iluminacion-exterior,auto,directo,0.76
+2000536,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Linternas Y Lamparas,ferreteria/seguridad/emergencias/linternas-y-lamparas-portatiles,revisado_ok,directo,0.517
+2000876,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Medidores,electricidad/complementos-para-electricidad/medidores,revisado_ok,directo,0.7
+2000866,Herramientas Y Ferretería > Mejoramiento del Hogar > Materiales de Construcción,construccion/materiales-de-construccion,revisado_ok,directo,0.7
+2000869,Herramientas Y Ferretería > Mejoramiento del Hogar > Puertas y Ventanas,ferreteria/cerraduras-y-herrajes/quincalleria-para-puertas-y-ventanas,revisado_ok,directo,0.517
+2000530,Herramientas Y Ferretería > Organizadores > Cajas Y Maletas De Herramientas,herramientas-y-maquinas/organizadores-de-herramientas/cajas-y-maletas-de-herramientas,auto,directo,0.85
+2000532,Herramientas Y Ferretería > Organizadores > Cinturones Portaherramientas,herramientas-y-maquinas/organizadores-de-herramientas/cinturones-portaherramientas,auto,directo,0.85
+2000535,Herramientas Y Ferretería > Organizadores > Escaleras,construccion/maquinarias-y-herramientas-constructor/escaleras,auto,directo,0.75
+2000286,Hogar Y Decoración > Colchones,dormitorio/colchones,revisado_ok,directo,0.7
+2000287,Hogar Y Decoración > Colchones > Colchoneta,dormitorio/habitacion-para-ninos/decoracion-infantil/colchonetas,revisado_ok,directo,0.743
+2000288,Hogar Y Decoración > Colchones > Espumas,dormitorio/colchones,heredado,heredado,0.7
+2000578,Hogar Y Decoración > Colchones > Infantiles,dormitorio/colchones,heredado,heredado,0.7
+2000577,Hogar Y Decoración > Colchones > Ortopédicos,dormitorio/colchones,heredado,heredado,0.7
+2000289,Hogar Y Decoración > Colchones > Resortados,dormitorio/colchones,heredado,heredado,0.7
+1000090,Hogar Y Decoración > Decoración Y Organización > Accesorios Para Baño,cocina-y-bano/bano/complementos-de-bano/accesorios-de-bano,revisado_ok,directo,0.7
+2000574,Hogar Y Decoración > Decoración Y Organización > Cajas Organizadoras,muebles-y-organizacion/organizacion/cajas-organizadoras-y-canastos,revisado_corregido,directo,
+2000453,Hogar Y Decoración > Decoración Y Organización > Tapetes Y Alfombras,decohogar/decoracion/alfombras-y-tapetes,auto,directo,0.775
+2000859,Hogar Y Decoración > Mesa Y Cocina > Accesorios de Mesa,decohogar/menaje/menaje-comedor/accesorios-de-mesa,revisado_ok,directo,0.7
+2000772,Hogar Y Decoración > Muebles De Cocina Y Comedor > Alacenas y Muebles para Cocina,cocina-y-bano/cocina/muebles-de-cocina,revisado_ok,directo,0.517
+2000296,Hogar Y Decoración > Muebles De Cocina Y Comedor > Cocinas Integrales,cocina-y-bano/cocina/muebles-de-cocina/cocinas-integrales,auto,directo,0.8
+2000301,Hogar Y Decoración > Muebles De Oficina Y Estudio > Escritorios,muebles-y-organizacion/muebles/oficina-y-escritorio/escritorios,auto,directo,0.786
+96,Hogar Y Decoración > Muebles De Sala Y Estar > Muebles De Tv,muebles-y-organizacion/muebles/living-sala-de-estar/muebles-de-tv-y-racks,revisado_ok,directo,0.595
+89,"Hogar Y Decoración > Muebles Para Habitación > Cómodas, Cajoneras Y Zapateros",dormitorio/muebles-de-dormitorio/comodas-y-cajoneras,revisado_ok,directo,0.527
+1000018,Hogar Y Decoración > Muebles Para Habitación > Mesas De Noche Y Cabeceros,dormitorio/muebles-de-dormitorio/mesas-de-noche,revisado_ok,directo,0.527
+2000883,Hogar Y Decoración > Muebles y Accesorios para Baño > Muebles para Baño,cocina-y-bano/bano/muebles-de-bano,auto,directo,0.75
+24,Hogar Y Decoración > Organización De Cocina,muebles-y-organizacion/organizacion/organizacion-de-cocina,revisado_ok,directo,0.7
+2000824,Hogar Y Decoración > Organización De Cocina > Escurridores y Organización Cocina,muebles-y-organizacion/organizacion/organizacion-de-cocina,revisado_ok,directo,0.527
+2000575,Hogar Y Decoración > Organización De Cocina > Refractarias Y Bowls,muebles-y-organizacion/organizacion/organizacion-de-cocina,heredado,heredado,0.7
+2000451,Hogar Y Decoración > Organización De Cocina > Reposteria,decohogar/menaje/menaje-cocina/reposteria,auto,directo,0.75
+1000087,Hogar Y Decoración > Organización De Cocina > Sartenes Y Ollas,decohogar/menaje/menaje-cocina,revisado_corregido,directo,
+2000576,Hogar Y Decoración > Organización De Cocina > Tablas Y Bandejas,muebles-y-organizacion/organizacion/organizacion-de-cocina,heredado,heredado,0.7
+2000259,Hogar Y Decoración > Organización De Cocina > Textil Cocina,muebles-y-organizacion/organizacion/organizacion-de-cocina,heredado,heredado,0.7
+2000154,Hogar Y Decoración > Organización De Cocina > Utensilios De Cocina,decohogar/menaje/menaje-cocina/utensilios-de-cocina,auto,directo,0.75
+1000084,Hogar Y Decoración > Organización De Cocina > Vajillas,decohogar/menaje/menaje-comedor/vajillas,revisado_ok,directo,0.7
+2000319,Hogar Y Decoración > Ropa De Cama,dormitorio/ropa-de-cama,revisado_ok,directo,0.7
+2000320,Hogar Y Decoración > Ropa De Cama > Almohadas Y Cojines,dormitorio/habitacion-para-ninos/ropa-de-cama-infantil/cojines-y-almohadas,auto,directo,0.775
+2000321,Hogar Y Decoración > Ropa De Cama > Cobijas Y Mantas,dormitorio/ropa-de-cama/cobijasfrazadas-y-mantas,revisado_ok,directo,0.587
+2000322,Hogar Y Decoración > Ropa De Cama > Duvets,dormitorio/ropa-de-cama,heredado,heredado,0.7
+2000323,Hogar Y Decoración > Ropa De Cama > Edredones Y Sábanas,dormitorio/ropa-de-cama,heredado,heredado,0.7
+2000324,Hogar Y Decoración > Ropa De Cama > Juegos De Cama,dormitorio/ropa-de-cama/juegos-de-cama,auto,directo,0.82
+2000326,Hogar Y Decoración > Ropa De Cama > Plumones,dormitorio/ropa-de-cama,heredado,heredado,0.7
+2000325,Hogar Y Decoración > Ropa De Cama > Protectores De Colchón,dormitorio/ropa-de-cama/protector-de-colchon,auto,directo,0.82
+1000091,Hogar Y Decoración > Ropa De Cama > Toallas,dormitorio/ropa-de-cama,heredado,heredado,0.7
+2000317,Hogar Y Decoración > Terraza Y Exterior > Asadores Y Accesorios,jardin-y-terraza/asadores-y-accesorios,auto,directo,0.76
+2000316,Hogar Y Decoración > Terraza Y Exterior > Juegos De Terraza,jardin-y-terraza/terrazas/muebles-de-terraza/juegos-de-terraza,auto,directo,0.75
+2000314,Hogar Y Decoración > Terraza Y Exterior > Mesas Y Sillas De Terraza,jardin-y-terraza/terrazas/muebles-de-terraza/mesas-de-terraza,revisado_ok,directo,0.517
+2000791,Jardín,jardin-y-terraza/jardin,revisado_ok,directo,0.7
+2000820,Jardín > Construcción y Organizadores,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000822,Jardín > Construcción y Organizadores > Bodegas,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000889,"Jardín > Construcción y Organizadores > Cercos, Rejas y Mallas",jardin-y-terraza/jardin,heredado,heredado,0.7
+2000821,Jardín > Construcción y Organizadores > Pisos y Piedras Decorativas,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000807,Jardín > Herramientas Eléctricas,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000809,Jardín > Herramientas Eléctricas > Accesorios Herramientas Eléctricas,herramientas-y-maquinas/accesorios-de-herramientas-electricas,auto,directo,0.775
+2000811,Jardín > Herramientas Eléctricas > Cortadoras de Pasto y Guadañas Eléctricas,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000810,"Jardín > Herramientas Eléctricas > Cortasetos, Sopladoras, Podadoras y Bordeadores",jardin-y-terraza/jardin,heredado,heredado,0.7
+2000812,Jardín > Herramientas Eléctricas > Motosierras,jardin-y-terraza/maquinaria-de-jardin/motosierras,auto,directo,0.76
+2000808,Jardín > Herramientas Manuales,herramientas-y-maquinas/herramientas-manuales,revisado_ok,directo,0.7
+2000814,Jardín > Herramientas Manuales > Herramientas Jardinería,herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.7
+2000815,"Jardín > Herramientas Manuales > Rastrillos, Picos y Palas",herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.7
+2000813,"Jardín > Herramientas Manuales > Tijeras, Machetes y Hachas",herramientas-y-maquinas/herramientas-manuales,heredado,heredado,0.7
+2000816,Jardín > Macetas y Decoración Jardín,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000818,Jardín > Macetas y Decoración Jardín > Antorchas y Aceites,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000819,Jardín > Macetas y Decoración Jardín > Fuentes de Agua y Figuras Decorativas,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000817,Jardín > Macetas y Decoración Jardín > Macetas y Soportes,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000804,Jardín > Plaguicidas,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000805,Jardín > Plaguicidas > Insecticidas y Fungicidas,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000806,Jardín > Plaguicidas > Raticidas y Trampas,jardin-y-terraza/jardin,heredado,heredado,0.7
+2000800,Jardín > Plantas,jardin-y-terraza/jardin/plantas,auto,directo,0.85
+2000801,Jardín > Plantas > Plantas Artificiales,jardin-y-terraza/jardin/plantas,heredado,heredado,0.85
+2000802,Jardín > Plantas > Plantas de Exterior,jardin-y-terraza/jardin/plantas/plantas-de-exterior,auto,directo,0.9
+2000803,Jardín > Plantas > Plantas de Interior,jardin-y-terraza/jardin/plantas/plantas-de-interior,auto,directo,0.9
+2000796,Jardín > Riego,jardin-y-terraza/jardin/riego-de-jardin,revisado_ok,directo,0.5
+2000797,Jardín > Riego > Accesorios de Riego,jardin-y-terraza/jardin/riego-de-jardin/accesorios-de-riego-manual,revisado_ok,directo,0.667
+2000798,Jardín > Riego > Mangueras,jardin-y-terraza/jardin/riego-de-jardin/mangueras,auto,directo,0.9
+2000799,Jardín > Riego > Pulverizadores,jardin-y-terraza/jardin/riego-de-jardin/pulverizadores-y-regaderas/pulverizadores,auto,directo,0.82
+2000792,"Jardín > Tierras, Semillas y Fertilizantes",jardin-y-terraza/jardin/tierras-semillas-y-fertilizantes,auto,directo,0.85
+2000795,"Jardín > Tierras, Semillas y Fertilizantes > Fertilizantes",jardin-y-terraza/jardin/tierras-semillas-y-fertilizantes/fertilizantes,auto,directo,0.94
+2000794,"Jardín > Tierras, Semillas y Fertilizantes > Semillas",jardin-y-terraza/jardin/tierras-semillas-y-fertilizantes/semillas-y-bulbos,revisado_ok,directo,0.59
+2000793,"Jardín > Tierras, Semillas y Fertilizantes > Tierras",jardin-y-terraza/jardin/tierras-semillas-y-fertilizantes/tierra-abonada,revisado_ok,directo,0.59
+2000447,Juguetería > Carros Y Muñecos > Carros De Juguete,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete/carros-de-juguete,auto,directo,0.786
+1000043,Juguetería > Carros Y Muñecos > Muñecas Y Accesorios,ninos-y-jugueteria/juguetes/munecas-y-accesorios,auto,directo,0.76
+2000588,Juguetería > Carros Y Muñecos > Peluches,ninos-y-jugueteria/juguetes/peluches,auto,directo,0.76
+2000292,Juguetería > Carros Y Muñecos > Pistas De Carros,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete/pistas-de-carros,auto,directo,0.786
+2000449,Juguetería > De Exteriores,ninos-y-jugueteria/juegos-de-exterior,revisado_ok,directo,0.5
+2000595,Juguetería > De Exteriores > Carros A Batería Y Montables,ninos-y-jugueteria/juegos-de-exterior,heredado,heredado,0.5
+2000600,Juguetería > De Exteriores > Casas Y Juegos Para El Jardín,ninos-y-jugueteria/juegos-de-exterior,heredado,heredado,0.5
+2000599,Juguetería > De Exteriores > Drones De Juguete,ninos-y-jugueteria/juegos-de-exterior,heredado,heredado,0.5
+2000596,Juguetería > De Exteriores > Lanzadores Y Pistolas,ninos-y-jugueteria/juegos-de-exterior,heredado,heredado,0.5
+2000597,"Juguetería > De Exteriores > Patines, Patinetas Y Scooters",ninos-y-jugueteria/juegos-de-exterior,heredado,heredado,0.5
+2000598,Juguetería > De Exteriores > Pelotas,ninos-y-jugueteria/juegos-de-exterior,heredado,heredado,0.5
+2000592,Juguetería > Lúdicos > Juegos De Mesa,ninos-y-jugueteria/juegos-de-mesa,auto,directo,0.8
+2000627,Libros Y Papelería > Escritura > Colores,,sin,,0.7
+2000609,Libros Y Papelería > Libros,libros-papeleria-y-celebraciones/libros,auto,directo,0.9
+2000626,Libros Y Papelería > Libros > Actualidad,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.9
+2000605,Libros Y Papelería > Libros > Fantasía Y Ciencia Ficción,libros-papeleria-y-celebraciones/libros/literatura-y-novelas/ciencia-ficcion,revisado_ok,directo,0.587
+2000608,Libros Y Papelería > Libros > Infantil,libros-papeleria-y-celebraciones/libros/libros-infantiles,revisado_ok,directo,0.55
+2000604,Libros Y Papelería > Libros > Interés General,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.9
+2000611,Libros Y Papelería > Libros > Otros Libros,libros-papeleria-y-celebraciones/libros,revisado_ok,directo,0.55
+2000607,Libros Y Papelería > Libros > Profesionales Y Especializados,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.9
+2000612,Libros Y Papelería > Libros > Revistas Y Periódicos,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.9
+2000606,Libros Y Papelería > Libros > Textos Escolares,libros-papeleria-y-celebraciones/libros/textos-escolares,auto,directo,0.9
+2000610,Libros Y Papelería > Libros > Thriller Y Terror,libros-papeleria-y-celebraciones/libros,heredado,heredado,0.9
+2000283,Libros Y Papelería > Útiles Escolares,ninos-y-jugueteria/escolares/utiles-escolares,revisado_ok,directo,0.7
+2000615,Libros Y Papelería > Útiles Escolares > Accesorios De Oficina Y Estudio,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000618,"Libros Y Papelería > Útiles Escolares > Borradores ,Correctores Y Tajalápices",ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000621,Libros Y Papelería > Útiles Escolares > Cintas Adhesivas Y Pegantes,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000619,Libros Y Papelería > Útiles Escolares > Compases,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000620,Libros Y Papelería > Útiles Escolares > Cosedoras Y Perforadoras,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000613,Libros Y Papelería > Útiles Escolares > Cuadernos Y Agendas,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000616,Libros Y Papelería > Útiles Escolares > Loncheras Y Cartucheras,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000623,Libros Y Papelería > Útiles Escolares > Pinturas Escolares Y Plastilinas,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000622,Libros Y Papelería > Útiles Escolares > Reglas Y Escuadras,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000624,"Libros Y Papelería > Útiles Escolares > Tableros, Lienzos Y Pizarrones",ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000617,Libros Y Papelería > Útiles Escolares > Tijeras,ninos-y-jugueteria/escolares/utiles-escolares,heredado,heredado,0.7
+2000720,Mascotas,mascotas,revisado_ok,directo,0.7
+2000722,Mascotas > Gatos,mascotas/gatos,auto,directo,1.0
+2000732,Mascotas > Gatos > Accesorios,mascotas/gatos,revisado_corregido,directo,0.7
+2000730,Mascotas > Gatos > Alimento Húmedo,mascotas/gatos/comida-y-snacks-gatos-alimento/humedo-para-gatos,revisado_ok,directo,0.587
+2000729,Mascotas > Gatos > Alimento Seco,mascotas/gatos/comida-y-snacks-gatos/alimento-seco-para-gatos,revisado_ok,directo,0.617
+2000731,Mascotas > Gatos > Aseo E Higiene,mascotas/gatos,heredado,heredado,1.0
+2000733,Mascotas > Gatos > Juguetes,mascotas/gatos,revisado_corregido,directo,0.7
+2000898,Mascotas > Gatos > Medicamentos,mascotas/gatos,revisado_corregido,directo,0.7
+2000734,Mascotas > Gatos > Snacks,mascotas/gatos/comida-y-snacks-gatos,revisado_ok,directo,0.533
+2000843,Mascotas > Otras Mascotas,mascotas,heredado,heredado,0.7
+2000845,Mascotas > Otras Mascotas > Aves,mascotas/aves,auto,directo,0.85
+2000844,Mascotas > Otras Mascotas > Peces,mascotas,heredado,heredado,0.7
+2000846,Mascotas > Otras Mascotas > Roedores,mascotas,heredado,heredado,0.7
+2000721,Mascotas > Perros,mascotas/perros,auto,directo,1.0
+2000727,Mascotas > Perros > Accesorios,mascotas/perros,revisado_corregido,directo,0.7
+2000724,Mascotas > Perros > Alimento Húmedo,mascotas/perros/comida-y-snacks-perros/alimento-humedo-para-perros,revisado_ok,directo,0.617
+2000723,Mascotas > Perros > Alimento Seco,mascotas/perros/comida-y-snacks-perros/alimento-seco-para-perros,revisado_ok,directo,0.617
+2000726,Mascotas > Perros > Aseo e Higiene,mascotas/perros,heredado,heredado,1.0
+2000728,Mascotas > Perros > Juguetes,mascotas/perros,revisado_corregido,directo,0.7
+2000899,Mascotas > Perros > Medicamentos,mascotas/perros,revisado_corregido,directo,0.7
+2000725,Mascotas > Perros > Snacks,mascotas/perros/comida-y-snacks-perros,revisado_ok,directo,0.533
+1000046,Mundo Bebés > Accesorios Alimentación > Accesorios,mundo-bebe/dormitorio-bebe/accesorios,auto,directo,0.75
+1000013,Mundo Bebés > Accesorios Alimentación > Sillas Comedores,mundo-bebe/lactancia-y-alimentacion,revisado_corregido,directo,0.7
+2000107,Mundo Bebés > Accesorios Alimentación > Teteros Y Chupos,mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/accesorios-teteros-y-chupos,revisado_ok,directo,0.617
+2000122,Mundo Bebés > Accesorios Alimentación > Vasos,decohogar/menaje/menaje-comedor/vasos-y-copas/vasos,revisado_ok,directo,0.7
+2000109,Mundo Bebés > Aseo E Higiene Infantil > Aspirador Nasal,mundo-bebe/higiene-y-salud/aspiradores-nasales,auto,directo,0.786
+2000242,Mundo Bebés > Aseo E Higiene Infantil > Termómetro,mundo-bebe/higiene-y-salud/termometros,auto,directo,0.786
+2000105,Mundo Bebés > Cuarto Del Bebé > Almohadas,dormitorio/ropa-de-cama/accesorios-ropa-de-cama/almohadas,revisado_ok,directo,0.7
+2000240,Mundo Bebés > Cuarto Del Bebé > Cuadros,decohogar/decoracion/decoracion-de-muro/cuadros,revisado_ok,directo,0.7
+2000248,Mundo Bebés > Desarrollo Y Estimulación > Juguetes Para Bebés,ninos-y-jugueteria/juguetes/juguetes-para-bebes,revisado_ok,directo,0.7
+2000249,Mundo Bebés > Paseo Y Viajes > Accesorios Para Coches,mundo-bebe/coches-y-sillas/coches-para-bebe/accesorio-para-coches-de-bebe,revisado_ok,directo,0.51
+148,Mundo Bebés > Paseo Y Viajes > Coches Y Paseadores,mundo-bebe/coches-y-sillas/coches/coches-paseadores,revisado_ok,directo,0.743
+2000253,Mundo Bebés > Paseo Y Viajes > Pañaleras,mundo-bebe/seguridad-y-paseo/panaleras,auto,directo,0.8
+149,Mundo Bebés > Paseo Y Viajes > Sillas Para Auto,mundo-bebe/coches-y-sillas/sillas-para-carro-bebe,revisado_corregido,directo,0.504
+2000497,Mundo Bebés > Ropa Bebés > Accesorios,mundo-bebe/dormitorio-bebe/accesorios,auto,directo,0.76
+2000420,Mundo Bebés > Ropa Bebés > Camisas Y Camisetas,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/camisetas-y-camisas-ninos,revisado_ok,directo,0.517
+2000422,Mundo Bebés > Ropa Bebés > Pijamas,ninos-y-jugueteria/ropa-infantil,revisado_corregido,directo,0.7
+2000423,Mundo Bebés > Ropa Bebés > Vestidos De Baño,ninos-y-jugueteria/ropa-infantil,revisado_corregido,directo,0.527
+2000425,Mundo Bebés > Ropa Bebés > Vestidos Y Faldas,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/faldas-y-vestidos-para-ninas,revisado_ok,directo,0.51
+2000426,Mundo Bebés > Ropa Bebés > Zapatos,calzado-y-tenis/zapatos,revisado_ok,directo,0.7
+2000735,Pinturas,pinturas,revisado_ok,directo,0.7
+2000736,Pinturas > Acabados de madera,pinturas/protectores-de-madera,revisado_ok,directo,0.533
+2000747,Pinturas > Acabados de madera > Barniz Exterior,pinturas/protectores-de-madera,heredado,heredado,0.533
+2000748,Pinturas > Acabados de madera > Barniz Interior,pinturas/protectores-de-madera,heredado,heredado,0.533
+2000749,Pinturas > Acabados de madera > Base agua,pinturas/protectores-de-madera,heredado,heredado,0.533
+2000750,Pinturas > Acabados de madera > Catalizadores,pinturas/protectores-de-madera,heredado,heredado,0.533
+2000751,Pinturas > Acabados de madera > Inmunizantes,pinturas/protectores-de-madera,heredado,heredado,0.533
+2000752,Pinturas > Acabados de madera > Lacas,pinturas/protectores-de-madera/lacas,auto,directo,0.85
+2000753,Pinturas > Acabados de madera > Masillas,pinturas/protectores-de-madera,heredado,heredado,0.533
+2000754,Pinturas > Acabados de madera > Selladores y Tintes,pinturas/protectores-de-madera,heredado,heredado,0.533
+2000737,Pinturas > Adhesivos y Sellantes,pinturas,heredado,heredado,0.7
+2000755,Pinturas > Adhesivos y Sellantes > Cinta de enmascarar,pinturas/herramientas-y-complementos-pintor/cintas-de-enmascarar,auto,directo,0.75
+2000756,Pinturas > Adhesivos y Sellantes > Pegantes,pinturas,heredado,heredado,0.7
+2000758,Pinturas > Adhesivos y Sellantes > Selladores,construccion/adhesivos/selladores,auto,directo,0.775
+2000757,Pinturas > Adhesivos y Sellantes > Siliconas,construccion/adhesivos/siliconas,auto,directo,0.775
+2000738,Pinturas > Aerosoles,pinturas,heredado,heredado,0.7
+2000739,Pinturas > Disolventes y Químicos,pinturas,heredado,heredado,0.7
+2000740,Pinturas > Esmaltes,pinturas/pintura-para-interior/esmaltes-de-agua,revisado_ok,directo,0.5
+2000741,Pinturas > Estucos,pinturas,heredado,heredado,0.7
+2000742,Pinturas > Herramientas Para Pintar,pinturas,heredado,heredado,0.7
+2000767,Pinturas > Herramientas Para Pintar > Brochas y Pinceles,pinturas,heredado,heredado,0.7
+2000766,Pinturas > Herramientas Para Pintar > Kits de Pintura y Otros,pinturas,heredado,heredado,0.7
+2000768,Pinturas > Herramientas Para Pintar > Rodillos,pinturas/herramientas-y-complementos-pintor/rodillos,auto,directo,0.82
+2000743,Pinturas > Impermeabilización,pinturas,heredado,heredado,0.7
+2000744,Pinturas > Industrial,pinturas,heredado,heredado,0.7
+2000789,Pinturas > Papel para Muros,pinturas,heredado,heredado,0.7
+2000790,Pinturas > Pinturas Especiales,pinturas/pinturas-especiales-y-por-material,auto,directo,0.767
+2000745,Pinturas > Pinturas Exterior,pinturas/pinturas-para-exterior,auto,directo,1.0
+2000746,Pinturas > Pinturas Interior,pinturas/pintura-para-interior,auto,directo,1.0
+2000862,Pinturas > Texturas y Otros,pinturas,heredado,heredado,0.7
+2000861,Pinturas > Vinilos,pinturas,heredado,heredado,0.7
+2000774,Pisos y Paredes > Complementos de instalación,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,revisado_ok,directo,0.542
+2000775,Pisos y Paredes > Complementos de instalación > Adhesivos,construccion/adhesivos,revisado_ok,directo,0.7
+2000776,Pisos y Paredes > Complementos de instalación > Perfiles y Guardaescobas,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,heredado,heredado,0.542
+2000778,Pisos y Paredes > Complementos de instalación > Superlon,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,heredado,heredado,0.542
+2000777,Pisos y Paredes > Complementos de instalación > Wines,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,heredado,heredado,0.542
+2000784,Pisos y Paredes > Pisos Laminados,construccion/pisos-y-revestimientos/piso-laminado,auto,directo,0.775
+2000785,Pisos y Paredes > Pisos Vinílicos,construccion/pisos-y-revestimientos/pisos-vinilicos,auto,directo,0.775
+2000455,Ropa Y Accesorios > Hombre,moda/hombre,revisado_ok,directo,0.7
+2000459,Ropa Y Accesorios > Hombre > Boxers,moda/hombre/ropa-interior-hombre,revisado_corregido,directo,
+2000456,Ropa Y Accesorios > Hombre > Camisas Y Camisetas,moda/hombre,revisado_corregido,directo,0.517
+2000461,Ropa Y Accesorios > Hombre > Chaquetas Y Sacos,moda/hombre,heredado,heredado,0.7
+2000463,Ropa Y Accesorios > Hombre > Gafas Y Accesorios,accesorios-moda,revisado_corregido,directo,
+2000716,Ropa Y Accesorios > Hombre > Medias,moda/hombre/ropa-interior-hombre/medias,auto,directo,0.82
+2000458,Ropa Y Accesorios > Hombre > Pantalones Y Jeans,moda/mujer/ropa-mujer/jeans-y-pantalones,auto,directo,0.76
+2000460,Ropa Y Accesorios > Hombre > Pijamas,moda/hombre/pijamas,auto,directo,0.775
+2000457,Ropa Y Accesorios > Hombre > Ropa Deportiva,deportes-y-aire-libre/ropa-deportiva,revisado_ok,directo,0.7
+2000603,Ropa Y Accesorios > Hombre > Trajes De Baño,moda/hombre,heredado,heredado,0.7
+2000462,Ropa Y Accesorios > Hombre > Zapatos,calzado-y-tenis/zapatos,revisado_ok,directo,0.7
+2000464,Ropa Y Accesorios > Mujer,moda/mujer,revisado_ok,directo,0.7
+2000465,Ropa Y Accesorios > Mujer > Abrigos Y Chaquetas,moda/mujer,revisado_corregido,directo,0.517
+2000466,Ropa Y Accesorios > Mujer > Blusas Y Camisas,moda/mujer,heredado,heredado,0.7
+2000474,Ropa Y Accesorios > Mujer > Bolsos Y Accesorios,moda/mujer,heredado,heredado,0.7
+2000714,Ropa Y Accesorios > Mujer > Brasieres,moda/mujer/ropa-interior-mujer/brasieres,auto,directo,0.82
+2000467,Ropa Y Accesorios > Mujer > Camisetas,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer/camisetas,auto,directo,0.786
+2000715,Ropa Y Accesorios > Mujer > Medias,moda/mujer/ropa-interior-mujer/medias-y-medias-veladas/medias,auto,directo,0.786
+2000468,Ropa Y Accesorios > Mujer > Pantalones Y Jeans,moda/mujer/ropa-mujer/jeans-y-pantalones,auto,directo,0.85
+2000470,Ropa Y Accesorios > Mujer > Pantys Y Fajas,moda/mujer/ropa-interior-mujer,revisado_corregido,directo,
+2000475,Ropa Y Accesorios > Mujer > Pijamas,moda/mujer/pijamas-y-camisas-de-dormir/pijamas,revisado_ok,directo,0.743
+2000471,Ropa Y Accesorios > Mujer > Ropa Deportiva,deportes-y-aire-libre/ropa-deportiva,revisado_ok,directo,0.7
+2000473,Ropa Y Accesorios > Mujer > Vestidos De Baño,moda/mujer/ropa-mujer/vestido-de-bano-y-bikinis,revisado_ok,directo,0.617
+2000469,Ropa Y Accesorios > Mujer > Vestidos Y Faldas,moda/mujer,revisado_corregido,directo,0.51
+2000472,Ropa Y Accesorios > Mujer > Zapatos,calzado-y-tenis/zapatos,revisado_ok,directo,0.7
+2000388,Ropa Y Accesorios > Niñas > Camisas Y Camisetas,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/camisetas-y-camisas-ninos,revisado_ok,directo,0.517
+2000391,Ropa Y Accesorios > Niñas > Pantalones Y Jeans,moda/mujer/ropa-mujer/jeans-y-pantalones,auto,directo,0.76
+2000394,Ropa Y Accesorios > Niñas > Ropa Interior,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/ropa-interior,auto,directo,0.8
+2000392,Ropa Y Accesorios > Niñas > Vestidos Y Enterizos,moda/mujer/ropa-mujer/vestidos-y-enterizos,auto,directo,0.76
+2000397,Ropa Y Accesorios > Niñas > Zapatos,calzado-y-tenis/zapatos,revisado_ok,directo,0.7
+2000369,Ropa Y Accesorios > Niños > Bermudas Y Pantalonetas,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/bermudas-y-pantalonetas-para-ninos,revisado_ok,directo,0.587
+2000364,Ropa Y Accesorios > Niños > Camisas Y Camisetas,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/camisetas-y-camisas-ninos,revisado_ok,directo,0.587
+2000366,Ropa Y Accesorios > Niños > Pantalones Y Jeans,moda/mujer/ropa-mujer/jeans-y-pantalones,auto,directo,0.76
+2000371,Ropa Y Accesorios > Niños > Ropa Interior,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/ropa-interior,auto,directo,0.82
+2000373,Ropa Y Accesorios > Niños > Zapatos,calzado-y-tenis/zapatos,revisado_ok,directo,0.7
+2000493,Salud Y Bienestar > Equipos De Cuidado En Casa > Equipos Movilidad,belleza-higiene-y-salud/salud/equipos-ortopedicos/equipos-de-movilidad,auto,directo,0.775
+2000171,Supermercado > Aseo de Hogar > Ceras y Limpiadores para Pisos,aseo-y-limpieza/limpieza-de-pisos-y-superficies/limpiador-pisos,revisado_ok,directo,0.517
+2000165,Supermercado > Aseo de Hogar > Detergentes,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa/detergentes,revisado_ok,directo,0.733
+2000012,Supermercado > Aseo de Hogar > Insecticidas,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes/insecticidas,revisado_ok,directo,0.737
+2000009,Supermercado > Aseo de Hogar > Limpiadores Multiusos,aseo-y-limpieza/lavalozas-y-limpiadores/limpiador-multiuso,auto,directo,0.75
+2000008,Supermercado > Aseo de Hogar > Limpiadores de Baño,aseo-y-limpieza/lavalozas-y-limpiadores/limpiador-bano,auto,directo,0.75
+2000188,Supermercado > Aseo de Hogar > Papel Higiénico,aseo-y-limpieza/papeles/papel-higienico,auto,directo,0.76
+2000168,Supermercado > Aseo de Hogar > Suavizantes,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa/suavizantes,revisado_ok,directo,0.733
+2000098,Supermercado > Bebidas,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,revisado_ok,directo,0.7
+2000209,Supermercado > Bebidas > Agua,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/agua,auto,directo,0.75
+2000100,Supermercado > Bebidas > Energizantes,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+2000212,Supermercado > Bebidas > Gaseosas,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos,revisado_corregido,directo,
+2000213,Supermercado > Bebidas > Hidratantes,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+2000099,"Supermercado > Bebidas > Jugos, Refrescos Y Maltas",alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+2000211,Supermercado > Bebidas > Té Líquido,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+2000201,Supermercado > Belleza > Cuidado Facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,auto,directo,0.75
+2000202,Supermercado > Belleza > Depilación,belleza-higiene-y-salud/cuidado-personal/depilacion,auto,directo,0.75
+2000204,Supermercado > Belleza > Maquillaje,belleza-higiene-y-salud/maquillaje,auto,directo,0.775
+2000205,Supermercado > Belleza > Protección Solar,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo/proteccion-solar-cuerpo,revisado_ok,directo,0.51
+2000036,Supermercado > Carne Y Pollo > Pavo,alimentos-y-bebidas/carnes/pavo,revisado_ok,directo,0.7
+2000035,Supermercado > Carne Y Pollo > Pollos,alimentos-y-bebidas/carnes/pollo,revisado_ok,directo,0.7
+2000183,Supermercado > Cuidado Del Bebé > Compotas,mundo-bebe/lactancia-y-alimentacion/alimento-de-bebe/compotas-y-coladas/compotas,revisado_ok,directo,0.733
+2000186,Supermercado > Cuidado Del Bebé > Papillas,mundo-bebe/lactancia-y-alimentacion/alimento-de-bebe/compotas-y-coladas/papillas,revisado_ok,directo,0.733
+2000180,Supermercado > Cuidado Del Bebé > Pañales,mundo-bebe/higiene-y-salud/panales,auto,directo,0.75
+2000014,Supermercado > Cuidado Personal,belleza-higiene-y-salud/cuidado-personal,revisado_ok,directo,0.7
+2000190,Supermercado > Cuidado Personal > Acondicionadores Y Tratamientos,belleza-higiene-y-salud/cuidado-capilar,revisado_corregido,directo,
+2000189,Supermercado > Cuidado Personal > Afeitado,belleza-higiene-y-salud/cuidado-personal/afeitado,auto,directo,0.8
+2000019,Supermercado > Cuidado Personal > Botiquín,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+2000193,Supermercado > Cuidado Personal > Cuidado De Pies,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+2000192,Supermercado > Cuidado Personal > Cuidado Oral,belleza-higiene-y-salud/cuidado-personal/cuidado-bucal,revisado_corregido,directo,
+2000194,Supermercado > Cuidado Personal > Desodorantes,belleza-higiene-y-salud/cuidado-personal/desodorantes,auto,directo,0.8
+2000197,Supermercado > Cuidado Personal > Gel Y Fijadores,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+2000195,Supermercado > Cuidado Personal > Jabones De Tocador,belleza-higiene-y-salud/cuidado-personal/jabones,revisado_corregido,directo,
+2000187,Supermercado > Cuidado Personal > Pañuelos,belleza-higiene-y-salud/cuidado-personal,revisado_corregido,directo,0.7
+2000017,Supermercado > Cuidado Personal > Protección Adulta,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+2000018,Supermercado > Cuidado Personal > Protección Femenina,belleza-higiene-y-salud/cuidado-personal/cuidado-femenino,revisado_corregido,directo,
+2000191,Supermercado > Cuidado Personal > Shampoo,belleza-higiene-y-salud/cuidado-capilar/shampoo-y-acondicionador/shampoo,revisado_ok,directo,0.733
+2000055,Supermercado > Despensa,alimentos-y-bebidas/despensa,revisado_ok,directo,0.7
+2000065,Supermercado > Despensa > Aceite,alimentos-y-bebidas/despensa/aceites,revisado_corregido,directo,
+2000066,Supermercado > Despensa > Arroz Y Granos,alimentos-y-bebidas/despensa/arroz-legumbres-y-semillas,revisado_corregido,directo,
+2000056,Supermercado > Despensa > Avenas Y Salvado,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+2000057,"Supermercado > Despensa > Azúcar, Endulzantes Y Panelas",alimentos-y-bebidas/desayunos/azucar-y-endulzante,revisado_corregido,directo,
+2000068,"Supermercado > Despensa > Bases, Cremas Y Sopas",alimentos-y-bebidas/despensa/sopas-cremas-y-bases,auto,directo,0.775
+2000021,Supermercado > Despensa > Bebida Achocolatada En Polvo,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+2000064,Supermercado > Despensa > Café,alimentos-y-bebidas/desayunos/cafe,revisado_ok,directo,0.7
+2000024,Supermercado > Despensa > Cereales,alimentos-y-bebidas/desayunos/cereales,revisado_ok,directo,0.7
+2000025,Supermercado > Despensa > Chocolate De Mesa,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+2000067,"Supermercado > Despensa > Condimentos, Caldos Y Sal",alimentos-y-bebidas/despensa,heredado,heredado,0.7
+2000074,Supermercado > Despensa > Enlatados Y Conservas,alimentos-y-bebidas/despensa/enlatados,revisado_corregido,directo,
+2000058,Supermercado > Despensa > Harinas Y Mezclas Para Preparar,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+2000900,Supermercado > Despensa > Leche en Polvo,alimentos-y-bebidas/lacteos-y-frescos/leche-en-polvo,revisado_ok,directo,0.7
+2000070,Supermercado > Despensa > Pastas,alimentos-y-bebidas/despensa/pastas-y-salsas/pastas,auto,directo,0.75
+2000072,Supermercado > Despensa > Salsas Y Vinagres,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+2000147,"Supermercado > Despensa > Té, Infusiones E Instantáneos",alimentos-y-bebidas/desayunos,revisado_corregido,directo,
+2000223,Supermercado > Dulces Y Postres > Repostería,alimentos-y-bebidas/despensa,revisado_corregido,directo,0.7
+2000045,Supermercado > Frutas Y Verduras,alimentos-y-bebidas/frutas-y-verduras,revisado_ok,directo,0.7
+2000050,Supermercado > Frutas Y Verduras > Flores,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+2000048,Supermercado > Frutas Y Verduras > Frutas,alimentos-y-bebidas/frutas-y-verduras/frutas,auto,directo,0.82
+2000047,Supermercado > Frutas Y Verduras > Hierbas,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+2000046,Supermercado > Frutas Y Verduras > Hortalizas,alimentos-y-bebidas/frutas-y-verduras/verduras,revisado_corregido,directo,
+2000221,Supermercado > Frutas Y Verduras > Pulpa De Fruta,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+2000159,Supermercado > Limpieza De Cocina > Bolsas De Basura,aseo-y-limpieza/utensilios-de-aseo/bolsa-de-basura,auto,directo,0.76
+2000173,Supermercado > Limpieza De Cocina > Guantes,aseo-y-limpieza/utensilios-de-aseo/guantes,auto,directo,0.76
+2000026,"Supermercado > Lácteos, Huevos Y Refrigerados > Huevos",alimentos-y-bebidas/lacteos-y-frescos/huevos,revisado_ok,directo,0.743
+2000010,"Supermercado > Lácteos, Huevos Y Refrigerados > Queso",alimentos-y-bebidas/lacteos-y-frescos/quesos,revisado_ok,directo,0.743
+2000083,Supermercado > Panadería Y Pastelería,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,directo,0.7
+2000568,Supermercado > Panadería Y Pastelería > Antojos,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+2000084,Supermercado > Panadería Y Pastelería > Panadería Artesanal,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+2000226,Supermercado > Panadería Y Pastelería > Panadería Empacada,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+2000086,Supermercado > Panadería Y Pastelería > Pastelería,alimentos-y-bebidas/panaderia-y-pasteleria/pasteleria,auto,directo,0.82
+2000075,Supermercado > Pasabocas > Frutos Secos,alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack/frutos-secos,revisado_ok,directo,0.7
+2000039,Supermercado > Pescados Y Mariscos,alimentos-y-bebidas/congelados/pescado-y-mariscos,revisado_ok,directo,0.7
+2000042,Supermercado > Pescados Y Mariscos > Elaborados,alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
+2000043,Supermercado > Pescados Y Mariscos > Mariscos,alimentos-y-bebidas/congelados/pescado-y-mariscos/mariscos,auto,directo,0.8
+2000041,Supermercado > Pescados Y Mariscos > Pescado Congelado,alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
+2000040,Supermercado > Pescados Y Mariscos > Pescado Fresco,alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
+2000044,Supermercado > Pescados Y Mariscos > Sushi,alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
+2000092,Supermercado > Platos Preparados > Helados,alimentos-y-bebidas/congelados/helados,revisado_ok,directo,0.7
+2000093,Supermercado > Platos Preparados > Hielo,alimentos-y-bebidas/congelados/hielo,revisado_ok,directo,0.7
+1000060,Supermercado > Vinos Y Licores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,revisado_ok,directo,0.7
+1000067,Supermercado > Vinos Y Licores > Aguardiente,alimentos-y-bebidas/bebidas-y-licores/destilados/aguardiente,auto,directo,0.75
+2000029,Supermercado > Vinos Y Licores > Aperitivos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+2000148,Supermercado > Vinos Y Licores > Brandy,alimentos-y-bebidas/bebidas-y-licores/destilados/brandy,auto,directo,0.75
+2000146,Supermercado > Vinos Y Licores > Cervezas,alimentos-y-bebidas/bebidas-y-licores/cervezas,auto,directo,0.76
+2000178,Supermercado > Vinos Y Licores > Champañas Y Espumoso,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+2000177,Supermercado > Vinos Y Licores > Cognac,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+1000068,Supermercado > Vinos Y Licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+1000066,Supermercado > Vinos Y Licores > Ron,alimentos-y-bebidas/bebidas-y-licores/licores/ron,auto,directo,0.76
+1000064,Supermercado > Vinos Y Licores > Tequilas Y Piscos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+1000061,Supermercado > Vinos Y Licores > Vino,alimentos-y-bebidas/bebidas-y-licores/vinos,auto,directo,0.76
+2000705,Supermercado > Vinos Y Licores > Vodka,alimentos-y-bebidas/bebidas-y-licores/licores/vodka,auto,directo,0.76
+2000650,Supermercado > Vinos Y Licores > Whisky,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,auto,directo,0.75
+47,Tecnología,tecnologia,revisado_corregido,directo,0.7
+2000653,Tecnología > Accesorios para Computador,tecnologia/computadores,revisado_ok,directo,0.65
+2000655,Tecnología > Accesorios para Computador > Almacenamiento,tecnologia/computadores/almacenamiento,auto,directo,0.9
+2000658,Tecnología > Accesorios para Computador > Bases Refrigerantes,tecnologia/computadores,heredado,heredado,0.65
+2000662,Tecnología > Accesorios para Computador > Cables y Routers,tecnologia/computadores,heredado,heredado,0.65
+2000664,Tecnología > Accesorios para Computador > Casa Inteligente,tecnologia/computadores,heredado,heredado,0.65
+2000661,Tecnología > Accesorios para Computador > Cámaras Web,tecnologia/computadores,heredado,heredado,0.65
+2000654,Tecnología > Accesorios para Computador > Morrales y Fundas,tecnologia/computadores,heredado,heredado,0.65
+2000656,Tecnología > Accesorios para Computador > Mouse,tecnologia/computadoras/accesorios-de-computacion-y-perifericos/mouse,auto,directo,0.8
+2000665,Tecnología > Accesorios para Computador > Otros Accesorios,tecnologia/computadores,revisado_corregido,directo,
+2000659,Tecnología > Accesorios para Computador > Reguladores y Ups,tecnologia/computadores,heredado,heredado,0.65
+2000660,Tecnología > Accesorios para Computador > Speakers PC y Diademas,tecnologia/computadores,heredado,heredado,0.65
+2000657,Tecnología > Accesorios para Computador > Teclados,tecnologia/computadores,revisado_corregido,directo,0.5
+48,Tecnología > Computadores,tecnologia/computadores,auto,directo,1.0
+2000580,Tecnología > Computadores > All In One,tecnologia/computadores,heredado,heredado,1.0
+54,Tecnología > Computadores > Licencias de Software,tecnologia/computadores/software,revisado_ok,directo,0.65
+2000651,Tecnología > Computadores > Monitores,tecnologia/computadores/monitores-para-pc,revisado_ok,directo,0.65
+56,Tecnología > Computadores > Portátiles,tecnologia/computadores/computadores-portatiles,revisado_ok,directo,0.65
+2000652,Tecnología > Computadores > Proyectores,tecnologia/computadores,heredado,heredado,1.0
+69,Tecnología > Drones,tecnologia/fotografia/drones-y-accesorios/drones,auto,directo,0.775
+1000052,Tecnología > Drones > Accesorios Cámaras,tecnologia/fotografia/camaras-deportivas/accesorios-camaras-deportivas,revisado_ok,directo,0.527
+1000072,Tecnología > Drones > Cámara,tecnologia/fotografia/drones-y-accesorios/drones,heredado,heredado,0.775
+2000119,Tecnología > Drones > Drones,tecnologia/fotografia/drones-y-accesorios/drones,auto,directo,0.85
+2000717,Tecnología > Impresión,tecnologia,heredado,heredado,0.7
+2000718,Tecnología > Impresión > Impresoras y Multifuncionales,tecnologia/computadores/impresoras-y-tintas/impresoras/impresoras-multifuncionales,auto,directo,0.76
+2000719,Tecnología > Impresión > Tintas y Cartuchos,tecnologia,heredado,heredado,0.7
+58,Tecnología > Mundo Gamer,tecnologia/zona-gamer,revisado_ok,directo,0.533
+62,Tecnología > Mundo Gamer > Accesorios Videojuegos,tecnologia/zona-gamer,heredado,heredado,0.533
+59,Tecnología > Mundo Gamer > Consolas,tecnologia/zona-gamer,heredado,heredado,0.533
+61,Tecnología > Mundo Gamer > Videojuegos,tecnologia/zona-gamer,heredado,heredado,0.533
+57,Tecnología > Tablets,tecnologia/computadores/tablets,auto,directo,0.85
+2000668,Televisores Y Audio > Accesorios Tv,tecnologia/televisores-y-video/accesorios-tv,auto,directo,0.775
+2000677,Televisores Y Audio > Accesorios Tv > Antenas TDT,tecnologia/televisores-y-video/accesorios-tv,heredado,heredado,0.775
+2000678,Televisores Y Audio > Accesorios Tv > Convertidores De Tv,tecnologia/televisores-y-video/accesorios-tv,heredado,heredado,0.775
+2000672,Televisores Y Audio > Accesorios Tv > Decodificadores,tecnologia/televisores-y-video/accesorios-tv,heredado,heredado,0.775
+2000673,Televisores Y Audio > Accesorios Tv > Soportes De Tv,tecnologia/televisores-y-video/accesorios-tv/soportes-para-tv,auto,directo,0.85
+2000669,Televisores Y Audio > Audio,tecnologia/audio,revisado_ok,directo,0.7
+2000674,Televisores Y Audio > Audio > Audífonos,tecnologia/audio/audifonos,auto,directo,0.8
+2000675,Televisores Y Audio > Audio > Barras De Sonido,tecnologia/audio/barras-de-sonido,auto,directo,0.8
+2000676,Televisores Y Audio > Audio > Parlantes,tecnologia/audio,heredado,heredado,0.7
+2000681,Televisores Y Audio > Audio > Torres De Sonido,tecnologia/audio,heredado,heredado,0.7
+2000499,Automóvil,,sin,,
+2000504,Automóvil > Accesorios Para Auto,,sin,,
+2000517,"Automóvil > Accesorios Para Auto > Cubreasientos, Cubrevolantes Y Tapetes",,sin,,
+2000516,Automóvil > Accesorios Para Auto > Cubreautos,,sin,,
+2000518,Automóvil > Accesorios Para Auto > Plumillas,,sin,,
+2000520,Automóvil > Accesorios Para Auto > Soportes Y Cargadores,,sin,,
+2000503,Automóvil > Baterías,,sin,,
+2000514,Automóvil > Baterías > Baterías,,sin,,
+2000515,Automóvil > Baterías > Cables Y Accesorios,,sin,,
+2000502,Automóvil > Limpieza,,sin,,
+2000513,Automóvil > Limpieza > Limpieza Exterior,,sin,,
+2000501,Automóvil > Motor Y Mantenimiento,,sin,,
+2000506,Automóvil > Motor Y Mantenimiento > Aceites Y Lubricantes,,sin,,
+2000505,Automóvil > Seguridad Autos,,sin,,
+2000521,Automóvil > Seguridad Autos > Extintores Y Accesorios De Seguridad,,sin,,
+2000522,Automóvil > Seguridad Autos > Maletines Y Kits De Carretera,,sin,,
+2000704,Bolsa,,sin,,
+2000841,Celulares,,sin,,
+63,Celulares > Marcas,tecnologia/telefonia/celulares-y-telefonos,manual,directo,
+116,Deportes Y Tiempo Libre,,sin,,
+2000270,Deportes Y Tiempo Libre > Maletas Y Morrales,,sin,,
+2000855,Deportes Y Tiempo Libre > Piscinas,,sin,,
+2000857,Deportes Y Tiempo Libre > Piscinas > Accesorios y Mantenimiento de Piscinas,,sin,,
+1,Electrodomésticos,,sin,,
+2000903,Electrodomésticos > Combos Electrodomésticos,,sin,,
+2,Electrodomésticos > Pequeños Electrodomésticos,,sin,,
+2000585,Electrodomésticos > Pequeños Electrodomésticos > Hornos Microondas,,sin,,
+2000865,Electrodomésticos > Pequeños Electrodomésticos > Otros Electrodomésticos,,sin,,
+14,Electrodomésticos > Pequeños Electrodomésticos > Planchas de Ropa,,sin,,
+16,Electrodomésticos > Pequeños Electrodomésticos > Sanducheras Y Wafleras,,sin,,
+2000685,Especiales,,sin,,
+2000686,Especiales > Halloween,,sin,,
+2000688,Especiales > Halloween > Disfraces Adultos,,sin,,
+2000689,Especiales > Halloween > Disfraces Niñas,,sin,,
+2000523,Herramientas Y Ferretería,,sin,,
+2000528,Herramientas Y Ferretería > Cerrajería,,sin,,
+2000871,Herramientas Y Ferretería > Cerrajería > Cerraduras,,sin,,
+2000787,Herramientas Y Ferretería > Grifería para Cocina,,sin,,
+2000780,Herramientas Y Ferretería > Grifería para Cocina > Grifería Lavaplatos y Accesorios,,sin,,
+2000779,Herramientas Y Ferretería > Grifería para Cocina > Lavaplatos y Mesones,,sin,,
+2000885,Herramientas Y Ferretería > Herramientas para Construcción,,sin,,
+2000886,Herramientas Y Ferretería > Herramientas para Construcción > Cargue,,sin,,
+2000888,Herramientas Y Ferretería > Herramientas para Construcción > Herramientas para Plomería,,sin,,
+2000887,Herramientas Y Ferretería > Herramientas para Construcción > Mezcladoras,,sin,,
+2000527,Herramientas Y Ferretería > Iluminacion Y Eléctricos,electricidad,manual,directo,
+2000873,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Accesorios de Instalación,electricidad,manual,directo,
+2000538,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Bombillos,decohogar/iluminacion,manual,directo,
+2000874,"Herramientas Y Ferretería > Iluminacion Y Eléctricos > Breakers, Tableros, Cajas",electricidad,heredado,heredado,
+2000875,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Cables y Alambres,electricidad,heredado,heredado,
+2000770,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Focos y Paneles,decohogar/iluminacion,manual,directo,
+2000539,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Multitomas Y Reguladores,electricidad,heredado,heredado,
+2000537,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Pilas,electricidad,heredado,heredado,
+2000877,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Timbres y Sensores,electricidad,heredado,heredado,
+2000878,Herramientas Y Ferretería > Iluminacion Y Eléctricos > Tubos y Canaletas,electricidad,heredado,heredado,
+2000864,Herramientas Y Ferretería > Mejoramiento del Hogar,,sin,,
+2000880,Herramientas Y Ferretería > Mejoramiento del Hogar > Maderas,,sin,,
+2000868,Herramientas Y Ferretería > Mejoramiento del Hogar > Plomería,gasfiteria,manual,directo,
+2000867,Herramientas Y Ferretería > Mejoramiento del Hogar > Techos y Cubiertas,,sin,,
+2000526,Herramientas Y Ferretería > Organizadores,,sin,,
+2000531,Herramientas Y Ferretería > Organizadores > Bancos De Trabajo,,sin,,
+2000533,Herramientas Y Ferretería > Organizadores > Carros Portaherramientas,,sin,,
+2000827,Herramientas Y Ferretería > Organizadores > Empaque y Almacenaje,,sin,,
+2000534,Herramientas Y Ferretería > Organizadores > Organizadores Y Gaveteros,,sin,,
+1000030,Hogar Y Decoración,,sin,,
+2000290,Hogar Y Decoración > Decoración Y Organización,,sin,,
+1000089,Hogar Y Decoración > Decoración Y Organización > Arte De Pared,decohogar/decoracion/decoracion-de-muro,manual,directo,
+2000842,Hogar Y Decoración > Decoración Y Organización > Lámparas e Iluminación,,sin,,
+2000646,Hogar Y Decoración > Decoración Y Organización > Otros,,sin,,
+2000769,Hogar Y Decoración > Decoración Y Organización > Persianas y Cortinas,decohogar/decoracion/cortinas-y-blackout,manual,directo,
+1000032,Hogar Y Decoración > Mesa Y Cocina,,sin,,
+1000085,Hogar Y Decoración > Mesa Y Cocina > Cristalería,,sin,,
+2000239,Hogar Y Decoración > Mesa Y Cocina > Cubiertos Y Cuchillos,,sin,,
+2000237,Hogar Y Decoración > Mesa Y Cocina > Desechables,libros-papeleria-y-celebraciones/fiestas-y-celebraciones,manual,directo,
+103,Hogar Y Decoración > Muebles De Cocina Y Comedor,,sin,,
+2000294,Hogar Y Decoración > Muebles De Cocina Y Comedor > Auxiliares,,sin,,
+2000579,"Hogar Y Decoración > Muebles De Cocina Y Comedor > Bifés, Consolas Y Bares",,sin,,
+2000347,Hogar Y Decoración > Muebles De Cocina Y Comedor > Butacos Y Taburetes,,sin,,
+2000308,Hogar Y Decoración > Muebles De Cocina Y Comedor > Comedores,,sin,,
+2000295,Hogar Y Decoración > Muebles De Cocina Y Comedor > Gabinetes,,sin,,
+2000346,Hogar Y Decoración > Muebles De Cocina Y Comedor > Mesas Y Sillas Plegables,,sin,,
+2000297,Hogar Y Decoración > Muebles De Oficina Y Estudio,,sin,,
+2000299,Hogar Y Decoración > Muebles De Oficina Y Estudio > Bibliotecas,,sin,,
+2000300,Hogar Y Decoración > Muebles De Oficina Y Estudio > Organizadores,,sin,,
+2000298,Hogar Y Decoración > Muebles De Oficina Y Estudio > Sillas,,sin,,
+2000840,Hogar Y Decoración > Muebles De Oficina Y Estudio > Sillas Gaming,,sin,,
+95,Hogar Y Decoración > Muebles De Sala Y Estar,,sin,,
+2000307,Hogar Y Decoración > Muebles De Sala Y Estar > Mesas De Sala,muebles-y-organizacion/muebles/living-sala-de-estar,manual,directo,
+2000304,Hogar Y Decoración > Muebles De Sala Y Estar > Muebles De Bar,,sin,,
+2000309,Hogar Y Decoración > Muebles De Sala Y Estar > Repisas Y Soportes,,sin,,
+2000344,"Hogar Y Decoración > Muebles De Sala Y Estar > Sofas, Sofacamas Y Puffs",,sin,,
+110,Hogar Y Decoración > Muebles Para Habitación,,sin,,
+86,Hogar Y Decoración > Muebles Para Habitación > Armarios Y Closets,dormitorio/muebles-de-dormitorio,manual,directo,
+1000019,Hogar Y Decoración > Muebles Para Habitación > Camas Y Base Camas,,sin,,
+2000881,Hogar Y Decoración > Muebles y Accesorios para Baño,,sin,,
+2000823,Hogar Y Decoración > Organización de Ropa,,sin,,
+2000826,Hogar Y Decoración > Organización de Ropa > Ganchos de Ropa y Organizadores,,sin,,
+2000825,Hogar Y Decoración > Organización de Ropa > Zapateros y Percheros de Ropa,,sin,,
+2000311,Hogar Y Decoración > Terraza Y Exterior,,sin,,
+2000315,Hogar Y Decoración > Terraza Y Exterior > Asoleadores Y Hamacas,,sin,,
+2000759,Hogar Y Decoración > Terraza Y Exterior > Pérgolas y Toldos,,sin,,
+2000760,Hogar Y Decoración > Terraza Y Exterior > Sombrillas y Parasoles,,sin,,
+1000037,Juguetería,,sin,,
+2000586,Juguetería > Carros Y Muñecos,,sin,,
+2000293,Juguetería > Carros Y Muñecos > Figuras Y Personajes,ninos-y-jugueteria/juguetes/figuras-de-accion-y-coleccionables,manual,directo,
+2000587,Juguetería > Carros Y Muñecos > Juegos De Imitación,,sin,,
+2000245,Juguetería > Carros Y Muñecos > Juguetes A Control Remoto,,sin,,
+2000448,Juguetería > Lúdicos,,sin,,
+2000589,Juguetería > Lúdicos > Bloques Y Armables,,sin,,
+2000590,Juguetería > Lúdicos > Didácticos,,sin,,
+2000593,Juguetería > Lúdicos > Educativos,,sin,,
+2000591,Juguetería > Lúdicos > Manualidades,,sin,,
+2000594,Juguetería > Lúdicos > Musicales,,sin,,
+2000282,Libros Y Papelería,,sin,,
+2000630,Libros Y Papelería > Archivo Y Clasificación,,sin,,
+2000634,Libros Y Papelería > Archivo Y Clasificación > Calendarios,,sin,,
+2000631,Libros Y Papelería > Archivo Y Clasificación > Carpetas,,sin,,
+2000632,Libros Y Papelería > Archivo Y Clasificación > Fólderes,,sin,,
+2000633,Libros Y Papelería > Archivo Y Clasificación > Pastas Y Rótulos (Escolar Y Oficina),,sin,,
+2000281,Libros Y Papelería > Escritura,,sin,,
+2000625,Libros Y Papelería > Escritura > Bolígrafos,,sin,,
+2000628,"Libros Y Papelería > Escritura > Lápices, Portaminas",,sin,,
+2000629,"Libros Y Papelería > Escritura > Marcadores, Resaltadores Y Plumones",,sin,,
+2000636,Libros Y Papelería > Maletines Y Morrales,,sin,,
+2000637,Libros Y Papelería > Maletines Y Morrales > Canguros,,sin,,
+2000639,Libros Y Papelería > Maletines Y Morrales > Morrales Con Ruedas,,sin,,
+2000638,Libros Y Papelería > Maletines Y Morrales > Morrales Sin Ruedas,ninos-y-jugueteria/escolares/maletas-escolares/morrales-escolares,manual,directo,
+2000614,"Libros Y Papelería > Papeles, Adhesivos Y Blocks",,sin,,
+2000640,"Libros Y Papelería > Papeles, Adhesivos Y Blocks > Blocks",,sin,,
+2000641,"Libros Y Papelería > Papeles, Adhesivos Y Blocks > Forros",,sin,,
+2000642,"Libros Y Papelería > Papeles, Adhesivos Y Blocks > Notas Adhesivas",,sin,,
+2000643,"Libros Y Papelería > Papeles, Adhesivos Y Blocks > Papeles Finos",,sin,,
+2000644,"Libros Y Papelería > Papeles, Adhesivos Y Blocks > Resmas De Papel",,sin,,
+2000897,Logistica,,sin,,
+142,Mundo Bebés,,sin,,
+1000021,Mundo Bebés > Accesorios Alimentación,,sin,,
+2000113,Mundo Bebés > Accesorios Alimentación > Baberos Y Toallas,,sin,,
+2000125,Mundo Bebés > Accesorios Alimentación > Extractores Y Lactancia,,sin,,
+2000121,Mundo Bebés > Accesorios Alimentación > Platos Y Utensilios,,sin,,
+2000123,Mundo Bebés > Accesorios Alimentación > Preparación de Alimentos,,sin,,
+2000108,Mundo Bebés > Aseo E Higiene Infantil,,sin,,
+2000124,Mundo Bebés > Aseo E Higiene Infantil > Accesorios E Higiene,,sin,,
+1000041,Mundo Bebés > Aseo E Higiene Infantil > Bacinillas,,sin,,
+2000126,Mundo Bebés > Aseo E Higiene Infantil > Bañeras,,sin,,
+2000161,Mundo Bebés > Aseo E Higiene Infantil > Bañeras Y Bacinillas,,sin,,
+2000110,Mundo Bebés > Aseo E Higiene Infantil > Corta Uñas,,sin,,
+2000127,Mundo Bebés > Aseo E Higiene Infantil > Entrenadores,,sin,,
+2000111,Mundo Bebés > Aseo E Higiene Infantil > Llamadientes,,sin,,
+2000116,Mundo Bebés > Aseo E Higiene Infantil > Mordedera,,sin,,
+2000635,Mundo Bebés > Aseo E Higiene Infantil > Set Cepillo Y Peine,,sin,,
+2000241,Mundo Bebés > Aseo E Higiene Infantil > Set Higiene Bucal,,sin,,
+2000106,Mundo Bebés > Aseo E Higiene Infantil > Toallas,,sin,,
+2000103,Mundo Bebés > Cuarto Del Bebé,,sin,,
+2000104,Mundo Bebés > Cuarto Del Bebé > Adhesivos De Pared,,sin,,
+113,Mundo Bebés > Cuarto Del Bebé > Corrales Y Cunas,,sin,,
+2000244,Mundo Bebés > Cuarto Del Bebé > Fundas,,sin,,
+2000160,Mundo Bebés > Desarrollo Y Estimulación,,sin,,
+2000246,Mundo Bebés > Desarrollo Y Estimulación > Caminadores,,sin,,
+2000247,Mundo Bebés > Desarrollo Y Estimulación > Gimnasios Y Tapetes,,sin,,
+2000257,Mundo Bebés > Desarrollo Y Estimulación > Seguridad En Casa,,sin,,
+2000243,Mundo Bebés > Lencería Y Decoración,,sin,,
+67,Mundo Bebés > Lencería Y Decoración > Protector Cuna,,sin,,
+2000134,Mundo Bebés > Lencería Y Decoración > Set Juego De Cuna,,sin,,
+147,Mundo Bebés > Paseo Y Viajes,,sin,,
+2000251,Mundo Bebés > Paseo Y Viajes > Portabebés Y Cargadores,,sin,,
+2000352,Mundo Bebés > Ropa Bebés,,sin,,
+2000418,Mundo Bebés > Ropa Bebés > Bodys Y Mamelucos,,sin,,
+2000419,Mundo Bebés > Ropa Bebés > Chaquetas Y Busos,,sin,,
+2000417,Mundo Bebés > Ropa Bebés > Conjuntos,,sin,,
+2000421,Mundo Bebés > Ropa Bebés > Enterizos Y Overoles,,sin,,
+2000424,Mundo Bebés > Ropa Bebés > Pantalones Y Shorts,,sin,,
+2000773,Pisos y Paredes,,sin,,
+2000781,Pisos y Paredes > Decorados,,sin,,
+2000783,Pisos y Paredes > Pisos de Gres,,sin,,
+2000788,Pisos y Paredes > Pisos y Paredes Cerámicos,,sin,,
+2000782,Pisos y Paredes > Pisos y Paredes Porcelanato,,sin,,
+2000350,Ropa Y Accesorios,,sin,,
+2000355,Ropa Y Accesorios > Niñas,,sin,,
+2000387,Ropa Y Accesorios > Niñas > Buzos Y Chaquetas,,sin,,
+2000389,Ropa Y Accesorios > Niñas > Conjuntos Y Sets,,sin,,
+2000390,Ropa Y Accesorios > Niñas > Faldas Y Shorts,,sin,,
+2000393,Ropa Y Accesorios > Niñas > Pijamas Y Batas De Baño,,sin,,
+2000357,Ropa Y Accesorios > Niños,,sin,,
+2000365,Ropa Y Accesorios > Niños > Buzos Y Chaquetas,,sin,,
+2000367,Ropa Y Accesorios > Niños > Gorras Y Accesorios,,sin,,
+2000368,Ropa Y Accesorios > Niños > Pijamas Y Batas De Baño,,sin,,
+2000370,Ropa Y Accesorios > Niños > Sudaderas,,sin,,
+2000476,Salud Y Bienestar,,sin,,
+2000477,Salud Y Bienestar > Droguería,,sin,,
+2000496,Salud Y Bienestar > Droguería > Bienestar Sexual,,sin,,
+2000483,Salud Y Bienestar > Droguería > Curación,,sin,,
+2000478,Salud Y Bienestar > Droguería > Dolor E Inflamación,,sin,,
+2000482,Salud Y Bienestar > Droguería > Estómago,,sin,,
+2000481,Salud Y Bienestar > Droguería > Gripa Y Tos,,sin,,
+2000485,Salud Y Bienestar > Droguería > Naturistas,,sin,,
+2000484,Salud Y Bienestar > Droguería > Suplementos Y Multivitamínicos,,sin,,
+2000480,Salud Y Bienestar > Equipos De Cuidado En Casa,,sin,,
+2000495,Salud Y Bienestar > Equipos De Cuidado En Casa > Accesorios Para Equipos,,sin,,
+2000492,Salud Y Bienestar > Equipos De Cuidado En Casa > Diagnóstico Y Revisión,,sin,,
+2000494,Salud Y Bienestar > Equipos De Cuidado En Casa > Equipos Hogar Pacientes,,sin,,
+2000491,Salud Y Bienestar > Equipos De Cuidado En Casa > Terapia Respiratoria,,sin,,
+2000479,Salud Y Bienestar > Ortopedia Y Fisioterapia,,sin,,
+2000487,Salud Y Bienestar > Ortopedia Y Fisioterapia > Cabeza Y Cuello,,sin,,
+2000490,Salud Y Bienestar > Ortopedia Y Fisioterapia > Extremidades Inferiores,,sin,,
+2000489,Salud Y Bienestar > Ortopedia Y Fisioterapia > Extremidades Superiores,,sin,,
+2000486,Salud Y Bienestar > Ortopedia Y Fisioterapia > Fisioterapia,,sin,,
+2000488,Salud Y Bienestar > Ortopedia Y Fisioterapia > Tronco,,sin,,
+2000001,Supermercado,,sin,,
+2000162,Supermercado > Anchetas,,sin,,
+2000006,Supermercado > Aseo de Hogar,,sin,,
+2000170,Supermercado > Aseo de Hogar > Ambientadores,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes/desodorantes-y-aromatizantes,manual,directo,
+2000163,Supermercado > Aseo de Hogar > Blanqueadores y Quitamanchas,,sin,,
+2000013,Supermercado > Aseo de Hogar > Desinfectantes,,sin,,
+2000828,Supermercado > Aseo de Hogar > Implementos de Aseo,aseo-y-limpieza/utensilios-de-aseo,manual,directo,
+2000011,Supermercado > Aseo de Hogar > Lavalozas y Lavaplatos,,sin,,
+2000020,Supermercado > Belleza,,sin,,
+2000198,Supermercado > Belleza > Accesorios De Belleza,belleza-higiene-y-salud,manual,directo,
+2000199,Supermercado > Belleza > Coloración,belleza-higiene-y-salud/cuidado-capilar/tintura-de-pelo,manual,directo,
+2000200,Supermercado > Belleza > Cremas Corporales,,sin,,
+2000203,Supermercado > Belleza > Fragancias,,sin,,
+2000206,Supermercado > Belleza > Repelentes,,sin,,
+2000136,Supermercado > Bolsas,,sin,,
+2000030,Supermercado > Carne Y Pollo,,sin,,
+2000131,Supermercado > Carne Y Pollo > Carne Cerdo,,sin,,
+2000132,Supermercado > Carne Y Pollo > Carne Cordero,,sin,,
+2000032,Supermercado > Carne Y Pollo > Carne Res,,sin,,
+2000033,Supermercado > Carne Y Pollo > Conejo,,sin,,
+2000073,Supermercado > Carne Y Pollo > Elaborados Para Parrilla,,sin,,
+2000071,Supermercado > Carne Y Pollo > Ternera,,sin,,
+2000416,Supermercado > Carne Y Pollo > Víceras De Res,,sin,,
+2000051,Supermercado > Charcutería,,sin,,
+2000236,Supermercado > Charcutería > Carnes Frías Maduradas Y Ahumadas,,sin,,
+2000016,Supermercado > Charcutería > Encurtidos Y Otros,,sin,,
+2000216,Supermercado > Charcutería > Quesos Especializados,,sin,,
+2000085,Supermercado > Charcutería > Tablas De Quesos,,sin,,
+2000002,Supermercado > Cigarrillos Y Tabacos,,sin,,
+2000003,Supermercado > Cigarrillos Y Tabacos > Cigarrillos,,sin,,
+2000176,Supermercado > Cigarrillos Y Tabacos > Cigarrillos Electrónicos,,sin,,
+2000231,Supermercado > Cuidado De Ropa Y Calzado,,sin,,
+2000101,Supermercado > Cuidado De Ropa Y Calzado > Betún,,sin,,
+2000164,Supermercado > Cuidado De Ropa Y Calzado > Desmanchadores,,sin,,
+2000167,Supermercado > Cuidado De Ropa Y Calzado > Jabones De Barra,,sin,,
+2000166,Supermercado > Cuidado De Ropa Y Calzado > Prelavado Y Preplanchado,,sin,,
+2000179,Supermercado > Cuidado Del Bebé,,sin,,
+2000060,Supermercado > Cuidado Del Bebé > Alimentación,,sin,,
+2000182,Supermercado > Cuidado Del Bebé > Féculas,,sin,,
+2000234,Supermercado > Cuidado Del Bebé > Higiene Infantil,,sin,,
+2000184,Supermercado > Cuidado Del Bebé > Leche Formulada,,sin,,
+2000185,Supermercado > Cuidado Del Bebé > Leche Infantil,,sin,,
+2000181,Supermercado > Cuidado Del Bebé > Paños Húmedos,,sin,,
+2000052,Supermercado > Dulces Y Postres,,sin,,
+2000218,Supermercado > Dulces Y Postres > Arequipe,,sin,,
+2000220,Supermercado > Dulces Y Postres > Chocolatería,alimentos-y-bebidas/dulces-y-snacks/chocolates,manual,directo,
+2000054,Supermercado > Dulces Y Postres > Confitería,alimentos-y-bebidas/dulces-y-snacks/dulces-y-caramelos,manual,directo,
+2000222,Supermercado > Dulces Y Postres > Crema Leche Y Leche Condensada,,sin,,
+2000219,Supermercado > Dulces Y Postres > Dulces Típicos,,sin,,
+2000053,"Supermercado > Dulces Y Postres > Gelatinas, Flanes Y Pudines",,sin,,
+2000235,Supermercado > Limpieza De Cocina,,sin,,
+2000175,"Supermercado > Limpieza De Cocina > Baldes, Escobas Y Accesorios",aseo-y-limpieza/utensilios-de-aseo,manual,directo,
+2000174,Supermercado > Limpieza De Cocina > Esponjas Y Fibras,,sin,,
+2000172,Supermercado > Limpieza De Cocina > Servilletas Y Papel Aluminio,,sin,,
+2000713,Supermercado > Limpieza De Cocina > Toallas y Paños De Cocina,,sin,,
+2000023,"Supermercado > Lácteos, Huevos Y Refrigerados",,sin,,
+2000022,"Supermercado > Lácteos, Huevos Y Refrigerados > Arepas",,sin,,
+2000233,"Supermercado > Lácteos, Huevos Y Refrigerados > Avena",,sin,,
+2000031,"Supermercado > Lácteos, Huevos Y Refrigerados > Carnes Frías Y Embutidos",alimentos-y-bebidas/lacteos-y-frescos/fiambres,manual,directo,
+2000215,"Supermercado > Lácteos, Huevos Y Refrigerados > Kumis",,sin,,
+2000027,"Supermercado > Lácteos, Huevos Y Refrigerados > Leche",,sin,,
+2000139,"Supermercado > Lácteos, Huevos Y Refrigerados > Leches Vegetales",,sin,,
+2000061,"Supermercado > Lácteos, Huevos Y Refrigerados > Mantequilla",,sin,,
+2000062,"Supermercado > Lácteos, Huevos Y Refrigerados > Margarina",,sin,,
+2000569,"Supermercado > Lácteos, Huevos Y Refrigerados > Postres Refrigerados",,sin,,
+2000570,"Supermercado > Lácteos, Huevos Y Refrigerados > Tamales",,sin,,
+2000571,"Supermercado > Lácteos, Huevos Y Refrigerados > Waffles Y Crepes",,sin,,
+2000214,"Supermercado > Lácteos, Huevos Y Refrigerados > Yogurt",alimentos-y-bebidas/lacteos-y-frescos/yogurt-y-postres,manual,directo,
+2000217,Supermercado > Pasabocas,,sin,,
+2000007,Supermercado > Pasabocas > Galletas Dietéticas Y Saludables,,sin,,
+2000224,Supermercado > Pasabocas > Galletas Dulces,alimentos-y-bebidas/dulces-y-snacks/galletas,manual,directo,
+2000225,Supermercado > Pasabocas > Galletas Saladas,,sin,,
+2000028,Supermercado > Pasabocas > Mermelada Y Cremas De Untar,,sin,,
+2000145,Supermercado > Pasabocas > Papas Fritas Y Paquetes,alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack,manual,directo,
+2000076,Supermercado > Pasabocas > Pasabocas Para Microondas,,sin,,
+2000077,Supermercado > Platos Preparados,,sin,,
+2000088,Supermercado > Platos Preparados > Apanados,,sin,,
+2000081,Supermercado > Platos Preparados > Comida Rapida,,sin,,
+2000090,Supermercado > Platos Preparados > Empanadas,,sin,,
+2000078,Supermercado > Platos Preparados > Fruta Y Ensaladas,,sin,,
+2000089,Supermercado > Platos Preparados > Hamburguesas Y Embutidos,,sin,,
+2000095,Supermercado > Platos Preparados > Masas Y Snacks,,sin,,
+2000097,Supermercado > Platos Preparados > Panadería Congelada,,sin,,
+2000091,"Supermercado > Platos Preparados > Papas, Yucas Y Patacones",,sin,,
+2000096,Supermercado > Platos Preparados > Pastelería Congelada,,sin,,
+2000069,Supermercado > Platos Preparados > Pizza Y Pastas Congeladas,,sin,,
+2000063,Supermercado > Platos Preparados > Platos Preparados Congelados,,sin,,
+2000080,Supermercado > Platos Preparados > Pollo Asado,,sin,,
+2000079,Supermercado > Platos Preparados > Sandwich,,sin,,
+2000082,Supermercado > Platos Preparados > Varios,,sin,,
+2000059,Supermercado > Platos Preparados > Verduras Congeladas,,sin,,
+1000063,Tarjeta Regalo,,sin,,
+2000666,Televisores Y Audio,,sin,,
+2000667,Televisores Y Audio > Televisión,,sin,,
+2000670,Televisores Y Audio > Televisión > Televisores,tecnologia/televisores-y-video/smart-tv,manual,directo,

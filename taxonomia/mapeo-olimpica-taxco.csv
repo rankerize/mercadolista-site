@@ -1,0 +1,598 @@
+olimpica_id,olimpica_ruta,taxco_slugPath,confianza,origen,score
+12010100,Automotores > Llantas autos > Llantas,automotriz/rines-y-llantas/llantas,auto,directo,0.76
+8690800,Belleza > Accesorios de belleza > Alicates,belleza-higiene-y-salud/cuidado-personal,revisado_corregido,directo,0.7
+8691200,Belleza > Accesorios de belleza > Brochas Y Pinceles,belleza-higiene-y-salud/maquillaje/brochas-y-accesorios-de-maquillaje/brochas-y-pinceles,auto,directo,0.8
+8690200,Belleza > Accesorios de belleza > Cepillos,belleza-higiene-y-salud/cuidado-personal,revisado_corregido,directo,0.7
+8690400,Belleza > Accesorios de belleza > Masajeadores,belleza-higiene-y-salud/salud/medicina-alternativa/aromaterapia-y-spa/masajeadores,revisado_ok,directo,0.737
+8691000,Belleza > Accesorios de belleza > Otros Accesorios Uñas,belleza-higiene-y-salud/cuidado-personal,revisado_corregido,directo,0.51
+8690300,Belleza > Accesorios de belleza > Pestañas Postizas,belleza-higiene-y-salud/maquillaje/maquillaje-de-ojos/pestanas-postizas,auto,directo,0.75
+8271500,Belleza > Cuidado corporal > Aceites corporales,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo,revisado_corregido,directo,0.743
+8751500,Belleza > Cuidado corporal > Aceites corporales,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo,revisado_corregido,directo,0.743
+8270400,Belleza > Cuidado corporal > Contorno De Ojos,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/tratamientos-faciales/contorno-de-ojos,auto,directo,0.775
+8270700,Belleza > Cuidado corporal > Exfoliantes Faciales,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/limpiadores-faciales/exfoliantes-faciales,auto,directo,0.775
+8270100,Belleza > Cuidado corporal > Limpieza Facial,belleza-higiene-y-salud/tecnologia-para-la-belleza/cepillos-y-limpieza-facial,revisado_ok,directo,0.517
+8270600,Belleza > Cuidado corporal > Mascarillas,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,revisado_corregido,directo,0.737
+8270500,Belleza > Cuidado corporal > Protector Solar Facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/protector-solar-facial,auto,directo,0.786
+8270800,Belleza > Cuidado corporal > Set Cuidado Facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/sets-de-cuidado-facial,auto,directo,0.786
+8270200,Belleza > Cuidado corporal > Tratamientos Corporales,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo/tratamientos-corporales,auto,directo,0.786
+8750200,Belleza > Cuidado corporal > Tratamientos Corporales,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo/tratamientos-corporales,auto,directo,0.786
+8740000,Belleza > Cuidado facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,auto,directo,0.76
+8740300,Belleza > Cuidado facial > Anti Acné,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,heredado,heredado,0.76
+8740400,Belleza > Cuidado facial > Contorno De Ojos,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/tratamientos-faciales/contorno-de-ojos,auto,directo,0.829
+8741200,Belleza > Cuidado facial > Cremas Hidratantes,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,heredado,heredado,0.76
+8741300,Belleza > Cuidado facial > Cremas Humectantes,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,heredado,heredado,0.76
+8740700,Belleza > Cuidado facial > Exfoliantes Faciales,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/limpiadores-faciales/exfoliantes-faciales,auto,directo,0.829
+8740100,Belleza > Cuidado facial > Limpieza Facial,belleza-higiene-y-salud/tecnologia-para-la-belleza/cepillos-y-limpieza-facial,revisado_ok,directo,0.517
+8740600,Belleza > Cuidado facial > Mascarillas,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,revisado_corregido,directo,0.737
+8740500,Belleza > Cuidado facial > Protector Solar Facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/protector-solar-facial,auto,directo,0.85
+8740800,Belleza > Cuidado facial > Set Cuidado Facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/sets-de-cuidado-facial,auto,directo,0.85
+8760400,Belleza > Cuidado para el cabello > Cremas de peinar,belleza-higiene-y-salud/cuidado-capilar/productos-de-peinado-para-el-cabello/cremas-para-peinar-y-sprays,revisado_ok,directo,0.579
+8760100,Belleza > Cuidado para el cabello > Shampoo y acondicionador,belleza-higiene-y-salud/cuidado-capilar/shampoo-y-acondicionador,auto,directo,0.8
+8680000,Belleza > Maquillaje,belleza-higiene-y-salud/maquillaje,auto,directo,0.8
+8681000,Belleza > Maquillaje > Bases,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.8
+8680400,Belleza > Maquillaje > Bálsamos Labiales,belleza-higiene-y-salud/maquillaje/maquillaje-de-labios/balsamo-y-tratamiento-labial,revisado_ok,directo,0.587
+8680200,Belleza > Maquillaje > Correctores,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.8
+8680100,Belleza > Maquillaje > Delineadores,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.8
+8680900,Belleza > Maquillaje > Fijadores De Maquillaje,belleza-higiene-y-salud/maquillaje/maquillaje-de-rostro/fijador-de-maquillaje,auto,directo,0.82
+8680700,Belleza > Maquillaje > Iluminadores,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.8
+8680300,Belleza > Maquillaje > Pestañina,belleza-higiene-y-salud/maquillaje/maquillaje-de-ojos/pestaninas,auto,directo,0.82
+8680800,Belleza > Maquillaje > Primer,belleza-higiene-y-salud/maquillaje/maquillaje-de-rostro/primers,auto,directo,0.82
+8680500,Belleza > Maquillaje > Rubores,belleza-higiene-y-salud/maquillaje/maquillaje-de-rostro/rubores,auto,directo,0.82
+8680600,Belleza > Maquillaje > Sombras,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.8
+8730000,Belleza > Perfumería,belleza-higiene-y-salud,revisado_corregido,directo,0.7
+8730300,Belleza > Perfumería > Estuches,belleza-higiene-y-salud,heredado,heredado,0.7
+8730100,Belleza > Perfumería > Perfumes para Hombres,belleza-higiene-y-salud,heredado,heredado,0.7
+8730200,Belleza > Perfumería > Perfumes para Mujer,belleza-higiene-y-salud/perfumes/perfumes-de-mujer,auto,directo,0.76
+13000000,Cuidado personal,belleza-higiene-y-salud/cuidado-personal,revisado_ok,directo,0.7
+13020000,Cuidado personal > Cuidado personal Dama,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+13020300,Cuidado personal > Cuidado personal Dama > Alisadores,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+13020100,Cuidado personal > Cuidado personal Dama > Risadores,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+13020200,Cuidado personal > Cuidado personal Dama > Secadores,belleza-higiene-y-salud/tecnologia-para-la-belleza,revisado_corregido,directo,
+13010000,Cuidado personal > Cuidado personal caballero,belleza-higiene-y-salud/cuidado-personal,heredado,heredado,0.7
+13010100,Cuidado personal > Cuidado personal caballero > Afeitadores,belleza-higiene-y-salud/tecnologia-para-la-belleza/afeitadoras-y-cortapelos,revisado_corregido,directo,
+13010200,Cuidado personal > Cuidado personal caballero > Cortadores,belleza-higiene-y-salud/tecnologia-para-la-belleza/afeitadoras-y-cortapelos,revisado_corregido,directo,
+1002000000,Decoración,decohogar/decoracion,revisado_ok,directo,0.7
+1002030000,Decoración > Accesorios Cerámica y Cristal,decohogar/decoracion,heredado,heredado,0.7
+1002030100,Decoración > Accesorios Cerámica y Cristal > Cerámica y Cristal,decohogar/decoracion,heredado,heredado,0.7
+1002010000,Decoración > Accesorios Decorativos,decohogar/decoracion,heredado,heredado,0.7
+1002010100,Decoración > Accesorios Decorativos > Decorativos,decohogar/decoracion,heredado,heredado,0.7
+1002040000,Decoración > Cuadros Decorativos,decohogar/decoracion,heredado,heredado,0.7
+1002040100,Decoración > Cuadros Decorativos > Cuadros,decohogar/decoracion/decoracion-de-muro/cuadros,auto,directo,0.76
+1002020000,Decoración > Espacios del Hogar,decohogar/decoracion,heredado,heredado,0.7
+1002020100,Decoración > Espacios del Hogar > Cortinas Persianas y Cenefas,decohogar/decoracion,heredado,heredado,0.7
+1002080000,Decoración > Floreros Decorativos,decohogar/decoracion,heredado,heredado,0.7
+1002080100,Decoración > Floreros Decorativos > Floreros,decohogar/decoracion,heredado,heredado,0.7
+1002060000,Decoración > Flores Decorativas,decohogar/decoracion,heredado,heredado,0.7
+1002060100,Decoración > Flores Decorativas > Flores,decohogar/decoracion,heredado,heredado,0.7
+1002070000,Decoración > Lámparas Decorativas,decohogar/decoracion,heredado,heredado,0.7
+1002070100,Decoración > Lámparas Decorativas > Lámparas,decohogar/iluminacion/iluminacion-interior/lamparas,revisado_ok,directo,0.7
+1002050000,Decoración > Tapetes y Alfombras,decohogar/decoracion/alfombras-y-tapetes,auto,directo,0.85
+1002050100,Decoración > Tapetes y Alfombras > Tapetes y Alfombras Decorativas,decohogar/decoracion/alfombras-y-tapetes/alfombras-decorativas,revisado_ok,directo,0.692
+14030000,Deportes > Accesorios Deportivos,deportes-y-aire-libre/accesorios-deportivos,auto,directo,0.8
+14030200,Deportes > Accesorios Deportivos > Cinturones Protectores y Faja,deportes-y-aire-libre/accesorios-deportivos,heredado,heredado,0.8
+14030100,Deportes > Accesorios Deportivos > Colchoneta aeróbica,deportes-y-aire-libre/accesorios-deportivos,heredado,heredado,0.8
+14080000,Deportes > Camping,deportes-y-aire-libre/camping,auto,directo,0.8
+14080200,Deportes > Camping > Asadores,deportes-y-aire-libre/camping,heredado,heredado,0.8
+14080100,Deportes > Camping > Carpas,deportes-y-aire-libre/camping/carpas,auto,directo,0.85
+14080500,Deportes > Camping > Cochones Inflables,deportes-y-aire-libre/camping,heredado,heredado,0.8
+14080300,Deportes > Camping > Morrales,accesorios-moda/bolsos/morrales,revisado_ok,directo,0.7
+14080400,Deportes > Camping > Neveras,electrohogar/linea-blanca/refrigeracion/neveras,revisado_ok,directo,0.7
+14080600,Deportes > Camping > Sillas de Camping,deportes-y-aire-libre/camping,heredado,heredado,0.8
+14080700,Deportes > Camping > Termos y Portacomidas,deportes-y-aire-libre/camping,heredado,heredado,0.8
+14040400,Deportes > Deporte sobre ruedas > Accesorios para bicicletas,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,revisado_ok,directo,0.743
+14040100,Deportes > Deporte sobre ruedas > Bicicletas,deportes-y-aire-libre/ciclismo/bicicletas,revisado_ok,directo,0.743
+14040200,Deportes > Deporte sobre ruedas > Patines,deportes-y-aire-libre/patinetas-skate-y-patines/patines,revisado_ok,directo,0.733
+14040300,Deportes > Deporte sobre ruedas > Patinetas,deportes-y-aire-libre/patinetas-skate-y-patines,revisado_corregido,directo,0.7
+14070000,Deportes > Deportes Acuáticos,deportes-y-aire-libre/deportes-acuaticos,auto,directo,0.8
+14070100,Deportes > Deportes Acuáticos > Accesorios de Natacion,deportes-y-aire-libre/deportes-acuaticos/natacion,revisado_ok,directo,0.5
+14070200,Deportes > Deportes Acuáticos > Piscinas,deportes-y-aire-libre/deportes-acuaticos,heredado,heredado,0.8
+6030200,Electrodomésticos y Tecnología > Accesorios de informática > Computadores,tecnologia/computadores,auto,directo,0.775
+6030600,Electrodomésticos y Tecnología > Accesorios de informática > Tablets,tecnologia/computadores/tablets,auto,directo,0.76
+6030800,Electrodomésticos y Tecnología > Accesorios de informática > Teclado/Mouse,tecnologia/computadores,revisado_corregido,directo,0.552
+6010400,Electrodomésticos y Tecnología > Comunicaciones > Accesorios para Celulares,tecnologia/telefonia/accesorios-celulares,auto,directo,0.775
+6010300,Electrodomésticos y Tecnología > Comunicaciones > Telefonia fija e inalambricos,tecnologia/telefonia/telefonia-fija,revisado_ok,directo,0.542
+6021000,Electrodomésticos y Tecnología > Electro hogar > Calentadores de Agua,cocina-y-bano/bano/calentadores-de-agua,revisado_ok,directo,0.7
+6021100,Electrodomésticos y Tecnología > Electro hogar > Dispensadores de agua,electrohogar/electrodomesticos-cocina/dispensadores-de-agua,auto,directo,0.75
+6020700,Electrodomésticos y Tecnología > Electro hogar > Freidoras,electrohogar/electrodomesticos-cocina/freidoras,auto,directo,0.75
+6020300,Electrodomésticos y Tecnología > Electro hogar > Lavadoras,electrohogar/linea-blanca/lavado/lavadoras,revisado_ok,directo,0.7
+6021300,Electrodomésticos y Tecnología > Electro hogar > Microondas,electrohogar/electrodomesticos-cocina/microondas,auto,directo,0.75
+6020400,Electrodomésticos y Tecnología > Electro hogar > Neveras,electrohogar/linea-blanca/refrigeracion/neveras,revisado_ok,directo,0.7
+6040000,Electrodomésticos y Tecnología > Tv Audio y Video,tecnologia,revisado_corregido,directo,
+6040500,Electrodomésticos y Tecnología > Tv Audio y Video > Accesorios Tv Audio Video,tecnologia,heredado,heredado,
+6040100,Electrodomésticos y Tecnología > Tv Audio y Video > Accesorios Tv Audio y Video,tecnologia/televisores-y-video/accesorios-tv,revisado_corregido,directo,
+6040600,Electrodomésticos y Tecnología > Tv Audio y Video > Barras de sonido,tecnologia/audio/barras-de-sonido,auto,directo,0.82
+6040200,Electrodomésticos y Tecnología > Tv Audio y Video > Equipos de Audio,tecnologia/audio,revisado_corregido,directo,
+6040300,Electrodomésticos y Tecnología > Tv Audio y Video > Reproductores de video,tecnologia,heredado,heredado,
+6040400,Electrodomésticos y Tecnología > Tv Audio y Video > Televisores,tecnologia,heredado,heredado,
+725000000,Ferreteria,ferreteria,revisado_ok,directo,0.7
+725060000,Ferreteria > Adhesivos,construccion/adhesivos,revisado_ok,directo,0.7
+725060100,Ferreteria > Adhesivos > Articulos adherentes,construccion/adhesivos,heredado,heredado,0.7
+725010000,Ferreteria > Cerrajeria,ferreteria,heredado,heredado,0.7
+725010100,Ferreteria > Cerrajeria > Articulos De Cerrajeria,ferreteria,heredado,heredado,0.7
+725040000,Ferreteria > Elementos De Fijacion,ferreteria,heredado,heredado,0.7
+725040100,Ferreteria > Elementos De Fijacion > Utensilios De Fijacion,ferreteria,heredado,heredado,0.7
+725100000,Ferreteria > Elementos Telefonia-Tv,ferreteria,heredado,heredado,0.7
+725100200,Ferreteria > Elementos Telefonia-Tv > Articulos Telefonia-Tv,ferreteria,heredado,heredado,0.7
+725030000,Ferreteria > Fuentes De Energia,ferreteria,heredado,heredado,0.7
+725030100,Ferreteria > Fuentes De Energia > Articulos Para Energia,ferreteria,heredado,heredado,0.7
+725020000,Ferreteria > Herramientas,ferreteria,heredado,heredado,0.7
+725020100,Ferreteria > Herramientas > Herramientas Manuales Y Electricas,herramientas-y-maquinas,revisado_corregido,directo,
+725050000,Ferreteria > Materiales Electricos,ferreteria,heredado,heredado,0.7
+725050100,Ferreteria > Materiales Electricos > Articulos Electricos,electricidad,revisado_corregido,directo,
+725090000,Ferreteria > Pinturas,pinturas,revisado_ok,directo,0.7
+725090100,Ferreteria > Pinturas > Articulos Para Pintura,pinturas,heredado,heredado,0.7
+725080000,Ferreteria > Plomeria,ferreteria,heredado,heredado,0.7
+725080100,Ferreteria > Plomeria > Articulos De Plomeria,ferreteria,heredado,heredado,0.7
+725070000,Ferreteria > Seguridad Personal,ferreteria/seguridad,revisado_ok,directo,0.65
+725070100,Ferreteria > Seguridad Personal > Articulos De Seguridad,ferreteria/seguridad,heredado,heredado,0.65
+3020300,Hogar > Muebles y Colchones > Colchones,dormitorio/colchones,revisado_ok,directo,0.7
+3020100,Hogar > Muebles y Colchones > Muebles Modulares,muebles-y-organizacion/muebles,revisado_corregido,directo,0.527
+3010000,Hogar > Navidad,decohogar/decoracion/navidad,revisado_ok,directo,0.7
+3010500,Hogar > Navidad > Adornos árbol,decohogar/decoracion/navidad/decoracion-navidena/adornos-arbol-de-navidad,revisado_ok,directo,0.527
+3010200,Hogar > Navidad > Bolas navideñas,decohogar/decoracion/navidad,heredado,heredado,0.7
+3010400,Hogar > Navidad > Figuras y accesorios navideños,decohogar/decoracion/navidad,heredado,heredado,0.7
+3010300,Hogar > Navidad > Muñecos navideños,decohogar/decoracion/navidad,heredado,heredado,0.7
+3010100,Hogar > Navidad > Árboles,decohogar/decoracion/navidad,revisado_corregido,directo,0.7
+724070100,Hogar Cocina > Lencería Para La Cocina > Lencería,cocina-y-bano/cocina,revisado_corregido,directo,0.7
+724040000,Hogar Cocina > Utensilios De Cocina,decohogar/menaje/menaje-cocina/utensilios-de-cocina,auto,directo,0.775
+724040100,Hogar Cocina > Utensilios De Cocina > Accesorios de cocina,decohogar/menaje/menaje-cocina/utensilios-de-cocina,revisado_corregido,directo,0.7
+724040200,Hogar Cocina > Utensilios De Cocina > Organizadores de cocina,decohogar/menaje/menaje-cocina/utensilios-de-cocina,heredado,heredado,0.775
+506030000,Hogar y Lenceria > Baño,cocina-y-bano/bano,revisado_ok,directo,0.7
+506030100,Hogar y Lenceria > Baño > Accesorios Baño,cocina-y-bano/bano/complementos-de-bano/accesorios-de-bano,auto,directo,0.76
+506010200,Hogar y Lenceria > Lenceria De Alcoba > Almohadas y Fundas,dormitorio/ropa-de-cama/accesorios-ropa-de-cama,revisado_corregido,directo,
+506010300,Hogar y Lenceria > Lenceria De Alcoba > Cojines,decohogar/decoracion/cojines,revisado_ok,directo,0.7
+506050000,Hogar y Lenceria > Tapetes,decohogar/decoracion/alfombras-y-tapetes/tapetes,revisado_ok,directo,0.7
+506050100,Hogar y Lenceria > Tapetes > Tapetes y Alfombras,decohogar/decoracion/alfombras-y-tapetes,revisado_ok,directo,0.7
+11010000,Juguetería > Juegos de Mesa,ninos-y-jugueteria/juegos-de-mesa,auto,directo,0.85
+11010200,Juguetería > Juegos de Mesa > Juegos Preescolar,ninos-y-jugueteria/juegos-de-mesa,heredado,heredado,0.85
+11010100,Juguetería > Juegos de Mesa > Juegos de mesa Familia,ninos-y-jugueteria/juegos-de-mesa,revisado_corregido,directo,
+11020000,Juguetería > Juguetes Para bebé,ninos-y-jugueteria/juguetes,revisado_ok,directo,0.5
+11020100,Juguetería > Juguetes Para bebé > Juguetes didacticos,ninos-y-jugueteria/juguetes/juguetes-educativos/juguetes-didacticos,revisado_ok,directo,0.587
+11020200,Juguetería > Juguetes Para bebé > Juguetes educativos,ninos-y-jugueteria/juguetes/juguetes-educativos,auto,directo,0.85
+11030000,Juguetería > Juguetes para Niñas,ninos-y-jugueteria/juguetes,revisado_ok,directo,0.5
+11030100,Juguetería > Juguetes para Niñas > Accesorios Muñecas,ninos-y-jugueteria/juguetes/munecas-y-accesorios,auto,directo,0.85
+11030200,Juguetería > Juguetes para Niñas > Juegos de Niñas,ninos-y-jugueteria/juguetes,heredado,heredado,0.5
+11030300,Juguetería > Juguetes para Niñas > Muñecas,ninos-y-jugueteria/juguetes/munecas-y-accesorios/munecas,auto,directo,0.8
+11030400,Juguetería > Juguetes para Niñas > Peluches,ninos-y-jugueteria/juguetes/peluches,auto,directo,0.85
+11040000,Juguetería > Juguetes para Niños,ninos-y-jugueteria/juguetes,revisado_ok,directo,0.5
+11800000,Juguetería > Juguetes para Niños,ninos-y-jugueteria/juguetes,revisado_ok,directo,0.5
+11040100,Juguetería > Juguetes para Niños > Figuras de accion,ninos-y-jugueteria/juguetes/figuras-de-accion-y-coleccionables/figuras-de-accion,auto,directo,0.85
+11800100,Juguetería > Juguetes para Niños > Juguetes aire libre,ninos-y-jugueteria/juguetes,heredado,heredado,0.5
+11040200,Juguetería > Juguetes para Niños > Pistas,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete,revisado_ok,directo,0.533
+11040300,Juguetería > Juguetes para Niños > Vehiculos,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete,revisado_corregido,directo,0.7
+15030000,Marroquinería > Accesorios,accesorios-moda,revisado_corregido,directo,0.7
+15030500,Marroquinería > Accesorios > Billeteras,accesorios-moda/bolsos/billeteras,auto,directo,0.775
+15030600,Marroquinería > Accesorios > Cinturones,accesorios-moda/mas-accesorios-moda/cinturones,auto,directo,0.775
+15030100,Marroquinería > Accesorios > Cosmetiquera y belleza,accesorios-moda,heredado,heredado,0.7
+15030300,Marroquinería > Accesorios > Gafas,accesorios-moda/gafas,auto,directo,0.8
+15030200,Marroquinería > Accesorios > Gorras,accesorios-moda,heredado,heredado,0.7
+15030400,Marroquinería > Accesorios > Sombrillas,accesorios-moda/mas-accesorios-moda/sombrillas,auto,directo,0.775
+15020000,Marroquinería > Carteras,accesorios-moda/bolsos/carteras,revisado_ok,directo,0.7
+15020100,Marroquinería > Carteras > Dama,accesorios-moda/bolsos/carteras,heredado,heredado,0.7
+15020200,Marroquinería > Carteras > Infantiles,accesorios-moda/bolsos/carteras,heredado,heredado,0.7
+15010200,Marroquinería > Maletas > Accesorios de Viaje,maleteria-y-viajes/accesorios-de-viaje,revisado_ok,directo,0.7
+15010100,Marroquinería > Maletas > Maletas de Viaje,maleteria-y-viajes/maletas-de-viaje,revisado_ok,directo,0.7
+15080000,Marroquinería > Morrales,accesorios-moda/bolsos/morrales,revisado_ok,directo,0.7
+15080300,Marroquinería > Morrales > Deportivos,accesorios-moda/bolsos/morrales,heredado,heredado,0.7
+15080200,Marroquinería > Morrales > Ejecutivos,accesorios-moda/bolsos/morrales,heredado,heredado,0.7
+15080100,Marroquinería > Morrales > Escolares,ninos-y-jugueteria/escolares,revisado_ok,directo,0.7
+901000000,Medicamentos,belleza-higiene-y-salud/salud/medicamentos,revisado_ok,directo,0.7
+901010000,Medicamentos > Cuidado De La Salud,belleza-higiene-y-salud/salud,revisado_corregido,directo,
+901010100,Medicamentos > Cuidado De La Salud > Cuidado De La Herida,belleza-higiene-y-salud/salud,heredado,heredado,
+901010200,Medicamentos > Cuidado De La Salud > Cuidado De La Piel,belleza-higiene-y-salud/cuidado-de-la-piel,auto,directo,0.76
+901010300,Medicamentos > Cuidado De La Salud > Dolor,belleza-higiene-y-salud/salud,heredado,heredado,
+901010400,Medicamentos > Cuidado De La Salud > Equipos Medicos,belleza-higiene-y-salud/salud/equipos-e-insumos-medicos,revisado_ok,directo,0.527
+901010500,Medicamentos > Cuidado De La Salud > Gripa Y Tos,belleza-higiene-y-salud/salud,heredado,heredado,
+901010600,Medicamentos > Cuidado De La Salud > Homeopaticos,belleza-higiene-y-salud/salud,heredado,heredado,
+901010700,Medicamentos > Cuidado De La Salud > Minerales,belleza-higiene-y-salud/salud,heredado,heredado,
+901010800,Medicamentos > Cuidado De La Salud > Multivitaminicos,belleza-higiene-y-salud/salud/vitaminas/multivitaminicos,auto,directo,0.75
+90101090,Medicamentos > Cuidado De La Salud > Productos Naturales,belleza-higiene-y-salud/salud,heredado,heredado,
+901011000,Medicamentos > Cuidado De La Salud > Salud Digestiva,belleza-higiene-y-salud/salud/vitaminas/salud-digestiva,auto,directo,0.75
+901011100,Medicamentos > Cuidado De La Salud > Salud Oral,belleza-higiene-y-salud/salud,heredado,heredado,
+901011200,Medicamentos > Cuidado De La Salud > Salud Sexual,belleza-higiene-y-salud/salud,heredado,heredado,
+901011300,Medicamentos > Cuidado De La Salud > Suplementos Nutricionales,belleza-higiene-y-salud/salud,heredado,heredado,
+901011400,Medicamentos > Cuidado De La Salud > Tabaquismo,belleza-higiene-y-salud/salud,heredado,heredado,
+901011500,Medicamentos > Cuidado De La Salud > Vitaminas,belleza-higiene-y-salud/salud,heredado,heredado,
+901020000,Medicamentos > Dermocosmeticos,belleza-higiene-y-salud/cuidado-de-la-piel,revisado_corregido,directo,
+901020100,Medicamentos > Dermocosmeticos > Acne,belleza-higiene-y-salud/cuidado-de-la-piel,heredado,heredado,
+901020200,Medicamentos > Dermocosmeticos > Antiedad,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/tratamientos-faciales/antiedad,revisado_ok,directo,0.7
+901020300,Medicamentos > Dermocosmeticos > Antioxidantes,belleza-higiene-y-salud/cuidado-de-la-piel,heredado,heredado,
+901020400,Medicamentos > Dermocosmeticos > Capilares,belleza-higiene-y-salud/cuidado-de-la-piel,heredado,heredado,
+901020500,Medicamentos > Dermocosmeticos > Cicatrizantes,belleza-higiene-y-salud/cuidado-de-la-piel,heredado,heredado,
+901020600,Medicamentos > Dermocosmeticos > Despigmentantes,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/tratamientos-faciales/despigmentantes,revisado_ok,directo,0.7
+901020700,Medicamentos > Dermocosmeticos > Emolientes,belleza-higiene-y-salud/cuidado-de-la-piel,heredado,heredado,
+901020800,Medicamentos > Dermocosmeticos > Humectantes,belleza-higiene-y-salud/cuidado-de-la-piel,heredado,heredado,
+901020900,Medicamentos > Dermocosmeticos > Limpieza Facial,belleza-higiene-y-salud/cuidado-de-la-piel,heredado,heredado,
+901021000,Medicamentos > Dermocosmeticos > Protectores Solares,belleza-higiene-y-salud/cuidado-de-la-piel,heredado,heredado,
+901030000,Medicamentos > Medicamentos Formulados,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030100,Medicamentos > Medicamentos Formulados > Cardiovasculares,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030200,Medicamentos > Medicamentos Formulados > Dermatologicos,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030300,Medicamentos > Medicamentos Formulados > Diabetes Y Tiroides,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030400,Medicamentos > Medicamentos Formulados > Dispositivos Medicos Y Soluciones,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030500,Medicamentos > Medicamentos Formulados > Droga Blanca,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030600,Medicamentos > Medicamentos Formulados > Homeopaticos,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030700,Medicamentos > Medicamentos Formulados > Oncologicos,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030800,Medicamentos > Medicamentos Formulados > Salud Visual Y Auditiva,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901030901,Medicamentos > Medicamentos Formulados > Sistema Digestivo,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901031000,Medicamentos > Medicamentos Formulados > Sistema Muscular Y Oseo,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901031100,Medicamentos > Medicamentos Formulados > Sistema Nervioso,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901031200,Medicamentos > Medicamentos Formulados > Sistema Reproductivo,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901031300,Medicamentos > Medicamentos Formulados > Sistema Respiratorio,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901031400,Medicamentos > Medicamentos Formulados > Vih,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901040000,Medicamentos > Nuestras Marcas,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901040100,Medicamentos > Nuestras Marcas > Cuidado De La Herida,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901040200,Medicamentos > Nuestras Marcas > Gripa Y Tos,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+901040300,Medicamentos > Nuestras Marcas > Vitaminas,belleza-higiene-y-salud/salud/medicamentos,heredado,heredado,0.7
+726000000,Moda,moda,revisado_ok,directo,0.7
+726050000,Moda > Bebé,moda,heredado,heredado,0.7
+726050900,Moda > Bebé > Accesorios Bebé,mundo-bebe,revisado_corregido,directo,0.527
+726050400,Moda > Bebé > Bermudas Bebé,moda,heredado,heredado,0.7
+726050300,Moda > Bebé > Buzos y Chaquetas Bebé,moda,heredado,heredado,0.7
+726050200,Moda > Bebé > Camisas Camisetas Bebé,mundo-bebe/ropa-para-bebe/ropa-para-bebe-nino/camisetas-y-camisas-para-bebe-ninos,revisado_ok,directo,0.585
+726051000,Moda > Bebé > Disfraces Bebé,moda,heredado,heredado,0.7
+726050500,Moda > Bebé > Faldas Shorts y Vestidos,moda,heredado,heredado,0.7
+726050100,Moda > Bebé > Jeans y Pantalones Bebé,mundo-bebe/ropa-para-bebe,revisado_corregido,directo,0.542
+726051100,Moda > Bebé > Pijamas Bebé,moda,heredado,heredado,0.7
+726050600,Moda > Bebé > Ropa Interior Bebé,mundo-bebe/ropa-para-bebe,revisado_ok,directo,0.567
+726050700,Moda > Bebé > Ropa de Playa Bebé,mundo-bebe/ropa-para-bebe,revisado_ok,directo,0.567
+726050800,Moda > Bebé > Zapatos y tenis Bebé,moda,heredado,heredado,0.7
+726070000,"Moda > Gafas, Relojes y Accesorios",accesorios-moda/relojes/accesorios-para-relojes,revisado_ok,directo,0.567
+726070400,"Moda > Gafas, Relojes y Accesorios > Billeteras y correas de cuero",accesorios-moda/relojes/accesorios-para-relojes,heredado,heredado,0.567
+726070700,"Moda > Gafas, Relojes y Accesorios > Bisutería",accesorios-moda/joyas/joyas-para-mujer/bisuteria,auto,directo,0.8
+726070600,"Moda > Gafas, Relojes y Accesorios > Bufandas y corbatas",accesorios-moda/relojes/accesorios-para-relojes,heredado,heredado,0.567
+726070500,"Moda > Gafas, Relojes y Accesorios > Cosmetiqueras y estuches",accesorios-moda/relojes/accesorios-para-relojes,heredado,heredado,0.567
+726070200,"Moda > Gafas, Relojes y Accesorios > Maletas y tulas",accesorios-moda/relojes/accesorios-para-relojes,heredado,heredado,0.567
+726070300,"Moda > Gafas, Relojes y Accesorios > Morrales y loncheras",accesorios-moda/bolsos/morrales,revisado_corregido,directo,
+726070100,"Moda > Gafas, Relojes y Accesorios > Relojes",accesorios-moda/relojes,auto,directo,0.85
+726010000,Moda > Hombre,moda/hombre,auto,directo,1.0
+726010900,Moda > Hombre > Accesorios Hombre,moda/hombre,revisado_corregido,directo,0.533
+726010400,Moda > Hombre > Bermudas y Pantalonetas,moda/hombre,heredado,heredado,1.0
+726010300,Moda > Hombre > Buzos y Chaquetas Hombre,moda/hombre/ropa-para-hombre/chaquetas-para-hombre,revisado_ok,directo,0.667
+726010200,Moda > Hombre > Camisas y Camisetas,moda/hombre/ropa-para-hombre,revisado_corregido,directo,
+726010100,Moda > Hombre > Jeans y Pantalones Hombre,moda/hombre/ropa-para-hombre/pantalones-hombre,revisado_ok,directo,0.667
+726011000,Moda > Hombre > Pijamas Hombre,moda/hombre/pijamas,revisado_ok,directo,0.65
+726010700,Moda > Hombre > Ropa Deportiva Hombre,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-hombre,revisado_corregido,directo,
+726010500,Moda > Hombre > Ropa Interior Hombre,moda/hombre/ropa-interior-hombre,auto,directo,1.0
+726010600,Moda > Hombre > Ropa de Playa Hombre,moda/hombre/ropa-para-hombre,auto,directo,0.767
+726010800,Moda > Hombre > Zapatos y Tenis Hombre,calzado-y-tenis,revisado_corregido,directo,
+726060000,Moda > Junior,moda,heredado,heredado,0.7
+726060400,Moda > Junior > Accesorios Junior,moda,heredado,heredado,0.7
+726060600,Moda > Junior > Camisas y Camisetas Man,moda,heredado,heredado,0.7
+726060300,Moda > Junior > Camisas y Camisetas Wom,moda,heredado,heredado,0.7
+726060200,Moda > Junior > Gorras,moda,heredado,heredado,0.7
+726060100,Moda > Junior > Lencería,moda/mujer/ropa-interior-mujer/lenceria,auto,directo,0.76
+726060500,Moda > Junior > Pantalonetas y Sudaderas,moda,heredado,heredado,0.7
+726030000,Moda > Mujer,moda/mujer,auto,directo,1.0
+726031000,Moda > Mujer > Accesorios Mujer,moda/mujer/ropa-mujer,revisado_ok,directo,0.533
+726030400,Moda > Mujer > Bermudas Mujer,moda/mujer/ropa-mujer,revisado_ok,directo,0.533
+726030200,Moda > Mujer > Blusas Camisas Camisetas,moda/mujer/ropa-mujer,revisado_corregido,directo,
+726030300,Moda > Mujer > Buzos y Chaquetas Mujer,moda/mujer/ropa-mujer/chaquetas-para-mujer,revisado_ok,directo,0.667
+726030500,Moda > Mujer > Faldas Vestidos Enterizos,moda/mujer/ropa-mujer/vestidos-y-enterizos,revisado_ok,directo,0.667
+726030100,Moda > Mujer > Jeans y Pantalones Mujer,moda/mujer/ropa-mujer/jeans-y-pantalones,revisado_ok,directo,0.667
+726031100,Moda > Mujer > Maternidad,moda/mujer/ropa-mujer/ropa-de-maternidad,revisado_ok,directo,0.55
+726031200,Moda > Mujer > Pijamas Mujer,moda/mujer/ropa-mujer,revisado_ok,directo,0.533
+726030800,Moda > Mujer > Ropa Deportiva Mujer,deportes-y-aire-libre/ropa-deportiva/ropa-deportiva-para-mujer,revisado_corregido,directo,
+726030600,Moda > Mujer > Ropa Interior Mujer,moda/mujer/ropa-interior-mujer,auto,directo,1.0
+726030700,Moda > Mujer > Ropa de Playa Mujer,moda/mujer/ropa-mujer,auto,directo,0.767
+726030900,Moda > Mujer > Zapatos y tenis Mujer,calzado-y-tenis,revisado_corregido,directo,
+726040000,Moda > Niña,moda,heredado,heredado,0.7
+726041000,Moda > Niña > Accesorios Niña,moda,heredado,heredado,0.7
+726040400,Moda > Niña > Bermudas Niña,moda,heredado,heredado,0.7
+726040300,Moda > Niña > Buzos y Chaquetas Niña,moda,heredado,heredado,0.7
+726040200,Moda > Niña > Camisas Camisetas,moda,heredado,heredado,0.7
+726041100,Moda > Niña > Disfraces Niña,moda,heredado,heredado,0.7
+726040500,Moda > Niña > Faldas y Vestidos,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/faldas-y-vestidos-para-ninas,revisado_ok,directo,0.517
+726040100,Moda > Niña > Jeans y Pantalones Niña,ninos-y-jugueteria/ropa-infantil/ropa-para-ninas/jeans-y-pantalones-para-ninas,auto,directo,0.75
+726041200,Moda > Niña > Pijamas Niña,mundo-bebe/ropa-para-bebe/ropa-para-bebe-nina/pijamas-para-bebes-ninas,revisado_ok,directo,0.527
+726040800,Moda > Niña > Ropa Deportiva Niña,moda,heredado,heredado,0.7
+726040600,Moda > Niña > Ropa Interior Niña,mundo-bebe/ropa-para-bebe/ropa-para-bebe-nina/ropa-interior-para-bebes-ninas,revisado_ok,directo,0.585
+726040700,Moda > Niña > Ropa de Playa Niña,moda,heredado,heredado,0.7
+726040900,Moda > Niña > Zapatos y tenis Niña,calzado-y-tenis,revisado_corregido,directo,
+726020000,Moda > Niño,moda,heredado,heredado,0.7
+726020900,Moda > Niño > Accesorios Niño,moda,heredado,heredado,0.7
+726020300,Moda > Niño > Buzos y Chaquetas Niño,moda,heredado,heredado,0.7
+726020200,Moda > Niño > Camisas y Camisetas Niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/camisetas-y-camisas-ninos,auto,directo,0.76
+726021000,Moda > Niño > Disfraces Niño,ninos-y-jugueteria/juguetes/disfraces/disfraces-para-ninos,auto,directo,0.76
+726020100,Moda > Niño > Jeans y Pantalones Niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/jeans-y-pantalones-para-ninos,auto,directo,0.76
+726020400,Moda > Niño > Pantalonetas y Bermudas,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos/bermudas-y-pantalonetas-para-ninos,revisado_ok,directo,0.527
+726021100,Moda > Niño > Pijamas Niño,mundo-bebe/ropa-para-bebe/ropa-para-bebe-nino/pijamas-para-bebes-ninos,revisado_ok,directo,0.527
+726020700,Moda > Niño > Ropa Deportiva Niño,ninos-y-jugueteria/ropa-infantil/ropa-deportiva-para-ninos,auto,directo,0.76
+726020500,Moda > Niño > Ropa Interior Niño,mundo-bebe/ropa-para-bebe/ropa-para-bebe-nino/ropa-interior-para-bebes-ninos,revisado_ok,directo,0.585
+726020600,Moda > Niño > Ropa de Playa Niño,ninos-y-jugueteria/ropa-infantil/ropa-para-ninos,revisado_ok,directo,0.527
+726020800,Moda > Niño > Zapatos y tenis Niño,calzado-y-tenis,revisado_corregido,directo,
+1001000000,Mundo del bebé,mundo-bebe,revisado_ok,directo,0.7
+1001010000,Mundo del bebé > Accesorios y alimentación del bebé,mundo-bebe/lactancia-y-alimentacion,revisado_corregido,directo,0.5
+1001010100,Mundo del bebé > Accesorios y alimentación del bebé > Accesorios alimentación,mundo-bebe/lactancia-y-alimentacion,heredado,heredado,0.5
+1001020000,Mundo del bebé > Baño del bebé,mundo-bebe/bano-bebe,auto,directo,1.0
+1001020100,Mundo del bebé > Baño del bebé > Baño bebé,mundo-bebe/bano-bebe,auto,directo,0.9
+1001030000,Mundo del bebé > Dormitorio del bebé,mundo-bebe/dormitorio-bebe,auto,directo,1.0
+1001030100,Mundo del bebé > Dormitorio del bebé > Dormitorio bebé,mundo-bebe/dormitorio-bebe,auto,directo,0.9
+1001040000,Mundo del bebé > Juguete y seguridad del bebé,mundo-bebe,heredado,heredado,0.7
+1001040100,Mundo del bebé > Juguete y seguridad del bebé > Diversión y Seguridad bebé,mundo-bebe,heredado,heredado,0.7
+1001050000,Mundo del bebé > Mobiliario y Movilización,mundo-bebe,heredado,heredado,0.7
+1001050100,Mundo del bebé > Mobiliario y Movilización > Mobiliario,mundo-bebe,heredado,heredado,0.7
+1001440000,Mundo del bebé > Otros Accesorios,mundo-bebe,revisado_corregido,directo,0.7
+1001440100,Mundo del bebé > Otros Accesorios > Accesorios mamá,mundo-bebe,heredado,heredado,0.7
+900100200,Supermercado > Aseo del Hogar > Cuidado De La Ropa,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa,revisado_ok,directo,0.517
+900090000,Supermercado > Bebidas,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,revisado_ok,directo,0.7
+900090200,Supermercado > Bebidas > Aguas,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/agua,auto,directo,0.75
+900091000,Supermercado > Bebidas > Bebidas Vegetales,alimentos-y-bebidas/lacteos-y-frescos/bebidas-lacteas-y-bebidas-vegetales,revisado_ok,directo,0.527
+900091100,Supermercado > Bebidas > Energizantes,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+900090900,Supermercado > Bebidas > Extractos-Concentrados,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+900090300,Supermercado > Bebidas > Gaseosas,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos,revisado_corregido,directo,
+900090400,Supermercado > Bebidas > Isotónicos,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+900090500,Supermercado > Bebidas > Jugos,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/jugos,auto,directo,0.75
+900090600,Supermercado > Bebidas > Maltas,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+900090100,Supermercado > Bebidas > Marcas Propias,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+900090700,Supermercado > Bebidas > Refrescos En Polvo,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+900090800,Supermercado > Bebidas > Té Frío,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/bebidas,heredado,heredado,0.7
+900140000,Supermercado > Congelados,alimentos-y-bebidas/congelados,revisado_ok,directo,0.7
+900140200,Supermercado > Congelados > Apanados Congelados,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+900140300,Supermercado > Congelados > Comidas Preparadas Congeladas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+900140400,Supermercado > Congelados > Frutas Congeladas,alimentos-y-bebidas/congelados/frutas-congeladas,auto,directo,0.775
+900140500,Supermercado > Congelados > Helados Y Paletas,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+900140600,Supermercado > Congelados > Hielo,alimentos-y-bebidas/congelados/hielo,auto,directo,0.775
+900140100,Supermercado > Congelados > Marcas Propias,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+900140700,Supermercado > Congelados > Pasabocas Congelados,alimentos-y-bebidas/congelados,heredado,heredado,0.7
+900140800,Supermercado > Congelados > Vegetales Congelados,alimentos-y-bebidas/congelados/vegetales-congelados,auto,directo,0.775
+900110200,Supermercado > Cuidado Personal y Belleza > Cuidado De La Piel,belleza-higiene-y-salud/cuidado-de-la-piel,auto,directo,0.75
+900010000,Supermercado > Desayuno,alimentos-y-bebidas/desayunos,revisado_ok,directo,0.7
+900010200,Supermercado > Desayuno > Arepas,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
+900010600,Supermercado > Desayuno > Bebidas Achocolatadas,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
+900010300,Supermercado > Desayuno > Bebidas Calientes,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
+900011000,Supermercado > Desayuno > Cafés,alimentos-y-bebidas/desayunos/cafe,revisado_corregido,directo,
+900010500,Supermercado > Desayuno > Cereales,alimentos-y-bebidas/desayunos/cereales,auto,directo,0.775
+900011100,Supermercado > Desayuno > Chocolates de Mesa,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
+900010700,Supermercado > Desayuno > Huevos,alimentos-y-bebidas/lacteos-y-frescos/huevos,revisado_ok,directo,0.7
+900010800,Supermercado > Desayuno > Jugos,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/jugos,revisado_ok,directo,0.7
+900010400,Supermercado > Desayuno > Lácteos,alimentos-y-bebidas/lacteos-y-frescos,revisado_corregido,directo,
+900011300,Supermercado > Desayuno > Mantequilla y Margarina,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
+900010100,Supermercado > Desayuno > Marcas Propias,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
+900011200,Supermercado > Desayuno > Mermeladas y untables,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
+900010900,Supermercado > Desayuno > Pan Empacado,alimentos-y-bebidas/panaderia-y-pasteleria/pan-empacado,revisado_ok,directo,0.7
+900011400,Supermercado > Desayuno > Pancakes,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
+900020000,Supermercado > Despensa,alimentos-y-bebidas/despensa,revisado_ok,directo,0.7
+900020300,Supermercado > Despensa > Aceites,alimentos-y-bebidas/despensa/aceites,auto,directo,0.775
+900020400,Supermercado > Despensa > Arroces Empacados Y Granel,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900020500,Supermercado > Despensa > Bebidas Calientes,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900020600,Supermercado > Despensa > Caldos Sopas Y Cremas,alimentos-y-bebidas/despensa/sopas-cremas-y-bases/sopas-y-cremas,revisado_ok,directo,0.51
+900020700,Supermercado > Despensa > Carnes Enlatadas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900020800,Supermercado > Despensa > Cereales,alimentos-y-bebidas/desayunos/cereales,revisado_ok,directo,0.7
+900020900,Supermercado > Despensa > Comidas Especiales,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900021000,Supermercado > Despensa > Dulces Y Conservas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900021100,Supermercado > Despensa > Endulzantes,alimentos-y-bebidas/desayunos/azucar-y-endulzante/endulzantes,revisado_ok,directo,0.7
+900021200,Supermercado > Despensa > Galletas,alimentos-y-bebidas/dulces-y-snacks/galletas,revisado_ok,directo,0.7
+900021300,Supermercado > Despensa > Granos,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900021400,Supermercado > Despensa > Harinas,alimentos-y-bebidas/despensa/harinas,auto,directo,0.775
+900020200,Supermercado > Despensa > Huevos,alimentos-y-bebidas/lacteos-y-frescos/huevos,revisado_ok,directo,0.7
+900021500,Supermercado > Despensa > Leche En Polvo Y Crema De Leche,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900020100,Supermercado > Despensa > Marcas Propias,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900021600,Supermercado > Despensa > Modificadores De Leche,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900021700,Supermercado > Despensa > Pastas Alimenticias,alimentos-y-bebidas/despensa/pastas-y-salsas,revisado_corregido,directo,
+900021800,Supermercado > Despensa > Repostería,alimentos-y-bebidas/despensa,revisado_corregido,directo,0.7
+900021900,Supermercado > Despensa > Salsas-Aderezos-Condimentos,alimentos-y-bebidas/despensa/vinagres-aderezos-y-condimentos/condimentos-y-aderezos,revisado_ok,directo,0.51
+900022000,Supermercado > Despensa > Vegetales Envasados,alimentos-y-bebidas/despensa/enlatados,revisado_corregido,directo,
+900050000,Supermercado > Frutas y verduras,alimentos-y-bebidas/frutas-y-verduras,revisado_ok,directo,0.7
+900050200,Supermercado > Frutas y verduras > Frutas,alimentos-y-bebidas/frutas-y-verduras/frutas,auto,directo,0.82
+900050100,Supermercado > Frutas y verduras > Marcas Propias,alimentos-y-bebidas/frutas-y-verduras,heredado,heredado,0.7
+900050300,Supermercado > Frutas y verduras > Verduras,alimentos-y-bebidas/frutas-y-verduras/verduras,auto,directo,0.82
+900030300,Supermercado > Huevos y Derivados Lácteos > Huevos,alimentos-y-bebidas/lacteos-y-frescos/huevos,revisado_ok,directo,0.743
+900080000,Supermercado > Licores,alimentos-y-bebidas/bebidas-y-licores/licores,revisado_ok,directo,0.7
+900080100,Supermercado > Licores > Aguardientes,alimentos-y-bebidas/bebidas-y-licores/licores,heredado,heredado,0.7
+900080200,Supermercado > Licores > Aperitivos,alimentos-y-bebidas/bebidas-y-licores/licores,heredado,heredado,0.7
+900080300,Supermercado > Licores > Brandy,alimentos-y-bebidas/bebidas-y-licores/destilados/brandy,auto,directo,0.76
+900080400,Supermercado > Licores > Cervezas,alimentos-y-bebidas/bebidas-y-licores/cervezas,auto,directo,0.775
+900080500,Supermercado > Licores > Cocteles,alimentos-y-bebidas/bebidas-y-licores/licores,heredado,heredado,0.7
+900080600,Supermercado > Licores > Cremas De Licor,alimentos-y-bebidas/bebidas-y-licores/licores/licores-de-crema,auto,directo,0.775
+900080700,Supermercado > Licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores/licores,heredado,heredado,0.7
+900080800,Supermercado > Licores > Jerez,alimentos-y-bebidas/bebidas-y-licores/licores,heredado,heredado,0.7
+900080900,Supermercado > Licores > Mezcla De Licore,alimentos-y-bebidas/bebidas-y-licores/licores,heredado,heredado,0.7
+900081000,Supermercado > Licores > Rones,alimentos-y-bebidas/bebidas-y-licores/licores/ron,auto,directo,0.775
+900081100,Supermercado > Licores > Tequila,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,auto,directo,0.76
+900081200,Supermercado > Licores > Vino,alimentos-y-bebidas/bebidas-y-licores/vinos,auto,directo,0.775
+900081300,Supermercado > Licores > Vino Espumoso Y Champav±a,alimentos-y-bebidas/bebidas-y-licores/licores,heredado,heredado,0.7
+900081400,Supermercado > Licores > Vodka,alimentos-y-bebidas/bebidas-y-licores/licores/vodka,auto,directo,0.775
+900081500,Supermercado > Licores > Whisky,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,auto,directo,0.76
+900120000,Supermercado > Panadería,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_corregido,directo,0.7
+900120100,Supermercado > Panadería > Marcas Propias,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+900120200,Supermercado > Panadería > Panadería Empacada,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+900120300,Supermercado > Panadería > Panadería Fresca,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
+900180300,Supermercado > Para tu Mascota > Alimento para Gato,mascotas/gatos/comida-y-snacks-gatos/alimento-seco-para-gatos,revisado_ok,directo,0.517
+900180200,Supermercado > Para tu Mascota > Alimento para Perro,mascotas/perros,revisado_corregido,directo,0.517
+900060100,"Supermercado > Pollo, Carne y Pescado > Aves",alimentos-y-bebidas/carnes,revisado_corregido,directo,0.7
+900170000,Supermercado > Repostería,alimentos-y-bebidas/despensa,revisado_corregido,directo,0.7
+900170400,Supermercado > Repostería > Dulces Y Conservas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900170500,Supermercado > Repostería > Endulzantes,alimentos-y-bebidas/desayunos/azucar-y-endulzante/endulzantes,revisado_ok,directo,0.7
+900170600,Supermercado > Repostería > Helados y Paletas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900170100,Supermercado > Repostería > Marcas Propias,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900170300,Supermercado > Repostería > Panadería Empacada,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900170200,Supermercado > Repostería > Pudin/Tortas(Ingredientes) Repostería,alimentos-y-bebidas/despensa,heredado,heredado,0.7
+900200600,Supermercado > Saludable > Proteínas,belleza-higiene-y-salud/salud/alimentos-nutricionales/proteinas,revisado_ok,directo,0.7
+1000060000,Útiles Y Papelería > Textos Y Cuadernos Escolares,libros-papeleria-y-celebraciones/libros/textos-escolares,revisado_ok,directo,0.542
+1000060100,Útiles Y Papelería > Textos Y Cuadernos Escolares > Cuadernos,ninos-y-jugueteria/escolares/utiles-escolares/cuadernos,auto,directo,0.786
+1000060200,Útiles Y Papelería > Textos Y Cuadernos Escolares > Textos escolares,libros-papeleria-y-celebraciones/libros/textos-escolares,revisado_ok,directo,0.743
+12000000,Automotores,,sin,,0
+12010000,Automotores > Llantas autos,,sin,,0
+12010200,Automotores > Llantas autos > Aseo y limpieza para autos,,sin,,0
+8000000,Belleza,,sin,,0
+8690000,Belleza > Accesorios de belleza,,sin,,0
+8691100,Belleza > Accesorios de belleza > Accesorios Cabello,,sin,,0
+8690600,Belleza > Accesorios de belleza > Cortaúñas,,sin,,0
+8690700,Belleza > Accesorios de belleza > Esmaltes,,sin,,0
+8691300,Belleza > Accesorios de belleza > Esponjas Faciales,,sin,,0
+8690900,Belleza > Accesorios de belleza > Limas,,sin,,0
+8690100,Belleza > Accesorios de belleza > Peinillas,,sin,,0
+8690500,Belleza > Accesorios de belleza > Sacapuntas Cosmético,,sin,,0
+8330000,Belleza > Coloración,,sin,,0
+8330300,Belleza > Coloración > Aguas Oxigenadas,,sin,,0
+8330500,Belleza > Coloración > Polvos Decolorantes,,sin,,0
+8330200,Belleza > Coloración > Tintes Naturales,,sin,,0
+8330100,Belleza > Coloración > Tintes Permanente,,sin,,0
+8270000,Belleza > Cuidado corporal,,sin,,0
+8750000,Belleza > Cuidado corporal,,sin,,0
+8270300,Belleza > Cuidado corporal > Anti Acné,,sin,,0
+8271200,Belleza > Cuidado corporal > Cremas Hidratantes,,sin,,0
+8271300,Belleza > Cuidado corporal > Cremas Humectantes,,sin,,0
+8271400,Belleza > Cuidado corporal > Cremas corporales,,sin,,0
+8751400,Belleza > Cuidado corporal > Cremas corporales,,sin,,0
+8271100,Belleza > Cuidado corporal > Esponjas Y Estropajos,,sin,,0
+8751100,Belleza > Cuidado corporal > Esponjas Y Estropajos,,sin,,0
+8271000,Belleza > Cuidado corporal > Exfoliantes,,sin,,0
+8751000,Belleza > Cuidado corporal > Exfoliantes,,sin,,0
+8270900,Belleza > Cuidado corporal > Protector Solar Corporal,,sin,,0
+8750900,Belleza > Cuidado corporal > Protector Solar Corporal,,sin,,0
+8760000,Belleza > Cuidado para el cabello,,sin,,0
+8760300,Belleza > Cuidado para el cabello > Fijadores y moldeadores,,sin,,0
+8760200,Belleza > Cuidado para el cabello > Tratamientos para el cabello,,sin,,0
+14000000,Deportes,,sin,,0
+14060000,Deportes > Artículos deportivos,,sin,,0
+14060100,Deportes > Artículos deportivos > Accesorios de deporte,,sin,,0
+14060200,Deportes > Artículos deportivos > Kit de bicicletas,,sin,,0
+14040000,Deportes > Deporte sobre ruedas,,sin,,0
+14050000,Deportes > Deportes de Impacto,,sin,,0
+14050100,Deportes > Deportes de Impacto > Balones,,sin,,0
+14010000,Deportes > Maquinas deportivas,,sin,,0
+14010100,Deportes > Maquinas deportivas > Bicicletas Deportivas,,sin,,0
+14010400,Deportes > Maquinas deportivas > Bicicletas Estáticas Y Elípticas,,sin,,0
+14010500,Deportes > Maquinas deportivas > Caminadoras,,sin,,0
+14010300,Deportes > Maquinas deportivas > Maquinas de abdominales,,sin,,0
+14010200,Deportes > Maquinas deportivas > Multifuerza,,sin,,0
+14020000,Deportes > Pesas,,sin,,0
+14020200,Deportes > Pesas > Barras,,sin,,0
+14020100,Deportes > Pesas > Mancuernas y Discos,,sin,,0
+21000000,Donaciones,,sin,,0
+21010000,Donaciones > Donaciones Olimpica,,sin,,0
+21010100,Donaciones > Donaciones Olimpica > Donación,,sin,,0
+6000000,Electrodomésticos y Tecnología,,sin,,0
+6030000,Electrodomésticos y Tecnología > Accesorios de informática,,sin,,0
+6030100,Electrodomésticos y Tecnología > Accesorios de informática > Accesorios de Informatica,tecnologia/computadores,revisado_corregido,directo,
+6031000,Electrodomésticos y Tecnología > Accesorios de informática > Audífonos y Diademas,tecnologia/audio/audifonos,revisado_corregido,directo,
+6030300,Electrodomésticos y Tecnología > Accesorios de informática > Consolas y Videojuegos,,sin,,0
+6030700,Electrodomésticos y Tecnología > Accesorios de informática > Cámaras,,sin,,0
+6030400,Electrodomésticos y Tecnología > Accesorios de informática > Impresoras y Suministros,,sin,,0
+6031100,Electrodomésticos y Tecnología > Accesorios de informática > Monitores Y Protectores,,sin,,0
+6030900,Electrodomésticos y Tecnología > Accesorios de informática > Parlantes,,sin,,0
+6030500,Electrodomésticos y Tecnología > Accesorios de informática > Proyectores,,sin,,0
+6010000,Electrodomésticos y Tecnología > Comunicaciones,,sin,,0
+6010100,Electrodomésticos y Tecnología > Comunicaciones > Accesorios de Comunicaciones,,sin,,0
+6010200,Electrodomésticos y Tecnología > Comunicaciones > Celulares,,sin,,0
+6060000,Electrodomésticos y Tecnología > Dispositivos de almacenamiento,,sin,,0
+6060200,Electrodomésticos y Tecnología > Dispositivos de almacenamiento > Medios Magnéticos Y Reproductores,,sin,,0
+6060100,Electrodomésticos y Tecnología > Dispositivos de almacenamiento > Tarjeta De Memoria Dispositivos USB y Discos duros,,sin,,0
+6020000,Electrodomésticos y Tecnología > Electro hogar,,sin,,0
+6020100,Electrodomésticos y Tecnología > Electro hogar > Aires acondicionados,,sin,,0
+6020600,Electrodomésticos y Tecnología > Electro hogar > Arroceras,,sin,,0
+6020800,Electrodomésticos y Tecnología > Electro hogar > Aspiradoras y Brilladoras,,sin,,0
+6020900,Electrodomésticos y Tecnología > Electro hogar > Cavas de Vino,,sin,,0
+6020200,Electrodomésticos y Tecnología > Electro hogar > Estufas y Empotrables,,sin,,0
+6020500,Electrodomésticos y Tecnología > Electro hogar > Pequeños electrodomésticos,electrohogar,revisado_corregido,directo,
+6021200,Electrodomésticos y Tecnología > Electro hogar > Ventilacion,,sin,,0
+3000000,Hogar,,sin,,0
+3020000,Hogar > Muebles y Colchones,,sin,,0
+3020200,Hogar > Muebles y Colchones > Sillas y Sofás,,sin,,0
+724000000,Hogar Cocina,,sin,,0
+724020000,Hogar Cocina > Artículos De Cocina Loza,,sin,,0
+724020100,Hogar Cocina > Artículos De Cocina Loza > Loza,,sin,,0
+724010000,Hogar Cocina > Cristalería,,sin,,0
+724010100,Hogar Cocina > Cristalería > Cristalería hogar,,sin,,0
+724080000,Hogar Cocina > Cristalería Para El Hogar,,sin,,0
+724070000,Hogar Cocina > Lencería Para La Cocina,,sin,,0
+724050000,Hogar Cocina > Plásticos Para El Hogar,,sin,,0
+724050500,Hogar Cocina > Plásticos Para El Hogar > Plásticos,,sin,,0
+724030000,Hogar Cocina > Preparación Cocina,,sin,,0
+724030100,Hogar Cocina > Preparación Cocina > Ollas Y Sartenes,decohogar/menaje/menaje-cocina,revisado_corregido,directo,
+724060000,Hogar Cocina > Utensilios Para Limpieza,,sin,,0
+724060100,Hogar Cocina > Utensilios Para Limpieza > Utensilios Limpieza,,sin,,0
+506000000,Hogar y Lenceria,,sin,,0
+506070000,Hogar y Lenceria > Lenceria Closet,,sin,,0
+506070100,Hogar y Lenceria > Lenceria Closet > Articulos de closet,,sin,,0
+506060000,Hogar y Lenceria > Lenceria Comedor,,sin,,0
+506060100,Hogar y Lenceria > Lenceria Comedor > Accesorios Comedor,,sin,,0
+506010000,Hogar y Lenceria > Lenceria De Alcoba,,sin,,0
+506010400,Hogar y Lenceria > Lenceria De Alcoba > Organizadores de alcoba,,sin,,0
+506010100,Hogar y Lenceria > Lenceria De Alcoba > Sábanas Edredones Cubrelechos y Protectores,dormitorio/ropa-de-cama,revisado_corregido,directo,
+506020000,Hogar y Lenceria > Lenceria Toallas,,sin,,0
+506020100,Hogar y Lenceria > Lenceria Toallas > Toallas,,sin,,0
+11000000,Juguetería,,sin,,0
+11810000,Juguetería > Juguetería didáctica,,sin,,0
+11810100,Juguetería > Juguetería didáctica > Didácticos,,sin,,0
+15000000,Marroquinería,,sin,,0
+15010000,Marroquinería > Maletas,,sin,,0
+1006000000,Otras categorías,,sin,,0
+1006010000,Otras categorías > Adultos,,sin,,0
+1006010100,Otras categorías > Adultos > Bienestar sexual,belleza-higiene-y-salud/salud/sex-shop,revisado_corregido,directo,
+900000000,Supermercado,,sin,,0
+900100000,Supermercado > Aseo del Hogar,,sin,,0
+900100700,Supermercado > Aseo del Hogar > Betunes Cremas y Liquidos,,sin,,0
+900100300,Supermercado > Aseo del Hogar > Cuidado De Superficies,aseo-y-limpieza,revisado_corregido,directo,
+900100400,Supermercado > Aseo del Hogar > Desechables,,sin,,0
+900100800,Supermercado > Aseo del Hogar > Jardinería,,sin,,0
+900100100,Supermercado > Aseo del Hogar > Marcas Propias,,sin,,0
+900100500,Supermercado > Aseo del Hogar > Papeles Desechables,,sin,,0
+900100600,Supermercado > Aseo del Hogar > Utensilios De Limpieza,,sin,,0
+900160000,Supermercado > Cafetería Y Delicatessen,,sin,,0
+900160100,Supermercado > Cafetería Y Delicatessen > Cafetería,,sin,,0
+900160200,Supermercado > Cafetería Y Delicatessen > Delicatessen,,sin,,0
+900210000,Supermercado > Cigarrillos y Vaporizadores,,sin,,0
+900210100,Supermercado > Cigarrillos y Vaporizadores > Cigarrillos,,sin,,0
+900210200,Supermercado > Cigarrillos y Vaporizadores > Vapeadores y dispositivos,,sin,,0
+900110000,Supermercado > Cuidado Personal y Belleza,,sin,,0
+900110800,Supermercado > Cuidado Personal y Belleza > Cuidado Corporal,,sin,,0
+900110300,Supermercado > Cuidado Personal y Belleza > Cuidado Oral,,sin,,0
+900110500,Supermercado > Cuidado Personal y Belleza > Cuidado del Cabello,belleza-higiene-y-salud/cuidado-capilar,revisado_corregido,directo,
+900110600,Supermercado > Cuidado Personal y Belleza > Dermo,,sin,,0
+900110400,Supermercado > Cuidado Personal y Belleza > Desodorante Y Antitranspirante,belleza-higiene-y-salud/cuidado-personal/desodorantes,revisado_corregido,directo,
+900110700,Supermercado > Cuidado Personal y Belleza > Maquillaje Y Belleza,,sin,,0
+900110100,Supermercado > Cuidado Personal y Belleza > Marcas Propias,,sin,,0
+900110900,Supermercado > Cuidado Personal y Belleza > Protección Sanitaria,,sin,,0
+900000400,Supermercado > Energizantes,,sin,,0
+900030000,Supermercado > Huevos y Derivados Lácteos,,sin,,0
+900030200,Supermercado > Huevos y Derivados Lácteos > Alimentos Refrigerados,,sin,,0
+900030400,Supermercado > Huevos y Derivados Lácteos > Lácteos y Derivados Refrigerados,,sin,,0
+900030100,Supermercado > Huevos y Derivados Lácteos > Marcas Propias,,sin,,0
+900190000,Supermercado > Marcas Propias,,sin,,0
+900190600,Supermercado > Marcas Propias > Baby Ross,,sin,,0
+900190500,Supermercado > Marcas Propias > La Giralda,,sin,,0
+900190100,Supermercado > Marcas Propias > Medalla De Oro,,sin,,0
+900190200,Supermercado > Marcas Propias > Olimpica,,sin,,0
+900190400,Supermercado > Marcas Propias > Suppra Care,,sin,,0
+900190300,Supermercado > Marcas Propias > Ultra Limp,,sin,,0
+900150000,Supermercado > Para tu Bebé,,sin,,0
+900150200,Supermercado > Para tu Bebé > Alimentación Del Bebé,,sin,,0
+900150300,Supermercado > Para tu Bebé > Aseo Del Bebe,,sin,,0
+900150400,Supermercado > Para tu Bebé > Cuidado De La Nalguita,,sin,,0
+900150100,Supermercado > Para tu Bebé > Marcas Propias,,sin,,0
+900180000,Supermercado > Para tu Mascota,,sin,,0
+900180500,Supermercado > Para tu Mascota > Accesorios para Mascotas,,sin,,0
+900180400,Supermercado > Para tu Mascota > Alimentos para otras Mascotas,,sin,,0
+900180600,Supermercado > Para tu Mascota > Articulo de Aseo para Mascotas,,sin,,0
+900180100,Supermercado > Para tu Mascota > Marcas Propias,,sin,,0
+900180700,Supermercado > Para tu Mascota > Medicamentos para Mascotas,,sin,,0
+900130000,Supermercado > Pasabocas y Helados,,sin,,0
+900130300,Supermercado > Pasabocas y Helados > Confitería,alimentos-y-bebidas/dulces-y-snacks/dulces-y-caramelos,revisado_corregido,directo,
+900130400,Supermercado > Pasabocas y Helados > Helados y Paletas,,sin,,0
+900130100,Supermercado > Pasabocas y Helados > Marcas Propias,,sin,,0
+900130200,Supermercado > Pasabocas y Helados > Pasabocas,alimentos-y-bebidas/dulces-y-snacks/cocktail-y-snack,revisado_corregido,directo,
+900060000,"Supermercado > Pollo, Carne y Pescado",,sin,,0
+900060200,"Supermercado > Pollo, Carne y Pescado > Carne De Cerdo",,sin,,0
+900060300,"Supermercado > Pollo, Carne y Pescado > Carnes De Res Y Otras",,sin,,0
+900060400,"Supermercado > Pollo, Carne y Pescado > Pescadería",,sin,,0
+900070000,Supermercado > Refrigerados,,sin,,0
+900070200,Supermercado > Refrigerados > Alimentos Refrigerados,,sin,,0
+900070300,Supermercado > Refrigerados > Carnes Frías,,sin,,0
+900070400,Supermercado > Refrigerados > Lácteos y Derivados Refrigerados,,sin,,0
+900070100,Supermercado > Refrigerados > Marcas Propias,,sin,,0
+900200000,Supermercado > Saludable,,sin,,0
+900200200,Supermercado > Saludable > Bajo En Azúcar,,sin,,0
+900200300,Supermercado > Saludable > Bajo En Calorías,,sin,,0
+900200700,Supermercado > Saludable > Edulcorantes,,sin,,0
+900200400,Supermercado > Saludable > Libre De Gluten,,sin,,0
+900200100,Supermercado > Saludable > Marcas Propias,,sin,,0
+900200500,Supermercado > Saludable > Orgánico,,sin,,0
+900002200,Supermercado > Yia Life,,sin,,0
+1000000000,Útiles Y Papelería,,sin,,0
+1000010000,Útiles Y Papelería > Papelería,,sin,,0
+1000010100,Útiles Y Papelería > Papelería > Accesorios Para Papelería,,sin,,0
+1000020000,Útiles Y Papelería > Útiles,,sin,,0
+1000020100,Útiles Y Papelería > Útiles > Accesorios Útiles,ninos-y-jugueteria/escolares/utiles-escolares,revisado_corregido,directo,
+1000020200,Útiles Y Papelería > Útiles > Organizadores de Oficina,,sin,,0
