@@ -68,6 +68,12 @@ describe('Página de categoría desde el catálogo', () => {
     expect(report.offers.map((o: Offer) => o.name)).toEqual(['Arroz Diana 500g']);
   });
 
+  it('un departamento que no nombra productos conserva lo que lo menciona', () => {
+    const report = buildReport('tecnología', tienda(oferta('Reloj inteligente con tecnología NFC'), oferta('Escoba')), 'category');
+    expect(report.offers.map((o: Offer) => o.name)).toEqual(['Reloj inteligente con tecnología NFC']);
+    expect(ofertasVivas('tecnología', tienda(oferta('Reloj inteligente con tecnología NFC')))).toEqual([]);
+  });
+
   it('no usa el catálogo sin configurar ni en ciudades sin precios copiados', async () => {
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);

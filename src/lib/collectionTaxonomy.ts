@@ -88,6 +88,11 @@ const LEGACY_ALIASES: Record<string, string> = {
   tecnologia: 'tecnologia',
 };
 
+/** Todas las categorías, con los términos de búsqueda ya corregidos. */
+export function getAllCollections(): CollectionNode[] {
+  return Object.values(data.nodes);
+}
+
 /**
  * Obtiene un nodo de taxonomía por su CatId (ej. CATG36378) o por su slugPath (ej. "tecnologia/audio/audifonos")
  */

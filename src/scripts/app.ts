@@ -443,6 +443,14 @@ function render(report: any) {
   card.append(copy);
   results.append(card);
 
+  // Lo guardado de madrugada no es en vivo: se dice de cuándo es.
+  if (report.updated_at) {
+    const when = new Date(report.updated_at).toLocaleString('es-CO', {
+      timeZone: 'America/Bogota', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit',
+    });
+    results.append(el('p', 'note', `Precios guardados el ${when}. Confirma el valor en la tienda antes de pagar.`));
+  }
+
   if (report.relaxed) {
     results.append(el('p', 'note', 'Amplié la búsqueda porque pocos productos coincidían con todas las palabras.'));
   }

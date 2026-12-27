@@ -111,6 +111,11 @@ function indexXml(types) {
     lines.push(`    <lastmod>${TODAY}</lastmod>`);
     lines.push('  </sitemap>');
   }
+  // Se genera en el servidor a partir de las búsquedas guardadas.
+  lines.push('  <sitemap>');
+  lines.push(`    <loc>${BASE_URL}/sitemap-busquedas.xml</loc>`);
+  lines.push(`    <lastmod>${TODAY}</lastmod>`);
+  lines.push('  </sitemap>');
   lines.push('</sitemapindex>');
   return lines.join('\n') + '\n';
 }

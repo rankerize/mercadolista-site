@@ -177,6 +177,7 @@ function matchScore(query: string, alternates: string[], offer: Offer): number {
 // aceptan la mitad: la taxonomía usa términos que no siempre aparecen en el título.
 export type MatchMode = 'search' | 'category';
 const CATEGORY_MATCH_RATIO = 0.5;
+const TEMA_RATIO = 0.2;
 
 // Palabras genéricas que no describen el producto ("líquidos y accesorios" busca líquidos).
 const CATEGORY_GENERIC = new Set(['accesorios', 'accesorio', 'productos', 'producto', 'varios', 'otros', 'otras', 'general']);
@@ -201,18 +202,28 @@ export function buildReport(query: string, outcomes: StoreOutcome[], mode: Match
   const collected = dedupe(allOffers);
 
   const alternates = alternatesFor(query);
-  const scored: [Offer, number, boolean][] = collected.map((offer) => {
-    let score = matchScore(query, alternates, offer);
+  const threshold = mode === 'category' ? CATEGORY_MATCH_RATIO : requiredMatchRatio(query);
+  const alcanza = (score: number) => score > 0 && score + 1e-9 >= threshold;
+
+  const scores = collected.map((offer) => {
+    const score = matchScore(query, alternates, offer);
     // En categorías, un producto parcial debe nombrar el sustantivo principal.
-    if (mode === 'category' && score < 1 && !headMatches(query, offer)) score = 0;
-    const nombra = mode === 'category' ? nombraProducto(query, offer.name) : null;
-    if (nombra !== null) score = nombra ? 1 : 0;
+    return mode === 'category' && score < 1 && !headMatches(query, offer) ? 0 : score;
+  });
+
+  // «Arroz» nombra un producto; «Salud» o «Tecnología» son temas y casi ningún título empieza así.
+  // Si el nombre sirve para muy pocos de los que lo mencionan, la regla no aplica.
+  const nombrados = mode === 'category' ? collected.map((offer) => nombraProducto(query, offer.name)) : [];
+  const esTema = nombrados.includes(false)
+    && nombrados.filter(Boolean).length < scores.filter(alcanza).length * TEMA_RATIO;
+  const scored: [Offer, number, boolean][] = collected.map((offer, i) => {
+    const nombra = nombrados[i] ?? null;
+    const score = nombra === null || esTema ? scores[i] : nombra ? 1 : 0;
     return [offer, score, categoryMatches(query, offer.categories, offer.name)];
   });
 
-  const threshold = mode === 'category' ? CATEGORY_MATCH_RATIO : requiredMatchRatio(query);
-  let strict = scored.filter((item) => item[1] > 0 && item[1] + 1e-9 >= threshold);
-  let relaxed = false;
+  let strict = scored.filter((item) => alcanza(item[1]));
+  let relaxed = esTema;
 
   if (strict.length === 0 && scored.length > 0) {
     relaxed = true;

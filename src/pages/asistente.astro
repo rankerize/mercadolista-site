@@ -161,6 +161,26 @@ import { CITIES } from '../lib/cities';
 
       <!-- Resultados del Asistente -->
       <section id="assistant-results" hidden></section>
+
+      <section class="budget-box" aria-labelledby="budget-title">
+        <h2 id="budget-title" class="budget-title">💰 ¿Qué cocino con mi presupuesto?</h2>
+        <p class="budget-intro">
+          Indica cuántas personas comen y cuánto quieres gastar. Te mostramos las recetas que caben, con su costo estimado.
+        </p>
+        <form id="budget-form" class="budget-form">
+          <label class="budget-field" for="budget-people">
+            <span>👥 Personas</span>
+            <input id="budget-people" class="budget-input" type="number" min="1" max="20" step="1" value="4" required />
+          </label>
+          <label class="budget-field" for="budget-amount">
+            <span>💵 Presupuesto (COP)</span>
+            <input id="budget-amount" class="budget-input" type="number" min="5000" max="10000000" step="1000" value="100000" required />
+          </label>
+          <button type="submit" class="btn-assistant-ask"><span>Ver recetas</span></button>
+        </form>
+        <p id="budget-status" class="budget-status" role="status"></p>
+        <div id="budget-results" class="budget-results" hidden></div>
+      </section>
     </main>
 
     <script>
@@ -524,5 +544,259 @@ import { CITIES } from '../lib/cities';
         }, 120);
       }
     </script>
+    <script>
+      const budgetForm = document.querySelector<HTMLFormElement>('#budget-form')!;
+      const budgetPeople = document.querySelector<HTMLInputElement>('#budget-people')!;
+      const budgetAmount = document.querySelector<HTMLInputElement>('#budget-amount')!;
+      const budgetStatus = document.querySelector<HTMLElement>('#budget-status')!;
+      const budgetResults = document.querySelector<HTMLElement>('#budget-results')!;
+      const assistantInput = document.querySelector<HTMLTextAreaElement>('#assistant-input')!;
+      const assistantForm = document.querySelector<HTMLFormElement>('#assistant-form')!;
+
+      const money = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+
+      interface IngredienteBudget {
+        nombre: string;
+        cantidad: string;
+        empaques: number;
+        empaque: string;
+        tienda: string;
+        precio: number;
+        costo: number;
+        url: string;
+      }
+      interface RecetaBudget {
+        id: string;
+        receta: string;
+        descripcion: string;
+        consejo: string;
+        costoEstimado: number;
+        cabeEnPresupuesto: boolean;
+        diferencia: number;
+        costoParcial: boolean;
+        faltantes: string[];
+        ingredientes: IngredienteBudget[];
+      }
+      interface ResultadoBudget {
+        personas: number;
+        presupuesto: number;
+        ciudad: string;
+        preciosGeneradosEn: string;
+        recetas: RecetaBudget[];
+      }
+
+      function el(tag: string, className?: string, text?: string): HTMLElement {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function cocinar(receta: RecetaBudget, personas: number) {
+        assistantInput.value = `${receta.receta} para ${personas} personas`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        assistantForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      }
+
+      function renderCard(receta: RecetaBudget, data: ResultadoBudget): HTMLElement {
+        const card = el('article', receta.cabeEnPresupuesto ? 'budget-card budget-card--ok' : 'budget-card budget-card--no');
+        card.append(el('h3', 'budget-card-title', receta.receta));
+        card.append(el('p', 'budget-card-desc', receta.descripcion));
+        card.append(el('p', 'budget-card-cost', money.format(receta.costoEstimado)));
+
+        const diff = receta.cabeEnPresupuesto
+          ? `Te sobran ${money.format(receta.diferencia)}`
+          : `Te faltan ${money.format(-receta.diferencia)}`;
+        card.append(el('p', 'budget-card-diff', diff));
+
+        if (receta.costoParcial) {
+          card.append(el('p', 'budget-card-warn', `Sin precio para: ${receta.faltantes.join(', ')}. No se puede calcular el total completo.`));
+        }
+
+        const details = el('details', 'budget-card-details');
+        details.append(el('summary', '', 'Ver ingredientes'));
+        const list = el('ul', 'budget-ingredients');
+        for (const ing of receta.ingredientes) {
+          const linea = `${ing.nombre}: ${ing.cantidad}. Comprar ${ing.empaques} × ${ing.empaque} en ${ing.tienda} (${money.format(ing.costo)})`;
+          list.append(el('li', '', linea));
+        }
+        details.append(list);
+        if (receta.consejo) details.append(el('p', 'budget-card-tip', `💡 ${receta.consejo}`));
+        card.append(details);
+
+        const btn = el('button', 'btn-budget-cook', 'Cocinar esta receta →') as HTMLButtonElement;
+        btn.type = 'button';
+        btn.addEventListener('click', () => cocinar(receta, data.personas));
+        card.append(btn);
+        return card;
+      }
+
+      function renderBudget(data: ResultadoBudget) {
+        budgetResults.replaceChildren();
+        const ok = data.recetas.filter((r) => r.cabeEnPresupuesto).length;
+        const summary = ok > 0
+          ? `${ok} ${ok === 1 ? 'receta cabe' : 'recetas caben'} en tu presupuesto de ${money.format(data.presupuesto)} para ${data.personas} personas.`
+          : `Ninguna receta cabe en ${money.format(data.presupuesto)} para ${data.personas} personas. Estas son las más económicas.`;
+        budgetResults.append(el('p', 'budget-summary', summary));
+        budgetResults.append(el('p', 'budget-prices-date', `Precios de ${data.ciudad} calculados el ${new Date(data.preciosGeneradosEn).toLocaleDateString('es-CO')}.`));
+
+        const grid = el('div', 'budget-grid');
+        for (const receta of data.recetas) grid.append(renderCard(receta, data));
+        budgetResults.append(grid);
+        budgetResults.hidden = false;
+      }
+
+      budgetForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const personas = Number(budgetPeople.value);
+        const presupuesto = Number(budgetAmount.value);
+        budgetStatus.textContent = 'Calculando recetas…';
+        budgetResults.hidden = true;
+        budgetResults.replaceChildren();
+        try {
+          const res = await fetch(`/api/recetas-presupuesto?personas=${personas}&presupuesto=${presupuesto}`);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || 'No pudimos calcular las recetas.');
+          budgetStatus.textContent = '';
+          renderBudget(data as ResultadoBudget);
+        } catch (err) {
+          budgetStatus.textContent = (err as Error).message;
+        }
+      });
+    </script>
+
+    <style is:global>
+      .budget-box {
+        margin: 2rem auto 0;
+        max-width: 1100px;
+        padding: 1.5rem;
+        background: #fff;
+        border: 1px solid #e3d9c8;
+        border-radius: 16px;
+      }
+
+      .budget-title {
+        font-size: 1.5rem;
+        margin: 0 0 0.4rem;
+      }
+
+      .budget-intro {
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+
+      .budget-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: flex-end;
+      }
+
+      .budget-field {
+        display: grid;
+        gap: 0.35rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .budget-input {
+        padding: 0.6rem 0.8rem;
+        border: 1.5px solid #d1d5db;
+        border-radius: 10px;
+        font-size: 1rem;
+        min-width: 180px;
+      }
+
+      .budget-status {
+        color: var(--muted);
+        min-height: 1.2rem;
+      }
+
+      .budget-summary {
+        font-weight: 600;
+        margin: 1rem 0 0.2rem;
+      }
+
+      .budget-prices-date {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 0 0 1rem;
+      }
+
+      .budget-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      .budget-card {
+        display: grid;
+        gap: 0.5rem;
+        padding: 1rem;
+        border-radius: 14px;
+        border: 1.5px solid #e3d9c8;
+        background: #fffdf8;
+      }
+
+      .budget-card--ok {
+        border-color: #0e6a45;
+      }
+
+      .budget-card--no {
+        opacity: 0.85;
+      }
+
+      .budget-card-title {
+        font-size: 1.1rem;
+        margin: 0;
+      }
+
+      .budget-card-desc,
+      .budget-card-store,
+      .budget-card-tip {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .budget-card-cost {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .budget-card-diff {
+        margin: 0;
+        font-weight: 600;
+        color: #0e6a45;
+      }
+
+      .budget-card--no .budget-card-diff {
+        color: #b45309;
+      }
+
+      .budget-card-warn {
+        margin: 0;
+        font-size: 0.85rem;
+        color: #b45309;
+      }
+
+      .budget-ingredients {
+        margin: 0.4rem 0;
+        padding-left: 1.1rem;
+        font-size: 0.9rem;
+      }
+
+      .btn-budget-cook {
+        justify-self: start;
+        padding: 0.5rem 0.9rem;
+        border: none;
+        border-radius: 999px;
+        background: #0e6a45;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
   </body>
 </html>

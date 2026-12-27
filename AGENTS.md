@@ -91,6 +91,12 @@ Los usuarios y las listas viven en Firebase. El proyecto es `mercadologo`.
 
 ---
 
+## ⚡ Búsquedas guardadas y long tail
+
+Las páginas `/search`, `/collection`, `/categoria` y `/api/buscar` leen resultados que el VPS guarda en Supabase cada día a las 4 a. m. (`getResults` en `src/lib/searchCache.ts`), con consulta en vivo como respaldo. **Antes de tocar esas páginas, el ranking o los proveedores, lee `docs/BUSQUEDAS.md`.**
+
+---
+
 ## 📂 Estructura del Código
 
 ```text

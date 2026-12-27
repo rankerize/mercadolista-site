@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { findCity } from '../../lib/cities';
-import { searchWithAlternates } from '../../lib/providers';
-import { buildReport } from '../../lib/ranking';
+import { getResults, logSearch } from '../../lib/searchCache';
 import { checkRateLimit, rateLimitResponse } from '../../lib/rateLimit';
 
 // Máximo de productos que se piden a cada tienda (VTEX admite hasta 50 por consulta).
@@ -34,10 +33,15 @@ export const GET: APIRoute = async ({ request, url }) => {
 
   try {
     const city = findCity(ciudadParam);
-    const outcomes = await searchWithAlternates(query, city, RESULTADOS_POR_TIENDA);
-    const mode = url.searchParams.get('modo') === 'categoria' ? 'category' : 'search';
-    const report = buildReport(query, outcomes, mode);
-    report.city = { id: city.id, name: city.name };
+    const category = url.searchParams.get('modo') === 'categoria';
+    // «vivo=1» es el botón «Actualizar precios»: ignora lo guardado.
+    const result = await getResults(query, city, {
+      live: url.searchParams.get('vivo') === '1',
+      limit: RESULTADOS_POR_TIENDA,
+      mode: category ? 'category' : 'search',
+    });
+    const report = { ...result.report, updated_at: result.updatedAt };
+    logSearch(query, city.id, report.offers.length, category ? 'categoria' : 'busqueda', request.headers.get('user-agent'));
 
     return new Response(JSON.stringify(report), {
       status: 200,

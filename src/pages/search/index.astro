@@ -1,7 +1,7 @@
 ---
 import '../../styles/styles.css';
-import { searchWithAlternates } from '../../lib/providers';
-import { buildReport } from '../../lib/ranking';
+import { getResults, logSearch } from '../../lib/searchCache';
+import { searchKey } from '../../lib/searchKeys';
 import { findCity } from '../../lib/cities';
 import Nav from '../../components/Nav.astro';
 import AddToListModal from '../../components/AddToListModal.astro';
@@ -20,18 +20,22 @@ if (query.length < 2) {
 
 const city = findCity(Astro.url.searchParams.get('ciudad') || 'bogota');
 
-// Precios en vivo para el render inicial; si tarda, el cliente consulta /api/buscar
+// Lo guardado a las 4 a. m. si existe; si no, en vivo. Si todo falla, PlpView consulta desde el cliente.
 let report: Record<string, any> | null = null;
+let updatedAt: string | null = null;
+let related: { slug: string; title: string }[] = [];
+let canonicalCollection: string | null = null;
 try {
-  const searchPromise = searchWithAlternates(query, city);
-  const timeoutPromise = new Promise<never>((_, reject) =>
-    setTimeout(() => reject(new Error('SSR timeout')), 4000)
-  );
-  const outcomes = (await Promise.race([searchPromise, timeoutPromise])) as any;
-  report = buildReport(query, outcomes);
+  const result = await getResults(query, city, { timeoutMs: 4000 });
+  report = result.report;
+  updatedAt = result.updatedAt;
+  related = result.variants;
+  const key = searchKey(query);
+  if (result.indexable && key) canonicalCollection = `${BASE}/collection/${key.slug}`;
 } catch {
-  // Sin datos en SSR: PlpView consulta los precios desde el cliente
+  // Sin datos en SSR
 }
+logSearch(query, city.id, report?.offers?.length ?? 0, 'busqueda', Astro.request.headers.get('user-agent'));
 
 const verdict = report?.verdict ?? null;
 const offers = [...(report?.offers ?? [])].sort((a, b) => (a.price || 0) - (b.price || 0));
@@ -54,6 +58,7 @@ const crumbs = [
     <title>{`Precios de "${query}" en Colombia hoy · Mercado Lista`}</title>
     <meta name="description" content={`Compara precios de ${query} en Falabella, Éxito, Alkosto, D1, Jumbo y más tiendas de Colombia.`} />
     <meta name="robots" content="noindex,follow" />
+    {canonicalCollection && <link rel="canonical" href={canonicalCollection} />}
     <meta name="theme-color" content="#0e6a45" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -72,12 +77,14 @@ const crumbs = [
       crumbs={crumbs}
       offers={offers}
       verdict={verdict}
+      updatedAt={updatedAt}
+      related={related}
     />
 
     <AddToListModal />
 
     <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios en tiempo real para Colombia</p>
+      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios para Colombia</p>
     </footer>
     <style>
       .site-footer {
