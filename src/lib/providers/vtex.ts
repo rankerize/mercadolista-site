@@ -184,3 +184,24 @@ export async function searchVtex(store: VtexStoreConfig, query: string, city: Ci
   const payload = await res.json();
   return parseVtex(payload, store, limit);
 }
+
+/** Un producto exacto por su dirección (`/<linkText>/p`), sin pasar por la búsqueda. */
+export async function fetchVtexProduct(store: VtexStoreConfig, linkText: string, city: City): Promise<Offer[]> {
+  const regionId = await getRegionId(store, city);
+  if (!regionId) {
+    throw new Error(`no publica precios para ${city.name}`);
+  }
+  const url = `${store.api_root}/api/catalog_system/pub/products/search/${encodeURIComponent(linkText)}/p`;
+  const res = await fetch(url, {
+    headers: {
+      'Accept': 'application/json',
+      'Cookie': `vtex_segment=${vtexSegment(regionId)}`,
+      'User-Agent': USER_AGENT,
+    },
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+  return parseVtex(await res.json(), store, 5);
+}

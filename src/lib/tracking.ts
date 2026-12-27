@@ -111,3 +111,13 @@ export function latestPrice(product: Pick<TrackedProduct, 'initial_price' | 'pri
   const sorted = [...(product.price_history || [])].sort((a, b) => a.checked_at.localeCompare(b.checked_at));
   return Number(sorted.at(-1)?.price ?? product.initial_price);
 }
+
+/** Cuánto cambió respecto al precio de cuando se empezó a seguir. */
+export function priceChange(initial: number, current: number): { diff: number; percent: number } {
+  const diff = Number(current) - Number(initial);
+  return { diff, percent: Number(initial) > 0 ? Math.round((diff / Number(initial)) * 1000) / 10 : 0 };
+}
+
+export function lastCheck(product: Pick<TrackedProduct, 'created_at' | 'price_history'>): string {
+  return (product.price_history || []).map((p) => p.checked_at).sort().at(-1) || product.created_at;
+}

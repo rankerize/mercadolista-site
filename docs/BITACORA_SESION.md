@@ -139,3 +139,21 @@ Lista en la sección 8 de [`SUPABASE.md`](SUPABASE.md). Lo primero: cambiar el s
 - Verificado: RLS, `anon` sin permisos (la API pública responde 401), contenedores `healthy`, 46 pruebas.
 - Botón revisado en la página de resultados, también en tamaño móvil. Después, el usuario confirmó que seguir un producto funciona; en la base quedó 1 producto con su precio inicial en el historial. «Dejar de seguir» no se ha probado desde la app.
 - No se tocó Firebase ni la web publicada.
+
+### Adición del 2026-11-30 — revisión automática de precios
+- Instalado `/opt/revisor-precios/` y activado `revisor-precios.timer` (10:00 UTC).
+- Descargada `node:22-alpine` (239 MB según `docker image inspect`); la conserva el contenedor
+  `revisor-precios-imagen`, creado y no iniciado. No se modificó la limpieza diaria.
+- Ensayo desde el VPS: 5 de 5. Primera pasada real: 5 precios guardados, sin cambios de precio.
+- El servicio de systemd se ejecutó con éxito sin nada pendiente. **Aún no se ha visto una pasada
+  disparada por el temporizador.**
+- Se bajó el plazo mínimo de 20 a 6 horas: con 20, la pasada diaria siguiente no habría revisado nada.
+- No se tocaron las demás aplicaciones, Firebase ni la web publicada. 60 pruebas pasan.
+
+### Nota del 2026-12-27 — seguimiento del revisor
+- El temporizador se ha ejecutado solo; la última pasada fue el 2026-12-27 a las 10:05 UTC.
+  Historial: 135 precios; 2 productos con algún cambio.
+- Pasadas recientes: un producto de Jumbo (Tajada 5 Und 65g) no aparece desde el 24 y el 27
+  tampoco apareció uno de D1. No se anota precio en esos casos. **Causa sin comprobar**; el
+  conector descarta las ofertas no disponibles, así que puede ser falta de existencias.
+- `main` avanzó 2 commits (presupuesto de recetas). No tocan los archivos de esta rama.

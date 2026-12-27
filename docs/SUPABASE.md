@@ -13,7 +13,8 @@ Empieza aquí. Estado a **2026-11-30** (en el VPS algunas marcas son UTC y dicen
 | Tablas y permisos de listas y usuarios | ✅ Aplicados, vacíos (hay 1 usuario de prueba) |
 | Listas y perfiles en la app con Supabase | ❌ Sin hacer |
 | Seguir un producto y «Mis productos» | ✅ Probado guardando desde la app local. No está en producción |
-| Revisión automática de precios y avisos | ❌ Sin hacer |
+| Revisión diaria de precios en el VPS | ✅ Programada; la primera pasada manual encontró 5 de 5 |
+| Avisos de cambios de precio | ❌ Sin hacer |
 | Registro y recuperación con contraseña | ❌ Sin hacer (falta correo SMTP) |
 | Migración de datos desde Firebase | ❌ Sin hacer |
 | Copia de seguridad | ⚠️ Una copia manual en el VPS; restauración sin probar |
@@ -93,8 +94,42 @@ volver a ejecutarse.
   (responde 404 fuera del modo local).
 - No hay botón en compras internacionales.
 - El precio inicial lo envía el navegador: sirve a quien lo sigue, no como dato verificado.
-- Pendiente: revisor periódico (con `service_role`, solo en servidor, agrupando por URL y ciudad
-  y limitando la frecuencia hacia las tiendas) y avisos.
+- Pendiente: avisos de cambios. La revisión automática se describe abajo.
+
+### Revisión automática de precios
+
+```text
+systemd (10:00 UTC = 5:00 a. m. Colombia, hasta 10 min después)
+  └─ /opt/revisor-precios/revisar-precios.sh
+       ├─ lee en Postgres qué revisar (docker exec)
+       ├─ contenedor node:22-alpine: consulta las tiendas. Sin claves de la base
+       └─ escribe los precios en public.price_history
+```
+
+- Código: `src/lib/priceCheck.ts` (reutiliza los conectores de la app) y `scripts/precios/`.
+- Agrupa por tienda, URL y ciudad; pausa de 3 s; máximo 200 ofertas por pasada; deja una
+  tienda tras 3 errores seguidos; no repite lo revisado hace menos de 6 horas.
+- Solo anota si es la misma URL, o el mismo código de barras y hay uno solo. No usa parecidos.
+- La URL guardada solo se acepta si es del sitio de la tienda; las consultas van a las
+  direcciones configuradas en el código.
+- El contenedor `revisor-precios-imagen` está creado y **nunca se inicia**: evita que la
+  limpieza diaria (`docker image prune -a`) borre Node. **No borrarlo.**
+
+| Para | Comando en el VPS |
+|---|---|
+| Ver las últimas pasadas | `journalctl -u revisor-precios.service -n 50 --no-pager` |
+| Próxima pasada | `systemctl list-timers revisor-precios.timer` |
+| Ensayo sin guardar | `/opt/revisor-precios/revisar-precios.sh --ensayo --todos` |
+| Pausar | `systemctl disable --now revisor-precios.timer` |
+| Reanudar | `systemctl enable --now revisor-precios.timer` |
+
+**Actualizarlo:** un cambio en los conectores no llega solo al VPS. Ejecutar
+`npm run build:precios` e instalar `scripts/precios/build/revisar-precios.mjs` en
+`/opt/revisor-precios/` (permisos 644).
+
+**Límites:** si falla, solo queda en el registro: **nadie recibe un aviso**. El servicio termina
+con error cuando había ofertas y no encontró ninguna; un fallo parcial no lo marca. Las tiendas
+pueden cambiar sus API o bloquear el servidor. El historial crece una fila por producto y pasada.
 
 Productos más seguidos, sin datos personales (en el SQL Editor):
 

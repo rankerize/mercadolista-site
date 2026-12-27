@@ -24,7 +24,7 @@ if (!SUPABASE_MODE) {
         <a href="/">← Volver a buscar</a>
       </div>
       <h1>Mis productos</h1>
-      <p class="lead">Versión de prueba. Todavía no se revisan los precios automáticamente.</p>
+      <p class="lead">Versión de prueba. Revisa la fecha del último precio de cada producto.</p>
     </header>
     <main class="legal-container">
       <p id="tracked-status" role="status">Cargando…</p>
@@ -33,7 +33,7 @@ if (!SUPABASE_MODE) {
     </main>
 
     <script>
-      import { listTracked, unfollow, latestPrice, isWebUrl, type TrackedProduct } from '../lib/tracking';
+      import { listTracked, unfollow, latestPrice, priceChange, lastCheck, isWebUrl, type TrackedProduct } from '../lib/tracking';
       import { supabaseLoginWithGoogle } from '../lib/supabaseAuth';
 
       const status = document.getElementById('tracked-status')!;
@@ -55,7 +55,12 @@ if (!SUPABASE_MODE) {
         box.append(make('p', `${product.store_name} · ${product.city}`));
         const since = new Date(product.created_at).toLocaleDateString('es-CO');
         box.append(make('p', `Al seguirlo (${since}): ${money(product.initial_price)}`));
-        box.append(make('p', `Último precio guardado: ${money(latestPrice(product))}`));
+        const current = latestPrice(product);
+        const { diff, percent } = priceChange(product.initial_price, current);
+        const trend = diff === 0 ? 'sin cambios'
+          : `${diff < 0 ? '▼ bajó' : '▲ subió'} ${money(Math.abs(diff))} (${Math.abs(percent).toLocaleString('es-CO')} %)`;
+        box.append(make('p', `Último precio guardado: ${money(current)} · ${trend}`));
+        box.append(make('p', `Última vez que se anotó: ${new Date(lastCheck(product)).toLocaleString('es-CO')}`));
         if (isWebUrl(product.url)) {
           const link = make('a', 'Ver en la tienda');
           link.href = product.url;

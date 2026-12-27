@@ -1,0 +1,12 @@
+# Instalar en /etc/systemd/system/ y activar: systemctl enable --now revisor-precios.timer
+[Unit]
+Description=Mercado Lista: revisión diaria de precios
+
+[Timer]
+# 10:00 UTC = 5:00 a. m. en Colombia
+OnCalendar=*-*-* 10:00:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

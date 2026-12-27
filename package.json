@@ -9,7 +9,8 @@
     "sitemap": "node scripts/generate-sitemap.mjs",
     "build": "node scripts/build-taxco-tree.mjs && node scripts/generate-sitemap.mjs && ASTRO_TELEMETRY_DISABLED=1 astro build && cp server.cjs dist/server.cjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:precios": "esbuild scripts/precios/revisar-precios.ts --bundle --platform=node --target=node22 --format=esm --outfile=scripts/precios/build/revisar-precios.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^9.0.0",

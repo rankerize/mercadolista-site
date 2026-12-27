@@ -8,3 +8,4 @@ node_modules/
 .astro/
 firebase-debug.log
 .env.local
+scripts/precios/build/
