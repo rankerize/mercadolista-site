@@ -7,7 +7,7 @@
 - Lo que la gente busca y las categorías que visita entran en la pasada siguiente.
 - De cada producto salen sus presentaciones: «leche 1 litro», «leche six pack», «arroz libra», «huevos x30».
 
-**Estado (27 de diciembre de 2026):** el proceso diario está instalado y funcionando en el VPS. La web publicada **todavía no lo usa**: falta unir esta rama a `main` y poner dos variables en Hostinger (ver «Activar en producción»).
+**Estado (27 de diciembre de 2026): activo en producción.** mercadolista.com usa lo guardado y el proceso diario está instalado en el VPS. La primera pasada automática está programada para el 28 de diciembre a las 4:00 a. m.; hasta esa fecha todas fueron lanzadas a mano.
 
 ## Resultados medidos (27 de diciembre de 2026)
 
@@ -114,15 +114,44 @@ scp scripts/busquedas/build/actualizar.mjs scripts/busquedas/actualizar.sh vps-f
 
 Usa la imagen `node:22-alpine`, conservada por el contenedor `revisor-precios-imagen` frente a la limpieza diaria de imágenes. **No lo borren.**
 
-## Activar en producción
+## Producción
 
-1. Unir `feat/busquedas-cache` a `main` (despliega la web).
-2. En Hostinger, añadir a la aplicación Node dos variables de entorno y reiniciarla:
-   - `SUPABASE_URL` = `https://srv1760223.hstgr.cloud`
-   - `SUPABASE_ANON_KEY` = la clave pública `ANON_KEY` del `.env` de Supabase. **Nunca la `SERVICE_ROLE_KEY`.**
-3. Abrir `/collection/leche` y comprobar que dice «Precios guardados el…».
+Activada el 27 de diciembre de 2026 (commit `54ce5c5` en `main`).
 
-Sin el paso 2 la web funciona como hoy; no se rompe nada.
+En Hostinger (Variables de entorno de mercadolista.com) hay dos variables:
+
+- `SUPABASE_URL` = `https://srv1760223.hstgr.cloud`
+- `SUPABASE_ANON_KEY` = la clave pública `ANON_KEY` del `.env` de Supabase. **Nunca la `SERVICE_ROLE_KEY`.**
+
+Después de cambiarlas hay que pulsar **«Aplicar cambios»**; sin eso no se guardan ni se reinicia la aplicación. Sin las variables la web funciona consultando las tiendas en vivo.
+
+### Medidas en mercadolista.com
+
+Una sola medición por página, desde un Mac en Colombia, antes del despliegue y con lo guardado activo:
+
+| Página | Antes | Ahora, 1ª visita |
+|---|---|---|
+| `/search?query=leche` | 3,2 s | 0,7 s |
+| `/search?query=leche+paca+de+6` | 3,8 s ¹ | 0,6 s |
+| `/categoria/tecnologia` | 3,4 s | 0,9 s |
+| `/collection/iphone-15` | 3,2 s | 1,0 s |
+
+Las segundas visitas tardaron entre 0,6 y 0,7 s. El sitemap de búsquedas tenía 617 páginas.
+
+¹ Medida después del despliegue y antes de configurar las variables.
+
+### Comprobar que sigue funcionando
+
+1. Abrir `/collection/leche`: debe decir «Precios guardados: …» con una fecha de las últimas 24 horas.
+2. Si no aparece o la página da `404`, mirar en el VPS qué responde Supabase a la web:
+
+```bash
+docker logs --since 10m supabase-envoy 2>&1 | grep search_pages | grep '"node"' | tail
+```
+
+Un `401` significa que la clave de Hostinger no es la correcta (pasó al configurarla la primera vez). La web no muestra ningún error en ese caso: consulta en vivo.
+
+3. Si la fecha es vieja, revisar el proceso diario (ver «El proceso en el VPS»). Con datos de más de 30 horas la web vuelve a consultar en vivo. No hay aviso automático.
 
 Para probar en local, las mismas variables pueden ir en `.env.local` como `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_ANON_KEY` (el archivo está fuera de Git).
 
