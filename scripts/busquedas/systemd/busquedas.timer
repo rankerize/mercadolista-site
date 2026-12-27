@@ -1,0 +1,11 @@
+# Instalar en /etc/systemd/system/ y activar: systemctl enable --now busquedas.timer
+[Unit]
+Description=Mercado Lista: búsquedas guardadas cada madrugada
+
+[Timer]
+# 09:00 UTC = 4:00 a. m. en Colombia (no tiene horario de verano)
+OnCalendar=*-*-* 09:00:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

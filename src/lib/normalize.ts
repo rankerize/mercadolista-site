@@ -67,7 +67,8 @@ export function tokens(text: string): string[] {
 }
 
 export function tokenMatches(token: string, productTokens: Set<string>, productText: string): boolean {
-  const options = SYNONYMS[token] || new Set([token]);
+  // hasOwn: «constructor» no es un sinónimo heredado del objeto.
+  const options = Object.hasOwn(SYNONYMS, token) ? SYNONYMS[token] : new Set([token]);
   for (const opt of options) {
     if (productTokens.has(opt)) return true;
   }

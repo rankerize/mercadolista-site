@@ -9,8 +9,7 @@ import {
   getCollectionSeo,
   getRootDepartments,
 } from '../../lib/collectionTaxonomy';
-import { searchStores } from '../../lib/providers';
-import { buildReport } from '../../lib/ranking';
+import { getResults, logSearch } from '../../lib/searchCache';
 import { findCity } from '../../lib/cities';
 import { cop } from '../../lib/normalize';
 import Nav from '../../components/Nav.astro';
@@ -88,21 +87,27 @@ const huinchaItems: HuinchaItem[] = huinchaNav ? huinchaNav.items : getTaxChildr
   emoji: '🏷️',
 }));
 
-// Consultar precios en tiempo real para la categoría y ordenar por precio ascendente
+// Precios de la categoría, ordenados de menor a mayor
 const city = findCity('bogota');
 const query = collNode?.query || cat.nombre.toLowerCase();
 let liveOffers: any[] = [];
 let verdict: any = null;
 
+let updatedAt: string | null = null;
+let related: { slug: string; title: string }[] = [];
+
+// Lo guardado a las 4 a. m. si existe; si no, en vivo.
 try {
-  const outcomes = await searchStores(query, city, 20);
-  const report = buildReport(query, outcomes);
-  const rawOffers = report?.offers ?? [];
+  const result = await getResults(query, city, { timeoutMs: 4000, limit: 20 });
+  const rawOffers: any[] = result.report.offers ?? [];
   liveOffers = [...rawOffers].sort((a, b) => (a.price || 0) - (b.price || 0)).slice(0, 48);
-  verdict = report?.verdict ?? null;
+  verdict = result.report.verdict ?? null;
+  updatedAt = result.updatedAt;
+  related = result.variants;
 } catch {
-  // Graceful fallback
+  // Sin datos en SSR: el cliente completa la consulta
 }
+logSearch(query, city.id, liveOffers.length, 'categoria', Astro.request.headers.get('user-agent'));
 
 const crumbData = [
   { name: 'Inicio', item: BASE },
@@ -121,7 +126,7 @@ const rootDepartments = getRootDepartments();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Precios {cat.nombre} en Colombia hoy · Mercado Lista</title>
-    <meta name="description" content={`Compara precios de ${cat.nombre.toLowerCase()} en Falabella, Éxito, Alkosto, D1, Jumbo y más tiendas de Colombia. Precios actualizados en tiempo real.`} />
+    <meta name="description" content={`Compara precios de ${cat.nombre.toLowerCase()} en Falabella, Éxito, Alkosto, D1, Jumbo y más tiendas de Colombia. Precios actualizados cada día.`} />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={`Precios ${cat.nombre} en Colombia hoy`} />
     <meta property="og:description" content={`Precios actualizados de ${items.length} productos de ${cat.nombre.toLowerCase()} en supermercados y tiendas colombianas.`} />
@@ -154,9 +159,11 @@ const rootDepartments = getRootDepartments();
       crumbs={crumbData}
       offers={liveOffers}
       verdict={verdict}
+      updatedAt={updatedAt}
+      related={related}
       huinchaItems={huinchaItems}
       huinchaKicker={huinchaNav?.kicker || `CATEGORÍAS DE ${cat.nombre.toUpperCase()} (NIVEL 2)`}
-      huinchaSubtitle={huinchaNav?.subtitle || `Navegue entre nuestras categorías oficiales con precios comparados en tiempo real`}
+      huinchaSubtitle={huinchaNav?.subtitle || `Navegue entre nuestras categorías oficiales con precios comparados cada día`}
       showFaq
       isTechCategory={isTechCategory}
     />
@@ -164,7 +171,7 @@ const rootDepartments = getRootDepartments();
     <AddToListModal />
 
     <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios en tiempo real para Colombia</p>
+      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios para Colombia</p>
     </footer>
 
     <style>

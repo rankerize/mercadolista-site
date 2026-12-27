@@ -22,6 +22,10 @@ interface Props {
   huinchaSubtitle?: string;
   showFaq?: boolean;
   isTechCategory?: boolean;
+  /** Fecha del guardado que se está mostrando; null si los precios son en vivo. */
+  updatedAt?: string | null;
+  /** Presentaciones y búsquedas relacionadas: «Leche 1 litro», «Leche six pack». */
+  related?: { slug: string; title: string }[];
 }
 
 const {
@@ -38,7 +42,15 @@ const {
   huinchaSubtitle = '',
   showFaq = false,
   isTechCategory = false,
+  updatedAt = null,
+  related = [],
 } = Astro.props;
+
+const updatedLabel = updatedAt
+  ? new Date(updatedAt).toLocaleString('es-CO', {
+      timeZone: 'America/Bogota', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit',
+    })
+  : null;
 
 const BASE = 'https://mercadolista.com';
 const topOffers = offers;
@@ -116,6 +128,19 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
       )}
 
       {errorMsg && <div class="error-banner" role="alert">{errorMsg}</div>}
+
+      {related.length > 0 && (
+        <nav class="related-searches" aria-label="Presentaciones">
+          {related.map((item) => (
+            <a class="related-chip" href={`/collection/${item.slug}${city.id === 'bogota' ? '' : `?ciudad=${city.id}`}`}>{item.title}</a>
+          ))}
+        </nav>
+      )}
+
+      <p class="updated-note" id="cat-updated" hidden={!updatedLabel}>
+        <span id="cat-updated-text">{updatedLabel && `Precios guardados: ${updatedLabel}`}</span>
+        <button type="button" class="btn-live-now" id="btn-live-now">Ver precios de ahora</button>
+      </p>
 
       {/* ── Barra Móvil de Chips: Filtros, Ciudad y Ordenación ─────── */}
       <div class="mobile-filter-trigger-bar">
@@ -620,7 +645,21 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         return '$ ' + Math.round(val).toLocaleString('es-CO');
       }
 
+      function showUpdated(value: string | null | undefined) {
+        const note = document.getElementById('cat-updated');
+        if (!note) return;
+        note.hidden = !value;
+        if (value) {
+          const when = new Date(value).toLocaleString('es-CO', {
+            timeZone: 'America/Bogota', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit',
+          });
+          const text = document.getElementById('cat-updated-text');
+          if (text) text.textContent = `Precios guardados: ${when}`;
+        }
+      }
+
       function renderOffers(report: any) {
+        showUpdated(report.updated_at);
         if (!grid) return;
         const rawOffers = report.offers || [];
         const sorted = [...rawOffers].sort((a: any, b: any) => (a.price || 0) - (b.price || 0));
@@ -830,14 +869,14 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         applyFiltersAndSort();
       }
 
-      async function fetchLiveCategoryOffers(q: string, c: string) {
+      async function fetchLiveCategoryOffers(q: string, c: string, live = false) {
         if (!q) return;
         if (liveLoader) liveLoader.style.display = 'block';
         if (grid) grid.style.display = 'none';
         if (noResultsBox) noResultsBox.style.display = 'none';
 
         try {
-          const res = await fetch(`/api/buscar?q=${encodeURIComponent(q)}&ciudad=${encodeURIComponent(c)}`);
+          const res = await fetch(`/api/buscar?q=${encodeURIComponent(q)}&ciudad=${encodeURIComponent(c)}${live ? '&vivo=1' : ''}`);
           if (!res.ok) throw new Error('Error al consultar precios en vivo');
           const report = await res.json();
           renderOffers(report);
@@ -1075,7 +1114,10 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 
       // Botón de refrescar precios
       refreshBtn?.addEventListener('click', () => {
-        fetchLiveCategoryOffers(query, currentCity);
+        fetchLiveCategoryOffers(query, currentCity, true);
+      });
+      document.getElementById('btn-live-now')?.addEventListener('click', () => {
+        fetchLiveCategoryOffers(query, currentCity, true);
       });
 
       // Eliminar chip individual
@@ -1117,6 +1159,39 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 
 <style is:global>
       /* Global: las tarjetas que pinta el cliente (innerHTML) no reciben el scope de Astro */
+      .related-searches {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding: 0.25rem 0 0.75rem;
+        scrollbar-width: thin;
+      }
+      .related-chip {
+        flex: 0 0 auto;
+        border: 1px solid #d9e5df;
+        border-radius: 999px;
+        padding: 0.4rem 0.85rem;
+        font-size: 0.85rem;
+        color: #0e6a45;
+        background: #fff;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .related-chip:hover, .related-chip:focus-visible { background: #eef7f2; }
+      .updated-note { margin: 0 0 0.75rem; font-size: 0.82rem; color: #64748b; }
+      .updated-note[hidden] { display: none; }
+      .btn-live-now {
+        border: 0;
+        background: none;
+        padding: 0.25rem 0;
+        margin-left: 0.5rem;
+        font: inherit;
+        font-weight: 600;
+        color: #0e6a45;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
       .cat-page-container {
         width: 100%;
         max-width: none;

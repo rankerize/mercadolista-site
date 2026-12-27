@@ -1,0 +1,12 @@
+# Instalar en /etc/systemd/system/
+[Unit]
+Description=Mercado Lista: actualización diaria de búsquedas guardadas
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/busquedas/actualizar.sh
+TimeoutStartSec=70min
+Nice=19

@@ -1,7 +1,7 @@
 ---
 import '../../styles/styles.css';
-import { searchStores } from '../../lib/providers';
-import { buildReport } from '../../lib/ranking';
+import { getResults, findCached, logSearch, FRESH_HOURS } from '../../lib/searchCache';
+import { searchKey, slugToQuery } from '../../lib/searchKeys';
 import { findCity } from '../../lib/cities';
 import { getKeywordCollection } from '../../lib/keywordCollections';
 import Nav from '../../components/Nav.astro';
@@ -12,8 +12,18 @@ import PlpView from '../../components/PlpView.astro';
 
 const BASE = 'https://mercadolista.com';
 
-const { slug } = Astro.params;
-const collection = getKeywordCollection(slug ?? '');
+const { slug = '' } = Astro.params;
+const fixed = getKeywordCollection(slug);
+const city = findCity(Astro.url.searchParams.get('ciudad') || 'bogota');
+
+// Además de las colecciones fijas, cada búsqueda guardada y cada presentación tiene su página.
+// Solo lo que ya está guardado: una URL inventada no dispara consultas a las tiendas.
+const saved = fixed ? null : await findCached(slugToQuery(slug), city.id);
+const key = searchKey(slugToQuery(slug));
+if (!fixed && saved && key && key.slug !== slug) {
+  return Astro.redirect(`/collection/${key.slug}`, 301);
+}
+const collection = fixed ?? (saved ? { slug, nombre: saved.title, query: saved.title } : null);
 
 if (!collection) {
   Astro.response.status = 404;
@@ -23,21 +33,28 @@ const nombre = collection?.nombre ?? 'Producto';
 const query = collection?.query ?? '';
 const canonicalUrl = `${BASE}/collection/${slug}`;
 
-const city = findCity(Astro.url.searchParams.get('ciudad') || 'bogota');
-
-// Precios en vivo para el render inicial; si tarda, PlpView consulta /api/buscar
 let report: Record<string, any> | null = null;
+let updatedAt: string | null = null;
+let related: { slug: string; title: string }[] = [];
+let indexable = Boolean(fixed);
 if (collection) {
   try {
-    const searchPromise = searchStores(query, city);
-    const timeoutPromise = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error('SSR timeout')), 4000)
-    );
-    const outcomes = (await Promise.race([searchPromise, timeoutPromise])) as any;
-    report = buildReport(query, outcomes);
+    const result = saved && Date.now() - Date.parse(saved.updatedAt!) <= FRESH_HOURS * 3_600_000
+      ? saved
+      : await getResults(query, city, { timeoutMs: 4000 });
+    report = result.report;
+    updatedAt = result.updatedAt;
+    related = result.variants.length > 0 ? result.variants : (saved?.variants ?? []);
+    // Desde «Leche 1 litro» se puede volver a todas las leches.
+    if (key && key.slug !== key.baseSlug && related.length > 0) {
+      related = [{ slug: key.baseSlug, title: 'Todas las presentaciones' }, ...related.filter((v) => v.slug !== key.slug)];
+    }
+    // Una presentación hereda del producto base; con pocas ofertas no se indexa.
+    indexable = Boolean(fixed) || (result.indexable && result.report.offers.length >= 3);
   } catch {
     // Sin datos en SSR: el cliente completa la consulta
   }
+  logSearch(query, city.id, report?.offers?.length ?? 0, 'busqueda', Astro.request.headers.get('user-agent'));
 }
 
 const verdict = report?.verdict ?? null;
@@ -58,9 +75,9 @@ const crumbs = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{`Comparador de precios de ${nombre} en Colombia hoy · Mercado Lista`}</title>
-    <meta name="description" content={`Compara el precio de ${nombre} en Éxito, Falabella, Alkosto, Ktronix, Jumbo y más tiendas de Colombia. Precios en tiempo real.`} />
+    <meta name="description" content={`Compara el precio de ${nombre} en Éxito, Falabella, Alkosto, Ktronix, Jumbo y más tiendas de Colombia. Precios actualizados cada día.`} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta name="robots" content={collection ? 'index,follow' : 'noindex,follow'} />
+    <meta name="robots" content={indexable ? 'index,follow' : 'noindex,follow'} />
     <meta property="og:title" content={`Precios de ${nombre} en Colombia hoy`} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
@@ -88,6 +105,8 @@ const crumbs = [
         crumbs={crumbs}
         offers={offers}
         verdict={verdict}
+        updatedAt={updatedAt}
+        related={related}
       />
     ) : (
       <main class="cat-page-container">
@@ -99,7 +118,7 @@ const crumbs = [
     <AddToListModal />
 
     <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios en tiempo real para Colombia</p>
+      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios para Colombia</p>
     </footer>
     <style>
       .site-footer {

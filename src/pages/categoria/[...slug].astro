@@ -9,8 +9,7 @@ import {
   getCollectionSeo,
   getCollectionBreadcrumbItems,
 } from '../../lib/collectionTaxonomy';
-import { searchStores } from '../../lib/providers';
-import { buildReport } from '../../lib/ranking';
+import { getResults, logSearch } from '../../lib/searchCache';
 import { findCity } from '../../lib/cities';
 import { cop } from '../../lib/normalize';
 import Nav from '../../components/Nav.astro';
@@ -89,7 +88,7 @@ if (!node && !collNode && segments.length === 2) {
       icono: legacyItem.icono,
       query: legacyItem.nombre,
       titleSeo: `Precio de ${legacyItem.nombre} en Colombia hoy · Mercado Lista`,
-      metaDesc: `¿Dónde comprar ${legacyItem.nombre} más barato en Colombia? Compara precios en tiempo real.`,
+      metaDesc: `¿Dónde comprar ${legacyItem.nombre} más barato en Colombia? Compara precios actualizados cada día.`,
       h1: `${legacyItem.icono} Precio de ${legacyItem.nombre} en Colombia`,
       childIds: [],
       level: 2,
@@ -107,23 +106,23 @@ const canonicalUrl = `${BASE}/categoria/${collNode ? collNode.slugPath : taxPath
 const ciudadParam  = Astro.url.searchParams.get('ciudad') || 'bogota';
 const city         = findCity(ciudadParam);
 
-// Consultar precios en tiempo real para cualquier nodo con query asignado
-// Timeout protector de 4s para SSR veloz: si tarda más, el cliente hidrata en vivo
+// Lo guardado a las 4 a. m. si existe; si no, en vivo con un tope de 4 s y el cliente completa.
 let report: Record<string, any> | null = null;
 let errorMsg: string | null = null;
+let updatedAt: string | null = null;
+let related: { slug: string; title: string }[] = [];
 
 if (node.query) {
   try {
-    const searchPromise = searchStores(node.query, city);
-    const timeoutPromise = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error('SSR timeout')), 4000)
-    );
-    const outcomes = (await Promise.race([searchPromise, timeoutPromise])) as any;
-    report = buildReport(node.query, outcomes);
+    const result = await getResults(node.query, city, { timeoutMs: 4000 });
+    report = result.report;
+    updatedAt = result.updatedAt;
+    related = result.variants;
   } catch {
-    // Si da timeout o error en SSR, no bloqueamos la renderización:
-    // El cliente hidratará automáticamente en tiempo real con /api/buscar
+    // Sin datos en SSR: el cliente hidrata con /api/buscar
   }
+  // Las categorías que se visitan entran en la actualización diaria.
+  logSearch(node.query, city.id, report?.offers?.length ?? 0, 'categoria', Astro.request.headers.get('user-agent'));
 }
 
 const verdict  = report?.verdict ?? null;
@@ -261,7 +260,7 @@ if (huinchaNav && huinchaNav.items.length > 0) {
   }));
 }
 const huinchaKicker = huinchaNav?.kicker || (isCelularesCat ? 'LÍNEAS Y MARCAS OFICIALES DE CELULARES' : `SUBCATEGORÍAS DE ${node.nombre.toUpperCase()}`);
-const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre nuestras familias de telefonía oficial con envíos a toda Colombia y precios en tiempo real' : 'Navegue entre nuestras subcategorías con precios actualizados');
+const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre nuestras familias de telefonía oficial con envíos a toda Colombia y precios actualizados cada día' : 'Navegue entre nuestras subcategorías con precios actualizados');
 
 ---
 
@@ -308,13 +307,15 @@ const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre
       huinchaSubtitle={huinchaSubtitle}
       showFaq
       isTechCategory={catId === 'tecnologia'}
+      updatedAt={updatedAt}
+      related={related}
     />
 
 
     <AddToListModal />
 
     <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios en tiempo real para Colombia</p>
+      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios para Colombia</p>
     </footer>
 
     {/* Scripts interactivos para hidratación en tiempo real, filtros laterales, ordenación instantánea y modal de listas */}
