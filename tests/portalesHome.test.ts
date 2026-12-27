@@ -1,29 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { alternar, coleccionesFalabella, elegirAlkosto, limpiarNombre } from '../src/lib/portalesHome';
+import { alternar, coleccionesFalabella, comparar, elegir } from '../src/lib/portalesHome';
+import { limpiarNombre, type Articulo } from '../src/lib/tiendasHome';
 import { parseFalabella } from '../src/lib/providers/falabella';
 import type { EnTienda } from '../src/lib/homePrecios';
 
-const hit = (code_string: string, name_text_es: string, extra = {}) => ({
-  code_string, name_text_es, lowestprice_double: 1000, url_es_string: '/x/p/1', 'img-310wx310h_string': 'https://i/x.webp', instockflag_boolean: true, ...extra,
-});
-const jumbo = (...eans: string[]): EnTienda[] => [['jumbo', 'Jumbo', new Map(eans.map((e) => [e, { precio: 900, url: 'u' }]))]];
+const art = (ean: string, nombre: string, categoria = ''): Articulo => ({ ean, nombre, categoria, marca: null, imagen: 'i', precio: 1000, url: 'u' });
+const en = (id: string, precio: number, ...eans: string[]): EnTienda => [id, id, new Map(eans.map((e) => [e, { precio, url: 'u' }]))];
 
-describe('elegirAlkosto', () => {
-  const A = '7704712454955';
-  const B = '6937574810107';
-  it('solo muestra ofertas que también vende otra tienda', () => {
-    const r = elegirAlkosto({ hits: [hit(A, 'Nevera MABE'), hit(B, 'TV TCL')] }, jumbo(A));
-    expect(r.map((d) => d.nombre)).toEqual(['Nevera MABE']);
-    expect(r[0].otras?.[0]).toMatchObject({ nombre: 'Jumbo', precio: 900 });
+describe('elegir', () => {
+  it('deja por fuera combos, cobros y licores', () => {
+    const l = [art('1', 'TV LG + Barra'), art('2', 'BOLSA PAPEL EXITO'), art('3', 'Cerveza Lata x6'), art('4', 'Soda', '/Vinos y licores/'), art('5', 'Arroz Diana')];
+    expect(elegir(l).map((x) => x.nombre)).toEqual(['Arroz Diana']);
   });
-  it('deja por fuera combos y agotados', () => {
-    const hits = [hit(A, 'TV LG + Barra de sonido'), hit(B, 'TV TCL', { instockflag_boolean: false })];
-    expect(elegirAlkosto({ hits }, jumbo(A, B))).toEqual([]);
+  it('no deja que una sección ocupe todo ni repite códigos', () => {
+    expect(elegir([art('1', 'TV A'), art('01', 'TV A'), art('2', 'TV B'), art('3', 'TV C')]).map((x) => x.ean)).toEqual(['1', '2']);
   });
-  it('no deja que una sección ocupe todo', () => {
-    const eans = ['7704712454951', '7704712454952', '7704712454953', '7704712454954'];
-    expect(elegirAlkosto({ hits: eans.map((e, i) => hit(e, `TV ${i}`)) }, jumbo(...eans))).toHaveLength(3);
-  });
+});
+
+it('compara con las demás tiendas, sin contar la misma ni su hermana', () => {
+  const d = comparar('alkosto', art('0123', 'TV'), [en('alkosto', 1000, '123'), en('ktronix', 1000, '123'), en('jumbo', 900, '123')]);
+  expect(d.otras?.map((o) => o.tienda)).toEqual(['jumbo']);
 });
 
 it('limpia medidas y separadores del título', () => {

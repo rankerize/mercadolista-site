@@ -4,7 +4,7 @@ import productos from '../data/home-productos.json';
 import copiaInicial from '../data/home-precios.json';
 import { findCity } from './cities';
 import { copiaDiaria, fechaCorta } from './copiaDiaria';
-import { STORES } from './providers';
+import { STORES, type StoreDef } from './providers';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
 import { getRegionId, vtexSegment } from './providers/vtex';
 
@@ -33,7 +33,7 @@ export interface ProductoHome {
 type Hallado = { precio: number; url: string };
 export type EnTienda = [id: string, nombre: string, hallados: Map<string, Hallado>];
 
-const claveEan = (ean: unknown) => String(ean ?? '').replace(/\D/g, '').replace(/^0+/, '');
+export const claveEan = (ean: unknown) => String(ean ?? '').replace(/\D/g, '').replace(/^0+/, '');
 const porClave = (eans: string[]) => new Map(eans.map((e) => [claveEan(e), e]));
 // Las tiendas guardan el mismo código con el cero inicial o sin él.
 const conYSinCero = (eans: string[]) => [...new Set(eans.flatMap((e) => [e, claveEan(e)]))];
@@ -62,19 +62,44 @@ export function leerTienda(payload: unknown, site: string, eans = EANS): Map<str
   return out;
 }
 
+type TiendaVtex = Extract<StoreDef, { type: 'vtex' }>;
+const EN_FILA = 3;
+const filas = new Map<string, Promise<unknown>[]>();
+
+/** Consulta el catálogo de una tienda VTEX en Bogotá: pocas a la vez, y reintenta si la tienda falla. */
+export async function pedirVtex(store: TiendaVtex, filtro: string): Promise<any> {
+  const carriles = filas.get(store.id) ?? Array.from({ length: EN_FILA }, () => Promise.resolve() as Promise<unknown>);
+  filas.set(store.id, carriles);
+  const turno = carriles.shift()!;
+  const tarea = turno.then(() => pedirConReintento(store, filtro));
+  carriles.push(tarea.catch(() => {}));
+  return tarea;
+}
+
+async function pedirConReintento(store: TiendaVtex, filtro: string): Promise<any> {
+  const region = await getRegionId(store, findCity('bogota'));
+  if (!region) throw new Error(`${store.name} no publica precios para Bogotá`);
+  for (let intento = 0; ; intento++) {
+    try {
+      const res = await fetch(`${store.api_root}/api/catalog_system/pub/products/search?${filtro}&_from=0&_to=49`, {
+        headers: { Accept: 'application/json', Cookie: `vtex_segment=${vtexSegment(region)}`, 'User-Agent': 'Mozilla/5.0' },
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!res.ok) throw new Error(`${store.name}: HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      if (intento === 3) throw err;
+      await new Promise((r) => setTimeout(r, 700 * 2 ** intento));
+    }
+  }
+}
+
 /** Precio en Bogotá de cada código de barras en una tienda VTEX. */
 export async function buscarEnVtex(id: string, eans: string[]): Promise<EnTienda> {
   const store = STORES.find((s) => s.id === id);
   if (store?.type !== 'vtex') throw new Error(`${id} no es una tienda VTEX`);
-  const region = await getRegionId(store, findCity('bogota'));
-  if (!region) throw new Error(`${store.name} no publica precios para Bogotá`);
   const filtro = conYSinCero(eans).map((ean) => `fq=alternateIds_Ean:${ean}`).join('&');
-  const res = await fetch(`${store.api_root}/api/catalog_system/pub/products/search?${filtro}&_from=0&_to=49`, {
-    headers: { Accept: 'application/json', Cookie: `vtex_segment=${vtexSegment(region)}`, 'User-Agent': 'Mozilla/5.0' },
-    signal: AbortSignal.timeout(12000),
-  });
-  if (!res.ok) throw new Error(`${store.name}: HTTP ${res.status}`);
-  return [id, store.name, leerTienda(await res.json(), store.site, eans)];
+  return [id, store.name, leerTienda(await pedirVtex(store, filtro), store.site, eans)];
 }
 
 async function buscarEnAlkosto(eans: string[]): Promise<EnTienda> {

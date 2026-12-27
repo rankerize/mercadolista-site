@@ -7,8 +7,11 @@ const VENCIDA = 7 * 24 * HORA; // no se muestra
 const REINTENTO = HORA / 2;
 const ESPERA_MAX = 2500;
 
+// Las renovaciones van una tras otra: varias a la vez hacen que las tiendas respondan con error 500.
+let fila: Promise<unknown> = Promise.resolve();
+
 /** Devuelve una función que entrega la copia vigente, o null si ya no hay una reciente. */
-export function copiaDiaria<T extends { medido_en: string }>(nombre: string, inicial: T, consultar: () => Promise<T>) {
+export function copiaDiaria<T extends { medido_en: string }>(nombre: string, inicial: T, consultar: (previa: T) => Promise<T>) {
   let copia = inicial;
   let enCurso: Promise<void> | null = null;
   let ultimoIntento = 0;
@@ -18,7 +21,9 @@ export function copiaDiaria<T extends { medido_en: string }>(nombre: string, ini
     if (enCurso) return enCurso;
     if (Date.now() - ultimoIntento < REINTENTO) return Promise.resolve();
     ultimoIntento = Date.now();
-    enCurso = consultar()
+    const turno = fila.then(() => consultar(copia));
+    fila = turno.catch(() => {});
+    enCurso = turno
       .then((nueva) => { copia = nueva; })
       .catch((err) => console.error(`[home] No se pudo renovar ${nombre}:`, err instanceof Error ? err.message : err))
       .finally(() => { enCurso = null; });
@@ -30,9 +35,11 @@ export function copiaDiaria<T extends { medido_en: string }>(nombre: string, ini
       const pendiente = renovar();
       if (edad() > ESPERAR) await Promise.race([pendiente, new Promise((r) => setTimeout(r, ESPERA_MAX))]);
     }
-    return edad() < VENCIDA ? copia : null;
+    return vencida(copia.medido_en) ? null : copia;
   };
 }
+
+export const vencida = (iso: string) => !(Date.now() - Date.parse(iso) < VENCIDA);
 
 export const fechaCorta = (iso: string) =>
   new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' });
