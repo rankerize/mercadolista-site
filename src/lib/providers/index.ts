@@ -33,8 +33,8 @@ function shortError(storeName: string, error: unknown): string {
   return `${storeName}: ${msg.slice(0, 140)}`;
 }
 
-export async function searchStores(query: string, city: City, limit = 16): Promise<StoreOutcome[]> {
-  const tasks = STORES.map(async (store): Promise<StoreOutcome> => {
+export async function searchStores(query: string, city: City, limit = 16, include: (storeId: string) => boolean = () => true): Promise<StoreOutcome[]> {
+  const tasks = STORES.filter((store) => include(store.id)).map(async (store): Promise<StoreOutcome> => {
     try {
       let offers: Offer[] = [];
       if (store.type === 'vtex') {
@@ -65,9 +65,9 @@ export async function searchStores(query: string, city: City, limit = 16): Promi
 }
 
 // Busca la consulta principal y sus sinónimos de categoría, y une los resultados por tienda.
-export async function searchWithAlternates(query: string, city: City, limit = 16): Promise<StoreOutcome[]> {
+export async function searchWithAlternates(query: string, city: City, limit = 16, include?: (storeId: string) => boolean): Promise<StoreOutcome[]> {
   const queries = [query, ...alternatesFor(query)];
-  const lists = await Promise.all(queries.map((q) => searchStores(q, city, limit)));
+  const lists = await Promise.all(queries.map((q) => searchStores(q, city, limit, include)));
   return mergeOutcomes(lists);
 }
 

@@ -227,7 +227,7 @@ carulla_id,carulla_ruta,taxco_slugPath,confianza,origen,score
 27185518,"Despensa > Salsas, condimentos y especias > Sal Y Bicarbonato",alimentos-y-bebidas/despensa,heredado,heredado,0.7
 27185521,"Despensa > Salsas, condimentos y especias > Salsa De Tomate",alimentos-y-bebidas/despensa,heredado,heredado,0.7
 27185525,"Despensa > Salsas, condimentos y especias > Salsas De Cocina Y Bases",alimentos-y-bebidas/despensa,heredado,heredado,0.7
-27185527,"Despensa > Salsas, condimentos y especias > Sopas Y Cremas",alimentos-y-bebidas/despensa/sopas-cremas-y-bases/sopas-y-cremas,revisado_ok,directo,0.733
+27185527,"Despensa > Salsas, condimentos y especias > Sopas Y Cremas",alimentos-y-bebidas/despensa/sopas-cremas-y-bases,revisado_corregido,directo,
 27185821,Electrodomésticos > Cocción de alimentos > Estufas portátiles,deportes-y-aire-libre/camping/estufas-portatiles,revisado_ok,directo,0.7
 27185810,Electrodomésticos > Cocción de alimentos > Freidoras,electrohogar/electrodomesticos-cocina/freidoras,auto,directo,0.76
 27185820,Electrodomésticos > Cocción de alimentos > Hornos eléctricos,electrohogar/electrodomesticos-cocina/hornos-electricos,auto,directo,0.76
@@ -571,8 +571,8 @@ carulla_id,carulla_ruta,taxco_slugPath,confianza,origen,score
 27185758,Mascotas > Accesorios para mascotas > Transporte de mascotas,mascotas,heredado,heredado,0.7
 27185186,Mascotas > Alimento para mascotas,mascotas,heredado,heredado,0.7
 27185752,Mascotas > Alimento para mascotas > Alimento medicado,mascotas,heredado,heredado,0.7
-27185750,Mascotas > Alimento para mascotas > Alimentos húmedo,mascotas/gatos/comida-y-snacks-gatos-alimento/humedo-para-gatos,revisado_ok,directo,0.587
-27185751,Mascotas > Alimento para mascotas > Alimentos seco,mascotas/gatos/comida-y-snacks-gatos/alimento-seco-para-gatos,revisado_ok,directo,0.527
+27185750,Mascotas > Alimento para mascotas > Alimentos húmedo,mascotas,revisado_corregido,directo,
+27185751,Mascotas > Alimento para mascotas > Alimentos seco,mascotas,revisado_corregido,directo,
 27185753,Mascotas > Alimento para mascotas > Snacks para mascotas,mascotas/otros-animales/comidas-y-snacks-mascotas,revisado_ok,directo,0.542
 27185188,Mascotas > Belleza e higiene,mascotas,heredado,heredado,0.7
 27185769,Mascotas > Belleza e higiene > Arenas y areneros,mascotas,heredado,heredado,0.7
@@ -1044,12 +1044,12 @@ carulla_id,carulla_ruta,taxco_slugPath,confianza,origen,score
 271054546,Tecnologia > Televisores > Televisores Virzo,tecnologia/televisores-y-video,heredado,heredado,0.65
 271054547,Tecnologia > Televisores > Televisores Visivo,tecnologia/televisores-y-video,heredado,heredado,0.65
 271084950,Vehículos,automotriz/vehiculos,revisado_ok,directo,0.7
-27185082,Vinos y licores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,revisado_ok,directo,0.7
+27185082,Vinos y licores,alimentos-y-bebidas/bebidas-y-licores,revisado_corregido,directo,
 27185107,Vinos y licores > Aguardiente,alimentos-y-bebidas/bebidas-y-licores/destilados/aguardiente,auto,directo,0.76
 27185242,Vinos y licores > Aguardiente > Normal,alimentos-y-bebidas/bebidas-y-licores/destilados/aguardiente,heredado,heredado,0.76
 27185243,Vinos y licores > Aguardiente > Sin Azúcar,alimentos-y-bebidas/bebidas-y-licores/licores,revisado_corregido,directo,0.7
-27185110,Vinos y licores > Anchetas,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-27185245,Vinos y licores > Anchetas > Anchetas,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+27185110,Vinos y licores > Anchetas,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+27185245,Vinos y licores > Anchetas > Anchetas,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
 27185106,Vinos y licores > Brandy,alimentos-y-bebidas/bebidas-y-licores/destilados/brandy,auto,directo,0.76
 27185099,Vinos y licores > Cerveza,alimentos-y-bebidas/bebidas-y-licores/cervezas,auto,directo,0.775
 27185232,Vinos y licores > Cerveza > Cerveza Light,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
@@ -1058,14 +1058,14 @@ carulla_id,carulla_ruta,taxco_slugPath,confianza,origen,score
 27185230,Vinos y licores > Cerveza > Cerveza nacional,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
 27185231,Vinos y licores > Cerveza > Cerveza sin alcohol,alimentos-y-bebidas/bebidas-y-licores/cervezas/cervezas-sin-alcohol,auto,directo,0.82
 27185233,Vinos y licores > Cerveza > Refajo,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
-271076497,Vinos y licores > Cigarrillos y vapeadores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-278986183,Vinos y licores > Cigarrillos y vapeadores > Cigarrillos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-278986184,Vinos y licores > Cigarrillos y vapeadores > Vapeadores y otros,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-27185109,Vinos y licores > Cocteles y bases,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-27185103,Vinos y licores > Cognac,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-27185108,Vinos y licores > Cremas y aperitivos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-27185102,Vinos y licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-27185104,Vinos y licores > Mezcal,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+271076497,Vinos y licores > Cigarrillos y vapeadores,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+278986183,Vinos y licores > Cigarrillos y vapeadores > Cigarrillos,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+278986184,Vinos y licores > Cigarrillos y vapeadores > Vapeadores y otros,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+27185109,Vinos y licores > Cocteles y bases,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+27185103,Vinos y licores > Cognac,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+27185108,Vinos y licores > Cremas y aperitivos,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+27185102,Vinos y licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+27185104,Vinos y licores > Mezcal,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
 27185105,Vinos y licores > Ron,alimentos-y-bebidas/bebidas-y-licores/licores/ron,auto,directo,0.775
 27185240,Vinos y licores > Ron > Rones Premium,alimentos-y-bebidas/bebidas-y-licores/licores/ron,heredado,heredado,0.775
 27185241,Vinos y licores > Ron > Rones Super Premium,alimentos-y-bebidas/bebidas-y-licores/licores/ron,heredado,heredado,0.775

@@ -170,7 +170,7 @@ node scripts/catalogo/cargar-local.mjs <carpeta>        # los carga en la base l
 
 - El catálogo cuenta todo título que contenga las palabras («arroz» incluye galletas de
   arroz), así que hace falta ordenar por relevancia al leerlo.
-- Pendiente: cantidad, formato y categoría quedan vacíos.
+- Pendiente: cantidad y formato quedan vacíos.
 
 ### Resultados de la fase 2: Olímpica (Bogotá, 2026-12-23)
 
@@ -251,17 +251,41 @@ node scripts/catalogo/repartir.mjs <carpeta>            # deja categorias-taxco.
 - La categoría de la tienda fija la sección (`taxonomia/mapeo-<tienda>-taxco.csv`) y el título
   baja a la subsección o a la hoja (`scripts/catalogo/reparto.mjs`). Ante la duda, el producto
   se queda en la sección.
-- De 186.404 referencias disponibles en Bogotá (sin garantías extendidas), 49 % llegan a una
-  hoja, 40 % a una sección y 11 % siguen sin mapear.
-- 956 de las 2.656 hojas tienen productos; 742 tienen 3 o más, y 480 los tienen de dos o más
-  tiendas.
+- `cargar-local.mjs` guarda esa categoría en `ofertas.categoria_id` y crea la tabla `categorias`.
+  `productos.categoria_id` toma la mejor de sus tiendas: antes una hoja que una sección, y entre
+  iguales la que repiten más tiendas.
+- En la base local hay 126.263 productos disponibles en Bogotá: 53 % en una hoja, 39 % en una
+  sección y 8 % sin ubicar. Tienen productos 958 de las 2.656 hojas; 739 tienen 3 o más, y 675
+  tienen productos de dos o más tiendas.
+- Cuando dos cadenas distintas llevan el mismo producto a una hoja, coinciden en el 85 %
+  (6.217 de 7.342; Éxito y Carulla cuentan como una).
 - Precisión: en una muestra al azar de 100 productos, unos 5 estaban mal ubicados. Es una
   revisión a ojo, no una medición exacta.
 - Carulla: 44.152 productos propios de 970.227 (`filtro`, igual que Éxito). Copia completa.
 - Carulla y Olímpica respondieron 500 en la primera página de un rango grande y la copia se
   detenía; ahora el rango se divide y sigue.
-- Pendiente: `cargar-local.mjs` todavía no lee `categorias-taxco.csv`, así que
-  `productos.categoria_id` sigue vacío. Faltan D1, Easy, Alkosto, Ktronix y Falabella.
+- Faltan D1, Easy, Alkosto, Ktronix y Falabella.
+
+### Páginas de categoría desde el catálogo (solo en local, 2026-12-27)
+
+```bash
+docker start catalogo-fase0
+docker exec -i catalogo-fase0 psql -U postgres < scripts/catalogo/plp.sql  # una vez, y al cambiarlo
+node scripts/catalogo/servir-local.mjs                                     # puente a la base local
+CATALOGO_URL=http://127.0.0.1:54399 npm run dev
+```
+
+- La web llama a la función `catalogo_plp` por HTTPS, como cualquier función de Supabase
+  (`CATALOGO_URL` y `CATALOGO_KEY`). `servir-local.mjs` imita esa API sobre la base de prueba.
+- Sin `CATALOGO_URL`, si el catálogo no responde, si la categoría no tiene nada copiado o si la
+  ciudad no es Bogotá, la página busca en vivo como antes.
+- Una tarjeta por producto, con la tienda más barata y el precio de las demás. Filtros, orden y
+  páginas se resuelven en la base (`/api/categoria`): 0,1 s en una hoja y 0,3 s en Moda (25.169).
+- D1, Easy, Alkosto, Ktronix y Falabella se buscan en vivo (10 min en memoria) y se unen por
+  código de barras. Si tardan más de 1,5 s la página sale sin ellas y el navegador las suma.
+- El árbol antepone la sección a 684 términos de búsqueda («semillas arroz»), y ninguna tienda
+  titula así. `consultaViva` la quita en este camino; la búsqueda en vivo de siempre la conserva.
+- Pendiente para publicar: pasar tablas, datos y `plp.sql` a Supabase, y programar las copias.
 
 ## Fases
 

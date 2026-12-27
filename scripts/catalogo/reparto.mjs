@@ -6,10 +6,18 @@ const STOP = new Set('de la el y en para los las del con a o por sin al un una e
 const VARIANTES = {
   champu: 'shampoo', smarphone: 'smartphone',
   dama: 'mujer', caballero: 'hombre', masculino: 'hombre', femenino: 'mujer',
+  dog: 'perro', cachorro: 'perro', cachorros: 'perro', canino: 'perro',
+  cat: 'gato', gatito: 'gato', gatitos: 'gato', felino: 'gato',
 };
 // Cómo llaman las tiendas a lo que TaxCo nombra de otra forma.
 const ALIAS = {
   'tecnologia/telefonia/celulares-y-telefonos/smartphones': ['celular', 'iphone'],
+  'mascotas/perros': ['perro'],
+  'mascotas/gatos': ['gato'],
+};
+// Títulos que nombran la hoja pero son otra cosa: la pasta de tomate es una salsa.
+const EXCLUYE = {
+  'alimentos-y-bebidas/despensa/pastas-y-salsas/pastas': /^pasta\b.*\b(tomate|ajo|curry)\b/i,
 };
 // «Otros accesorios» coincide con cualquier cosa.
 const GENERICA = /^(otros|otras|mas)\b|accesorios$/i;
@@ -137,6 +145,7 @@ export function crearRepartidor(nodos) {
       let mejor = { puntos: 0 };
       let segundo = 0;
       for (const candidata of lista) {
+        if (EXCLUYE[candidata.hoja.slugPath]?.test(titulo)) continue;
         const puntos = Math.max(0, ...candidata.nombres.map((a) => puntaje(a, candidata, repetidas, enOrden, enTitulo, tienda, prueba)));
         if (puntos > mejor.puntos) {
           segundo = mejor.puntos;

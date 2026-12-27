@@ -366,7 +366,7 @@ exito_id,exito_ruta,taxco_slugPath,confianza,origen,score
 34185263,"Mercado > Despensa > Quinua, chía y otras semillas",alimentos-y-bebidas/despensa,heredado,heredado,0.7
 34185270,Mercado > Despensa > Sal,alimentos-y-bebidas/despensa/vinagres-aderezos-y-condimentos/sal,revisado_ok,directo,0.743
 34185257,"Mercado > Despensa > Salsas, especias y condimentos",alimentos-y-bebidas/despensa,heredado,heredado,0.7
-34185260,Mercado > Despensa > Sopas y cremas,alimentos-y-bebidas/despensa/sopas-cremas-y-bases/sopas-y-cremas,revisado_ok,directo,0.743
+34185260,Mercado > Despensa > Sopas y cremas,alimentos-y-bebidas/despensa/sopas-cremas-y-bases,revisado_corregido,directo,
 34185259,Mercado > Despensa > Tortillas y tacos,alimentos-y-bebidas/despensa,heredado,heredado,0.7
 347532254,Mercado > Dulces y chocolatería > Chicles,alimentos-y-bebidas/dulces-y-snacks/dulces-y-caramelos/chicles,revisado_ok,directo,0.743
 34185099,Mercado > Frutas y verduras,alimentos-y-bebidas/frutas-y-verduras,revisado_ok,directo,0.7
@@ -844,7 +844,7 @@ exito_id,exito_ruta,taxco_slugPath,confianza,origen,score
 34185600,Vehículos > Llantas y rines > Llantas para motos,automotriz/rines-y-llantas/llantas,revisado_ok,directo,0.5
 34185603,Vehículos > Llantas y rines > Neumáticos,automotriz/rines-y-llantas,heredado,heredado,0.7
 34185602,Vehículos > Llantas y rines > Rines,automotriz/rines-y-llantas/rines,auto,directo,0.85
-34185780,Vinos y licores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,revisado_ok,directo,0.7
+34185780,Vinos y licores,alimentos-y-bebidas/bebidas-y-licores,revisado_corregido,directo,
 34185799,Vinos y licores > Aguardiente,alimentos-y-bebidas/bebidas-y-licores/destilados/aguardiente,auto,directo,0.76
 34185801,Vinos y licores > Brandy,alimentos-y-bebidas/bebidas-y-licores/destilados/brandy,auto,directo,0.76
 34185813,Vinos y licores > Cerveza,alimentos-y-bebidas/bebidas-y-licores/cervezas,auto,directo,0.775
@@ -852,19 +852,19 @@ exito_id,exito_ruta,taxco_slugPath,confianza,origen,score
 34185815,Vinos y licores > Cerveza > Cerveza importada,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
 34185814,Vinos y licores > Cerveza > Cerveza nacional,alimentos-y-bebidas/bebidas-y-licores/cervezas,heredado,heredado,0.775
 34185817,Vinos y licores > Cerveza > Cerveza sin alcohol,alimentos-y-bebidas/bebidas-y-licores/cervezas/cervezas-sin-alcohol,auto,directo,0.82
-34185809,Vinos y licores > Cigarrillos y vapeadores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185810,Vinos y licores > Cigarrillos y vapeadores > Cigarrillos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185811,Vinos y licores > Cigarrillos y vapeadores > Vapeadores y cigarrillos electrónicos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185803,Vinos y licores > Coctelería,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185806,Vinos y licores > Coctelería > Agua tónica y mezcladores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185804,Vinos y licores > Coctelería > Bases para coctel,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185808,Vinos y licores > Coctelería > Ready to drink,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185805,Vinos y licores > Coctelería > Siropes y jarabes,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185807,Vinos y licores > Coctelería > Triple sec,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185800,Vinos y licores > Cognac,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185802,Vinos y licores > Cremas y aperitivos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185797,Vinos y licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-34185812,Vinos y licores > Mezcal,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+34185809,Vinos y licores > Cigarrillos y vapeadores,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185810,Vinos y licores > Cigarrillos y vapeadores > Cigarrillos,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185811,Vinos y licores > Cigarrillos y vapeadores > Vapeadores y cigarrillos electrónicos,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185803,Vinos y licores > Coctelería,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185806,Vinos y licores > Coctelería > Agua tónica y mezcladores,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185804,Vinos y licores > Coctelería > Bases para coctel,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185808,Vinos y licores > Coctelería > Ready to drink,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185805,Vinos y licores > Coctelería > Siropes y jarabes,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185807,Vinos y licores > Coctelería > Triple sec,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185800,Vinos y licores > Cognac,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185802,Vinos y licores > Cremas y aperitivos,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185797,Vinos y licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+34185812,Vinos y licores > Mezcal,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
 34185796,Vinos y licores > Ron,alimentos-y-bebidas/bebidas-y-licores/licores/ron,auto,directo,0.775
 34185791,Vinos y licores > Tequila,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,auto,directo,0.76
 34185794,Vinos y licores > Tequila > Tequila añejo,alimentos-y-bebidas/bebidas-y-licores/destilados/tequila,heredado,heredado,0.76

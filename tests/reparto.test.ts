@@ -35,6 +35,13 @@ describe('Reparto por título', () => {
     expect(hoja('Collar Ondas XS', 'mascotas', '', 'Mascotas > Perros > Accesorios')).toBe('collares-para-perros');
   });
 
+  it('separa perros de gatos y no confunde salsas con pastas', () => {
+    expect(ubicar('Alimento Para Perro PURINA DOG CHOW Cachorro', 'mascotas').nodo.slugPath).toMatch(/^mascotas\/perros/);
+    expect(ubicar('Comida para gatos NUTRISS salmón', 'mascotas').nodo.slugPath).toMatch(/^mascotas\/gatos/);
+    expect(hoja('Pasta Fruco de Tomate 200 G', 'alimentos-y-bebidas/despensa')).not.toBe('pastas');
+    expect(hoja('Pasta Doria Espagueti 250 G', 'alimentos-y-bebidas/despensa')).toBe('pastas');
+  });
+
   it('respeta la sección que ya es hoja y descarta las que no existen', () => {
     expect(hoja('Queso mozzarella Colanta x250g', 'alimentos-y-bebidas/lacteos-y-frescos/quesos')).toBe('quesos');
     expect(ubicar('Arroz', 'no/existe')).toBeNull();

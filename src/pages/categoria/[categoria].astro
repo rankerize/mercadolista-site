@@ -19,6 +19,7 @@ import GoogleAdSense from '../../components/GoogleAdSense.astro';
 import CategoryHuincha, { type HuinchaItem } from '../../components/CategoryHuincha.astro';
 import CategorySeoFaq from '../../components/CategorySeoFaq.astro';
 import PlpView from '../../components/PlpView.astro';
+import { paginaCatalogo } from '../../lib/catalogoPlp';
 import AddToListModal from '../../components/AddToListModal.astro';
 
 const { categoria } = Astro.params;
@@ -91,10 +92,12 @@ const huinchaItems: HuinchaItem[] = huinchaNav ? huinchaNav.items : getTaxChildr
 // Consultar precios en tiempo real para la categoría y ordenar por precio ascendente
 const city = findCity('bogota');
 const query = collNode?.query || cat.nombre.toLowerCase();
-let liveOffers: any[] = [];
-let verdict: any = null;
+// «lacteos» o «despensa» son alias de un departamento entero: esas siguen con su búsqueda.
+const catalogo = collNode && collNode.slugPath === categoria ? await paginaCatalogo(collNode, city, {}, 1500) : null;
+let liveOffers: any[] = catalogo?.offers ?? [];
+let verdict: any = catalogo?.verdict ?? null;
 
-try {
+if (!catalogo) try {
   const outcomes = await searchWithAlternates(query, city, 20);
   const report = buildReport(query, outcomes, 'category');
   const rawOffers = report?.offers ?? [];
@@ -153,6 +156,7 @@ const rootDepartments = getRootDepartments();
       city={city}
       crumbs={crumbData}
       offers={liveOffers}
+      catalogo={catalogo && collNode ? { id: collNode.id, ...catalogo } : null}
       verdict={verdict}
       huinchaItems={huinchaItems}
       huinchaKicker={huinchaNav?.kicker || `CATEGORÍAS DE ${cat.nombre.toUpperCase()} (NIVEL 2)`}

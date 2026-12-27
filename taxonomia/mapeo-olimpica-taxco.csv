@@ -14,8 +14,8 @@ olimpica_id,olimpica_ruta,taxco_slugPath,confianza,origen,score
 8270600,Belleza > Cuidado corporal > Mascarillas,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,revisado_corregido,directo,0.737
 8270500,Belleza > Cuidado corporal > Protector Solar Facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/protector-solar-facial,auto,directo,0.786
 8270800,Belleza > Cuidado corporal > Set Cuidado Facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/sets-de-cuidado-facial,auto,directo,0.786
-8270200,Belleza > Cuidado corporal > Tratamientos Corporales,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo/tratamientos-corporales,auto,directo,0.786
-8750200,Belleza > Cuidado corporal > Tratamientos Corporales,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo/tratamientos-corporales,auto,directo,0.786
+8270200,Belleza > Cuidado corporal > Tratamientos Corporales,belleza-higiene-y-salud,revisado_corregido,directo,
+8750200,Belleza > Cuidado corporal > Tratamientos Corporales,belleza-higiene-y-salud,revisado_corregido,directo,
 8740000,Belleza > Cuidado facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,auto,directo,0.76
 8740300,Belleza > Cuidado facial > Anti Acné,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,heredado,heredado,0.76
 8740400,Belleza > Cuidado facial > Contorno De Ojos,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial/tratamientos-faciales/contorno-de-ojos,auto,directo,0.829
@@ -30,7 +30,7 @@ olimpica_id,olimpica_ruta,taxco_slugPath,confianza,origen,score
 8760100,Belleza > Cuidado para el cabello > Shampoo y acondicionador,belleza-higiene-y-salud/cuidado-capilar/shampoo-y-acondicionador,auto,directo,0.8
 8680000,Belleza > Maquillaje,belleza-higiene-y-salud/maquillaje,auto,directo,0.8
 8681000,Belleza > Maquillaje > Bases,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.8
-8680400,Belleza > Maquillaje > Bálsamos Labiales,belleza-higiene-y-salud/maquillaje/maquillaje-de-labios/balsamo-y-tratamiento-labial,revisado_ok,directo,0.587
+8680400,Belleza > Maquillaje > Bálsamos Labiales,belleza-higiene-y-salud/maquillaje/maquillaje-de-labios,revisado_corregido,directo,
 8680200,Belleza > Maquillaje > Correctores,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.8
 8680100,Belleza > Maquillaje > Delineadores,belleza-higiene-y-salud/maquillaje,heredado,heredado,0.8
 8680900,Belleza > Maquillaje > Fijadores De Maquillaje,belleza-higiene-y-salud/maquillaje/maquillaje-de-rostro/fijador-de-maquillaje,auto,directo,0.82
@@ -349,18 +349,18 @@ olimpica_id,olimpica_ruta,taxco_slugPath,confianza,origen,score
 900011300,Supermercado > Desayuno > Mantequilla y Margarina,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
 900010100,Supermercado > Desayuno > Marcas Propias,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
 900011200,Supermercado > Desayuno > Mermeladas y untables,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
-900010900,Supermercado > Desayuno > Pan Empacado,alimentos-y-bebidas/panaderia-y-pasteleria/pan-empacado,revisado_ok,directo,0.7
+900010900,Supermercado > Desayuno > Pan Empacado,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_corregido,directo,
 900011400,Supermercado > Desayuno > Pancakes,alimentos-y-bebidas/desayunos,heredado,heredado,0.7
 900020000,Supermercado > Despensa,alimentos-y-bebidas/despensa,revisado_ok,directo,0.7
 900020300,Supermercado > Despensa > Aceites,alimentos-y-bebidas/despensa/aceites,auto,directo,0.775
 900020400,Supermercado > Despensa > Arroces Empacados Y Granel,alimentos-y-bebidas/despensa,heredado,heredado,0.7
 900020500,Supermercado > Despensa > Bebidas Calientes,alimentos-y-bebidas/despensa,heredado,heredado,0.7
-900020600,Supermercado > Despensa > Caldos Sopas Y Cremas,alimentos-y-bebidas/despensa/sopas-cremas-y-bases/sopas-y-cremas,revisado_ok,directo,0.51
+900020600,Supermercado > Despensa > Caldos Sopas Y Cremas,alimentos-y-bebidas/despensa/sopas-cremas-y-bases,revisado_corregido,directo,
 900020700,Supermercado > Despensa > Carnes Enlatadas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
 900020800,Supermercado > Despensa > Cereales,alimentos-y-bebidas/desayunos/cereales,revisado_ok,directo,0.7
 900020900,Supermercado > Despensa > Comidas Especiales,alimentos-y-bebidas/despensa,heredado,heredado,0.7
 900021000,Supermercado > Despensa > Dulces Y Conservas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
-900021100,Supermercado > Despensa > Endulzantes,alimentos-y-bebidas/desayunos/azucar-y-endulzante/endulzantes,revisado_ok,directo,0.7
+900021100,Supermercado > Despensa > Endulzantes,alimentos-y-bebidas/desayunos/azucar-y-endulzante,revisado_corregido,directo,
 900021200,Supermercado > Despensa > Galletas,alimentos-y-bebidas/dulces-y-snacks/galletas,revisado_ok,directo,0.7
 900021300,Supermercado > Despensa > Granos,alimentos-y-bebidas/despensa,heredado,heredado,0.7
 900021400,Supermercado > Despensa > Harinas,alimentos-y-bebidas/despensa/harinas,auto,directo,0.775
@@ -370,7 +370,7 @@ olimpica_id,olimpica_ruta,taxco_slugPath,confianza,origen,score
 900021600,Supermercado > Despensa > Modificadores De Leche,alimentos-y-bebidas/despensa,heredado,heredado,0.7
 900021700,Supermercado > Despensa > Pastas Alimenticias,alimentos-y-bebidas/despensa/pastas-y-salsas,revisado_corregido,directo,
 900021800,Supermercado > Despensa > Repostería,alimentos-y-bebidas/despensa,revisado_corregido,directo,0.7
-900021900,Supermercado > Despensa > Salsas-Aderezos-Condimentos,alimentos-y-bebidas/despensa/vinagres-aderezos-y-condimentos/condimentos-y-aderezos,revisado_ok,directo,0.51
+900021900,Supermercado > Despensa > Salsas-Aderezos-Condimentos,alimentos-y-bebidas/despensa,revisado_corregido,directo,
 900022000,Supermercado > Despensa > Vegetales Envasados,alimentos-y-bebidas/despensa/enlatados,revisado_corregido,directo,
 900050000,Supermercado > Frutas y verduras,alimentos-y-bebidas/frutas-y-verduras,revisado_ok,directo,0.7
 900050200,Supermercado > Frutas y verduras > Frutas,alimentos-y-bebidas/frutas-y-verduras/frutas,auto,directo,0.82
@@ -397,12 +397,12 @@ olimpica_id,olimpica_ruta,taxco_slugPath,confianza,origen,score
 900120100,Supermercado > Panadería > Marcas Propias,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
 900120200,Supermercado > Panadería > Panadería Empacada,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
 900120300,Supermercado > Panadería > Panadería Fresca,alimentos-y-bebidas/panaderia-y-pasteleria,heredado,heredado,0.7
-900180300,Supermercado > Para tu Mascota > Alimento para Gato,mascotas/gatos/comida-y-snacks-gatos/alimento-seco-para-gatos,revisado_ok,directo,0.517
+900180300,Supermercado > Para tu Mascota > Alimento para Gato,mascotas/gatos,revisado_corregido,directo,
 900180200,Supermercado > Para tu Mascota > Alimento para Perro,mascotas/perros,revisado_corregido,directo,0.517
 900060100,"Supermercado > Pollo, Carne y Pescado > Aves",alimentos-y-bebidas/carnes,revisado_corregido,directo,0.7
 900170000,Supermercado > Repostería,alimentos-y-bebidas/despensa,revisado_corregido,directo,0.7
 900170400,Supermercado > Repostería > Dulces Y Conservas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
-900170500,Supermercado > Repostería > Endulzantes,alimentos-y-bebidas/desayunos/azucar-y-endulzante/endulzantes,revisado_ok,directo,0.7
+900170500,Supermercado > Repostería > Endulzantes,alimentos-y-bebidas/desayunos/azucar-y-endulzante,revisado_corregido,directo,
 900170600,Supermercado > Repostería > Helados y Paletas,alimentos-y-bebidas/despensa,heredado,heredado,0.7
 900170100,Supermercado > Repostería > Marcas Propias,alimentos-y-bebidas/despensa,heredado,heredado,0.7
 900170300,Supermercado > Repostería > Panadería Empacada,alimentos-y-bebidas/despensa,heredado,heredado,0.7

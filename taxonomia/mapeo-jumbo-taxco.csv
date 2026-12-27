@@ -447,16 +447,16 @@ jumbo_id,jumbo_ruta,taxco_slugPath,confianza,origen,score
 2000044,Supermercado > Pescados Y Mariscos > Sushi,alimentos-y-bebidas/congelados/pescado-y-mariscos,heredado,heredado,0.7
 2000092,Supermercado > Platos Preparados > Helados,alimentos-y-bebidas/congelados/helados,revisado_ok,directo,0.7
 2000093,Supermercado > Platos Preparados > Hielo,alimentos-y-bebidas/congelados/hielo,revisado_ok,directo,0.7
-1000060,Supermercado > Vinos Y Licores,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,revisado_ok,directo,0.7
+1000060,Supermercado > Vinos Y Licores,alimentos-y-bebidas/bebidas-y-licores,revisado_corregido,directo,
 1000067,Supermercado > Vinos Y Licores > Aguardiente,alimentos-y-bebidas/bebidas-y-licores/destilados/aguardiente,auto,directo,0.75
-2000029,Supermercado > Vinos Y Licores > Aperitivos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+2000029,Supermercado > Vinos Y Licores > Aperitivos,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
 2000148,Supermercado > Vinos Y Licores > Brandy,alimentos-y-bebidas/bebidas-y-licores/destilados/brandy,auto,directo,0.75
 2000146,Supermercado > Vinos Y Licores > Cervezas,alimentos-y-bebidas/bebidas-y-licores/cervezas,auto,directo,0.76
-2000178,Supermercado > Vinos Y Licores > Champañas Y Espumoso,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-2000177,Supermercado > Vinos Y Licores > Cognac,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
-1000068,Supermercado > Vinos Y Licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+2000178,Supermercado > Vinos Y Licores > Champañas Y Espumoso,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+2000177,Supermercado > Vinos Y Licores > Cognac,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
+1000068,Supermercado > Vinos Y Licores > Ginebra,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
 1000066,Supermercado > Vinos Y Licores > Ron,alimentos-y-bebidas/bebidas-y-licores/licores/ron,auto,directo,0.76
-1000064,Supermercado > Vinos Y Licores > Tequilas Y Piscos,alimentos-y-bebidas/bebidas-y-licores/vinos-y-licores,heredado,heredado,0.7
+1000064,Supermercado > Vinos Y Licores > Tequilas Y Piscos,alimentos-y-bebidas/bebidas-y-licores,heredado,heredado,
 1000061,Supermercado > Vinos Y Licores > Vino,alimentos-y-bebidas/bebidas-y-licores/vinos,auto,directo,0.76
 2000705,Supermercado > Vinos Y Licores > Vodka,alimentos-y-bebidas/bebidas-y-licores/licores/vodka,auto,directo,0.76
 2000650,Supermercado > Vinos Y Licores > Whisky,alimentos-y-bebidas/bebidas-y-licores/destilados/whisky,auto,directo,0.75

@@ -11,6 +11,7 @@ import {
 } from '../../lib/collectionTaxonomy';
 import { searchWithAlternates } from '../../lib/providers';
 import { buildReport } from '../../lib/ranking';
+import { paginaCatalogo } from '../../lib/catalogoPlp';
 import { findCity } from '../../lib/cities';
 import { cop } from '../../lib/normalize';
 import Nav from '../../components/Nav.astro';
@@ -107,12 +108,15 @@ const canonicalUrl = `${BASE}/categoria/${collNode ? collNode.slugPath : taxPath
 const ciudadParam  = Astro.url.searchParams.get('ciudad') || 'bogota';
 const city         = findCity(ciudadParam);
 
+// Con catálogo propio la página sale completa de la base; las tiendas que faltan se suman en vivo
+const catalogo = collNode ? await paginaCatalogo(collNode, city, {}, 1500) : null;
+
 // Consultar precios en tiempo real para cualquier nodo con query asignado
 // Timeout protector de 4s para SSR veloz: si tarda más, el cliente hidrata en vivo
 let report: Record<string, any> | null = null;
 let errorMsg: string | null = null;
 
-if (node.query) {
+if (!catalogo && node.query) {
   try {
     const searchPromise = searchWithAlternates(node.query, city);
     const timeoutPromise = new Promise<never>((_, reject) =>
@@ -126,12 +130,12 @@ if (node.query) {
   }
 }
 
-const verdict  = report?.verdict ?? null;
+const verdict  = catalogo ? catalogo.verdict : report?.verdict ?? null;
 const rawOffers: any[] = report?.offers ?? [];
 
 // ORDENADO POR PRECIO (MENOR A MAYOR) POR DEFECTO
 const sortedOffers = [...rawOffers].sort((a, b) => (a.price || 0) - (b.price || 0));
-const topOffers = sortedOffers.slice(0, 200);
+const topOffers = catalogo ? catalogo.offers : sortedOffers.slice(0, 200);
 
 // Breadcrumb items
 const crumbData = collNode
@@ -301,6 +305,7 @@ const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre
       city={city}
       crumbs={crumbData}
       offers={topOffers}
+      catalogo={catalogo && collNode ? { id: collNode.id, ...catalogo } : null}
       verdict={verdict}
       errorMsg={errorMsg}
       huinchaItems={huinchaItems}
