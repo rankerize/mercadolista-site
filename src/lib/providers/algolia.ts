@@ -110,7 +110,8 @@ export function parseAlgolia(payload: unknown, store: AlgoliaStoreConfig, limit 
   return offers;
 }
 
-export async function searchAlgolia(store: AlgoliaStoreConfig, query: string, limit = 8): Promise<Offer[]> {
+/** Consulta directa al buscador de la tienda; `body` acepta los parámetros de Algolia. */
+export async function queryAlgolia(store: AlgoliaStoreConfig, body: Record<string, unknown>): Promise<unknown> {
   const [appId, apiKey, index] = await getAlgoliaConfig(store.home_url);
   const url = `https://${appId.toLowerCase()}-dsn.algolia.net/1/indexes/${index}/query`;
 
@@ -124,8 +125,7 @@ export async function searchAlgolia(store: AlgoliaStoreConfig, query: string, li
       'User-Agent': USER_AGENT,
     },
     body: JSON.stringify({
-      query,
-      hitsPerPage: limit,
+      ...body,
       attributesToHighlight: [],
       attributesToRetrieve: [
         'name_text_es',
@@ -149,6 +149,9 @@ export async function searchAlgolia(store: AlgoliaStoreConfig, query: string, li
     throw new Error(`HTTP ${res.status}`);
   }
 
-  const payload = await res.json();
-  return parseAlgolia(payload, store, limit);
+  return res.json();
+}
+
+export async function searchAlgolia(store: AlgoliaStoreConfig, query: string, limit = 8): Promise<Offer[]> {
+  return parseAlgolia(await queryAlgolia(store, { query, hitsPerPage: limit }), store, limit);
 }

@@ -1,5 +1,5 @@
 {
-  "medido_en": "2026-12-27T19:36:09.665Z",
+  "medido_en": "2026-12-27T19:46:55.700Z",
   "precios": {
     "7707284458406": [
       {
@@ -45,6 +45,12 @@
         "nombre": "Carulla",
         "precio": 309315,
         "url": "https://www.carulla.com/microondas-haceb-07-20l-inox-9003706-3261426/p"
+      },
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 319900,
+        "url": "https://www.alkosto.com/horno-microondas-haceb-07-pies-20-litros-plata-push/p/7704353489859"
       }
     ],
     "7500435160544": [
@@ -275,6 +281,12 @@
         "url": "https://www.jumbocolombia.com/televisor-samsung-75-pulgadas-neo-qled-smart-tv-qn75qn70hakxzl-3746496/p"
       },
       {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 4699900,
+        "url": "https://www.alkosto.com/tv-samsung-75-pulgadas-1905-cm-75qn70h-4k-uhd-mini-led/p/8806099025175"
+      },
+      {
         "tienda": "olimpica",
         "nombre": "Olímpica",
         "precio": 5977939,
@@ -293,9 +305,21 @@
         "nombre": "Carulla",
         "precio": 739900,
         "url": "https://www.carulla.com/parlantes-jbl-jblcharge6blkam-45w-negro-negro-3245759/p"
+      },
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 739900,
+        "url": "https://www.alkosto.com/parlante-jbl-inalambrico-bluetooth-charge-6-45w-negro/p/1200130019463"
       }
     ],
     "0195951409382": [
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 5899010,
+        "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-negro-camara-48mpx/p/195951409382"
+      },
       {
         "tienda": "jumbo",
         "nombre": "Jumbo",
@@ -342,6 +366,12 @@
       }
     ],
     "7704353446654": [
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 1619900,
+        "url": "https://www.alkosto.com/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris/p/7704353446654"
+      },
       {
         "tienda": "exito",
         "nombre": "Éxito",
@@ -531,6 +561,12 @@
         "url": "https://www.jumbocolombia.com/barbie-alberca-glam-con-muneca-308365/p"
       },
       {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 83930,
+        "url": "https://www.alkosto.com/set-juego-barbie-piscina-con-muneca/p/194735178285"
+      },
+      {
         "tienda": "exito",
         "nombre": "Éxito",
         "precio": 119900,
@@ -603,6 +639,12 @@
     ],
     "0840493602639": [
       {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 499050,
+        "url": "https://www.alkosto.com/celular-motorola-g06-128gb-4g-azul-ram-4gb-bateria-5200mah/p/840493602639"
+      },
+      {
         "tienda": "olimpica",
         "nombre": "Olímpica",
         "precio": 517926,
@@ -654,6 +696,12 @@
       }
     ],
     "8806097046462": [
+      {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 260900,
+        "url": "https://www.alkosto.com/barra-sonido-samsung-hw-b400f-zl-negro/p/8806097046462"
+      },
       {
         "tienda": "jumbo",
         "nombre": "Jumbo",

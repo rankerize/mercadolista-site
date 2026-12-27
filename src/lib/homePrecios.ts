@@ -1,17 +1,18 @@
-// Precios del home: el mismo producto (mismo código de barras) en las tiendas VTEX.
-// Una consulta por tienda trae todos los productos. El servidor los renueva una vez al día,
-// sin base de datos; src/data/home-precios.json es la copia con la que arranca.
+// Precios del home: el mismo producto (mismo código de barras) en varias tiendas.
+// Una consulta por tienda trae todos los productos. src/data/home-precios.json es la copia inicial.
 import productos from '../data/home-productos.json';
 import copiaInicial from '../data/home-precios.json';
 import { findCity } from './cities';
+import { copiaDiaria, fechaCorta } from './copiaDiaria';
 import { STORES } from './providers';
+import { parseAlgolia, queryAlgolia } from './providers/algolia';
 import { getRegionId, vtexSegment } from './providers/vtex';
 
+/** Las tiendas que suman la canasta. Alkosto entra en la comparación, pero no vende mercado. */
 export const TIENDAS_HOME = ['exito', 'carulla', 'jumbo', 'olimpica'] as const;
-export type TiendaHome = (typeof TIENDAS_HOME)[number];
 
 export interface PrecioTienda {
-  tienda: TiendaHome;
+  tienda: string;
   nombre: string;
   precio: number;
   url: string;
@@ -29,25 +30,23 @@ export interface ProductoHome {
   precios: PrecioTienda[];
 }
 
-const HORA = 60 * 60 * 1000;
-const RENOVAR = 24 * HORA;
-const ESPERAR = 48 * HORA; // tan vieja que vale la pena esperar un momento a la nueva
-const VENCIDA = 7 * 24 * HORA; // no se muestra
-const REINTENTO = HORA / 2;
-const ESPERA_MAX = 2500;
-
-const clave = (ean: unknown) => String(ean ?? '').replace(/\D/g, '').replace(/^0+/, '');
-const EANS = new Map(productos.map((p) => [clave(p.ean), p.ean]));
-
 type Hallado = { precio: number; url: string };
+export type EnTienda = [id: string, nombre: string, hallados: Map<string, Hallado>];
+
+const claveEan = (ean: unknown) => String(ean ?? '').replace(/\D/g, '').replace(/^0+/, '');
+const porClave = (eans: string[]) => new Map(eans.map((e) => [claveEan(e), e]));
+// Las tiendas guardan el mismo código con el cero inicial o sin él.
+const conYSinCero = (eans: string[]) => [...new Set(eans.flatMap((e) => [e, claveEan(e)]))];
+const EANS = productos.map((p) => p.ean);
 
 /** Lee la respuesta de una tienda. Si hay varias publicaciones del mismo código, la más barata. */
-export function leerTienda(payload: unknown, site: string): Map<string, Hallado> {
+export function leerTienda(payload: unknown, site: string, eans = EANS): Map<string, Hallado> {
+  const buscados = porClave(eans);
   const out = new Map<string, Hallado>();
   if (!Array.isArray(payload)) return out;
   for (const product of payload) {
     for (const item of product?.items ?? []) {
-      const ean = EANS.get(clave(item?.ean));
+      const ean = buscados.get(claveEan(item?.ean));
       if (!ean || !product.linkText) continue;
       for (const seller of item.sellers ?? []) {
         const { Price, AvailableQuantity } = seller?.commertialOffer ?? {};
@@ -63,70 +62,63 @@ export function leerTienda(payload: unknown, site: string): Map<string, Hallado>
   return out;
 }
 
-export function armarCopia(porTienda: [TiendaHome, string, Map<string, Hallado>][], medido: Date): CopiaPrecios {
-  const precios: CopiaPrecios['precios'] = {};
-  for (const { ean } of productos) {
-    precios[ean] = porTienda
-      .flatMap(([tienda, nombre, hallados]) => {
-        const hallado = hallados.get(ean);
-        return hallado ? [{ tienda, nombre, ...hallado }] : [];
-      })
-      .sort((a, b) => a.precio - b.precio);
+/** Precio en Bogotá de cada código de barras en una tienda VTEX. */
+export async function buscarEnVtex(id: string, eans: string[]): Promise<EnTienda> {
+  const store = STORES.find((s) => s.id === id);
+  if (store?.type !== 'vtex') throw new Error(`${id} no es una tienda VTEX`);
+  const region = await getRegionId(store, findCity('bogota'));
+  if (!region) throw new Error(`${store.name} no publica precios para Bogotá`);
+  const filtro = conYSinCero(eans).map((ean) => `fq=alternateIds_Ean:${ean}`).join('&');
+  const res = await fetch(`${store.api_root}/api/catalog_system/pub/products/search?${filtro}&_from=0&_to=49`, {
+    headers: { Accept: 'application/json', Cookie: `vtex_segment=${vtexSegment(region)}`, 'User-Agent': 'Mozilla/5.0' },
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!res.ok) throw new Error(`${store.name}: HTTP ${res.status}`);
+  return [id, store.name, leerTienda(await res.json(), store.site, eans)];
+}
+
+async function buscarEnAlkosto(eans: string[]): Promise<EnTienda> {
+  const store = STORES.find((s) => s.id === 'alkosto');
+  if (store?.type !== 'algolia') throw new Error('Falta la configuración de Alkosto');
+  const filters = conYSinCero(eans).map((e) => `objectID:${e}`).join(' OR ');
+  const payload = await queryAlgolia(store, { query: '', hitsPerPage: 50, filters });
+  const buscados = porClave(eans);
+  const hallados = new Map<string, Hallado>();
+  for (const o of parseAlgolia(payload, store, 50)) {
+    const ean = buscados.get(claveEan(o.ean));
+    if (ean) hallados.set(ean, { precio: o.price, url: o.url });
   }
-  return { medido_en: medido.toISOString(), precios };
+  return [store.id, store.name, hallados];
+}
+
+export function preciosDe(ean: string, porTienda: EnTienda[]): PrecioTienda[] {
+  return porTienda
+    .flatMap(([tienda, nombre, hallados]) => {
+      const hallado = hallados.get(ean);
+      return hallado ? [{ tienda, nombre, ...hallado }] : [];
+    })
+    .sort((a, b) => a.precio - b.precio);
+}
+
+export function armarCopia(porTienda: EnTienda[], medido: Date): CopiaPrecios {
+  return { medido_en: medido.toISOString(), precios: Object.fromEntries(EANS.map((ean) => [ean, preciosDe(ean, porTienda)])) };
 }
 
 /** Falla si alguna tienda falla: así una copia nunca mezcla precios de días distintos. */
 export async function consultarPrecios(): Promise<CopiaPrecios> {
-  const bogota = findCity('bogota');
-  // Las tiendas guardan el mismo código con el cero inicial o sin él.
-  const codigos = productos.flatMap((p) => (p.ean.startsWith('0') ? [p.ean, clave(p.ean)] : [p.ean]));
-  const filtro = codigos.map((ean) => `fq=alternateIds_Ean:${ean}`).join('&');
-  const porTienda = await Promise.all(
-    TIENDAS_HOME.map(async (id): Promise<[TiendaHome, string, Map<string, Hallado>]> => {
-      const store = STORES.find((s) => s.id === id);
-      if (store?.type !== 'vtex') throw new Error(`${id} no es una tienda VTEX`);
-      const region = await getRegionId(store, bogota);
-      if (!region) throw new Error(`${store.name} no publica precios para Bogotá`);
-      const res = await fetch(`${store.api_root}/api/catalog_system/pub/products/search?${filtro}&_from=0&_to=49`, {
-        headers: { Accept: 'application/json', Cookie: `vtex_segment=${vtexSegment(region)}`, 'User-Agent': 'Mozilla/5.0' },
-        signal: AbortSignal.timeout(12000),
-      });
-      if (!res.ok) throw new Error(`${store.name}: HTTP ${res.status}`);
-      const hallados = leerTienda(await res.json(), store.site);
-      if (hallados.size === 0) throw new Error(`${store.name} no devolvió productos`);
-      return [id, store.name, hallados];
-    }),
-  );
+  const porTienda = await Promise.all([...TIENDAS_HOME.map((id) => buscarEnVtex(id, EANS)), buscarEnAlkosto(EANS)]);
+  const vacia = porTienda.find(([, , hallados]) => hallados.size === 0);
+  if (vacia) throw new Error(`${vacia[1]} no devolvió productos`);
   return armarCopia(porTienda, new Date());
 }
 
-let copia = copiaInicial as CopiaPrecios;
-let enCurso: Promise<void> | null = null;
-let ultimoIntento = 0;
-
-const edad = () => Date.now() - Date.parse(copia.medido_en);
-
-function renovar(): Promise<void> {
-  if (enCurso) return enCurso;
-  if (Date.now() - ultimoIntento < REINTENTO) return Promise.resolve();
-  ultimoIntento = Date.now();
-  enCurso = consultarPrecios()
-    .then((nueva) => { copia = nueva; })
-    .catch((err) => console.error('[home] No se pudieron renovar los precios:', err instanceof Error ? err.message : err))
-    .finally(() => { enCurso = null; });
-  return enCurso;
-}
+const vigente = copiaDiaria('los precios', copiaInicial as CopiaPrecios, consultarPrecios);
 
 /** null: no hay precios recientes y el home se muestra sin los módulos de precio. */
 export async function preciosHome(): Promise<{ fecha: string; productos: Map<string, ProductoHome> } | null> {
-  if (edad() > RENOVAR) {
-    const pendiente = renovar();
-    if (edad() > ESPERAR) await Promise.race([pendiente, new Promise((r) => setTimeout(r, ESPERA_MAX))]);
-  }
-  if (!(edad() < VENCIDA)) return null;
-  return {
-    fecha: new Date(copia.medido_en).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' }),
+  const copia = await vigente();
+  return copia && {
+    fecha: fechaCorta(copia.medido_en),
     productos: new Map(productos.map((p) => [p.ean, { ...p, precios: copia.precios[p.ean] ?? [] }])),
   };
 }

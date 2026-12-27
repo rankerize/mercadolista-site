@@ -47,7 +47,8 @@ function falabellaPrices(prices: unknown[]): [number, number | null, number | nu
   return [current, regular, falabellaCmr(prices)];
 }
 
-export function parseFalabella(html: string, store: FalabellaStoreConfig, limit = 8): Offer[] {
+/** `soloPropios`: deja por fuera a los vendedores externos. */
+export function parseFalabella(html: string, store: FalabellaStoreConfig, limit = 8, soloPropios = false): Offer[] {
   const marker = '<script id="__NEXT_DATA__"';
   const startIdx = html.indexOf(marker);
   if (startIdx < 0) {
@@ -66,6 +67,7 @@ export function parseFalabella(html: string, store: FalabellaStoreConfig, limit 
   const offers: Offer[] = [];
   for (const product of results) {
     if (typeof product !== 'object' || !product) continue;
+    if (soloPropios && product.sellerId !== 'FALABELLA_COLOMBIA') continue;
     const priced = falabellaPrices(product.prices || []);
     if (!priced) continue;
     const [price, listPrice, cmrPrice] = priced;

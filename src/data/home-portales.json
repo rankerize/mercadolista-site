@@ -1,0 +1,244 @@
+{
+  "alkosto": {
+    "medido_en": "2026-12-27T19:46:55.678Z",
+    "productos": [
+      {
+        "nombre": "TV KALLEY 65\" 65G315 4K-UHD MAX LED Smart TV Google",
+        "marca": "KALLEY",
+        "imagen": "https://cdn.dam.alkosto.com/products/7705946477086/7705946477086-001.webp/tv-kalley-65-pulgadas-164-cm-65g315-4k-uhd-max-led-smart-tv-google?w=310",
+        "precio": 1999900,
+        "url": "https://www.alkosto.com/tv-kalley-65-pulgadas-164-cm-65g315-4k-uhd-max-led-smart/p/7705946477086",
+        "otras": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1999900,
+            "url": "https://www.exito.com/televisor-kalley-65-pulgadas-led-uhd-4k-smart-tv-65g315-3235232/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1999900,
+            "url": "https://www.carulla.com/televisor-kalley-65-pulgadas-led-uhd-4k-smart-tv-65g315-3235232/p"
+          }
+        ]
+      },
+      {
+        "nombre": "Celular SAMSUNG Galaxy A27, 256GB, 5G, Azul, RAM 8GB, Batería 5000mAh, Cámara 50Mpx",
+        "marca": "SAMSUNG",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806099361136/8806099361136-001.webp/celular-samsung-galaxy-a27-256gb-5g-azul-ram-8gb-bateria-5000mah-camara-50mpx?w=310",
+        "precio": 1079050,
+        "url": "https://www.alkosto.com/celular-samsung-galaxy-a27-256gb-5g-azul-ram-8gb-bateria/p/8806099361136",
+        "otras": [
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1099900,
+            "url": "https://www.carulla.com/celular-samsung-galaxy-a27-256-gb-8-gb-ram-azul-3257522/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1129900,
+            "url": "https://www.jumbocolombia.com/celular-samsung-galaxy-a27-5g-8gb-256gb-azul-443016/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1499900,
+            "url": "https://www.exito.com/celular-samsung-galaxy-a27-256-gb-8-gb-ram-azul-3257522/p"
+          }
+        ]
+      },
+      {
+        "nombre": "TV TCL 50\" 50S5K FHD QLED Smart TV Google",
+        "marca": "TCL",
+        "imagen": "https://cdn.dam.alkosto.com/products/6937574810107/6937574810107-001.webp/tv-tcl-50-pulgadas-127-cm-50s5k-fhd-qled-smart-tv-google?w=310",
+        "precio": 1189900,
+        "url": "https://www.alkosto.com/tv-tcl-50-pulgadas-127-cm-50s5k-fhd-qled-smart-tv-google/p/6937574810107",
+        "otras": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1189900,
+            "url": "https://www.exito.com/televisor-tcl-50-pulgadas-qled-fhd-smart-tv-50s5k-3234406/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1189900,
+            "url": "https://www.carulla.com/televisor-tcl-50-pulgadas-qled-fhd-smart-tv-50s5k-3234406/p"
+          }
+        ]
+      },
+      {
+        "nombre": "Computador Portátil ASUS Vivobook 15.6\" X1504MA, Intel Core 5 Serie 3, RAM 8GB, Disco SSD 512GB, Azul",
+        "marca": "ASUS",
+        "imagen": "https://cdn.dam.alkosto.com/products/4711636625630/4711636625630-001.webp/computador-portatil-asus-vivobook-156-pulgadas-x1504ma-intel-core-5-serie-3--ram-8gb--disco-ssd-512gb--azul?w=310",
+        "precio": 2149050,
+        "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
+        "otras": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 2349900,
+            "url": "https://www.jumbocolombia.com/computador-portatil-asus-vivobook-15-x1504ma-bq919w-469072/p"
+          }
+        ]
+      },
+      {
+        "nombre": "Ventilador 3 en 1 KALLEY K-V31N02 Negro",
+        "marca": "KALLEY",
+        "imagen": "https://cdn.dam.alkosto.com/products/7705946307406/7705946307406-001.webp/ventilador-3-en-1-kalley-k-v31n02-negro?w=310",
+        "precio": 149900,
+        "url": "https://www.alkosto.com/ventilador-3-en-1-kalley-k-v31n02-negro/p/7705946307406",
+        "otras": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 149900,
+            "url": "https://www.exito.com/ventilador-3-en-1-904305/p"
+          }
+        ]
+      },
+      {
+        "nombre": "TV TCL 65\" 65P7L 4K-UHD QLED TV Smart TV Google",
+        "marca": "TCL",
+        "imagen": "https://cdn.dam.alkosto.com/products/6937574837555/6937574837555-001.webp/tv-tcl-65-pulgadas-165-cm-65p7l-4k-uhd-qled-tv-smart-tv-google?w=310",
+        "precio": 2099900,
+        "url": "https://www.alkosto.com/tv-tcl-65-pulgadas-165-cm-65p7l-4k-uhd-qled-tv-smart-tv/p/6937574837555",
+        "otras": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 2299900,
+            "url": "https://www.exito.com/televisor-tcl-65-pulgadas-qled-uhd-4k-smart-tv-65p7l-3248708/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 2299900,
+            "url": "https://www.carulla.com/televisor-tcl-65-pulgadas-qled-uhd-4k-smart-tv-65p7l-3248708/p"
+          }
+        ]
+      },
+      {
+        "nombre": "Parlante JBL Inalámbrico Bluetooth Boombox 4 200W Negro",
+        "marca": "JBL",
+        "imagen": "https://cdn.dam.alkosto.com/products/1200130024184/1200130024184-001.webp/parlante-jbl-inalambrico-bluetooth-boombox-4-200w-negro?w=310",
+        "precio": 1999000,
+        "url": "https://www.alkosto.com/parlante-jbl-inalambrico-bluetooth-boombox-4-200w-negro/p/1200130024184",
+        "otras": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 2199900,
+            "url": "https://www.exito.com/parlantes-jbl-jblboombox4blkam-200w-negro-negro-3245757/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 2199900,
+            "url": "https://www.carulla.com/parlantes-jbl-jblboombox4blkam-200w-negro-negro-3245757/p"
+          }
+        ]
+      },
+      {
+        "nombre": "Nevera MABE No Frost Congelador Superior 394 Litros RMP415GCG Negro Grafito",
+        "marca": "MABE",
+        "imagen": "https://cdn.dam.alkosto.com/products/7704712454955/7704712454955-001.webp/nevera-mabe-no-frost-congelador-superior-394-litros-rmp415gcg-negro-grafito?w=310",
+        "precio": 1849900,
+        "url": "https://www.alkosto.com/nevera-mabe-no-frost-congelador-superior-394-litros/p/7704712454955",
+        "otras": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1789900,
+            "url": "https://www.jumbocolombia.com/nevera-no-frost-415-l-brutos-grafito-mabe-rmp415gcg-368618/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1832900,
+            "url": "https://www.olimpica.com/nevera-no-frost-415-l-brutos-grafito-mabe-rmp415gcg/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1847881,
+            "url": "https://www.exito.com/nevera-mabe-no-frost-congelador-superior-394-l-rmp415gcg-rmp415gcg-grafito-3208410/p"
+          }
+        ]
+      }
+    ]
+  },
+  "falabella": {
+    "medido_en": "2026-12-27T19:46:54.773Z",
+    "productos": [
+      {
+        "nombre": "Celular 18 Pro Max, 5G, 512 GB, 12GB RAM",
+        "marca": "XIAOMI",
+        "imagen": "https://media.falabella.com.co/falabellaCO/73787487_1/w=400,h=400,fit=pad",
+        "precio": 6799900,
+        "url": "https://www.falabella.com.co/falabella-co/product/73787486/xiaomi-18-pro-max-12512-azul",
+        "tarjeta": 6599900
+      },
+      {
+        "nombre": "Portátil Lenovo, Intel Core 5, 16GB de RAM, 512GB SSD de Almacenamiento, Pantalla 15,3 pulgadas, Computador Portátil",
+        "marca": "Lenovo",
+        "imagen": "https://media.falabella.com.co/falabellaCO/73717840_1/w=400,h=400,fit=pad",
+        "precio": 2499900,
+        "url": "https://www.falabella.com.co/falabella-co/product/73717840/portatil-lenovo-slim3-15irh10-i5",
+        "tarjeta": null
+      },
+      {
+        "nombre": "Tenis Moda Adistar Control 3 Hombre",
+        "marca": "ADIDAS ORIGINALS",
+        "imagen": "https://media.falabella.com.co/falabellaCO/73651784_1/w=400,h=400,fit=pad",
+        "precio": 449990,
+        "url": "https://www.falabella.com.co/falabella-co/product/73651778/tenis-adidas-adistar-control-3-homb",
+        "tarjeta": null
+      },
+      {
+        "nombre": "Portátil 15-fd1340la, Intel Core 3, 8 GB RAM, 512 GB SSD 15.6\" FHD Windows 11 Home",
+        "marca": "HP",
+        "imagen": "https://media.falabella.com.co/falabellaCO/73648662_1/w=400,h=400,fit=pad",
+        "precio": 1949000,
+        "url": "https://www.falabella.com.co/falabella-co/product/73648662/laphp15-fd1340lac3-8g512gfhd15-6",
+        "tarjeta": null
+      },
+      {
+        "nombre": "Celular Moto Signature 27, 5G, 256GB, 12GB RAM + Moto Watch Ultra",
+        "marca": "MOTOROLA",
+        "imagen": "https://media.falabella.com.co/falabellaCO/73806982_1/w=400,h=400,fit=pad",
+        "precio": 6999900,
+        "url": "https://www.falabella.com.co/falabella-co/product/73806982/motosignature27-256gbnegwatchultra",
+        "tarjeta": 6799900
+      },
+      {
+        "nombre": "Portátil 15-Fd1151La Intel Core 5 120U 10Cores/8Gb/ 512Gb Ssd/Fhd 15.6/Touch Plata Natural Win11 1.65Kg",
+        "marca": "HP",
+        "imagen": "https://media.falabella.com.co/falabellaCO/73729044_1/w=400,h=400,fit=pad",
+        "precio": 2199000,
+        "url": "https://www.falabella.com.co/falabella-co/product/73729044/lapthp15-fd1151lac5-8g512fhdtou",
+        "tarjeta": 2159900
+      },
+      {
+        "nombre": "Tenis Mujer Moda Taekwondo",
+        "marca": "ADIDAS ORIGINALS",
+        "imagen": "https://media.falabella.com.co/falabellaCO/73540683_1/w=400,h=400,fit=pad",
+        "precio": 278990,
+        "url": "https://www.falabella.com.co/falabella-co/product/73540679/tenis-adidas-adidas-taekwondo-be0",
+        "tarjeta": null
+      },
+      {
+        "nombre": "Portátil Gamer LOQ E, Geforce RTX 3050, AMD Ryzen 5HS, 16GB de RAM, 512GB SSD de Almacenamiento, Windows 11, Pantalla 15.6 pulgadas, LOQ, Computador Portátil",
+        "marca": "Lenovo",
+        "imagen": "https://media.falabella.com.co/falabellaCO/73637633_1/w=400,h=400,fit=pad",
+        "precio": 4399900,
+        "url": "https://www.falabella.com.co/falabella-co/product/73637633/port-15-6-loq-r5-16gb-512gb-rtx3050",
+        "tarjeta": 4299900
+      }
+    ]
+  }
+}

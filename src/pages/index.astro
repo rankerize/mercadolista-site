@@ -13,6 +13,8 @@ import HomeDuelo from '../components/HomeDuelo.astro';
 import HomeCategorias from '../components/HomeCategorias.astro';
 import HomeCanasta from '../components/HomeCanasta.astro';
 import HomeVitrina from '../components/HomeVitrina.astro';
+import HomePortales from '../components/HomePortales.astro';
+import { destacadosAlkosto, destacadosFalabella } from '../lib/portalesHome';
 import { comparable, preciosHome, TIENDAS_HOME } from '../lib/homePrecios';
 
 const PORTADA = ['7707284458406', '0840493602639', '7702073030535', '7500435160544'];
@@ -24,10 +26,10 @@ const VITRINA: [string, string[]][] = [
   ['Cuidado personal y bebé', ['7501007528434', '7500435116886', '7702010631795', '7701021147585']],
 ];
 
-const datos = await preciosHome();
+const [datos, alkosto, falabella] = await Promise.all([preciosHome(), destacadosAlkosto(), destacadosFalabella()]);
 const elegir = (eans: string[]) => eans.map((ean) => datos?.productos.get(ean)).filter(comparable);
 const portada = elegir(PORTADA);
-const canasta = CANASTA.map((ean) => datos?.productos.get(ean)).filter((p) => p !== undefined && p.precios.length === TIENDAS_HOME.length);
+const canasta = CANASTA.map((ean) => datos?.productos.get(ean)).filter((p) => p !== undefined && TIENDAS_HOME.every((id) => p.precios.some((o) => o.tienda === id)));
 const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(eans) })).filter((g) => g.productos.length > 0);
 ---
 
@@ -242,6 +244,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
 
       <HomeCategorias />
       {datos && canasta.length > 3 && <HomeCanasta productos={canasta} fecha={datos.fecha} />}
+      {(alkosto || falabella) && <HomePortales alkosto={alkosto} falabella={falabella} />}
       {datos && vitrina.length > 0 && <HomeVitrina grupos={vitrina} fecha={datos.fecha} />}
 
       <section class="home-dos">

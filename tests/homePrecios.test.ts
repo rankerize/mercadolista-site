@@ -67,10 +67,15 @@ describe('preciosHome', () => {
     expect(await (await cargar(200))()).toBeNull();
   });
   it('renueva la copia vieja con lo que responden las tiendas', async () => {
-    vi.stubGlobal('fetch', vi.fn(async (url: string) => Response.json(
-      url.includes('/regions') ? [{ id: 'r', sellers: [{}] }] : [producto(CAFE, oferta('1', 777))],
-    )));
+    const alkosto = { code_string: CAFE, name_text_es: 'Café', lowestprice_double: 700, instockflag_boolean: true };
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === 'https://www.alkosto.com/') {
+        return new Response(`appId:"ABCDEFGH12",apiKey:"${'a'.repeat(40)}",indexName:"indexPRD"`);
+      }
+      if (url.includes('algolia')) return Response.json({ hits: [alkosto] });
+      return Response.json(url.includes('/regions') ? [{ id: 'r', sellers: [{}] }] : [producto(CAFE, oferta('1', 777))]);
+    }));
     const datos = await (await cargar(200))();
-    expect(datos?.productos.get(CAFE)?.precios.map((p) => p.precio)).toEqual([777, 777, 777, 777]);
+    expect(datos?.productos.get(CAFE)?.precios.map((p) => p.precio)).toEqual([700, 777, 777, 777, 777]);
   });
 });

@@ -1,0 +1,127 @@
+---
+// Lo que destacan hoy Alkosto y Falabella. Las ofertas de Alkosto van comparadas con otras tiendas.
+import { pesos, tiendasEn } from '../lib/homePrecios';
+import { fechaCorta } from '../lib/copiaDiaria';
+import type { CopiaPortal, Destacado } from '../lib/portalesHome';
+
+interface Props {
+  alkosto: CopiaPortal | null;
+  falabella: CopiaPortal | null;
+}
+const { alkosto, falabella } = Astro.props;
+const portales = [
+  alkosto && {
+    id: 'alkosto',
+    nombre: 'Alkosto',
+    nota: `Buscamos cada oferta en Éxito, Carulla, Jumbo, Olímpica y Easy. Bogotá, ${fechaCorta(alkosto.medido_en)}.`,
+    productos: alkosto.productos,
+  },
+  falabella && {
+    id: 'falabella',
+    nombre: 'Falabella',
+    nota: `Productos de las colecciones de su portada, ${fechaCorta(falabella.medido_en)}. Falabella no publica el código de barras, así que aquí solo va su precio.`,
+    productos: falabella.productos,
+  },
+].filter((p) => !!p);
+
+function comparacion(d: Destacado) {
+  const mejor = d.otras?.[0];
+  if (!mejor) return null;
+  const donde = tiendasEn(d.otras!, mejor.precio);
+  if (mejor.precio < d.precio) return { clase: 'baja', texto: `Más barato en ${donde}: ${pesos(mejor.precio)}`, url: mejor.url };
+  if (mejor.precio === d.precio) return { clase: '', texto: `Mismo precio en ${donde}`, url: mejor.url };
+  return { clase: '', texto: `En ${donde} cuesta ${pesos(mejor.precio)}`, url: mejor.url };
+}
+---
+
+<section class="home-seccion portales" aria-labelledby="portales-title">
+  <h2 id="portales-title">Lo que destacan {portales.map((p) => p.nombre).join(' y ')}</h2>
+  {portales.length > 1 && (
+    <div class="portales-filtros" role="group" aria-label="Elegir tienda">
+      {portales.map((p, i) => (
+        <button type="button" data-portal={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>{p.nombre}</button>
+      ))}
+    </div>
+  )}
+  {portales.map((portal, i) => (
+    <div data-panel-portal={portal.id} hidden={i > 0}>
+      <p class="portales-nota">{portal.nota}</p>
+      <ul class="portales-lista">
+        {portal.productos.map((d) => {
+          const c = comparacion(d);
+          return (
+            <li>
+              <a class="portales-producto" href={d.url} target="_blank" rel="noopener nofollow">
+                <img src={d.imagen} alt="" width="220" height="150" loading="lazy" />
+                <span class="portales-marca">{d.marca}</span>
+                <span class="portales-nombre">{d.nombre}</span>
+                <span class="portales-precio">{pesos(d.precio)}</span>
+                <span class="portales-tienda">en {portal.nombre}</span>
+                {d.tarjeta && <span class="portales-tienda">{pesos(d.tarjeta)} con tarjeta CMR</span>}
+              </a>
+              {c && <a class:list={['portales-otra', c.clase]} href={c.url} target="_blank" rel="noopener nofollow">{c.texto}</a>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<script>
+  const caja = document.querySelector('.portales');
+  caja?.querySelector('.portales-filtros')?.addEventListener('click', (e) => {
+    const boton = (e.target as HTMLElement).closest<HTMLElement>('[data-portal]');
+    if (!boton) return;
+    caja.querySelectorAll('[data-portal]').forEach((b) => b.setAttribute('aria-pressed', String(b === boton)));
+    caja.querySelectorAll<HTMLElement>('[data-panel-portal]').forEach((p) => { p.hidden = p.dataset.panelPortal !== boton.dataset.portal; });
+  });
+</script>
+
+<style>
+  .portales-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+  .portales-filtros button {
+    min-height: 2.75rem;
+    padding: 0.45rem 1rem;
+    background: none;
+    border: 1px solid #cfc3ae;
+    border-radius: 99px;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .portales-filtros button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .portales-nota { max-width: 70ch; margin: 0.9rem 0 1rem; color: var(--muted); }
+  .portales-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  .portales-lista li {
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+  .portales-producto { display: flex; flex: 1; flex-direction: column; padding: 1rem; color: inherit; text-decoration: none; }
+  .portales-producto:hover .portales-nombre { text-decoration: underline; }
+  .portales-lista img { width: 100%; height: 150px; object-fit: contain; mix-blend-mode: multiply; }
+  .portales-marca { margin-top: 0.8rem; color: var(--muted); font-size: 0.85rem; }
+  .portales-nombre {
+    display: -webkit-box;
+    margin-bottom: auto;
+    overflow: hidden;
+    font-weight: 500;
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .portales-precio { margin-top: 0.6rem; font-size: 1.4rem; font-weight: 600; line-height: 1.15; }
+  .portales-tienda { color: var(--muted); }
+  .portales-otra { padding: 0.7rem 1rem; border-top: 1px solid var(--line); color: inherit; font-size: 0.92rem; font-weight: 500; line-height: 1.35; text-underline-offset: 3px; }
+  .portales-otra.baja { background: var(--stamp); color: var(--pine); font-weight: 600; }
+  @media (max-width: 820px) {
+    .portales-lista { display: flex; margin-inline: -1rem; padding: 0 1rem 0.5rem; overflow-x: auto; scroll-padding: 1rem; scroll-snap-type: x mandatory; }
+    .portales-lista li { flex: 0 0 min(68%, 260px); scroll-snap-align: start; }
+  }
+</style>
