@@ -1,4 +1,5 @@
 import taxcoData from '../data/taxco-tree.json';
+import { PARA_QUIEN, normalize } from './normalize';
 
 export interface CollectionNode {
   id: string;
@@ -29,9 +30,27 @@ const data = (raw?.default || raw) as {
   pathToId: Record<string, string>;
 };
 
+// El árbol antepone la sección a los nombres de una palabra: «semillas arroz», «cocina wok».
+// Las tiendas no titulan así y la página salía casi vacía, de modo que se busca solo el nombre,
+// salvo que la sección diga para quién es («mujer brasieres»).
+export function consultaLimpia(name: string, query: string): string {
+  const [nombre, completa] = [normalize(name), normalize(query)];
+  if (!completa.endsWith(` ${nombre}`)) return query;
+  return PARA_QUIEN.test(completa.slice(0, -nombre.length)) ? query : name.toLowerCase();
+}
+
+for (const node of Object.values(data.nodes)) node.query = consultaLimpia(node.name, node.query);
+
 // Términos de búsqueda que reemplazan el generado por el árbol TaxCo
 const QUERY_OVERRIDES: Record<string, string> = {
   'tecnologia/telefonia/celulares-y-telefonos': 'celulares',
+  // Los términos largos («licuadora vaso vidrio oster») dejaban por fuera a casi todos.
+  'automotriz/rines-y-llantas/llantas': 'llantas',
+  'electrohogar/electrodomesticos-cocina/licuadoras': 'licuadoras',
+  'electrohogar/electrodomesticos-cocina/sanduchera': 'sanduchera',
+  'electrohogar/linea-blanca/lavado/lavadoras': 'lavadoras',
+  'electrohogar/linea-blanca/refrigeracion/neveras': 'neveras',
+  'electrohogar/linea-blanca/refrigeracion/neveras/nevecones': 'nevecones',
   // «tutos» no aparece en ningún título de las tiendas; «tetinas» sí (25 ofertas precisas).
   'mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/tutos-de-bebe': 'tetinas',
 };

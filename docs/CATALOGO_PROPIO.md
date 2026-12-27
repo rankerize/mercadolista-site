@@ -283,8 +283,10 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
   páginas se resuelven en la base (`/api/categoria`): 0,1 s en una hoja y 0,3 s en Moda (25.169).
 - D1, Easy, Alkosto, Ktronix y Falabella se buscan en vivo (10 min en memoria) y se unen por
   código de barras. Si tardan más de 1,5 s la página sale sin ellas y el navegador las suma.
-- El árbol antepone la sección a 684 términos de búsqueda («semillas arroz»), y ninguna tienda
-  titula así. `consultaViva` la quita en este camino; la búsqueda en vivo de siempre la conserva.
+- El árbol antepone la sección a 684 términos de búsqueda («semillas arroz») y las tiendas no
+  titulan así. `consultaLimpia` la quita en 639, para el catálogo y para la búsqueda en vivo; en
+  45 se queda porque dice para quién es («mujer brasieres»). Medido con 40 categorías al azar en
+  las cuatro tiendas copiadas: de 36 productos correctos a más de 600.
 - Pendiente para publicar: pasar tablas, datos y `plp.sql` a Supabase, y programar las copias.
 
 ## Fases

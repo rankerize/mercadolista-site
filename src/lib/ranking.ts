@@ -1,5 +1,5 @@
 import type { Offer, StoreOutcome } from './types';
-import { categoryMatches, cop, normalize, relevance, requiredMatchRatio, tokenMatches, tokens, unitPrice } from './normalize';
+import { categoryMatches, cop, nombraProducto, normalize, relevance, requiredMatchRatio, tokenMatches, tokens, unitPrice } from './normalize';
 import { findBestCategoryHelp } from './collectionTaxonomy';
 import { alternatesFor, isAccessoryHead } from './categorySynonyms';
 
@@ -205,6 +205,8 @@ export function buildReport(query: string, outcomes: StoreOutcome[], mode: Match
     let score = matchScore(query, alternates, offer);
     // En categorías, un producto parcial debe nombrar el sustantivo principal.
     if (mode === 'category' && score < 1 && !headMatches(query, offer)) score = 0;
+    const nombra = mode === 'category' ? nombraProducto(query, offer.name) : null;
+    if (nombra !== null) score = nombra ? 1 : 0;
     return [offer, score, categoryMatches(query, offer.categories, offer.name)];
   });
 

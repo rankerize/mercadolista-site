@@ -339,3 +339,26 @@ export function escapeHtml(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
+// Palabras que dicen para quién es el producto, no qué es.
+export const PARA_QUIEN = /\b(hombres?|mujer(es)?|nin[oa]s?|bebes?|perros?|gatos?|adultos?|infantil(es)?)\b/;
+
+// «detergentes» y «detergente», «luces» y «luz» comparten raíz.
+const raiz = (word: string) => word.replace(/s$/, '').replace(/e$/, '').replace(/z$/, 'c');
+
+// Categorías de una sola palabra: ¿el título nombra ese producto? null si la consulta tiene más.
+// «Arroz» también aparece en «Chunky cordero, arroz y salmón», y «celular» en «micrófono para
+// celular»: el nombre debe ir de primero o después de la marca. En «perros» o «gatos» vale en
+// cualquier parte, porque «alimento para gato» sí va en Gatos.
+export function nombraProducto(query: string, titulo: string): boolean | null {
+  const [palabra, ...resto] = tokens(query);
+  if (!palabra || resto.length > 0) return null;
+  if (isAccessoryMismatch(query, titulo)) return false;
+  // Sin tildes, las «cuñas» de una puerta parecen «cunas».
+  const texto = /ñ/i.test(query) ? titulo : titulo.replace(/ñ/gi, 'nh');
+  const buscadas = new Set([...(SYNONYMS[palabra] ?? []), palabra].map(raiz));
+  const nombra = (t: string) => buscadas.has(raiz(t));
+  if (PARA_QUIEN.test(normalize(query))) return tokens(texto).some(nombra);
+  if (!tokens(texto).slice(0, 2).some(nombra)) return false;
+  const palabras = normalize(texto).split(/\s+/);
+  return palabras[palabras.findIndex(nombra) - 1] !== 'para';
+}

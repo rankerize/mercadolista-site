@@ -3,7 +3,7 @@
 import type { City, Offer, StoreOutcome } from './types';
 import { searchWithAlternates } from './providers';
 import { buildReport } from './ranking';
-import { cop, normalize, tokens, unitPrice } from './normalize';
+import { cop, tokens, unitPrice } from './normalize';
 
 // Tiendas copiadas completas: de estas no hace falta buscar en vivo.
 export const TIENDAS_COPIADAS = new Set(['exito', 'carulla', 'jumbo', 'olimpica']);
@@ -76,53 +76,20 @@ export function ean13(code: string | null | undefined): string | null {
 
 export interface CategoriaPlp {
   id: string;
-  name: string;
   query: string;
-}
-
-const PUBLICO = /\b(hombres?|mujer(es)?|nin[oa]s?|bebes?|perros?|gatos?|adultos?|infantil(es)?)\b/;
-
-// El árbol antepone la sección a los nombres cortos: «semillas arroz», «cocina wok». Ninguna
-// tienda titula así, de modo que se quita, salvo que diga para quién es («mujer brasieres»).
-export function consultaViva({ name, query }: CategoriaPlp): { query: string; recortada: boolean } {
-  const [nombre, completa] = [normalize(name), normalize(query)];
-  if (!completa.endsWith(` ${nombre}`)) return { query: query || name.toLowerCase(), recortada: false };
-  if (PUBLICO.test(completa.slice(0, -nombre.length))) return { query, recortada: false };
-  return { query: name.toLowerCase(), recortada: true };
 }
 
 // Las tiendas los publican como un producto más de la categoría.
 const SERVICIO = /^\s*(garant[ií]a|instalaci[oó]n)\b/i;
 
-const singular = (word: string) => word.replace(/e?s$/, '');
-
-// Sin la sección, «arroz» también encuentra «Chunky cordero, arroz y salmón»: el nombre debe ir
-// de primero o después de la marca.
-function empiezaPor(name: string, titulo: string): boolean {
-  if (PUBLICO.test(normalize(name))) return true; // «Alimento húmedo perros» va en Perros
-  const principal = singular(tokens(name)[0] ?? '');
-  return tokens(titulo).slice(0, 2).some((t) => singular(t) === principal);
-}
-
-// «Micrófono para celular» no es un celular. «Alimento para perros» sí va en Perros.
-function esAccesorio(name: string, titulo: string): boolean {
-  const principal = singular(tokens(name)[0] ?? '');
-  if (!principal || PUBLICO.test(normalize(name))) return false;
-  const antes = normalize(titulo).split(/\s+/);
-  const lugar = antes.findIndex((t) => singular(t) === principal);
-  return lugar > 0 && antes[lugar - 1] === 'para';
-}
-
 // Solo lo que coincide bien con la búsqueda: el catálogo ya trae lo demás, y con «lácteos y
 // frescos» las tiendas de tecnología responden con neveras.
-export function ofertasVivas(categoria: CategoriaPlp, outcomes: StoreOutcome[]): OfertaViva[] {
-  const { query, recortada } = consultaViva(categoria);
-  const report = buildReport(query, outcomes, 'search');
+export function ofertasVivas(query: string, outcomes: StoreOutcome[]): OfertaViva[] {
+  // Con una palabra, el modo de categoría ya exige que el título nombre el producto.
+  const report = buildReport(query, outcomes, tokens(query).length === 1 ? 'category' : 'search');
   if (report.relaxed) return [];
   return (report.offers as Offer[])
     .filter((o) => !SERVICIO.test(o.name) || SERVICIO.test(query))
-    .filter((o) => !esAccesorio(categoria.name, o.name))
-    .filter((o) => !recortada || empiezaPor(categoria.name, o.name))
     .map((o) => ({
       nombre: o.name, marca: o.brand, ean: ean13(o.ean), tienda_id: o.store_id, tienda: o.store_name,
       url: o.url, imagen: o.image, precio: o.price, precio_lista: o.list_price,
@@ -137,12 +104,12 @@ function buscarVivo(categoria: CategoriaPlp, city: City): Promise<OfertaViva[]> 
   const key = `${city.id}:${categoria.id}`;
   const hit = vivo.get(key);
   if (hit && hit.vence > Date.now()) return hit.ofertas;
-  const ofertas = searchWithAlternates(consultaViva(categoria).query, city, 50, (id) => !TIENDAS_COPIADAS.has(id))
+  const ofertas = searchWithAlternates(categoria.query, city, 50, (id) => !TIENDAS_COPIADAS.has(id))
     .then((outcomes) => {
       // Con una tienda caída se vuelve a intentar pronto, no en diez minutos.
       const entry = vivo.get(key);
       if (entry && outcomes.some((o) => o.error)) entry.vence = Date.now() + 60_000;
-      return ofertasVivas(categoria, outcomes);
+      return ofertasVivas(categoria.query, outcomes);
     })
     .catch(() => {
       vivo.delete(key);

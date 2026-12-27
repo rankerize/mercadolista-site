@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { findCity } from '../src/lib/cities';
-import { consultaViva, ean13, ofertasVivas, paginaCatalogo } from '../src/lib/catalogoPlp';
+import { ean13, ofertasVivas, paginaCatalogo } from '../src/lib/catalogoPlp';
+import { consultaLimpia, getCollectionNode } from '../src/lib/collectionTaxonomy';
+import { buildReport } from '../src/lib/ranking';
+import { nombraProducto } from '../src/lib/normalize';
 import type { Offer, StoreOutcome } from '../src/lib/types';
 
 vi.mock('../src/lib/providers', () => ({ searchWithAlternates: vi.fn(async () => []) }));
@@ -14,8 +17,7 @@ const producto = {
   tiendas: 2, todas_tiendas: ['Jumbo', 'Éxito'], todos_precios: [2000, 2500], todas_urls: ['https://j', 'https://e'],
 };
 const datos = { copiados: 1, fecha: '2026-12-27T14:00:00Z', total: 1, tiendas: [], marcas: [], destacado: producto, productos: [producto] };
-const categoria = (name: string, query = name.toLowerCase()) => ({ id: 'CATG1', name, query });
-const arroz = categoria('Arroz', 'semillas arroz');
+const arroz = { id: 'CATG1', query: 'arroz' };
 const bogota = findCity('bogota');
 
 afterEach(() => {
@@ -33,25 +35,37 @@ describe('Página de categoría desde el catálogo', () => {
   });
 
   it('en vivo solo acepta lo que coincide y descarta garantías', () => {
-    const vivas = ofertasVivas(categoria('Lavadora'), tienda(oferta('Lavadora LG 18kg'), oferta('Garantía extendida lavadora'), oferta('Instalación de lavadora'), oferta('Nevera Haceb')));
+    const vivas = ofertasVivas('lavadora', tienda(oferta('Lavadora LG 18kg'), oferta('Garantía extendida lavadora'), oferta('Instalación de lavadora'), oferta('Nevera Haceb')));
     expect(vivas.map((o) => o.nombre)).toEqual(['Lavadora LG 18kg']);
-    expect(ofertasVivas(categoria('Lácteos frescos'), tienda(oferta('Nevera cajón frescos')))).toEqual([]);
+    expect(ofertasVivas('lácteos frescos', tienda(oferta('Nevera cajón frescos')))).toEqual([]);
   });
 
   it('quita la sección que el árbol antepone, menos cuando dice para quién es', () => {
-    expect(consultaViva(arroz)).toEqual({ query: 'arroz', recortada: true });
-    expect(consultaViva(categoria('Brasieres', 'mujer brasieres'))).toEqual({ query: 'mujer brasieres', recortada: false });
-    expect(consultaViva(categoria('Celulares y Teléfonos', 'celulares')).query).toBe('celulares');
-    const vivas = ofertasVivas(categoria('Sal', 'condimentos sal'), tienda(oferta('Sal Refisal 1kg'), oferta('Lámpara decorativa piedra de sal')));
-    expect(vivas.map((o) => o.nombre)).toEqual(['Sal Refisal 1kg']);
-    expect(ofertasVivas(arroz, tienda(oferta('CHUNKY Cordero, Arroz y Salmón 12 kilos')))).toEqual([]);
+    expect(consultaLimpia('Arroz', 'semillas arroz')).toBe('arroz');
+    expect(consultaLimpia('Brasieres', 'mujer brasieres')).toBe('mujer brasieres');
+    expect(consultaLimpia('Freidoras', 'freidora de aire air fryer')).toBe('freidora de aire air fryer');
+    expect(getCollectionNode('alimentos-y-bebidas/despensa/arroz-legumbres-y-semillas/arroz')!.query).toBe('arroz');
+    expect(getCollectionNode('electrohogar/linea-blanca/lavado/lavadoras')!.query).toBe('lavadoras');
+    expect(getCollectionNode('tecnologia/telefonia/celulares-y-telefonos')!.query).toBe('celulares');
   });
 
-  it('no confunde un accesorio con el producto', () => {
-    const titulos = (name: string, ...nombres: string[]) => ofertasVivas(categoria(name), tienda(...nombres.map((n) => oferta(n)))).map((o) => o.nombre);
-    expect(titulos('Celulares', 'Micrófono K8 Para Celular', 'Celular Infinix Smart 20')).toEqual(['Celular Infinix Smart 20']);
-    expect(titulos('Perros', 'Alimento para Perros Ringo')).toEqual(['Alimento para Perros Ringo']);
-    expect(ofertasVivas(categoria('Perros', 'mascotas perros'), tienda(oferta('Alimento Húmedo Perros Pedigree')))).toHaveLength(1);
+  it('con una palabra, el título debe nombrar el producto al principio', () => {
+    expect(nombraProducto('detergentes', 'Detergente Ariel 2kg')).toBe(true);
+    expect(nombraProducto('neveras', 'Samsung Nevera 300L')).toBe(true);
+    expect(nombraProducto('luces', 'Luz LED 9W')).toBe(true);
+    expect(nombraProducto('arroz', 'CHUNKY Cordero, Arroz y Salmón 12 kilos')).toBe(false);
+    expect(nombraProducto('celulares', 'Micrófono Para Celular')).toBe(false);
+    expect(nombraProducto('perros', 'Alimento húmedo para Perros')).toBe(true);
+    expect(nombraProducto('gatos', 'Alimento para gato Felix')).toBe(true);
+    expect(nombraProducto('cunas', 'Cuna Corral Colecho')).toBe(true);
+    expect(nombraProducto('cunas', 'Cuña para puerta')).toBe(false);
+    expect(nombraProducto('pañales', 'Panal Huggies')).toBe(true);
+    expect(nombraProducto('tapete para carro', 'Set de 4 tapetes para carro')).toBeNull();
+  });
+
+  it('la página de categoría aplica la misma regla a la búsqueda en vivo', () => {
+    const report = buildReport('arroz', tienda(oferta('Arroz Diana 500g'), oferta('CHUNKY Cordero, Arroz y Salmón')), 'category');
+    expect(report.offers.map((o: Offer) => o.name)).toEqual(['Arroz Diana 500g']);
   });
 
   it('no usa el catálogo sin configurar ni en ciudades sin precios copiados', async () => {
