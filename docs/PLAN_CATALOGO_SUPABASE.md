@@ -1,6 +1,6 @@
 # Plan: pasar el catálogo propio a Supabase
 
-Fecha: 27 de diciembre de 2026. **Es un plan: no se ha cambiado nada en el servidor.**
+Fecha: 27 de diciembre de 2026. **Estado: etapas 1 y 2 hechas; el catálogo está cargado y apagado para la web.**
 
 ## Qué se gana
 
@@ -65,7 +65,8 @@ La etapa 5 depende de la rama `feat/catalogo-tiendas`, que lleva otra sesión y 
 
 ## Decisiones de César
 
-1. **Términos de las tiendas.** Guardar catálogos completos es más que consultar precios. Falta
-   revisar los términos de cada una antes de la etapa 2.
+1. **Términos de las tiendas.** Se leyeron el 27 de diciembre: Olímpica prohíbe usar programas para copiar
+   o consultar su sitio, y Éxito y Carulla no lo aclaran. César informó que ya habló con las tiendas y
+   pidió continuar. Conviene guardar esos permisos por escrito.
 2. **Frecuencia.** Recomendado: una vez al día. Cada hora multiplicaría el riesgo de bloqueo.
 3. **Inicio.** Recomendado: empezar por la etapa 1, que no toca el servidor.

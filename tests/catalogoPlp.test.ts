@@ -138,6 +138,23 @@ describe('Página de categoría desde el catálogo', () => {
     expect(fetch).toHaveBeenCalledTimes(3);
   });
 
+  it('las consultas distintas pasan de a dos y ninguna se pierde', async () => {
+    vi.stubEnv('CATALOGO_URL', 'http://catalogo');
+    let abiertas = 0;
+    let maximo = 0;
+    const fetch = vi.fn(async () => {
+      maximo = Math.max(maximo, ++abiertas);
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      abiertas--;
+      return Response.json(datos);
+    });
+    vi.stubGlobal('fetch', fetch);
+    const visitas = await Promise.all(Array.from({ length: 10 }, (_, i) => paginaCatalogo(arroz, bogota, { pagina: i + 1 })));
+    expect(visitas.every((v) => v?.total === 1)).toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(10);
+    expect(maximo).toBe(2);
+  });
+
   it('si la copia de una tienda se queda atrás, la busca en vivo', async () => {
     vi.stubEnv('CATALOGO_URL', 'http://catalogo');
     const fetch = vi.fn(async (_url: string, _init: RequestInit) => Response.json({ ...datos, al_dia: ['carulla', 'exito', 'olimpica'] }));

@@ -243,7 +243,15 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
 - **Medido** en un contenedor de 1 núcleo y 1 GB: Moda pasó de 345 a 99 ms y el promedio de las páginas
   probadas, de 112 a 5 ms. Con 10 consultas a la vez a secciones grandes, 0,47 s cada una. La respuesta es
   igual a la de la consulta anterior en 456 comparaciones de categorías y filtros.
-- Pendiente para publicar: repetir las medidas en el VPS, cargar los datos y programar las copias.
+- **Fila de a dos:** la web manda como máximo 2 consultas a la vez a la base. Con 10 consultas directas a
+  Moda, Supabase las cortó todas a los 3 s; de a dos salen todas. La base rinde más así (20 por segundo
+  frente a 9 con 10 a la vez).
+- **En el VPS desde el 2026-12-27** (hora de Colombia), apagado para la web: 4 tiendas, 202.099 productos,
+  299.572 ofertas y 174.942 filas en la vitrina, iguales a las locales. La base pasó de 20 a 285 MB. Por la
+  API pública, Arroz tarda 0,03 s y Moda entre 0,3 y 0,6 s; las tablas no se pueden leer ni cambiar.
+  Los archivos de la carga están en `/opt/catalogo/carga-inicial/`.
+- Para deshacer la carga: `drop function public.catalogo_plp; drop schema catalogo cascade;`.
+- Pendiente para publicar: programar la copia diaria. Sin ella, estos datos dejan de usarse a los 3 días.
 
 ## Fases
 

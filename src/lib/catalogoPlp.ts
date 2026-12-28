@@ -135,7 +135,31 @@ const PAUSA_MS = 15_000;
 const paginas = new Map<string, { vence: number; datos: Promise<any> }>();
 let pausaHasta = 0;
 
+// El VPS tiene 2 núcleos y los comparte: con 10 consultas grandes a la vez todas pasan de los 3 s y
+// Supabase las corta. De a dos, salen todas.
+const A_LA_VEZ = 2;
+const ESPERA_MAX = 40;
+let enCurso = 0;
+const fila: (() => void)[] = [];
+
+async function conTurno<T>(tarea: () => Promise<T>): Promise<T> {
+  if (enCurso >= A_LA_VEZ) {
+    if (fila.length >= ESPERA_MAX) throw new Error('demasiadas consultas en espera');
+    await new Promise<void>((resolve) => fila.push(resolve));
+  } else enCurso++;
+  try {
+    return await tarea();
+  } finally {
+    // El turno pasa directo al siguiente; solo se libera si no hay nadie esperando.
+    const siguiente = fila.shift();
+    if (siguiente) siguiente();
+    else enCurso--;
+  }
+}
+
 async function pedirCatalogo(body: string): Promise<any> {
+  // Pudo fallar otra consulta mientras esta hacía fila.
+  if (Date.now() < pausaHasta) throw new Error('en pausa tras un fallo');
   const key = process.env.CATALOGO_KEY;
   try {
     const res = await fetch(`${process.env.CATALOGO_URL!.replace(/\/$/, '')}/rest/v1/rpc/catalogo_plp`, {
@@ -158,8 +182,7 @@ function consultar(params: Record<string, unknown>): Promise<any> {
   const key = createHash('sha1').update(body).digest('base64');
   const hit = paginas.get(key);
   if (hit && hit.vence > Date.now()) return hit.datos;
-  if (Date.now() < pausaHasta) return Promise.reject(new Error('en pausa tras un fallo'));
-  const datos = pedirCatalogo(body);
+  const datos = conTurno(() => pedirCatalogo(body));
   paginas.delete(key);
   paginas.set(key, { vence: Date.now() + PAGINA_MS, datos });
   datos.catch(() => paginas.delete(key));
