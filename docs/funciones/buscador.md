@@ -1,0 +1,40 @@
+# Buscador de productos
+
+**Rutas:** `/` (pestaña «Un producto»), `/search/?query=…` · **API:** `GET /api/buscar`, `GET /api/sugerencias` · **Estado:** publicado
+
+## Qué hace
+
+La persona escribe un producto y ve las ofertas de nueve tiendas de Colombia para su ciudad, con la más barata destacada. Mientras escribe, el buscador del encabezado sugiere colecciones, categorías y páginas.
+
+## Cómo funciona
+
+1. `src/lib/searchCache.ts` (`getResults`) busca primero en [lo guardado de madrugada](busquedas-guardadas.md), si tiene menos de 30 horas.
+2. Si no hay, consulta las tiendas en vivo con `src/lib/providers/index.ts`. Se piden hasta 50 productos por tienda.
+3. `src/lib/ranking.ts` descarta lo que no corresponde, une repetidos y arma el resultado.
+4. La búsqueda se anota, sin IP ni usuario, para guardarla en la próxima pasada.
+
+El botón «Actualizar precios» salta lo guardado y consulta en vivo (`vivo=1`).
+
+### Cuándo un producto corresponde
+
+- Búsquedas de una o dos palabras: el nombre debe tenerlas **todas**.
+- De tres o más: al menos **dos tercios**.
+- Se descartan accesorios («funda para iPhone» no es un iPhone).
+- Hay equivalencias como televisor y TV, en `src/lib/normalize.ts`.
+
+## Archivos
+
+| Parte | Archivo |
+|---|---|
+| Página de resultados | `src/pages/search/index.astro`, `src/components/PlpView.astro` |
+| Rutas | `src/pages/api/buscar.ts`, `src/pages/api/sugerencias.ts` |
+| Sugerencias | `src/lib/suggestions.ts`, `src/scripts/navSuggest.ts` |
+| Precios con tarjeta de la tienda | `src/lib/payments.ts` |
+
+**Pruebas:** `tests/comparador.test.ts` y `tests/searchCache.test.ts`.
+
+## Límites
+
+- 30 búsquedas y 120 sugerencias por minuto por IP.
+- Si una tienda falla, se muestran las demás.
+- `/search/` no se indexa en Google a propósito; para eso están las [colecciones](busquedas-guardadas.md).

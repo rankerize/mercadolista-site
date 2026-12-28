@@ -1,0 +1,49 @@
+# SEO, medición, anuncios y páginas legales
+
+**Estado:** publicado, con un asunto por corregir
+
+## Sitemaps
+
+`npm run build` ejecuta `scripts/generate-sitemap.mjs` y crea un índice en `/sitemap.xml`:
+
+| Archivo | Contenido |
+|---|---|
+| `sitemap-page.xml` | Páginas fijas |
+| `sitemap-categoria.xml` | Categorías |
+| `sitemap-collection.xml` | Colecciones fijas |
+| `sitemap-search.xml` | Vacío a propósito: `/search/` no se indexa |
+| `sitemap-busquedas.xml` | Lo genera el servidor con las [búsquedas guardadas](busquedas-guardadas.md); 612 páginas el 28 de diciembre |
+
+`public/robots.txt` bloquea `/api/` y permite buscadores y asistentes de IA. `public/llms.txt` describe el sitio para ellos.
+
+## Medición y anuncios
+
+- Google Analytics 4: `src/components/GoogleAnalytics.astro`.
+- Google AdSense: `src/components/GoogleAdSense.astro`.
+- Las vistas de confirmación y baja de alertas no los cargan, para no exponer el enlace privado.
+
+## Páginas legales
+
+- Privacidad: `src/pages/privacidad.astro`.
+- Términos: `src/pages/terminos.astro`.
+- Aviso de cookies: `public/cookies.js`.
+
+## Permiso de cookies
+
+| Elección | Qué pasa |
+|---|---|
+| Ninguna todavía | Sale el aviso y Google no carga |
+| «Aceptar todas» | Cargan Analytics y AdSense, también en las próximas visitas |
+| «Solo necesarias» | Google no carga y se borran las cookies que haya dejado en el sitio |
+
+En `/privacidad` hay un botón para cambiar la elección. El aviso lo incluye `GoogleAnalytics.astro`, así que una página nueva con Analytics lo trae.
+
+Para añadir otro código que necesite permiso, márcalo con `is:inline type="text/plain" data-consent`.
+
+**Efecto en la medición:** Analytics solo cuenta a quien acepta. Las visitas bajarán en el informe aunque el tráfico sea el mismo.
+
+**Prueba:** `tests/cookies.test.ts`.
+
+## Por corregir
+
+**El código de AdSense no coincide.** El sitio usa uno terminado en `6670` y la bitácora de octubre anotó otro terminado en `2415`. César debe confirmar cuál es el de su cuenta. Además, `/ads.txt` no existe (404).

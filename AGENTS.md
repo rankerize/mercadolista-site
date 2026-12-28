@@ -14,8 +14,13 @@ Este documento contiene la arquitectura, convenciones y decisiones de diseño cl
 **Mercado Lista** es un comparador de precios en tiempo real para Colombia (tiendas locales como Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella, Easy) y tiendas internacionales (Amazon, eBay, AliExpress).
 
 - **Stack**: Astro 5 (modo `output: "server"` con `@astrojs/node` standalone), TypeScript y Node.js.
-- **Puerto de desarrollo**: `3001` (configurado explícitamente en `astro.config.mjs` y `package.json` para evitar colisiones con el puerto estándar `4321` de otros proyectos locales).
+- **Puerto de desarrollo**: `3001` (configurado en el script `dev` de `package.json`; sin él, `astro.config.mjs` usa 8765) para evitar colisiones con el puerto estándar `4321` de otros proyectos locales.
 - **URL local**: `http://localhost:3001`
+
+> 📚 **DOCUMENTACIÓN**: el índice es [`docs/README.md`](docs/README.md), con un archivo por función.
+> - Antes de tocar una función, lee su documento; al cambiarla, actualízalo en el mismo commit.
+> - Antes de empezar, revisa [`docs/BITACORA_DE_ERRORES.md`](docs/BITACORA_DE_ERRORES.md) y [`docs/BITACORA_DE_ACIERTOS.md`](docs/BITACORA_DE_ACIERTOS.md). Anota ahí lo nuevo al resolverlo.
+> - Nunca escribas claves en la documentación: solo el nombre de la variable.
 
 ---
 
@@ -99,7 +104,6 @@ src/
 │   ├── Nav.astro                 # Barra, drawer, buscador y sesión
 │   ├── AddToListModal.astro
 │   ├── AssistantChatWidget.astro
-│   ├── CookieBanner.astro
 │   ├── GoogleAnalytics.astro
 │   └── ShareModal.astro
 ├── lib/

@@ -1,0 +1,36 @@
+# Tiendas y conectores
+
+De dónde salen los precios y cómo agregar o arreglar una tienda.
+
+## Tiendas de Colombia
+
+| Tienda | Sistema | ¿Precio por ciudad? | ¿Código de barras? |
+|---|---|---|---|
+| Éxito, Carulla, Jumbo, Olímpica, D1, Easy | VTEX | Sí | Sí |
+| Alkosto, Ktronix | Algolia | No | Sí |
+| Falabella | Datos incluidos en su página web | No | No |
+
+La lista está en `src/lib/providers/index.ts`. Las 12 ciudades, en `src/lib/cities.ts`.
+
+## Cómo consulta cada conector
+
+- **VTEX** (`src/lib/providers/vtex.ts`): primero pide la región de la ciudad y luego los productos. Máximo 50 por consulta.
+- **Algolia** (`src/lib/providers/algolia.ts`): lee en la portada de la tienda los datos de su buscador, los recuerda 6 horas y consulta.
+- **Falabella** (`src/lib/providers/falabella.ts`): extrae los productos del JSON incluido en la página.
+
+Cada consulta espera máximo 12 segundos. Si una tienda falla, las demás se muestran.
+
+## Reglas que ya costaron un error
+
+1. **Éxito y Carulla se consultan en `vtexcommercestable.com.br`**, no en su sitio público: desde el servidor, ese sitio responde 403 ([ERR-006](../BITACORA_DE_ERRORES.md)).
+2. **Siempre se envía la ciudad.** Sin ella, los precios son otros ([ERR-012](../BITACORA_DE_ERRORES.md)).
+3. **Las consultas masivas van por turnos.** Muchas a la vez provocan errores 500 ([ERR-009](../BITACORA_DE_ERRORES.md)).
+4. **Para comparar el mismo producto, solo lo que vende la propia tienda** (`sellerId:1` en VTEX).
+
+## Agregar una tienda
+
+1. Averiguar qué sistema usa y revisar sus términos.
+2. Si es VTEX o Algolia, añadirla a `STORES`. Si no, crear su conector con la misma salida (`Offer`, en `src/lib/types.ts`).
+3. Añadir el nombre de su tarjeta en `src/lib/payments.ts`, si tiene.
+4. Revisar dónde hay listas de tiendas propias: `src/lib/tiendasHome.ts` y `src/lib/portalesHome.ts`.
+5. Escribir una prueba con una respuesta real guardada.
