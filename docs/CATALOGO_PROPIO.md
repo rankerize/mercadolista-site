@@ -221,10 +221,16 @@ node scripts/catalogo/servir-local.mjs                                     # pue
 CATALOGO_URL=http://127.0.0.1:54399 npm run dev
 ```
 
-- La web llama a la función `catalogo_plp` por HTTPS, como cualquier función de Supabase
-  (`CATALOGO_URL` y `CATALOGO_KEY`). `servir-local.mjs` imita esa API sobre la base de prueba.
-- Sin `CATALOGO_URL`, si el catálogo no responde, si la categoría no tiene nada copiado o si la
-  ciudad no es Bogotá, la página busca en vivo como antes.
+- **Encender en producción:** en Hostinger, agregar la variable `CATALOGO` con el valor `activado` y
+  reiniciar la aplicación. Usa las `SUPABASE_URL` y `SUPABASE_ANON_KEY` que ya están ahí. **Apagar:**
+  borrar la variable y reiniciar. Agregarla a mano en el panel: la API de Hostinger reemplaza todas.
+- La web llama a la función `catalogo_plp` por HTTPS, como cualquier función de Supabase.
+  `servir-local.mjs` imita esa API sobre la base de prueba (`CATALOGO_URL`, solo para local).
+- Si está apagado, si el catálogo no responde, si la categoría tiene menos de 12 ofertas copiadas o si
+  la ciudad no es Bogotá, la página sigue como antes: precios guardados o búsqueda en vivo.
+- Revisión antes de encender (2026-12-28, 48 categorías al azar frente a la web): iguala o mejora casi
+  todas. Donde muestra menos suele ser porque la búsqueda colaba otra cosa (protectores de almohada en
+  «Protectores de madera»). En «Baldes y escurridores» sí baja, de 40 a 13.
 - Una tarjeta por producto, con la tienda más barata y el precio de las demás. Filtros, orden y
   páginas se resuelven en la base (`/api/categoria`): 0,1 s en una hoja y 0,3 s en Moda (25.169).
 - D1, Easy, Alkosto, Ktronix y Falabella se buscan en vivo (10 min en memoria) y se unen por

@@ -1,5 +1,5 @@
 // Páginas de categoría desde el catálogo propio (docs/CATALOGO_PROPIO.md).
-// Sin CATALOGO_URL, o si el catálogo no responde, devuelve null y la página busca en vivo.
+// Se enciende con CATALOGO=activado. Apagado, o si el catálogo no responde, devuelve null y la página busca en vivo.
 import { createHash } from 'node:crypto';
 import type { City, Offer, StoreOutcome } from './types';
 import { searchWithAlternates } from './providers';
@@ -8,6 +8,9 @@ import { cop, tokens, unitPrice } from './normalize';
 
 // Tiendas copiadas completas: de estas no hace falta buscar en vivo.
 export const TIENDAS_COPIADAS = new Set(['exito', 'carulla', 'jumbo', 'olimpica']);
+// Con menos ofertas copiadas gana la búsqueda: «Música y pasatiempos» tenía 3, todas de licuadoras,
+// y reemplazaban 48 productos. Se cuentan antes de filtrar, así que no cambia al usar los filtros.
+const MIN_COPIADOS = 12;
 // Solo hay precios copiados de Bogotá.
 const CIUDADES = new Set(['bogota']);
 
@@ -157,12 +160,21 @@ async function conTurno<T>(tarea: () => Promise<T>): Promise<T> {
   }
 }
 
+// Usa la dirección y la clave pública de los precios guardados (searchCache.ts): es el mismo Supabase.
+// CATALOGO_URL la reemplaza solo para probar contra la base local (scripts/catalogo/servir-local.mjs).
+function conexion(): { url: string; key?: string } | null {
+  if (process.env.CATALOGO_URL) return { url: process.env.CATALOGO_URL.replace(/\/$/, '') };
+  if (!/^(activado|1|true|s[ií])$/i.test(process.env.CATALOGO?.trim() ?? '')) return null;
+  const { SUPABASE_URL: url, SUPABASE_ANON_KEY: key } = process.env;
+  return url && key ? { url: url.replace(/\/$/, ''), key } : null;
+}
+
 async function pedirCatalogo(body: string): Promise<any> {
   // Pudo fallar otra consulta mientras esta hacía fila.
   if (Date.now() < pausaHasta) throw new Error('en pausa tras un fallo');
-  const key = process.env.CATALOGO_KEY;
+  const { url, key } = conexion()!;
   try {
-    const res = await fetch(`${process.env.CATALOGO_URL!.replace(/\/$/, '')}/rest/v1/rpc/catalogo_plp`, {
+    const res = await fetch(`${url}/rest/v1/rpc/catalogo_plp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(key ? { apikey: key, Authorization: `Bearer ${key}` } : {}) },
       body,
@@ -214,7 +226,7 @@ function veredicto(destacado: any): Record<string, any> | null {
 }
 
 export function catalogoDisponible(city: City): boolean {
-  return Boolean(process.env.CATALOGO_URL) && CIUDADES.has(city.id);
+  return conexion() !== null && CIUDADES.has(city.id);
 }
 
 export async function paginaCatalogo(
@@ -247,9 +259,9 @@ export async function paginaCatalogo(
         p_orden: filtros.orden ?? 'price-asc', p_pagina: filtros.pagina ?? 1, p_por_pagina: PLP_POR_PAGINA,
         p_vivo: vivas,
       });
-      // Una categoría sin nada copiado, o con todas las copias viejas, sigue como siempre: con lo
+      // Una categoría con casi nada copiado, o con todas las copias viejas, sigue como siempre: con lo
       // guardado o la búsqueda en todas las tiendas.
-      if (!data.copiados) return null;
+      if (data.copiados < MIN_COPIADOS) return null;
       if (String(data.al_dia) !== usadas) {
         alDia = [...data.al_dia].sort();
         // Se buscó en vivo sin una tienda que se quedó atrás (o de más): se repite una sola vez.

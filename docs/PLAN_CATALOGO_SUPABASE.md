@@ -43,7 +43,7 @@ Cada una termina en una revisión; la siguiente empieza solo con el visto bueno 
 | 1. Preparar | Los tres ajustes, en una rama y en local | Pruebas pasan; 10 visitas a la vez responden en menos de 1 s | Se descarta la rama |
 | 2. Cargar | Copia de seguridad de Supabase; crear el esquema y cargar los datos | Mismos conteos que en local; un visitante no puede leer ni escribir las tablas; tiempos medidos en el VPS | Borrar el esquema `catalogo` y la función |
 | 3. Programar | Copia diaria a la 1:30 a. m. de Colombia, antes de las búsquedas de las 4 | Tres noches seguidas completas | Apagar el temporizador |
-| 4. Encender | Publicar la rama y poner `CATALOGO_URL` y `CATALOGO_KEY` (la clave pública) en Hostinger | 30 categorías revisadas, con igual o más productos correctos | Quitar `CATALOGO_URL` y reiniciar la aplicación |
+| 4. Encender | Publicar la rama y agregar `CATALOGO=activado` en Hostinger | 30 categorías revisadas, con igual o más productos correctos | Quitar `CATALOGO` y reiniciar la aplicación |
 | 5. Ampliar | Sumar D1, Easy, Alkosto, Ktronix y Falabella | Igual que las etapas 2 y 3 | Volver a consultarlas en vivo |
 
 El proceso diario correría en un contenedor sin claves, con 1 núcleo y 512 MB, como el de las

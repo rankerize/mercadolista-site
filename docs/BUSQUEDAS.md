@@ -133,7 +133,7 @@ Para probar en local, las mismas variables pueden ir en `.env.local` como `PUBLI
 - «Compra x Unidad», la lista y el asistente siguen consultando en vivo.
 - Otras ciudades distintas de Bogotá se guardan solo para lo que allí se busque.
 - Las tiendas pueden cambiar o bloquear las consultas. No hay aviso automático si la pasada falla: revisen `journalctl`.
-- Con el catálogo propio encendido (`CATALOGO_URL`, ver `docs/CATALOGO_PROPIO.md`), las páginas de
+- Con el catálogo propio encendido (`CATALOGO=activado`, ver `docs/CATALOGO_PROPIO.md`), las páginas de
   categoría salen de él y no de lo guardado. Las búsquedas y colecciones siguen usando lo guardado.
 - Una misma fila sirve a la búsqueda libre y a la página de categoría: se guarda lo que acepta
   cualquiera de las dos y `mode` decide al leer cuál regla se aplica.
