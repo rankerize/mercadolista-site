@@ -60,5 +60,8 @@ service cloud.firestore {
     match /alertas_suscriptores/{docId} {
       allow read, write: if false;
     }
+    match /alertas_seguimientos/{docId} {
+      allow read, write: if false;
+    }
   }
 }

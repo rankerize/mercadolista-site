@@ -47,8 +47,7 @@ function falabellaPrices(prices: unknown[]): [number, number | null, number | nu
   return [current, regular, falabellaCmr(prices)];
 }
 
-/** `soloPropios`: deja por fuera a los vendedores externos. */
-export function parseFalabella(html: string, store: FalabellaStoreConfig, limit = 8, soloPropios = false): Offer[] {
+function pageProps(html: string): any {
   const marker = '<script id="__NEXT_DATA__"';
   const startIdx = html.indexOf(marker);
   if (startIdx < 0) {
@@ -61,8 +60,12 @@ export function parseFalabella(html: string, store: FalabellaStoreConfig, limit 
   }
 
   const rawJson = html.slice(jsonStart, jsonEnd);
-  const data = JSON.parse(rawJson);
-  const results = data?.props?.pageProps?.results || [];
+  return JSON.parse(rawJson)?.props?.pageProps;
+}
+
+/** `soloPropios`: deja por fuera a los vendedores externos. */
+export function parseFalabella(html: string, store: FalabellaStoreConfig, limit = 8, soloPropios = false): Offer[] {
+  const results = pageProps(html)?.results || [];
 
   const offers: Offer[] = [];
   for (const product of results) {
@@ -100,8 +103,20 @@ export function parseFalabella(html: string, store: FalabellaStoreConfig, limit 
   return offers;
 }
 
+/** Nombre y precio de la página de un producto. */
+export function parseFalabellaProduct(html: string): { name: string; price: number } | null {
+  const product = pageProps(html)?.productData;
+  const variants = product?.variants || [];
+  const variant = variants.find((v: any) => v.id === product.primaryVariantId) ?? variants[0];
+  const priced = falabellaPrices(variant?.prices || []);
+  return priced && product.name ? { name: String(product.name).trim(), price: priced[0] } : null;
+}
+
 export async function searchFalabella(store: FalabellaStoreConfig, query: string, limit = 8): Promise<Offer[]> {
-  const url = `${store.site}/falabella-co/search?Ntt=${encodeURIComponent(query)}`;
+  return parseFalabella(await fetchFalabella(`${store.site}/falabella-co/search?Ntt=${encodeURIComponent(query)}`), store, limit);
+}
+
+export async function fetchFalabella(url: string): Promise<string> {
   const res = await fetch(url, {
     headers: {
       'Accept': 'text/html',
@@ -114,6 +129,5 @@ export async function searchFalabella(store: FalabellaStoreConfig, query: string
     throw new Error(`HTTP ${res.status}`);
   }
 
-  const html = await res.text();
-  return parseFalabella(html, store, limit);
+  return res.text();
 }

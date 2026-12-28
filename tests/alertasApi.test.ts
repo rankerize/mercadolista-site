@@ -1,35 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Firestore simulado en memoria: solo lo que usan los endpoints de alertas.
-const docs = new Map<string, Record<string, any>>();
-const leer = (v: any) => (v instanceof Date ? { toMillis: () => v.getTime(), fecha: v } : v);
-const referencia = (id: string) => ({
-  get: async () => ({ exists: docs.has(id), get: (campo: string) => leer(docs.get(id)?.[campo]) }),
-  set: async (datos: Record<string, any>, { mergeFields }: { mergeFields: string[] }) => {
-    const previo = docs.get(id) ?? {};
-    docs.set(id, { ...previo, ...Object.fromEntries(mergeFields.map((c) => [c, datos[c]])) });
-  },
-  update: async (datos: Record<string, any>) => {
-    if (!docs.has(id)) throw new Error('no existe');
-    docs.set(id, { ...docs.get(id), ...datos });
-  },
-  delete: async () => void docs.delete(id),
-});
-const consulta = (campo: string, valor: unknown) => {
-  const get = async () => {
-    const lista = [...docs].filter(([, d]) => d[campo] === valor).map(([id]) => ({
-      ref: referencia(id),
-      get: (c: string) => leer(docs.get(id)?.[c]),
-    }));
-    return { empty: lista.length === 0, size: lista.length, docs: lista };
-  };
-  return { get, limit: () => ({ get }) };
-};
-vi.mock('../src/lib/firebaseAdmin', () => ({
-  getAdminDb: () => ({
-    collection: () => ({ doc: referencia, where: (c: string, _op: string, v: unknown) => consulta(c, v) }),
-  }),
-}));
+vi.mock('../src/lib/firebaseAdmin', () => import('./firestoreFalso'));
+import { colecciones } from './firestoreFalso';
 
 const getResults = vi.fn();
 vi.mock('../src/lib/searchCache', () => ({ getResults: (...a: unknown[]) => getResults(...a) }));
@@ -56,6 +28,7 @@ const pedir = (categorias: string[], precioMax: number | null = null) =>
   llamar(alta, { email: 'ana@example.com', categorias, precioMax, consentimiento: true });
 const tokenDe = (correo: any, tipo: string) => correo.text.match(new RegExp(`${tipo}=([a-f0-9]{48})`))[1];
 const correr = () => llamar(enviar, {}, { Authorization: 'Bearer secreto' });
+const docs = colecciones.alertas_suscriptores;
 const doc = () => [...docs.values()][0];
 
 beforeEach(() => {

@@ -19,11 +19,15 @@ export type ResultadoValidacion =
   | { ok: true; valor: SuscripcionValida }
   | { ok: false; error: string };
 
+/** El correo normalizado, o null si no es válido. */
+export function correoValido(valor: unknown): string | null {
+  const email = typeof valor === 'string' ? valor.trim().toLowerCase() : '';
+  return email.length <= 254 && EMAIL_RE.test(email) ? email : null;
+}
+
 export function validarSuscripcion(entrada: Record<string, unknown>): ResultadoValidacion {
-  const email = typeof entrada.email === 'string' ? entrada.email.trim().toLowerCase() : '';
-  if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
-    return { ok: false, error: 'Escribe un correo válido.' };
-  }
+  const email = correoValido(entrada.email);
+  if (!email) return { ok: false, error: 'Escribe un correo válido.' };
 
   const crudas = Array.isArray(entrada.categorias) ? entrada.categorias : [];
   const categorias = [...new Set(crudas.filter((c): c is string => typeof c === 'string'))];

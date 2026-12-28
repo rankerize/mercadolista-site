@@ -1,6 +1,7 @@
 ---
 import CategoryHuincha, { type HuinchaItem } from './CategoryHuincha.astro';
 import CategorySeoFaq from './CategorySeoFaq.astro';
+import SeguirModal from './SeguirModal.astro';
 import { cop } from '../lib/normalize';
 import type { PaginaCatalogo } from '../lib/catalogoPlp';
 
@@ -504,6 +505,17 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                         <span class="card-old-price">{cop(o.list_price)}</span>
                       )}
                     </div>
+                    <button
+                      type="button"
+                      class="btn-seguir"
+                      data-store-id={o.store_id}
+                      data-url={o.url}
+                      data-name={o.name}
+                      data-detalle={`${o.store_name} · ${cop(o.price)}`}
+                      data-ciudad={city.id}
+                    >
+                      Avísame si baja
+                    </button>
                     {o.others?.length > 0 && (
                       <ul class="card-others" aria-label="Precio en otras tiendas">
                         {o.others.map((otra: any) => (
@@ -557,6 +569,8 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         />
       )}
     </main>
+
+    <SeguirModal />
 
 <script>
       import { openCatAddModal } from '../scripts/catAddToList';
@@ -890,6 +904,17 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                 <span class="card-current-price">${formatCop(o.price)}</span>
                 ${hasDiscount ? `<span class="card-old-price">${formatCop(o.list_price)}</span>` : ''}
               </div>
+              <button
+                type="button"
+                class="btn-seguir"
+                data-store-id="${escapeHtml(o.store_id)}"
+                data-url="${escapeHtml(o.url)}"
+                data-name="${escapeHtml(o.name)}"
+                data-detalle="${escapeHtml(o.store_name)} · ${formatCop(o.price)}"
+                data-ciudad="${escapeHtml(currentCity)}"
+              >
+                Avísame si baja
+              </button>
               ${o.others?.length ? `
                 <ul class="card-others" aria-label="Precio en otras tiendas">
                   ${o.others.map((otra: any) => `<li><a href="${escapeHtml(otra.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(otra.store_name)}</a> <span>${formatCop(otra.price)}</span></li>`).join('')}

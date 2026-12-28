@@ -374,6 +374,20 @@ function renderStores(stores: any[]) {
   results.append(panel);
 }
 
+/** Abre la ventana de SeguirModal.astro. */
+function followButton(offer: any): HTMLButtonElement {
+  const btn = el('button', 'btn-seguir', 'Avísame si baja') as HTMLButtonElement;
+  btn.type = 'button';
+  Object.assign(btn.dataset, {
+    storeId: offer.store_id,
+    url: offer.url,
+    name: offer.name,
+    detalle: `${offer.store_name} · ${money(offer.price)}`,
+    ciudad: citySelect.value,
+  });
+  return btn;
+}
+
 function render(report: any) {
   results.replaceChildren();
   results.hidden = false;
@@ -542,7 +556,7 @@ function render(report: any) {
           image: offer.image,
         });
       });
-      info.append(addBtn);
+      info.append(addBtn, followButton(offer));
 
       const price = el('div', 'money');
       price.append(el('strong', null, money(offer.price)));
@@ -695,7 +709,7 @@ function renderUnit(report: any) {
         image: offer.image,
       });
     });
-    info.append(addBtn);
+    info.append(addBtn, followButton(offer));
     const price = el('div', 'money');
     price.append(el('strong', null, moneyExact(offer.unit_price)));
     price.append(el('span', null, `por ${offer.unit_label}`));

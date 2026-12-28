@@ -5,6 +5,7 @@ import { CITIES } from '../lib/cities';
 import Nav from '../components/Nav.astro';
 import ShareModal from '../components/ShareModal.astro';
 import AddToListModal from '../components/AddToListModal.astro';
+import SeguirModal from '../components/SeguirModal.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../components/GoogleAdSense.astro';
@@ -292,6 +293,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
       </section>
       <ShareModal />
       <AddToListModal />
+      <SeguirModal />
     </main>
 
     <footer>

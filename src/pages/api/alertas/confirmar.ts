@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getAdminDb } from '../../../lib/firebaseAdmin';
 import { COLECCION, hashToken, tokenValido } from '../../../lib/alertas';
+import { COLECCION_SEGUIMIENTOS, claveCorreo, unirProductos } from '../../../lib/seguimiento';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -13,15 +14,32 @@ export const POST: APIRoute = async ({ request }) => {
   if (!tokenValido(body?.token)) return json(invalido, 400);
 
   try {
-    const snap = await getAdminDb()
-      .collection(COLECCION)
-      .where('confirmHash', '==', hashToken(body.token))
-      .limit(1)
-      .get();
-    if (snap.empty) return json(invalido, 400);
-
-    const doc = snap.docs[0];
+    const buscar = async (coleccion: string) =>
+      (await getAdminDb().collection(coleccion).where('confirmHash', '==', hashToken(body.token)).limit(1).get()).docs[0];
     const ahora = new Date();
+
+    const seguimiento = await buscar(COLECCION_SEGUIMIENTOS);
+    if (seguimiento) {
+      await seguimiento.ref.update({
+        productos: unirProductos(seguimiento.get('productos'), seguimiento.get('propuesta')),
+        estado: 'activa',
+        propuesta: null,
+        confirmHash: null,
+        confirmSentAt: null,
+        updatedAt: ahora,
+      });
+      const email = seguimiento.get('email');
+      return json({
+        ok: true,
+        mensaje: '¡Listo! Te avisaremos cuando baje de precio.',
+        // Este navegador ya demostró que el correo es suyo: no hay que confirmar cada producto.
+        email,
+        clave: claveCorreo(email),
+      });
+    }
+
+    const doc = await buscar(COLECCION);
+    if (!doc) return json(invalido, 400);
     await doc.ref.update({
       ...doc.get('propuesta'),
       estado: 'activa',
