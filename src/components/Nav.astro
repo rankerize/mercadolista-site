@@ -56,16 +56,6 @@ const drawerDepartments = getDrawerDepartments();
     <!-- Acciones de la derecha -->
     <div class="ml-nav__actions">
 
-      <!-- Asistente IA (solo texto en desktop) -->
-      <a
-        href="/asistente"
-        class="ml-nav__action-btn ml-nav__ia"
-        title="Asistente de compras con IA"
-      >
-        <span aria-hidden="true">🧑‍🍳</span>
-        <span class="ml-action-label">Asistente</span>
-      </a>
-
       <!-- Lista / Carrito -->
       <button
         type="button"
@@ -190,6 +180,9 @@ const drawerDepartments = getDrawerDepartments();
   </ul>
 
   <div class="ml-drawer__footer">
+    <a href="/asistente" class="ml-drawer__all">
+      <span>Asistente de compras y recetas →</span>
+    </a>
     <a href="/categoria" class="ml-drawer__all">
       <span>Ver directorio completo (+3.200 categorías) →</span>
     </a>
@@ -616,7 +609,6 @@ const drawerDepartments = getDrawerDepartments();
 
     .ml-action-label { display: none; }
     .ml-menu-label   { display: none; }
-    .ml-nav__ia      { display: none; }
     .ml-nav__perfil-link { display: none; }
     .ml-nav__username { max-width: 60px; }
   }
@@ -866,9 +858,10 @@ const drawerDepartments = getDrawerDepartments();
     color: #0e6a45;
     text-decoration: none;
     font-weight: 600;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 0.35rem;
+    padding: 0.3rem 0;
   }
   .ml-drawer__all:hover { text-decoration: underline; }
 </style>

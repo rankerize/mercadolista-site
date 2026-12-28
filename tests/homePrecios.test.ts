@@ -28,6 +28,16 @@ it('ordena de menor a mayor y deja por fuera la tienda que no lo vende', () => {
   expect(copia.precios[CAFE].map((p) => p.tienda)).toEqual(['jumbo', 'exito']);
 });
 
+it('toma la foto vigente de la tienda de origen', () => {
+  const foto = (host: string) => ({ linkText: 'algo', items: [{ ean: CAFE, sellers: [oferta('1', 5)], images: [{ imageUrl: `https://${host}/arquivos/ids/99/cafe.jpg?v=1` }] }] });
+  const copia = armarCopia([
+    ['jumbo', 'Jumbo', leerTienda([foto('jumbocolombiaio.vteximg.com.br')], 'x')],
+    ['exito', 'Éxito', leerTienda([foto('exitocol.vteximg.com.br')], 'x')],
+  ], new Date(0));
+  expect(copia.imagenes).toEqual({ [CAFE]: 'https://exitocol.vteximg.com.br/arquivos/ids/99-500-500/cafe.jpg?v=1' });
+  expect(copia.precios[CAFE][0]).not.toHaveProperty('imagen');
+});
+
 it('nombra los empates y da formato a los pesos', () => {
   const p = [['Carulla', 5], ['Éxito', 5], ['Jumbo', 9]].map(([nombre, precio]) => ({ nombre, precio }) as PrecioTienda);
   expect(tiendasEn(p, 5)).toBe('Carulla y Éxito');

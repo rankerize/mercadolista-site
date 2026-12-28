@@ -21,6 +21,8 @@ export interface CopiaPrecios {
   medido_en: string;
   /** Por código de barras, de menor a mayor precio. */
   precios: Record<string, PrecioTienda[]>;
+  /** Foto vigente: las tiendas cambian su dirección y la de home-productos.json deja de cargar. */
+  imagenes?: Record<string, string>;
 }
 export interface ProductoHome {
   ean: string;
@@ -30,7 +32,7 @@ export interface ProductoHome {
   precios: PrecioTienda[];
 }
 
-type Hallado = { precio: number; url: string };
+type Hallado = { precio: number; url: string; imagen?: string };
 export type EnTienda = [id: string, nombre: string, hallados: Map<string, Hallado>];
 
 export const claveEan = (ean: unknown) => String(ean ?? '').replace(/\D/g, '').replace(/^0+/, '');
@@ -54,7 +56,8 @@ export function leerTienda(payload: unknown, site: string, eans = EANS): Map<str
         if (seller?.sellerId !== '1' || !(Price > 0) || !(AvailableQuantity > 0)) continue;
         const actual = out.get(ean);
         if (!actual || Price < actual.precio) {
-          out.set(ean, { precio: Price, url: `${site}/${product.linkText}/p` });
+          const imagen = item.images?.[0]?.imageUrl?.replace(/(\/ids\/\d+)(-\d+-\d+)?/, '$1-500-500');
+          out.set(ean, { precio: Price, url: `${site}/${product.linkText}/p`, imagen });
         }
       }
     }
@@ -120,13 +123,26 @@ export function preciosDe(ean: string, porTienda: EnTienda[]): PrecioTienda[] {
   return porTienda
     .flatMap(([tienda, nombre, hallados]) => {
       const hallado = hallados.get(ean);
-      return hallado ? [{ tienda, nombre, ...hallado }] : [];
+      return hallado ? [{ tienda, nombre, precio: hallado.precio, url: hallado.url }] : [];
     })
     .sort((a, b) => a.precio - b.precio);
 }
 
+/** La foto actual de cada producto, de la misma tienda de donde se eligió. */
+function imagenesDe(porTienda: EnTienda[]): Record<string, string> {
+  return Object.fromEntries(productos.flatMap(({ ean, imagen }) => {
+    const origen = new URL(imagen).host;
+    const actual = porTienda.map(([, , h]) => h.get(ean)?.imagen).find((url) => url && new URL(url).host === origen);
+    return actual ? [[ean, actual]] : [];
+  }));
+}
+
 export function armarCopia(porTienda: EnTienda[], medido: Date): CopiaPrecios {
-  return { medido_en: medido.toISOString(), precios: Object.fromEntries(EANS.map((ean) => [ean, preciosDe(ean, porTienda)])) };
+  return {
+    medido_en: medido.toISOString(),
+    precios: Object.fromEntries(EANS.map((ean) => [ean, preciosDe(ean, porTienda)])),
+    imagenes: imagenesDe(porTienda),
+  };
 }
 
 /** Falla si alguna tienda falla: así una copia nunca mezcla precios de días distintos. */
@@ -144,7 +160,7 @@ export async function preciosHome(): Promise<{ fecha: string; productos: Map<str
   const copia = await vigente();
   return copia && {
     fecha: fechaCorta(copia.medido_en),
-    productos: new Map(productos.map((p) => [p.ean, { ...p, precios: copia.precios[p.ean] ?? [] }])),
+    productos: new Map(productos.map((p) => [p.ean, { ...p, imagen: copia.imagenes?.[p.ean] ?? p.imagen, precios: copia.precios[p.ean] ?? [] }])),
   };
 }
 
