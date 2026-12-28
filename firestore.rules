@@ -55,5 +55,10 @@ service cloud.firestore {
     match /user_profiles/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
+
+    // Alertas de ofertas (correos de suscriptores): solo el servidor (Admin SDK) escribe y lee.
+    match /alertas_suscriptores/{docId} {
+      allow read, write: if false;
+    }
   }
 }

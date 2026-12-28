@@ -15,7 +15,8 @@
   "dependencies": {
     "@astrojs/node": "^9.0.0",
     "astro": "^5.0.0",
-    "firebase": "^13.0.0"
+    "firebase": "^13.0.0",
+    "firebase-admin": "^14.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
