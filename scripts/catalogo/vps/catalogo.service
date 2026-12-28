@@ -1,0 +1,12 @@
+# Instalar en /etc/systemd/system/
+[Unit]
+Description=Mercado Lista: copia diaria del catálogo de las tiendas
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/catalogo/copiar.sh
+TimeoutStartSec=110min
+Nice=19

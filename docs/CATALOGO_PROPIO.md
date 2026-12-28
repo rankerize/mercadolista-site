@@ -251,7 +251,31 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
   API pública, Arroz tarda 0,03 s y Moda entre 0,3 y 0,6 s; las tablas no se pueden leer ni cambiar.
   Los archivos de la carga están en `/opt/catalogo/carga-inicial/`.
 - Para deshacer la carga: `drop function public.catalogo_plp; drop schema catalogo cascade;`.
-- Pendiente para publicar: programar la copia diaria. Sin ella, estos datos dejan de usarse a los 3 días.
+- Pendiente para publicar: ver la sección siguiente.
+
+### Copia diaria en el VPS
+
+Vive en `/opt/catalogo/` y corre a la 1:30 a. m. de Colombia (06:30 UTC), antes de las búsquedas
+guardadas de las 4. Copia las cuatro tiendas de a dos, cada una al mismo ritmo de siempre.
+
+```bash
+# Instalar o actualizar. Publicar en main NO actualiza el VPS: repetir al cambiar guiones o mapeos.
+scripts/catalogo/vps/empaquetar.sh /tmp/catalogo-vps.tar.gz && scp /tmp/catalogo-vps.tar.gz vps-fala:/opt/catalogo/paquete.tar.gz
+ssh vps-fala 'cd /opt/catalogo && tar --no-same-owner -xzf paquete.tar.gz && cp catalogo.{service,timer} /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now catalogo.timer'
+
+ssh vps-fala journalctl -u catalogo --since today      # qué pasó anoche
+ssh vps-fala /opt/catalogo/copiar.sh --ensayo jumbo    # copiar una tienda sin guardar
+ssh vps-fala systemctl disable --now catalogo.timer    # apagarla
+```
+
+- Primera pasada completa el 2026-12-28 (02:45 UTC, lanzada a mano): las cuatro tiendas completas en 30
+  minutos, unas 3.900 peticiones y ningún bloqueo. La base quedó en 340 MB.
+- El contenedor que consulta las tiendas no tiene claves ni acceso a la base: medio núcleo y 768 MB.
+- Una tienda que falla no detiene a las otras. Si bloquea (403 o 429) su copia para en el acto.
+- Una copia incompleta actualiza lo que alcanzó a ver y no retira nada. Si trae menos del 70 % de las
+  referencias de la última completa, no se guarda.
+- Si algo queda incompleto, `systemctl status catalogo` aparece como fallido y el detalle queda en
+  `catalogo.sincronizaciones`. Nadie recibe un mensaje: hay que mirarlo.
 
 ## Fases
 

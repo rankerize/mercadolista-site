@@ -62,3 +62,15 @@ describe('Reparto por título', () => {
     }
   });
 });
+
+describe('leerCsv', () => {
+  it('respeta comas, saltos y comillas dentro de una celda', () => {
+    expect(leerCsv('1,"Arroz, 500g","TV 32"" LG"\r\n"dos\nlíneas",,""\n')).toEqual([['1', 'Arroz, 500g', 'TV 32" LG'], ['dos\nlíneas', '', '']]);
+  });
+
+  it('lee la última fila aunque no termine en salto', () => {
+    expect(leerCsv('a,b')).toEqual([['a', 'b']]);
+    expect(leerCsv('a,')).toEqual([['a', '']]);
+    expect(leerCsv('')).toEqual([]);
+  });
+});

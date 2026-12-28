@@ -167,21 +167,30 @@ export function crearRepartidor(nodos) {
 // Las tiendas publican la garantía extendida como un producto más de la categoría.
 export const esServicio = (titulo) => /^\s*garant[ií]a\b/i.test(titulo);
 
+// Corta por tramos en vez de sumar letra por letra: con Carulla (32 MB) lo otro pedía más de 400 MB
+// y en el VPS el contenedor tiene 768 en total.
 export function leerCsv(texto) {
   const filas = [];
   let fila = [];
-  let celda = '';
-  let entreComillas = false;
-  for (let i = 0; i < texto.length; i++) {
-    const c = texto[i];
-    if (entreComillas) {
-      if (c !== '"') celda += c;
-      else if (texto[i + 1] === '"') { celda += '"'; i++; } else entreComillas = false;
-    } else if (c === '"') entreComillas = true;
-    else if (c === ',') { fila.push(celda); celda = ''; }
-    else if (c === '\n') { fila.push(celda.replace(/\r$/, '')); filas.push(fila); fila = []; celda = ''; }
-    else celda += c;
+  let i = 0;
+  while (i < texto.length) {
+    let celda = '';
+    // Una celda entre comillas puede traer comas, saltos y comillas dobles escapadas.
+    while (texto[i] === '"') {
+      const fin = texto.indexOf('"', i + 1);
+      const hasta = fin === -1 ? texto.length : fin;
+      celda += texto.slice(i + 1, hasta);
+      i = hasta + 1;
+      if (texto[i] === '"') celda += '"';
+    }
+    let fin = i;
+    while (fin < texto.length && texto[fin] !== ',' && texto[fin] !== '\n') fin++;
+    if (fin > i) celda += texto.slice(i, fin);
+    const cierra = texto[fin] !== ',';
+    fila.push(cierra ? celda.replace(/\r$/, '') : celda);
+    if (cierra) { filas.push(fila); fila = []; }
+    i = fin + 1;
   }
-  if (celda || fila.length) { fila.push(celda); filas.push(fila); }
+  if (fila.length) { fila.push(''); filas.push(fila); }
   return filas;
 }

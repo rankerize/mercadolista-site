@@ -1,6 +1,6 @@
 # Plan: pasar el catálogo propio a Supabase
 
-Fecha: 27 de diciembre de 2026. **Estado: etapas 1 y 2 hechas; el catálogo está cargado y apagado para la web.**
+Fecha: 27 de diciembre de 2026. **Estado: etapas 1, 2 y 3 hechas; el catálogo se copia cada noche y sigue apagado para la web.**
 
 ## Qué se gana
 

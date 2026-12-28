@@ -1,10 +1,11 @@
 // Carga en la base LOCAL de prueba lo que dejó sync-vtex.mjs y, si existe, repartir.mjs.
 // Uso: node scripts/catalogo/cargar-local.mjs <carpeta> [contenedor]
+//      node scripts/catalogo/cargar-local.mjs <carpeta> --sql   # solo deja <carpeta>/carga.sql (lo usa vps/copiar.sh)
 //
 // La base necesita antes esquema.sql y plp.sql (y mover-a-esquema.sql si las tablas estaban en public).
 // Se puede repetir sin duplicar. Todo va en una transacción: si algo falla, no queda nada a medias.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TIENDAS_VTEX } from './tiendas.mjs';
 
@@ -55,6 +56,8 @@ from nuevo n where p.id = n.producto_id and p.categoria_id is distinct from n.ca
 const sql = `
 begin;
 set local search_path = catalogo, public;
+-- El contenedor de Supabase tiene 64 MB de memoria compartida y el VPS solo 2 núcleos.
+set local max_parallel_workers_per_gather = 0;
 -- Jumbo pone códigos internos en el campo EAN, y unían productos distintos (una camiseta de
 -- niño con un conjunto de niña). Solo vale un GTIN con dígito de control correcto y que no
 -- sea de uso interno de la tienda. UPC y EAN-13 quedan en la misma forma de 13 dígitos.
@@ -143,6 +146,10 @@ select (select count(*) from productos) as productos,
        (select count(*) from precios) as precios;
 `;
 
+if (container === '--sql') {
+  writeFileSync(join(dir, 'carga.sql'), sql);
+  process.exit(0);
+}
 const res = spawnSync(
   'docker',
   ['exec', '-i', container, 'psql', '-U', 'postgres', '-d', 'postgres', '-X', '-q', '-v', 'ON_ERROR_STOP=1'],
