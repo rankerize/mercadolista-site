@@ -1,6 +1,7 @@
 // Carga en la base LOCAL de prueba lo que dejó sync-vtex.mjs y, si existe, repartir.mjs.
 // Uso: node scripts/catalogo/cargar-local.mjs <carpeta> [contenedor]
 //
+// La base necesita antes esquema.sql y plp.sql (y mover-a-esquema.sql si las tablas estaban en public).
 // Se puede repetir sin duplicar. Todo va en una transacción: si algo falla, no queda nada a medias.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -25,13 +26,7 @@ const problems = [summary.bloqueo, ...summary.fallos, ...summary.huecos.map((h) 
 const taxcoCsv = join(dir, 'categorias-taxco.csv');
 const taxonomy = JSON.parse(readFileSync(join(import.meta.dirname, '../../src/data/taxco-tree.json'), 'utf8'));
 const categoriesSql = !existsSync(taxcoCsv) ? '-- Sin categorias-taxco.csv: se conservan las categorías que hubiera.' : `
-create table if not exists categorias (
-  id text primary key, madre_id text, slug text not null, nombre text not null, nivel int not null, es_hoja boolean not null
-);
-create index if not exists categorias_madre on categorias (madre_id);
-create index if not exists categorias_slug on categorias (slug);
-alter table ofertas add column if not exists categoria_id text;
-insert into categorias values
+insert into categorias (id, madre_id, slug, nombre, nivel, es_hoja) values
 ${Object.values(taxonomy.nodes).map((n) => `(${[n.id, n.parentId, n.slugPath, n.name].map(text).join(',')},${n.level},${n.childIds.length === 0})`).join(',\n')}
 on conflict (id) do update set madre_id = excluded.madre_id, slug = excluded.slug,
   nombre = excluded.nombre, nivel = excluded.nivel, es_hoja = excluded.es_hoja;
@@ -59,6 +54,7 @@ from nuevo n where p.id = n.producto_id and p.categoria_id is distinct from n.ca
 
 const sql = `
 begin;
+set local search_path = catalogo, public;
 -- Jumbo pone códigos internos en el campo EAN, y unían productos distintos (una camiseta de
 -- niño con un conjunto de niña). Solo vale un GTIN con dígito de control correcto y que no
 -- sea de uso interno de la tienda. UPC y EAN-13 quedan en la misma forma de 13 dígitos.
@@ -135,7 +131,10 @@ delete from precios where oferta_id in (select id from retiradas);` : '-- Pasada
 insert into sincronizaciones (tienda_id, inicio, fin, estado, filas, error)
 values (${store}, ${text(summary.inicio)}, ${text(summary.fin)}, ${text(summary.completa ? 'completa' : 'incompleta')},
   (select count(*) from carga), ${text(problems.length ? problems.join(' | ').slice(0, 2000) : null)});
+-- Al final, porque cambiar la vitrina detiene las visitas hasta que se confirma la carga.
+select armar_vitrina() as vitrina;
 commit;
+set search_path = catalogo;
 
 select (select count(*) from productos) as productos,
        (select count(categoria_id) from productos) as con_categoria,

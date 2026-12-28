@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { findCity } from '../src/lib/cities';
-import { ean13, ofertasVivas, paginaCatalogo } from '../src/lib/catalogoPlp';
+import { ean13, ofertasVivas } from '../src/lib/catalogoPlp';
 import { consultaLimpia, getCollectionNode } from '../src/lib/collectionTaxonomy';
 import { buildReport } from '../src/lib/ranking';
 import { nombraProducto } from '../src/lib/normalize';
@@ -16,11 +16,19 @@ const producto = {
   nombre: 'Arroz Diana x500g', marca: 'Diana', ean: '7702511000014', tienda_id: 'jumbo', tienda: 'Jumbo', url: 'https://j', imagen: null, precio: 2000, precio_lista: null,
   tiendas: 2, todas_tiendas: ['Jumbo', 'Éxito'], todos_precios: [2000, 2500], todas_urls: ['https://j', 'https://e'],
 };
-const datos = { copiados: 1, fecha: '2026-12-27T14:00:00Z', total: 1, tiendas: [], marcas: [], destacado: producto, productos: [producto] };
+const datos = { al_dia: ['carulla', 'exito', 'jumbo', 'olimpica'], copiados: 1, fecha: '2026-12-27T14:00:00Z', total: 1, tiendas: [], marcas: [], destacado: producto, productos: [producto] };
 const arroz = { id: 'CATG1', query: 'arroz' };
 const bogota = findCity('bogota');
 
+// Módulo nuevo en cada prueba: guarda páginas y pausas en memoria.
+let paginaCatalogo: typeof import('../src/lib/catalogoPlp')['paginaCatalogo'];
+beforeEach(async () => {
+  vi.resetModules();
+  ({ paginaCatalogo } = await import('../src/lib/catalogoPlp'));
+});
+
 afterEach(() => {
+  vi.useRealTimers();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
@@ -87,12 +95,64 @@ describe('Página de categoría desde el catálogo', () => {
   it('si el catálogo falla o no tiene la categoría, devuelve null para buscar en vivo', async () => {
     vi.stubEnv('CATALOGO_URL', 'http://catalogo');
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('caído'); }));
-    expect(await paginaCatalogo(arroz, bogota)).toBeNull();
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 500 })));
-    expect(await paginaCatalogo(arroz, bogota)).toBeNull();
-    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ ...datos, copiados: 0 })));
-    expect(await paginaCatalogo(arroz, bogota)).toBeNull();
+    vi.useFakeTimers();
+    const respuestas = [
+      async () => { throw new Error('caído'); },
+      async () => new Response('{}', { status: 500 }),
+      async () => Response.json({ ...datos, copiados: 0 }),
+    ];
+    for (const respuesta of respuestas) {
+      const fetch = vi.fn(respuesta);
+      vi.stubGlobal('fetch', fetch);
+      expect(await paginaCatalogo(arroz, bogota)).toBeNull();
+      expect(fetch).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(16_000);
+    }
+  });
+
+  it('tras un fallo deja descansar la base, pero sigue sirviendo lo que ya tenía', async () => {
+    vi.useFakeTimers();
+    vi.stubEnv('CATALOGO_URL', 'http://catalogo');
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(datos)));
+    expect(await paginaCatalogo(arroz, bogota)).not.toBeNull();
+    const fetch = vi.fn(async () => { throw new Error('caído'); });
+    vi.stubGlobal('fetch', fetch);
+    for (const pagina of [2, 3, 4]) expect(await paginaCatalogo(arroz, bogota, { pagina })).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(await paginaCatalogo(arroz, bogota)).not.toBeNull();
+  });
+
+  it('diez visitas a la vez hacen una sola consulta, y se renueva a los diez minutos', async () => {
+    vi.useFakeTimers();
+    vi.stubEnv('CATALOGO_URL', 'http://catalogo');
+    const fetch = vi.fn(async () => Response.json(datos));
+    vi.stubGlobal('fetch', fetch);
+    const visitas = await Promise.all(Array.from({ length: 10 }, () => paginaCatalogo(arroz, bogota)));
+    expect(visitas.every((v) => v?.total === 1)).toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await paginaCatalogo(arroz, bogota, { marcas: ['Diana'] });
+    expect(fetch).toHaveBeenCalledTimes(2);
+    vi.advanceTimersByTime(11 * 60_000);
+    await paginaCatalogo(arroz, bogota);
+    expect(fetch).toHaveBeenCalledTimes(3);
+  });
+
+  it('si la copia de una tienda se queda atrás, la busca en vivo', async () => {
+    vi.stubEnv('CATALOGO_URL', 'http://catalogo');
+    const fetch = vi.fn(async (_url: string, _init: RequestInit) => Response.json({ ...datos, al_dia: ['carulla', 'exito', 'olimpica'] }));
+    vi.stubGlobal('fetch', fetch);
+    const { searchWithAlternates: buscar } = await import('../src/lib/providers');
+    vi.mocked(buscar).mockClear();
+    vi.mocked(buscar).mockImplementation(async (_q, _c, _n, filtro) => (filtro!('jumbo') ? [{ store_id: 'jumbo', store_name: 'Jumbo', kind: 'supermercado', offers: [{ ...oferta('Arroz Roa 500g'), store_id: 'jumbo' }] }] : []));
+    expect(await paginaCatalogo(arroz, bogota)).not.toBeNull();
+    expect(buscar).toHaveBeenCalledTimes(2);
+    const enviado = fetch.mock.calls.map((c) => JSON.parse(c[1].body as string).p_vivo.map((v: any) => v.tienda_id));
+    expect(enviado).toEqual([[], ['jumbo']]);
+    // Ya sabe que falta Jumbo: la siguiente categoría lo busca desde el principio.
+    await paginaCatalogo({ id: 'CATG2', query: 'arroz' }, bogota);
+    expect(buscar).toHaveBeenCalledTimes(3);
+    expect(fetch).toHaveBeenCalledTimes(3);
   });
 
   it('arma la tarjeta con la tienda más barata y el precio de las otras', async () => {

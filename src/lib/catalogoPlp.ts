@@ -1,5 +1,6 @@
 // Páginas de categoría desde el catálogo propio (docs/CATALOGO_PROPIO.md).
 // Sin CATALOGO_URL, o si el catálogo no responde, devuelve null y la página busca en vivo.
+import { createHash } from 'node:crypto';
 import type { City, Offer, StoreOutcome } from './types';
 import { searchWithAlternates } from './providers';
 import { buildReport } from './ranking';
@@ -100,11 +101,16 @@ const VIVO_MS = 10 * 60_000;
 const VIVO_MAX = 200;
 const vivo = new Map<string, { vence: number; ofertas: Promise<OfertaViva[]> }>();
 
+// Tiendas con una copia completa de los últimos 3 días. Se empieza suponiendo que son todas y cada
+// respuesta del catálogo lo corrige: la que se quede atrás vuelve a buscarse en vivo.
+let alDia = [...TIENDAS_COPIADAS].sort();
+
 function buscarVivo(categoria: CategoriaPlp, city: City): Promise<OfertaViva[]> {
-  const key = `${city.id}:${categoria.id}`;
+  const copiadas = new Set(alDia);
+  const key = `${city.id}:${categoria.id}:${alDia}`;
   const hit = vivo.get(key);
   if (hit && hit.vence > Date.now()) return hit.ofertas;
-  const ofertas = searchWithAlternates(categoria.query, city, 50, (id) => !TIENDAS_COPIADAS.has(id))
+  const ofertas = searchWithAlternates(categoria.query, city, 50, (id) => !copiadas.has(id))
     .then((outcomes) => {
       // Con una tienda caída se vuelve a intentar pronto, no en diez minutos.
       const entry = vivo.get(key);
@@ -119,6 +125,46 @@ function buscarVivo(categoria: CategoriaPlp, city: City): Promise<OfertaViva[]> 
   vivo.set(key, { vence: Date.now() + VIVO_MS, ofertas });
   while (vivo.size > VIVO_MAX) vivo.delete(vivo.keys().next().value!);
   return ofertas;
+}
+
+// Las visitas repetidas a una página no vuelven a la base: se guarda la respuesta unos minutos, y
+// las que llegan a la vez esperan la misma consulta.
+const PAGINA_MS = 10 * 60_000;
+const PAGINA_MAX = 300;
+const PAUSA_MS = 15_000;
+const paginas = new Map<string, { vence: number; datos: Promise<any> }>();
+let pausaHasta = 0;
+
+async function pedirCatalogo(body: string): Promise<any> {
+  const key = process.env.CATALOGO_KEY;
+  try {
+    const res = await fetch(`${process.env.CATALOGO_URL!.replace(/\/$/, '')}/rest/v1/rpc/catalogo_plp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(key ? { apikey: key, Authorization: `Bearer ${key}` } : {}) },
+      body,
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
+    return await res.json();
+  } catch (err) {
+    // Si la base no da abasto, insistir la empeora y hace esperar a cada visita.
+    pausaHasta = Date.now() + PAUSA_MS;
+    throw err;
+  }
+}
+
+function consultar(params: Record<string, unknown>): Promise<any> {
+  const body = JSON.stringify(params);
+  const key = createHash('sha1').update(body).digest('base64');
+  const hit = paginas.get(key);
+  if (hit && hit.vence > Date.now()) return hit.datos;
+  if (Date.now() < pausaHasta) return Promise.reject(new Error('en pausa tras un fallo'));
+  const datos = pedirCatalogo(body);
+  paginas.delete(key);
+  paginas.set(key, { vence: Date.now() + PAGINA_MS, datos });
+  datos.catch(() => paginas.delete(key));
+  while (paginas.size > PAGINA_MAX) paginas.delete(paginas.keys().next().value!);
+  return datos;
 }
 
 function vista(p: any): OfertaVista {
@@ -155,40 +201,42 @@ export async function paginaCatalogo(
   esperaVivoMs = 8000,
 ): Promise<PaginaCatalogo | null> {
   if (!catalogoDisponible(city)) return null;
-
-  let vivoListo = true;
-  let reloj: ReturnType<typeof setTimeout> | undefined;
-  const vivas = await Promise.race([
-    buscarVivo(categoria, city),
-    new Promise<OfertaViva[]>((resolve) => {
-      reloj = setTimeout(() => { vivoListo = false; resolve([]); }, esperaVivoMs);
-    }),
-  ]);
-  clearTimeout(reloj);
-
   const [min, max] = RANGOS[filtros.rango ?? ''] ?? [null, null];
-  const key = process.env.CATALOGO_KEY;
+  const limite = Date.now() + esperaVivoMs;
+
   try {
-    const res = await fetch(`${process.env.CATALOGO_URL!.replace(/\/$/, '')}/rest/v1/rpc/catalogo_plp`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(key ? { apikey: key, Authorization: `Bearer ${key}` } : {}) },
-      body: JSON.stringify({
+    for (let intento = 1; ; intento++) {
+      const usadas = String(alDia);
+      let vivoListo = true;
+      let reloj: ReturnType<typeof setTimeout> | undefined;
+      const vivas = await Promise.race([
+        buscarVivo(categoria, city),
+        new Promise<OfertaViva[]>((resolve) => {
+          reloj = setTimeout(() => { vivoListo = false; resolve([]); }, Math.max(limite - Date.now(), 0));
+        }),
+      ]);
+      clearTimeout(reloj);
+
+      const data = await consultar({
         p_categoria: categoria.id, p_ciudad: city.id,
         p_tiendas: filtros.tiendas ?? [], p_marcas: filtros.marcas ?? [],
         p_min: min, p_max: max, p_descuento: filtros.descuento ?? false,
         p_orden: filtros.orden ?? 'price-asc', p_pagina: filtros.pagina ?? 1, p_por_pagina: PLP_POR_PAGINA,
         p_vivo: vivas,
-      }),
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
-    const data = await res.json();
-    // Una categoría sin nada copiado sigue como siempre, con la búsqueda en todas las tiendas.
-    if (!data.copiados) return null;
-    return {
-      offers: data.productos.map(vista), total: data.total, stores: data.tiendas, brands: data.marcas,
-      verdict: veredicto(data.destacado), fecha: data.fecha, vivoListo,
-    };
+      });
+      // Una categoría sin nada copiado, o con todas las copias viejas, sigue como siempre: con lo
+      // guardado o la búsqueda en todas las tiendas.
+      if (!data.copiados) return null;
+      if (String(data.al_dia) !== usadas) {
+        alDia = [...data.al_dia].sort();
+        // Se buscó en vivo sin una tienda que se quedó atrás (o de más): se repite una sola vez.
+        if (intento === 1) continue;
+      }
+      return {
+        offers: data.productos.map(vista), total: data.total, stores: data.tiendas, brands: data.marcas,
+        verdict: veredicto(data.destacado), fecha: data.fecha, vivoListo,
+      };
+    }
   } catch (err) {
     console.error('Catálogo no disponible:', err instanceof Error ? err.message : err);
     return null;

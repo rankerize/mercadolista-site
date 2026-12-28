@@ -28,73 +28,16 @@ en la rama `feat/supabase-auth`, que es donde trabaja la otra sesión de la migr
 
 ## Esquema propuesto
 
-```sql
-create extension if not exists pg_trgm;
+El SQL está en `scripts/catalogo/esquema.sql` (tablas) y `scripts/catalogo/plp.sql` (la vitrina y
+la función que usa la web). Los dos se pueden repetir.
 
-create table if not exists tiendas (
-  id text primary key,                       -- exito, jumbo, alkosto…
-  nombre text not null,
-  motor text not null check (motor in ('vtex', 'algolia', 'falabella')),
-  sitio text not null,
-  activa boolean not null default true
-);
-
-create table if not exists productos (
-  id uuid primary key default gen_random_uuid(),
-  ean text unique,                           -- une la misma referencia entre tiendas
-  nombre text not null,
-  marca text,
-  categoria_id text,                         -- CatId del árbol TaxCo
-  cantidad numeric,
-  formato text check (formato in ('gramos', 'mililitros', 'unidades')),
-  creado_en timestamptz not null default now()
-);
-create index if not exists productos_nombre_trgm on productos using gin (nombre gin_trgm_ops);
-
-create table if not exists ofertas (
-  id uuid primary key default gen_random_uuid(),
-  producto_id uuid references productos(id) on delete set null,
-  tienda_id text not null references tiendas(id),
-  sku text not null,
-  vendedor text,
-  nombre_tienda text not null,
-  url text not null,
-  imagen text,
-  activa boolean not null default true,
-  visto_en timestamptz not null default now(),
-  unique (tienda_id, sku)
-);
-create index if not exists ofertas_producto on ofertas (producto_id);
-
-create table if not exists precios (
-  oferta_id uuid not null references ofertas(id) on delete cascade,
-  ciudad text not null,                      -- bogota en la primera fase
-  precio numeric not null,
-  precio_lista numeric,
-  medido_en timestamptz not null default now(),
-  primary key (oferta_id, ciudad)
-);
-
-create table if not exists sincronizaciones (
-  id bigserial primary key,
-  tienda_id text references tiendas(id),
-  inicio timestamptz not null default now(),
-  fin timestamptz,
-  estado text not null default 'en_curso',
-  filas integer not null default 0,
-  error text
-);
-
--- Lectura pública; escritura solo con la clave de servicio del proceso de sincronización.
-alter table tiendas enable row level security;
-alter table productos enable row level security;
-alter table ofertas enable row level security;
-alter table precios enable row level security;
-create policy "lectura publica tiendas" on tiendas for select using (true);
-create policy "lectura publica productos" on productos for select using (true);
-create policy "lectura publica ofertas" on ofertas for select using (true);
-create policy "lectura publica precios" on precios for select using (true);
-```
+- Las tablas viven en el esquema `catalogo`, no en `public`. En el Supabase del VPS toda tabla nueva
+  de `public` nace con permisos de lectura y escritura para visitantes; `catalogo` no se expone en la
+  API ni da permisos a nadie. La web solo puede llamar `public.catalogo_plp`.
+- `verificar.sql` comprueba esos permisos y falla si algo quedó abierto. Hay que correrlo después de
+  cada cambio de esquema.
+- `catalogo.vitrina` es lo que se puede mostrar, ya unido y en el orden del árbol. Cada carga la
+  rehace con `armar_vitrina()` (unos 2 segundos) y la cambia de un golpe.
 
 El historial de precios (`precios_historial`) queda para la fase de alertas.
 
@@ -251,7 +194,7 @@ node scripts/catalogo/repartir.mjs <carpeta>            # deja categorias-taxco.
 - La categoría de la tienda fija la sección (`taxonomia/mapeo-<tienda>-taxco.csv`) y el título
   baja a la subsección o a la hoja (`scripts/catalogo/reparto.mjs`). Ante la duda, el producto
   se queda en la sección.
-- `cargar-local.mjs` guarda esa categoría en `ofertas.categoria_id` y crea la tabla `categorias`.
+- `cargar-local.mjs` guarda esa categoría en `ofertas.categoria_id` y llena la tabla `categorias`.
   `productos.categoria_id` toma la mejor de sus tiendas: antes una hoja que una sección, y entre
   iguales la que repiten más tiendas.
 - En la base local hay 126.263 productos disponibles en Bogotá: 53 % en una hoja, 39 % en una
@@ -270,7 +213,10 @@ node scripts/catalogo/repartir.mjs <carpeta>            # deja categorias-taxco.
 
 ```bash
 docker start catalogo-fase0
-docker exec -i catalogo-fase0 psql -U postgres < scripts/catalogo/plp.sql  # una vez, y al cambiarlo
+# Una vez, si la base local se hizo con las tablas en public:
+docker exec catalogo-fase0 psql -U postgres -c "create role anon" -c "create role authenticated" -c "create role service_role"
+cat scripts/catalogo/{mover-a-esquema,esquema,plp,verificar}.sql | docker exec -i catalogo-fase0 psql -U postgres -v ON_ERROR_STOP=1
+# Siempre:
 node scripts/catalogo/servir-local.mjs                                     # puente a la base local
 CATALOGO_URL=http://127.0.0.1:54399 npm run dev
 ```
@@ -287,7 +233,17 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
   titulan así. `consultaLimpia` la quita en 639, para el catálogo y para la búsqueda en vivo; en
   45 se queda porque dice para quién es («mujer brasieres»). Medido con 40 categorías al azar en
   las cuatro tiendas copiadas: de 36 productos correctos a más de 600.
-- Pendiente para publicar: pasar tablas, datos y `plp.sql` a Supabase, y programar las copias.
+- **Memoria:** cada respuesta se guarda 10 minutos y las visitas simultáneas a la misma página esperan
+  una sola consulta. Tras un fallo, la web deja descansar la base 15 segundos y sigue como siempre.
+- **Datos viejos:** solo salen las tiendas con una copia completa de los últimos 3 días. La que se
+  atrasa vuelve a buscarse en vivo; si se atrasan todas, la página funciona como sin catálogo.
+- **Precios que no se muestran** (la base los conserva): el que cuesta 10 veces o más que el mismo código
+  de barras en otra oferta (51 ofertas; queda el barato, que suele ser un saldo real) y las verduras por
+  unidad de Olímpica cuando el mismo enlace vende el kilo (65).
+- **Medido** en un contenedor de 1 núcleo y 1 GB: Moda pasó de 345 a 99 ms y el promedio de las páginas
+  probadas, de 112 a 5 ms. Con 10 consultas a la vez a secciones grandes, 0,47 s cada una. La respuesta es
+  igual a la de la consulta anterior en 456 comparaciones de categorías y filtros.
+- Pendiente para publicar: repetir las medidas en el VPS, cargar los datos y programar las copias.
 
 ## Fases
 

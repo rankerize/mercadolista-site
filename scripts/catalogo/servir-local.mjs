@@ -1,5 +1,6 @@
 // Puente SOLO para desarrollo: responde como la API de Supabase, pero sobre la base local.
 // Uso: node scripts/catalogo/servir-local.mjs [puerto] [contenedor]
+//      La base necesita los papeles anon, authenticated y service_role antes de plp.sql.
 //      CATALOGO_URL=http://127.0.0.1:54399 npm run dev
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -38,6 +39,7 @@ createServer((req, res) => {
     psql.stdout.on('data', (chunk) => out.push(chunk));
     psql.stderr.on('data', (chunk) => { error += chunk; });
     psql.on('close', (code) => (code === 0 ? reply(200, Buffer.concat(out)) : reply(500, JSON.stringify({ message: error.trim() }))));
-    psql.stdin.end(`select catalogo_plp(${args.join(', ')});\n`);
+    // Con el papel de un visitante y su límite de tiempo, como en Supabase.
+    psql.stdin.end(`set role anon; set statement_timeout = '3s'; select public.catalogo_plp(${args.join(', ')});\n`);
   });
 }).listen(Number(port), '127.0.0.1', () => console.log(`Catálogo local en http://127.0.0.1:${port}`));
