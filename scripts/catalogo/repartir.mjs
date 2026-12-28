@@ -5,7 +5,7 @@
 // Deja categorias-taxco.csv: sku, CatId, slug y nivel (hoja o seccion). No escribe en ninguna base.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { crearRepartidor, esServicio, leerCsv } from './reparto.mjs';
+import { colados, crearRepartidor, esServicio, leerCsv } from './reparto.mjs';
 
 const dir = process.argv[2];
 if (!dir) {
@@ -25,16 +25,22 @@ for (const [id, ruta, slug, , origen] of leer(join(raizProyecto, 'taxonomia', `m
 }
 const categoria = new Map(leer(join(dir, 'categorias-tienda.csv')));
 
-const cuenta = { hoja: 0, seccion: 0, sin_seccion: 0, servicio: 0 };
+const cuenta = { hoja: 0, seccion: 0, sin_seccion: 0, servicio: 0, colado: 0 };
 const porHoja = new Map();
-const salida = [];
+const ubicados = [];
 for (const [sku, , nombre, , , , , precio] of leer(join(dir, 'productos.csv'))) {
   const destino = mapeo.get(categoria.get(sku));
   const lugar = !esServicio(nombre) && destino ? ubicar(nombre, destino.slug, destino.nombre, destino.ruta) : null;
-  if (lugar) salida.push([sku, lugar.nodo.id, lugar.nodo.slugPath, lugar.nivel].join(','));
-  if (!precio) continue; // el resumen cuenta solo lo disponible
-  cuenta[esServicio(nombre) ? 'servicio' : lugar?.nivel ?? 'sin_seccion']++;
-  if (lugar?.nivel === 'hoja') porHoja.set(lugar.nodo.slugPath, (porHoja.get(lugar.nodo.slugPath) ?? 0) + 1);
+  if (lugar) ubicados.push({ sku, id: lugar.nodo.id, slug: lugar.nodo.slugPath, nivel: lugar.nivel, nombre, precio: Number(precio) });
+  else if (precio) cuenta[esServicio(nombre) ? 'servicio' : 'sin_seccion']++;
+}
+const fuera = colados(ubicados);
+const salida = [];
+for (const p of ubicados) {
+  if (!fuera.has(p)) salida.push([p.sku, p.id, p.slug, p.nivel].join(','));
+  if (!p.precio) continue; // el resumen cuenta solo lo disponible
+  cuenta[fuera.has(p) ? 'colado' : p.nivel]++;
+  if (p.nivel === 'hoja' && !fuera.has(p)) porHoja.set(p.slug, (porHoja.get(p.slug) ?? 0) + 1);
 }
 writeFileSync(join(dir, 'categorias-taxco.csv'), salida.map((fila) => `${fila}\n`).join(''));
 console.log(JSON.stringify({

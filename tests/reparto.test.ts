@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 // @ts-expect-error módulo de scripts sin tipos
-import { crearRepartidor, esServicio, leerCsv } from '../scripts/catalogo/reparto.mjs';
+import { colados, crearRepartidor, esServicio, leerCsv } from '../scripts/catalogo/reparto.mjs';
 import taxco from '../src/data/taxco-tree.json';
 
 const { ubicar, porSlug } = crearRepartidor((taxco as any).nodes);
@@ -72,5 +72,30 @@ describe('leerCsv', () => {
     expect(leerCsv('a,b')).toEqual([['a', 'b']]);
     expect(leerCsv('a,')).toEqual([['a', '']]);
     expect(leerCsv('')).toEqual([]);
+  });
+});
+
+describe('colados', () => {
+  const celulares = 'tecnologia/telefonia/celulares-y-telefonos';
+  const lote = (slug: string, nombre: string, precio: number) =>
+    Array.from({ length: 12 }, (_, i) => ({ slug, nombre: `${nombre} ${i}`, precio }));
+
+  it('saca lo barato que no es el aparato de la sección', () => {
+    const botella = { slug: celulares, nombre: 'Botella Cubo Salsas Grande', precio: 24990 };
+    const seguro = { slug: celulares, nombre: 'Seguro para celular', precio: 19900 };
+    const barato = { slug: celulares, nombre: 'Celular básico Nokia 105', precio: 69900 };
+    const fuera = colados([botella, seguro, barato, ...lote(`${celulares}/smartphones`, 'Celular Samsung', 900000)]);
+    expect([...fuera]).toEqual([botella, seguro]);
+  });
+
+  it('no toca repuestos ni secciones donde lo barato es real', () => {
+    const repuesto = { slug: `${celulares}/repuestos-de-celulares`, nombre: 'Pantalla iPhone 8', precio: 30000 };
+    const bocina = { slug: 'tecnologia/audio/parlantes-bluetooth', nombre: 'Bocina Maxell', precio: 39900 };
+    expect(colados([repuesto, bocina, ...lote(celulares, 'Celular', 900000), ...lote('tecnologia/audio/parlantes-bluetooth', 'Parlante JBL', 600000)]).size).toBe(0);
+  });
+
+  it('reconoce la garantía extendida de Jumbo', () => {
+    expect(esServicio('6M Ge Tv Plasma Lcd Led 1 Hasta 800.000')).toBe(true);
+    expect(esServicio('Televisor LG 55 pulgadas')).toBe(false);
   });
 });

@@ -270,6 +270,9 @@ ssh vps-fala systemctl disable --now catalogo.timer    # apagarla
 
 - Primera pasada completa el 2026-12-28 (02:45 UTC, lanzada a mano): las cuatro tiendas completas en 30
   minutos, unas 3.900 peticiones y ningún bloqueo. La base quedó en 340 MB.
+- **Productos mal ubicados por la tienda:** en celulares, televisores, portátiles, monitores, tablets, neveras
+  y lavado se saca lo que cuesta menos del 15 % de la mediana y no empieza por el nombre del aparato
+  (`colados` en `reparto.mjs`). Jumbo tenía una botella en «Celulares», y salía de primera.
 - El contenedor que consulta las tiendas no tiene claves ni acceso a la base: medio núcleo y 768 MB.
 - Una tienda que falla no detiene a las otras. Si bloquea (403 o 429) su copia para en el acto.
 - Una copia incompleta actualiza lo que alcanzó a ver y no retira nada. Si trae menos del 70 % de las

@@ -76,7 +76,7 @@ olimpica_id,olimpica_ruta,taxco_slugPath,confianza,origen,score
 14080100,Deportes > Camping > Carpas,deportes-y-aire-libre/camping/carpas,auto,directo,0.85
 14080500,Deportes > Camping > Cochones Inflables,deportes-y-aire-libre/camping,heredado,heredado,0.8
 14080300,Deportes > Camping > Morrales,accesorios-moda/bolsos/morrales,revisado_ok,directo,0.7
-14080400,Deportes > Camping > Neveras,electrohogar/linea-blanca/refrigeracion/neveras,revisado_ok,directo,0.7
+14080400,Deportes > Camping > Neveras,deportes-y-aire-libre/camping/coolers,revisado_ok,directo,0.7
 14080600,Deportes > Camping > Sillas de Camping,deportes-y-aire-libre/camping,heredado,heredado,0.8
 14080700,Deportes > Camping > Termos y Portacomidas,deportes-y-aire-libre/camping,heredado,heredado,0.8
 14040400,Deportes > Deporte sobre ruedas > Accesorios para bicicletas,deportes-y-aire-libre/ciclismo/accesorios-para-bicicletas,revisado_ok,directo,0.743

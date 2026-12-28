@@ -164,8 +164,33 @@ export function crearRepartidor(nodos) {
   return { ubicar, porSlug };
 }
 
-// Las tiendas publican la garantía extendida como un producto más de la categoría.
-export const esServicio = (titulo) => /^\s*garant[ií]a\b/i.test(titulo);
+// Las tiendas publican la garantía extendida como un producto más de la categoría; en Jumbo se
+// llama «6M Ge Tv Plasma Lcd Led 1 Hasta 800.000».
+export const esServicio = (titulo) => /^\s*(garant[ií]a|\d+\s?m ge)\b/i.test(titulo);
+
+// Secciones donde lo muy barato que no empieza por el nombre del aparato está mal ubicado: Jumbo tiene
+// una botella para salsas en «Celulares», y al ordenar por precio salía de primera. No sirve para todo:
+// en parlantes o ropa lo barato sí es real.
+const APARATOS = [
+  'tecnologia/telefonia/celulares-y-telefonos', 'tecnologia/televisores-y-video/smart-tv',
+  'tecnologia/computadores/computadores-portatiles', 'tecnologia/computadores/monitores-para-pc',
+  'tecnologia/computadores/tablets', 'electrohogar/linea-blanca/refrigeracion/neveras', 'electrohogar/linea-blanca/lavado',
+];
+
+/** Productos ({ nombre, slug, precio }) que no son el aparato de su sección. Necesita la tienda entera. */
+export function colados(productos) {
+  const fuera = new Set();
+  for (const seccion of APARATOS) {
+    const dentro = productos.filter((p) => p.precio && (p.slug === seccion || p.slug.startsWith(`${seccion}/`)) && !/repuesto|accesorio|prepago/.test(p.slug));
+    if (dentro.length < 10) continue;
+    const mediana = dentro.map((p) => p.precio).sort((a, b) => a - b)[Math.floor(dentro.length / 2)];
+    for (const p of dentro) {
+      const aparato = new Set(palabras(p.slug.split('/').slice(2).join(' ').replace(/-/g, ' ')));
+      if (p.precio < mediana * 0.15 && !aparato.has(palabras(p.nombre)[0])) fuera.add(p);
+    }
+  }
+  return fuera;
+}
 
 // Corta por tramos en vez de sumar letra por letra: con Carulla (32 MB) lo otro pedía más de 400 MB
 // y en el VPS el contenedor tiene 768 en total.
