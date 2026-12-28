@@ -5,7 +5,6 @@ import { CITIES } from '../lib/cities';
 import Nav from '../components/Nav.astro';
 import ShareModal from '../components/ShareModal.astro';
 import AddToListModal from '../components/AddToListModal.astro';
-import CookieBanner from '../components/CookieBanner.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../components/GoogleAdSense.astro';
 import AssistantChatWidget from '../components/AssistantChatWidget.astro';
@@ -311,7 +310,6 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
       <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; text-align: center;">© 2026 Mercado Lista · Todos los derechos reservados.</p>
     </footer>
 
-    <CookieBanner />
     <AssistantChatWidget />
 
     <script src="../scripts/app.ts"></script>
