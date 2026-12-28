@@ -1,0 +1,38 @@
+# Categorías
+
+**Rutas:** `/categoria`, `/categoria/…` · **API:** `GET /api/categoria` · **Estado:** publicadas, con búsqueda por texto
+
+## Qué hace
+
+Permite recorrer 3.266 categorías en varios niveles, con productos, filtros, orden y preguntas frecuentes.
+
+## De dónde salen los productos
+
+En este orden:
+
+1. **Catálogo propio**, si está encendido (`CATALOGO=activado`). Cubre Éxito, Carulla, Jumbo y Olímpica en Bogotá. El VPS lo copia cada noche, pero **la web todavía no lo usa** (comprobado el 28 de diciembre de 2026). Ver [Catálogo propio](../CATALOGO_PROPIO.md) y [su plan](../PLAN_CATALOGO_SUPABASE.md).
+2. [Lo guardado de madrugada](busquedas-guardadas.md).
+3. Consulta en vivo.
+
+## Reglas de coincidencia
+
+Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el sustantivo principal: en «zapatos para tenis», «zapatos». Los sinónimos están en `src/lib/categorySynonyms.ts`.
+
+## Archivos
+
+| Parte | Archivo |
+|---|---|
+| Páginas | `src/pages/categoria/index.astro`, `src/pages/categoria/[categoria].astro`, `src/pages/categoria/[...slug].astro` |
+| Vista de productos | `src/components/PlpView.astro` |
+| Árbol de categorías | `src/data/taxco-tree.json`, `src/lib/collectionTaxonomy.ts` |
+| Taxonomía anterior | `src/lib/taxonomy.ts`, `src/lib/catalog.ts` |
+| Lectura del catálogo | `src/lib/catalogoPlp.ts` |
+
+## Cómo corregir una categoría
+
+El árbol se genera con `npm run build:taxonomia` a partir de los CSV de `taxonomia/`. **No se edita `taxco-tree.json` a mano**, porque la compilación lo sobrescribe.
+
+- Nombre visible: `NAME_OVERRIDES` en `scripts/build-taxco-tree.mjs`.
+- Término que se busca: `QUERY_OVERRIDES`, en el mismo archivo.
+
+**Pruebas:** `tests/comparador.test.ts`, `tests/catalogoPlp.test.ts` y `tests/reparto.test.ts`.

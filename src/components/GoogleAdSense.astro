@@ -1,8 +1,13 @@
 ---
 // Componente de Google AdSense
 // Publisher ID: ca-pub-4690263255376670
+// Solo carga con «Aceptar todas» (ver public/cookies.js). La etiqueta meta identifica el sitio ante AdSense sin usar cookies.
 ---
+<meta name="google-adsense-account" content="ca-pub-4690263255376670" />
 <script
+  is:inline
+  type="text/plain"
+  data-consent
   async
   src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4690263255376670"
   crossorigin="anonymous"

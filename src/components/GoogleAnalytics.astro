@@ -1,13 +1,14 @@
 ---
 // Componente de Google Tag (GA4 / gtag.js)
 // ID: G-0NCRY4N4W3
+// `text/plain` + `data-consent`: el navegador no lo ejecuta. public/cookies.js lo activa con «Aceptar todas».
+// cookies.js va aquí para que ninguna página cargue Google sin mostrar el aviso.
 ---
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0NCRY4N4W3"></script>
-<script is:inline>
+<script is:inline type="text/plain" data-consent async src="https://www.googletagmanager.com/gtag/js?id=G-0NCRY4N4W3"></script>
+<script is:inline type="text/plain" data-consent>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-0NCRY4N4W3');
 </script>
+<script is:inline defer src="/cookies.js"></script>

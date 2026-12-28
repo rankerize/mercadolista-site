@@ -69,3 +69,146 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
   Se detuvo el proceso y se relanzó el servidor dev con `BypassSandbox: true` para habilitar el socket TCP hacia los servicios externos. Con esto, las llamadas a `searchStores` respondieron inmediatamente con más de 320 productos por consulta.
 * **Regla Preventiva:**
   Los comandos de servidor dev que requieran scraping en tiempo real de tiendas externas deben ejecutarse siempre fuera del aislamiento de red (`BypassSandbox: true`).
+
+---
+
+### ERR-005: El sitio respondía 403 en Hostinger porque el servidor no arrancaba
+* **Fecha:** 2026-10-18
+* **Componente:** Despliegue / Hostinger
+* **Síntoma / Mensaje Exacto:** HTTP 403 en todo el sitio y `ERR_REQUIRE_ASYNC_MODULE` en los registros.
+* **Causa Raíz (Root Cause):** LiteSpeed carga el archivo de arranque con `require()`, y `server.js` era un módulo ES.
+* **Solución Aplicada o Workaround:** Se creó `server.cjs`, que carga la aplicación con `import()` (commit `ee0b991`).
+* **Regla Preventiva:** El archivo de arranque es siempre `server.cjs` y el tipo de aplicación, `other`. Ante un 403 general, mirar primero los registros de Hostinger.
+* **Estado:** resuelto.
+
+---
+
+### ERR-006: Éxito y Carulla bloqueaban las consultas desde el servidor
+* **Fecha:** 2026-10-25 (Éxito); reincidió el 2026-11-21 (Carulla)
+* **Componente:** Conectores / VTEX
+* **Síntoma / Mensaje Exacto:** HTTP 403 al pedir la región en el sitio público de la tienda. Pasaba en el servidor de producción.
+* **Causa Raíz (Root Cause):** El sitio público de esas tiendas rechaza las peticiones del servidor.
+* **Solución Aplicada o Workaround:** Región y catálogo se consultan en `vtexcommercestable.com.br`; los enlaces siguen al sitio público (commits `1a2c74b` y `5208ffd`).
+* **Regla Preventiva:** Si una tienda VTEX responde 403 solo en producción, usar ese dominio y revisar de una vez las demás tiendas del mismo grupo.
+* **Estado:** resuelto.
+
+---
+
+### ERR-007: Faltaban productos por un límite mal enviado
+* **Fecha:** 2026-10-25
+* **Componente:** Buscador / Categorías
+* **Síntoma / Mensaje Exacto:** La consulta a la tienda salía con `_to=NaN` en categorías, y el buscador mostraba pocos productos.
+* **Causa Raíz (Root Cause):** Se pasaba `{ limit: 20 }` donde la función espera un número. Además, el buscador pedía solo 16 productos por tienda.
+* **Solución Aplicada o Workaround:** Se envía el número y se piden 50, el máximo por consulta en VTEX (commit `cb69652`).
+* **Regla Preventiva:** Si una tienda trae pocos resultados, revisar primero la dirección exacta que se le pidió.
+* **Estado:** resuelto.
+
+---
+
+### ERR-008: Se borró CSS que sí se usaba
+* **Fecha:** 2026-10-18
+* **Componente:** Estilos / Modo compra
+* **Síntoma / Mensaje Exacto:** El modo compra y el botón de WhatsApp quedaron sin estilos.
+* **Causa Raíz (Root Cause):** Se tomó por una función no pedida y se eliminó sin buscar quién usaba las clases. Las usaba `src/scripts/app.ts`.
+* **Solución Aplicada o Workaround:** Se restauró (commits `069f3dd` y `bb72e70`).
+* **Regla Preventiva:** Antes de borrar una clase o función, buscar su nombre en todo `src/`, también en los scripts.
+* **Estado:** resuelto.
+
+---
+
+### ERR-009: Las tiendas respondían 500 al pedirles todo a la vez
+* **Fecha:** 2026-12-27
+* **Componente:** Home / VTEX
+* **Síntoma / Mensaje Exacto:** Error HTTP 500 de Éxito y Carulla al renovar los precios del home.
+* **Causa Raíz (Root Cause):** Las cuatro renovaciones del home consultaban a la vez.
+* **Solución Aplicada o Workaround:** Las consultas van por turnos, con reintento, y las renovaciones una tras otra (commit `c2e2198`).
+* **Regla Preventiva:** Toda consulta masiva a una tienda va en fila y conserva el dato anterior si falla.
+* **Estado:** resuelto.
+
+---
+
+### ERR-010: La tarea diaria de alertas recibía 403
+* **Fecha:** 2026-12-27
+* **Componente:** Alertas / Astro
+* **Síntoma / Mensaje Exacto:** HTTP 403 al llamar por POST a `/api/alertas/enviar`, aun con la clave correcta.
+* **Causa Raíz (Root Cause):** Astro rechaza un POST externo sin `Content-Type: application/json`, porque lo trata como un formulario de otro sitio.
+* **Solución Aplicada o Workaround:** El proceso del VPS envía esa cabecera.
+* **Regla Preventiva:** Toda llamada POST a la API desde fuera del navegador lleva `Content-Type: application/json`.
+* **Estado:** resuelto.
+
+---
+
+### ERR-011: Categorías casi vacías por buscar palabras que las tiendas no usan
+* **Fecha:** 2026-12-04; reincidió el 2026-12-27
+* **Componente:** Categorías / Taxonomía
+* **Síntoma / Mensaje Exacto:** «Tutos de Bebé» mostraba muñecas. Otras páginas salían casi vacías porque buscaban «semillas arroz» o «cocina wok».
+* **Causa Raíz (Root Cause):** Se buscaba el término de la taxonomía, que no aparece en los nombres de los productos.
+* **Solución Aplicada o Workaround:** Término corregido a mano para tetinas (`aa6fe5e`) y limpieza automática en 639 categorías (`03b92f3`).
+* **Regla Preventiva:** Al crear o revisar una categoría, comprobar que su término aparezca en títulos reales. Las correcciones van en `scripts/build-taxco-tree.mjs`, no en el JSON generado.
+* **Estado:** resuelto en los casos encontrados; puede haber otros.
+
+---
+
+### ERR-012: Falsa alarma de precios distintos por consultar sin ciudad
+* **Fecha:** 2026-12-27
+* **Componente:** Análisis de precios
+* **Síntoma / Mensaje Exacto:** 8 de 20 precios parecían haber cambiado frente al catálogo del mismo día.
+* **Causa Raíz (Root Cause):** La comprobación no enviaba la región, y las tiendas VTEX cambian el precio según la ciudad.
+* **Solución Aplicada o Workaround:** Se repitió para Bogotá y los precios coincidieron. Se le corrigió el dato a César.
+* **Regla Preventiva:** Nunca comparar precios sin fijar la misma ciudad en los dos lados.
+* **Estado:** resuelto.
+
+---
+
+### ERR-013: La foto y el asistente no tienen inteligencia artificial en producción
+* **Fecha:** 2026-12-28 (detectado)
+* **Componente:** Hostinger / Gemini
+* **Síntoma / Mensaje Exacto:** `/api/identificar-imagen` responde 503: «Servicio de reconocimiento visual no disponible (falta configurar GEMINI_API_KEY en las variables de entorno)».
+* **Causa Raíz (Root Cause):** La variable `GEMINI_API_KEY` no está disponible en la aplicación de Hostinger.
+* **Solución Aplicada o Workaround:** Ninguna todavía. Ponerla en Hostinger, reiniciar y comprobar que el modelo configurado siga disponible.
+* **Regla Preventiva:** Al publicar una función que depende de una variable, probarla en el sitio en línea y no solo en local.
+* **Estado:** **abierto.**
+
+---
+
+### ERR-014: «Solo necesarias» no detiene Analytics ni AdSense
+* **Fecha:** 2026-12-28 (detectado)
+* **Componente:** Cookies / Privacidad
+* **Síntoma / Mensaje Exacto:** Al elegir «Solo necesarias», los códigos de Google se cargan igual.
+* **Causa Raíz (Root Cause):** `CookieBanner.astro` guardaba la elección, pero ningún componente la consultaba. Además, el aviso solo salía en el home y en Black Friday, mientras Google cargaba en todas las páginas.
+* **Solución Aplicada o Workaround:** Los códigos de Google quedan inactivos (`type="text/plain"` y `data-consent`) y `public/cookies.js` los activa solo con «Aceptar todas». El aviso sale en toda página con Google, y en `/privacidad` se puede cambiar la elección. Lo cubre `tests/cookies.test.ts`.
+* **Regla Preventiva:** Un control de privacidad se prueba mirando qué se carga en cada opción, no solo que el aviso se cierre.
+* **Estado:** resuelto el 2026-12-28.
+
+---
+
+### ERR-015: La clave de Resend quedó escrita en un chat
+* **Fecha:** 2026-12-27
+* **Componente:** Alertas / Seguridad
+* **Síntoma / Mensaje Exacto:** La clave de envío de correos se pegó en una conversación.
+* **Causa Raíz (Root Cause):** Se compartió el valor en vez de ponerlo directamente en el servidor.
+* **Solución Aplicada o Workaround:** Pendiente: César crea una nueva, la pone en Hostinger, se prueba el envío y se borra la anterior.
+* **Regla Preventiva:** Las claves se copian directo al panel del servicio. Si una pasa por un chat, se cambia.
+* **Estado:** **abierto**, según las notas del proyecto; no se volvió a comprobar.
+
+---
+
+### ERR-016: Se afirmó que un cambio ya estaba en `main` y no era así
+* **Fecha:** 2026-12-27
+* **Componente:** Git / Trabajo entre varias sesiones
+* **Síntoma / Mensaje Exacto:** Se informó a César que `main` ya incluía el primer home nuevo. El sitio aún mostraba el anterior, con ofertas de Navidad escritas a mano.
+* **Causa Raíz (Root Cause):** No se comprobó el commit exacto.
+* **Solución Aplicada o Workaround:** Se corrigió el dato y se publicó la unión `eecc52d`.
+* **Regla Preventiva:** Antes de afirmarlo, ejecutar `git fetch` y `git merge-base --is-ancestor COMMIT origin/main`. Después, mirar el sitio.
+* **Estado:** resuelto.
+
+---
+
+### ERR-017: Acentos dañados por alejar `<meta charset>` del inicio de la página
+* **Fecha:** 2026-12-28 (en local; no llegó a producción)
+* **Componente:** Páginas / Cabecera HTML
+* **Síntoma / Mensaje Exacto:** «PolÃtica de Privacidad» en vez de «Política de Privacidad», en todas las páginas.
+* **Causa Raíz (Root Cause):** El servidor responde `text/html` sin indicar la codificación, así que el navegador busca `<meta charset>` en los primeros 1.024 bytes. Al poner el aviso de cookies en la cabecera, la etiqueta pasó del byte 501 al 3.344.
+* **Solución Aplicada o Workaround:** El aviso se movió a `public/cookies.js`. Con `main` unido, la etiqueta queda entre los bytes 422 y 767.
+* **Regla Preventiva:** No poner contenido largo antes de `<meta charset>`. `tests/cookies.test.ts` limita el tamaño de los códigos de Google.
+* **Estado:** resuelto.

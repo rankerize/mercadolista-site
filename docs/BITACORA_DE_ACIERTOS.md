@@ -1,0 +1,79 @@
+# Bitácora de aciertos — Mercado Lista
+
+Lo que funcionó y conviene repetir. Cada entrada dice qué se hizo, con qué dato se comprobó y cuándo volver a usarlo.
+
+---
+
+### OK-001: Comparar por código de barras
+* **Fecha:** 2026-12-27
+* **Qué se hizo:** el home une productos de distintas tiendas por su código de barras y no por el nombre.
+* **Resultado:** en el catálogo aparecieron 3.555 productos presentes en 3 o 4 tiendas con más de 15 % de diferencia.
+* **Cuándo repetirlo:** siempre que se afirme que es el mismo producto. Falabella no publica el código: ahí se compara modelo y capacidad, o no se compara.
+
+---
+
+### OK-002: Guardar las búsquedas de madrugada, con respaldo en vivo
+* **Fecha:** 2026-12-27
+* **Qué se hizo:** el VPS consulta las tiendas a las 4 a. m. y la web lee lo guardado. Si falta o está viejo, consulta en vivo.
+* **Resultado:** las páginas tardaban de 1,5 a 3 segundos consultando en cada visita; en la medición local, una búsqueda pasó de 3,2 a 0,01 segundos. El 28 de diciembre el sitio ya mostraba precios de la pasada de las 4 a. m.
+* **Cuándo repetirlo:** en datos que muchos visitantes piden y cambian pocas veces al día.
+
+---
+
+### OK-003: Renovar los precios del home sin base de datos
+* **Fecha:** 2026-12-27
+* **Qué se hizo:** el servidor guarda una copia y la renueva cuando tiene más de 24 horas y alguien visita el home.
+* **Resultado:** funciona en Hostinger sin otro servicio. El 28 de diciembre los bloques del home ya mostraban la fecha de ese día.
+* **Cuándo repetirlo:** en bloques pequeños de datos. Para miles de productos, usar la base de datos.
+
+---
+
+### OK-004: Que una tienda caída no tumbe la página
+* **Fecha:** desde 2026-10
+* **Qué se hizo:** cada tienda se consulta por separado, con tiempo máximo, y su error no afecta a las demás.
+* **Resultado:** los bloqueos de Éxito y Carulla (ERR-006) dejaron sin datos a esas tiendas, no al comparador.
+* **Cuándo repetirlo:** en toda conexión nueva con un servicio externo.
+
+---
+
+### OK-005: Mostrar comparaciones y no los descuentos de las tiendas
+* **Fecha:** 2026-12-27
+* **Qué se hizo:** el home no copia banners ni porcentajes. Muestra cuánto cuesta lo mismo en otras tiendas.
+* **Resultado:** ese día, una nevera Mabe en oferta en Alkosto costaba $1.849.900 allí y $1.789.900 en Jumbo.
+* **Cuándo repetirlo:** en cualquier sección de ofertas. Nunca escribir precios a mano en el código.
+
+---
+
+### OK-006: Unir y probar en una carpeta aparte antes de publicar
+* **Fecha:** 2026-12-27
+* **Qué se hizo:** la rama se unió con `main` en un `git worktree`, se probó y compiló todo junto, y solo entonces se publicó.
+* **Resultado:** 135 pruebas aprobadas antes de subir y 11 direcciones comprobadas en línea después. No se tocaron los cambios de otras sesiones.
+* **Cuándo repetirlo:** en cada publicación.
+
+---
+
+### OK-007: Leer el precio en la tienda y no aceptar el del navegador
+* **Fecha:** 2026-12-27
+* **Qué se hizo:** en «Avísame si baja», el servidor consulta el precio en la tienda antes de guardarlo.
+* **Resultado:** nadie puede crear avisos con precios inventados. Está cubierto por `tests/seguimiento.test.ts`.
+* **Cuándo repetirlo:** con cualquier dato que se guarde o se envíe por correo.
+
+---
+
+### OK-008: Confirmar el correo con un botón
+* **Fecha:** 2026-12-27
+* **Qué se hizo:** abrir el enlace del correo no basta para confirmar; hay que pulsar un botón. La baja borra los datos.
+* **Resultado:** un antivirus que abre enlaces no confirma por la persona. César recibió un correo real enviado desde producción.
+* **Cuándo repetirlo:** en suscripciones y en cualquier acción importante que empiece en un correo.
+
+---
+
+## Plantilla
+
+```
+### OK-00N: título corto
+* **Fecha:** AAAA-MM-DD
+* **Qué se hizo:**
+* **Resultado:** el dato que lo demuestra
+* **Cuándo repetirlo:**
+```

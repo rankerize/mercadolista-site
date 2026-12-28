@@ -90,3 +90,51 @@ En esta jornada se realizaron optimizaciones críticas de UX móvil, monetizaci�
 2. Afinar el sticky header en móvil para ocultar la fila de búsqueda suavemente al hacer scroll hacia abajo y mostrarla al hacer scroll hacia arriba (scroll direction detector).
 3. Evaluar la adición de lazy-loading de imágenes en la grilla PLP para maximizar el puntaje en Google PageSpeed Insights.
 4. Monitorear impresiones de Google AdSense tras la indexación de las nuevas páginas.
+
+---
+
+## 2026-12-28 — Home nuevo publicado y documentación por función
+
+**Entorno:** local, Git y producción. Cubre el trabajo del 27 y 28 de diciembre en esta sesión. Entre el 26 de octubre y el 27 de diciembre no hubo entradas; ese trabajo solo consta en `git log`.
+
+### Objetivos cumplidos
+
+- **Home nuevo**, publicado y comprobado en línea: comparación por código de barras, básicos del mercado, iPhone 18, seis categorías y destacados de nueve tiendas.
+- **Renovación diaria de precios**: el 28 de diciembre el home ya mostraba la fecha de ese día.
+- **Permiso de cookies**: Analytics y AdSense cargan solo con «Aceptar todas» (ERR-014).
+- **Menú superior** sin «Asistente», que pasó al menú lateral, y fotos del home que se renuevan solas.
+- **Documentación**: un documento por función, cuatro técnicos, un índice y la bitácora de aciertos.
+
+### Archivos modificados
+
+- Home: `src/pages/index.astro`, `src/components/Home*.astro`, `src/lib/*Home.ts`, `src/lib/homePrecios.ts`, `src/lib/copiaDiaria.ts`, `src/data/home-*.json`, `scripts/build-home-precios.ts` y sus pruebas.
+- Cookies y menú: `public/cookies.js`, `src/components/GoogleAnalytics.astro`, `src/components/GoogleAdSense.astro`, `src/components/Nav.astro`, `src/pages/privacidad.astro`, `src/data/home-productos.json`. Se eliminó `CookieBanner.astro`.
+- Documentación: `docs/README.md`, `docs/funciones/`, `docs/tecnica/`, las tres bitácoras, `README.md` y `AGENTS.md`.
+
+### Zonas protegidas
+
+No se tocaron cuentas, listas de usuarios, reglas de Firestore, claves, el VPS ni Supabase.
+
+### Estado del repositorio
+
+- Rama: `feat/sinonimos-categorias`. Commits del home: `bc5f209`, `a1aa547` y `c2e2198`, publicados en `main` con la unión `eecc52d`.
+- La documentación, las cookies y el ajuste del menú se publicaron juntos el 28 de diciembre, con el visto bueno de César.
+- A la rama le faltan los cambios posteriores de `main` (alertas, búsquedas guardadas y catálogo). Los documentos describen `main`.
+- Siguen sin commit archivos de otras sesiones (recetas y asistente). No se tocaron.
+
+### Trabajo de otras sesiones en esos días
+
+Búsquedas guardadas (`54ce5c5`), alertas por correo (`66a9609`), «Avísame si baja» (`7420cc2`) y catálogo propio en Supabase, aún apagado para la web (`3b47365`).
+
+### Errores y fricciones
+
+De ERR-009 a ERR-017 en `BITACORA_DE_ERRORES.md`. ERR-005 a ERR-008 son anteriores y se registraron ahora a partir del historial.
+
+### Pendientes, por prioridad
+
+1. **César:** poner `GEMINI_API_KEY` en Hostinger (ERR-013).
+2. **César:** cambiar la clave de Resend (ERR-015).
+3. **César:** confirmar el código de AdSense y guardar por escrito los permisos de las tiendas, incluidas las fotos.
+4. **Desarrollo:** actualizar los precios de las recetas con presupuesto, que son del 30 de noviembre.
+5. **César:** decidir qué hacer con la página de Black Friday.
+6. **Sin probar:** inicio de sesión con Google y cotización de una lista completa.
