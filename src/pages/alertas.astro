@@ -1,0 +1,199 @@
+---
+// src/pages/alertas.astro
+// Formulario de alertas. Los enlaces de los correos también llegan aquí, con ?confirmar= o ?baja=,
+// y piden pulsar un botón: así un antivirus que abre enlaces no actúa por la persona.
+import '../styles/styles.css';
+import Nav from '../components/Nav.astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import GoogleAdSense from '../components/GoogleAdSense.astro';
+import { TAX } from '../lib/taxonomy';
+import { CATEGORIES } from '../lib/catalog';
+import { BAJADA_PORCENTAJE, MAX_CATEGORIAS } from '../lib/alertasLimites';
+
+const grupos = CATEGORIES.map((cat) => ({
+  nombre: `${cat.icono} ${cat.nombre}`,
+  opciones: Object.keys(TAX)
+    .filter((k) => k.startsWith(`${cat.id}/`) && k.split('/').length === 2)
+    .map((k) => ({ value: k, label: TAX[k].nombre })),
+})).filter((g) => g.opciones.length > 0);
+
+const params = Astro.url.searchParams;
+const accion = params.has('confirmar') ? 'confirmar' : params.has('baja') ? 'baja' : null;
+const token = accion ? params.get(accion) : null;
+// Dejar de seguir un solo producto.
+const producto = accion === 'baja' ? params.get('producto') : null;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- El token es privado: en estas vistas no se carga nada de terceros que lea la dirección. -->
+    {accion ? <meta name="referrer" content="no-referrer" /> : <><GoogleAnalytics /><GoogleAdSense /></>}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alertas de ofertas por correo · Mercado Lista</title>
+    <meta
+      name="description"
+      content="Recibe por correo los productos más baratos de las categorías que elijas, comparados en las tiendas de Colombia."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Nav />
+    <main class="alertas">
+      {accion ? (
+        <section class="alertas-caja" id="alertas-accion" data-accion={accion} data-token={token} data-producto={producto}>
+          <h1>{accion === 'confirmar' ? 'Confirma tus alertas' : producto ? 'Dejar de seguir este producto' : 'Dejar de recibir alertas'}</h1>
+          <p>
+            {accion === 'confirmar'
+              ? 'Pulsa el botón para empezar a recibir lo que elegiste.'
+              : producto
+                ? 'No te avisaremos más cuando baje de precio.'
+                : 'Borraremos tu correo de estos avisos y no te enviaremos más.'}
+          </p>
+          <button type="button" class="alertas-boton">
+            {accion === 'confirmar' ? 'Confirmar mis alertas' : producto ? 'Dejar de seguirlo' : 'Darme de baja'}
+          </button>
+          <p class="alertas-resultado" role="status"></p>
+        </section>
+      ) : (
+        <form id="form-alertas" class="alertas-caja">
+          <h1>Recibe las ofertas más económicas por correo</h1>
+          <p>Cada día te enviamos los productos más baratos de las categorías que elijas. Puedes darte de baja cuando quieras.</p>
+          <p>¿Te interesa un solo producto? <a href="/">Búscalo</a> y pulsa «Avísame si baja»: te escribimos solo cuando baje {BAJADA_PORCENTAJE} % o más.</p>
+
+          <label class="alertas-campo">
+            Correo electrónico
+            <input type="email" name="email" required maxlength="254" autocomplete="email" />
+          </label>
+
+          <p class="alertas-titulo" id="alertas-categorias">Categorías (hasta {MAX_CATEGORIAS})</p>
+          {grupos.map((g) => (
+            <fieldset>
+              <legend>{g.nombre}</legend>
+              <div class="alertas-opciones">
+                {g.opciones.map((c) => (
+                  <label>
+                    <input type="checkbox" name="categorias" value={c.value} />
+                    {c.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+
+          <label class="alertas-campo">
+            Precio máximo por producto en pesos (opcional)
+            <input type="number" name="precioMax" min="1" step="1" inputmode="numeric" />
+          </label>
+
+          <label class="alertas-permiso">
+            <input type="checkbox" name="consentimiento" required />
+            <span>Autorizo a Mercado Lista a usar mi correo para enviarme estas ofertas, según la <a href="/privacidad">política de privacidad</a>.</span>
+          </label>
+
+          <button type="submit" class="alertas-boton">Quiero las alertas</button>
+          <p class="alertas-resultado" role="status"></p>
+        </form>
+      )}
+    </main>
+
+    <style>
+      .alertas { padding: 2rem 0 4rem; }
+      .alertas-caja { max-width: 720px; margin: 0 auto; }
+      .alertas-caja h1 { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; }
+      .alertas-campo { display: grid; gap: 0.35rem; margin: 1.25rem 0; font-weight: 500; }
+      .alertas-campo input {
+        font: inherit; padding: 0.7rem 0.8rem; border: 1px solid var(--line); border-radius: 10px;
+        background: #fff; color: var(--ink); max-width: 360px; width: 100%; box-sizing: border-box;
+      }
+      .alertas-titulo { font-weight: 600; margin: 1.5rem 0 0.25rem; }
+      fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 0.75rem 0; }
+      legend { float: left; width: 100%; font-weight: 500; margin-bottom: 0.5rem; }
+      .alertas-opciones { clear: both; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .alertas-opciones label {
+        display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.75rem;
+        border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font-size: 0.92rem;
+      }
+      .alertas-opciones label:has(:checked) { border-color: var(--pine); color: var(--pine-deep); font-weight: 600; }
+      .alertas-opciones label:has(:disabled) { opacity: 0.45; cursor: not-allowed; }
+      input[type='checkbox'] { accent-color: var(--pine); }
+      .alertas-permiso { display: flex; gap: 0.6rem; align-items: flex-start; margin: 1rem 0 1.25rem; }
+      .alertas-boton {
+        font: inherit; font-weight: 600; padding: 0.8rem 1.4rem; border: 0; border-radius: 999px;
+        background: var(--pine); color: #fff; cursor: pointer;
+      }
+      .alertas-boton:hover { background: var(--pine-deep); }
+      .alertas-boton:disabled { opacity: 0.6; cursor: wait; }
+      .alertas-resultado { min-height: 1.5em; font-weight: 500; }
+    </style>
+
+    <script>
+      import { MAX_CATEGORIAS } from '../lib/alertasLimites';
+      import { guardarCorreoConfirmado } from '../scripts/correoConfirmado';
+
+      const caja = document.querySelector<HTMLElement>('.alertas-caja')!;
+      const boton = caja.querySelector<HTMLButtonElement>('.alertas-boton')!;
+      const resultado = caja.querySelector<HTMLElement>('.alertas-resultado')!;
+
+      async function enviar(ruta: string, datos: unknown): Promise<any> {
+        boton.disabled = true;
+        resultado.textContent = 'Un momento…';
+        try {
+          const res = await fetch(ruta, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datos),
+          });
+          const body = await res.json();
+          resultado.textContent = body.ok ? body.mensaje : body.error || 'No pudimos completar la acción.';
+          return body.ok ? body : null;
+        } catch {
+          resultado.textContent = 'No pudimos conectar. Intenta de nuevo.';
+          return null;
+        } finally {
+          boton.disabled = false;
+        }
+      }
+
+      if (caja instanceof HTMLFormElement) {
+        const casillas = [...caja.querySelectorAll<HTMLInputElement>('input[name="categorias"]')];
+        const limitar = () => {
+          const lleno = casillas.filter((c) => c.checked).length >= MAX_CATEGORIAS;
+          casillas.forEach((c) => (c.disabled = lleno && !c.checked));
+        };
+        caja.addEventListener('change', limitar);
+        limitar();
+
+        caja.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const datos = new FormData(caja);
+          const ok = await enviar('/api/alertas', {
+            email: datos.get('email'),
+            categorias: datos.getAll('categorias'),
+            precioMax: datos.get('precioMax'),
+            consentimiento: datos.get('consentimiento') === 'on',
+          });
+          if (ok) {
+            caja.reset();
+            limitar();
+          }
+        });
+      } else {
+        const { accion, token, producto } = caja.dataset;
+        boton.addEventListener('click', async () => {
+          const body = await enviar(`/api/alertas/${accion}`, { token, producto });
+          if (!body) return;
+          boton.hidden = true;
+          if (body.clave) guardarCorreoConfirmado({ email: body.email, clave: body.clave });
+          else if (accion === 'baja' && !producto) guardarCorreoConfirmado(null);
+        });
+      }
+    </script>
+  </body>
+</html>

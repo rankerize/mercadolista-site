@@ -62,6 +62,9 @@ import GoogleAdSense from '../components/GoogleAdSense.astro';
           <li>
             <strong>Búsquedas, de forma anónima:</strong> Guardamos qué productos se buscan, la ciudad elegida y cuántas veces se repite cada término, sin asociarlos a tu nombre, tu cuenta ni tu dirección IP. Sirven para tener los precios listos y crear páginas de los productos más buscados. No guardamos los términos que parecen correos, teléfonos o enlaces, y el registro se borra a los 90 días.
           </li>
+          <li>
+            <strong>Alertas de ofertas por correo:</strong> Si te suscribes en <a href="/alertas">Alertas por correo</a>, guardamos tu dirección de correo, las categorías que elegiste, el precio máximo (si lo indicas) y las fechas de tu autorización y del último envío. Los usamos solo para enviarte esas ofertas, y únicamente después de que confirmes desde tu propio correo. Cada mensaje incluye un enlace para darte de baja; al usarlo borramos esos datos. Si pulsas «Avísame si baja» en un producto, guardamos tu correo, los productos que sigues, su precio de partida y tu ciudad, para escribirte solo cuando bajen de precio. En tu navegador queda una clave que evita confirmar tu correo con cada producto. Desde cada aviso puedes dejar de seguir un producto o borrar todos.
+          </li>
         </ul>
 
         <h2>3. Publicidad de Google AdSense y Cookies de Terceros</h2>
@@ -89,6 +92,7 @@ import GoogleAdSense from '../components/GoogleAdSense.astro';
         <p>Para prestar nuestro servicio de cotización y sincronización en tiempo real, interactuamos con las siguientes plataformas de terceros:</p>
         <ul>
           <li><strong>Google LLC (Firebase y Google Cloud):</strong> Utilizado para la autenticación de usuarios y la base de datos de listas colaborativas en la nube. Consulta la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>.</li>
+          <li><strong>Resend:</strong> Envía los correos de confirmación y de alertas. Recibe tu dirección de correo y el contenido del mensaje. Consulta la <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Resend</a>.</li>
           <li><strong>Google AdSense:</strong> Para la gestión y publicación de anuncios contextuales y programáticos.</li>
           <li><strong>APIs públicas de comercios monitoreados:</strong> Mercado Lista consulta datos públicos de precios de tiendas como Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Falabella, Amazon, eBay y AliExpress sin transmitir información personal o financiera de nuestros usuarios a dichos comercios.</li>
         </ul>
@@ -130,6 +134,8 @@ import GoogleAdSense from '../components/GoogleAdSense.astro';
     <footer class="legal-footer">
       <div class="legal-footer-links">
         <a href="/">Comparador</a>
+        <span>·</span>
+        <a href="/alertas">Alertas por correo</a>
         <span>·</span>
         <a href="/privacidad">Política de Privacidad</a>
         <span>·</span>

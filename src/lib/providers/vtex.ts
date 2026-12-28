@@ -161,13 +161,18 @@ export function parseVtex(payload: unknown, store: VtexStoreConfig, limit = 8): 
   return offers;
 }
 
-export async function searchVtex(store: VtexStoreConfig, query: string, city: City, limit = 8): Promise<Offer[]> {
+export function searchVtex(store: VtexStoreConfig, query: string, city: City, limit = 8): Promise<Offer[]> {
+  return catalogVtex(store, encodeURIComponent(query), city, limit);
+}
+
+/** `path`: texto buscado ya codificado, o la dirección de un producto («leche-entera/p»). */
+export async function catalogVtex(store: VtexStoreConfig, path: string, city: City, limit: number): Promise<Offer[]> {
   const regionId = await getRegionId(store, city);
   if (!regionId) {
     throw new Error(`no publica precios para ${city.name}`);
   }
 
-  const url = `${store.api_root}/api/catalog_system/pub/products/search/${encodeURIComponent(query)}?_from=0&_to=${limit - 1}`;
+  const url = `${store.api_root}/api/catalog_system/pub/products/search/${path}?_from=0&_to=${limit - 1}`;
   const res = await fetch(url, {
     headers: {
       'Accept': 'application/json',

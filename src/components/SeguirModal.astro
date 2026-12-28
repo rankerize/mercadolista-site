@@ -1,0 +1,124 @@
+---
+// Ventana «Avísame si baja». La abre cualquier botón con la clase .btn-seguir y los datos del producto.
+import { BAJADA_PORCENTAJE } from '../lib/alertasLimites';
+---
+
+<div id="seguir-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="seguir-titulo">
+  <form class="modal-card">
+    <button type="button" class="modal-close" aria-label="Cerrar">✕</button>
+    <h2 id="seguir-titulo" class="modal-title">Avísame si baja</h2>
+    <p class="modal-lead">Revisamos el precio cada mañana y te escribimos solo si baja {BAJADA_PORCENTAJE} % o más.</p>
+    <p class="seguir-producto"><strong></strong><span></span></p>
+    <div class="seguir-campos">
+      <label class="modal-label" for="seguir-email">Tu correo</label>
+      <input type="email" id="seguir-email" name="email" class="add-modal-input" required maxlength="254" autocomplete="email" />
+      <label class="seguir-permiso">
+        <input type="checkbox" name="consentimiento" required />
+        <span>Autorizo a Mercado Lista a usar mi correo para enviarme estos avisos, según la <a href="/privacidad">política de privacidad</a>.</span>
+      </label>
+      <button type="submit" class="btn-primary">Avisarme</button>
+    </div>
+    <p class="seguir-resultado" role="status"></p>
+  </form>
+</div>
+
+<style is:global>
+  .btn-seguir {
+    font: inherit; font-size: 0.8rem; font-weight: 600; text-align: left; padding: 0.35rem 0; border: 0;
+    background: none; color: var(--pine, #0e6a45); cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .seguir-producto { display: grid; gap: 0.2rem; margin: 0 0 1.25rem; }
+  .seguir-producto span { color: var(--muted); font-size: 0.9rem; }
+  .seguir-campos[hidden], .seguir-permiso[hidden] { display: none; }
+  .seguir-permiso { display: flex; gap: 0.6rem; align-items: flex-start; margin: 1rem 0; font-size: 0.88rem; }
+  .seguir-permiso input { accent-color: var(--pine); margin-top: 0.2rem; }
+  .seguir-campos .btn-primary { width: 100%; margin-top: 1rem; justify-content: center; text-align: center; }
+  /* Visible de inmediato: un campo oculto no puede recibir el foco. */
+  #seguir-modal.is-open, #seguir-modal.is-open * { transition-property: opacity, transform; }
+  .seguir-campos .btn-primary:disabled { opacity: 0.6; cursor: wait; }
+  .seguir-resultado { margin: 0.75rem 0 0; font-weight: 500; }
+  .seguir-resultado:empty { display: none; }
+</style>
+
+<script>
+  import { leerCorreoConfirmado } from '../scripts/correoConfirmado';
+
+  const modal = document.getElementById('seguir-modal')!;
+  const form = modal.querySelector('form')!;
+  const campos = modal.querySelector<HTMLElement>('.seguir-campos')!;
+  const correo = modal.querySelector<HTMLInputElement>('#seguir-email')!;
+  const permiso = modal.querySelector<HTMLElement>('.seguir-permiso')!;
+  const casilla = permiso.querySelector('input')!;
+  const enviar = campos.querySelector<HTMLButtonElement>('.btn-primary')!;
+  const resultado = modal.querySelector<HTMLElement>('.seguir-resultado')!;
+  const producto = modal.querySelector<HTMLElement>('.seguir-producto')!;
+  let origen: HTMLElement | null = null;
+
+  /** La clave guardada solo sirve para el correo que se confirmó en este navegador. */
+  const claveGuardada = () => {
+    const guardado = leerCorreoConfirmado();
+    return guardado && guardado.email === correo.value.trim().toLowerCase() ? guardado.clave : undefined;
+  };
+  const mostrarPermiso = () => {
+    const confirmado = Boolean(claveGuardada());
+    permiso.hidden = confirmado;
+    casilla.required = !confirmado;
+  };
+  const cerrar = () => {
+    modal.classList.remove('is-open');
+    origen?.focus();
+  };
+
+  document.addEventListener('click', (e) => {
+    const boton = (e.target as HTMLElement).closest<HTMLElement>('.btn-seguir');
+    if (!boton) return;
+    origen = boton;
+    producto.querySelector('strong')!.textContent = boton.dataset.name ?? '';
+    producto.querySelector('span')!.textContent = boton.dataset.detalle ?? '';
+    correo.value ||= leerCorreoConfirmado()?.email ?? '';
+    resultado.textContent = '';
+    campos.hidden = false;
+    mostrarPermiso();
+    modal.classList.add('is-open');
+    correo.focus();
+  });
+  correo.addEventListener('input', mostrarPermiso);
+  modal.querySelector('.modal-close')!.addEventListener('click', cerrar);
+  modal.addEventListener('click', (e) => { if (e.target === modal) cerrar(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) cerrar();
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const boton = origen;
+    if (!boton) return;
+    const clave = claveGuardada();
+    enviar.disabled = true;
+    resultado.textContent = 'Un momento…';
+    let texto = 'No pudimos conectar. Intenta de nuevo.';
+    let listo = false;
+    try {
+      const res = await fetch('/api/alertas/seguir', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: correo.value,
+          clave,
+          consentimiento: Boolean(clave) || casilla.checked,
+          store_id: boton.dataset.storeId,
+          url: boton.dataset.url,
+          name: boton.dataset.name,
+          ciudad: boton.dataset.ciudad,
+        }),
+      });
+      const body = await res.json();
+      listo = Boolean(body.ok);
+      texto = listo ? body.mensaje : body.error || 'No pudimos guardar el aviso.';
+    } catch { /* queda el mensaje de conexión */ }
+    enviar.disabled = false;
+    if (boton !== origen) return; // ya se abrió otro producto
+    campos.hidden = listo;
+    resultado.textContent = texto;
+  });
+</script>
