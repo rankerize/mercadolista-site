@@ -61,11 +61,15 @@ begin
   )
   select u.ciudad, c.desde as lugar, dense_rank() over (order by c.desde, p.id)::int as prod,
          p.nombre, coalesce(nullif(trim(p.marca), ''), 'Otras marcas') as marca, p.ean,
-         u.tienda_id, t.nombre as tienda, u.url, u.imagen, u.precio, u.precio_lista, u.visto_en
+         u.tienda_id, t.nombre as tienda, u.url, u.imagen, u.precio, u.precio_lista, u.visto_en,
+         -- Para las páginas de tienda: en cuántas está y cuánto cuesta en la más barata de las otras.
+         count(*) over mismo::int as en_tiendas,
+         min(u.precio) over (mismo rows between unbounded preceding and unbounded following exclude current row) as otra_min
   from unicas u
   join productos p on p.id = u.producto_id
   join categorias c on c.id = p.categoria_id
   join tiendas t on t.id = u.tienda_id
+  window mismo as (partition by u.ciudad, u.producto_id)
   order by u.ciudad, lugar, prod;
   get diagnostics filas = row_count;
 
@@ -189,6 +193,86 @@ revoke all on function public.catalogo_plp from public;
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'anon') then
     grant execute on function public.catalogo_plp to anon, authenticated, service_role;
+  end if;
+end $$;
+
+-- Todo lo que vende una tienda copiada, con lo que cuesta el mismo producto en las otras.
+-- Sin copia completa de los últimos 3 días no devuelve nada: la web usa entonces los precios guardados.
+create or replace function public.catalogo_tienda(
+  p_tienda text, p_ciudad text default 'bogota', p_categoria text default null, p_marcas text[] default '{}',
+  p_min numeric default null, p_max numeric default null, p_descuento boolean default false,
+  p_orden text default 'ahorro', p_pagina int default 1, p_por_pagina int default 20
+) returns jsonb language sql stable security definer
+set search_path = catalogo, pg_temp set jit = off set work_mem = '32MB' as $$
+with al_dia as materialized (
+  select tienda_id from sincronizaciones where estado = 'completa'
+  group by 1 having max(fin) > now() - interval '3 days'
+), propias as materialized (
+  select v.prod, v.lugar, v.nombre, v.marca, v.ean, v.tienda, v.url, v.imagen, v.precio, v.visto_en, v.en_tiendas, v.otra_min,
+         -- Un «antes» de más del 70 % no es creíble.
+         case when v.precio_lista > v.precio and v.precio >= v.precio_lista * 0.3 then v.precio_lista end as precio_lista
+  from vitrina v
+  where v.ciudad = p_ciudad and v.tienda_id = p_tienda and p_tienda in (select tienda_id from al_dia)
+), seccion as materialized (
+  select * from propias
+  where p_categoria is null
+     or lugar between (select desde from categorias where id = p_categoria) and (select hasta from categorias where id = p_categoria)
+), filtrados as materialized (
+  select *, coalesce(round(100 * (precio_lista - precio) / precio_lista), 0) as descuento
+  from seccion
+  where (cardinality(p_marcas) = 0 or lower(marca) in (select lower(m) from unnest(p_marcas) m))
+    and (p_min is null or precio >= p_min) and (p_max is null or precio <= p_max)
+    and (not p_descuento or precio_lista is not null)
+), pagina as materialized (
+  select *, row_number() over () as puesto from (
+    select * from filtrados order by
+      case p_orden when 'price-asc' then precio when 'price-desc' then -precio when 'discount-desc' then -descuento when 'name-asc' then 0
+        -- Primero donde esta tienda es la más barata. Más del triple suele ser un saldo o un error.
+        else case when otra_min > precio and otra_min <= precio * 3 then 0 else 1 end end,
+      -- Entre esos, lo que venden más tiendas: es lo más conocido. Solo por ahorro ganaban los saldos de Navidad.
+      case when p_orden = 'ahorro' then -en_tiendas else 0 end,
+      case when p_orden = 'ahorro' and otra_min > precio and otra_min <= precio * 3 then precio / otra_min else 1 end,
+      case when p_orden = 'ahorro' then -descuento else 0 end,
+      lower(nombre), prod
+    limit least(p_por_pagina, 60) offset (greatest(p_pagina, 1) - 1) * least(p_por_pagina, 60)
+  ) x
+), otras as (
+  select v.prod, array_agg(v.tienda order by v.precio, v.tienda) as tiendas,
+         array_agg(v.precio order by v.precio, v.tienda) as precios, array_agg(v.url order by v.precio, v.tienda) as urls
+  from vitrina v
+  where v.ciudad = p_ciudad and v.lugar in (select lugar from pagina) and v.prod in (select prod from pagina)
+    and v.tienda_id <> p_tienda and v.tienda_id in (select tienda_id from al_dia)
+  group by v.prod
+), lugares as (
+  select lugar, count(*) as n from propias group by lugar
+), madre as (
+  -- Para navegar: las hijas de la categoría abierta; en una hoja, sus hermanas; sin categoría, los departamentos.
+  select case when exists (select 1 from categorias where madre_id = p_categoria) then p_categoria
+              else (select madre_id from categorias where id = p_categoria) end as id
+)
+select jsonb_build_object(
+  'copiados', (select count(*) from propias),
+  'fecha', (select min(visto_en) from propias),
+  'total', (select count(*) from filtrados),
+  'categorias', coalesce((select jsonb_agg(jsonb_build_object('id', id, 'cuenta', n) order by n desc, id)
+    from (select c.id, sum(l.n) as n from categorias c join lugares l on l.lugar between c.desde and c.hasta
+          where c.madre_id is not distinct from (select id from madre) group by 1) x), '[]'),
+  'marcas', coalesce((select jsonb_agg(jsonb_build_object('nombre', nombre, 'cuenta', n) order by n desc, nombre)
+    from (select mode() within group (order by marca) as nombre, count(*) as n from seccion group by lower(marca) order by 2 desc, 1 limit 40) x), '[]'),
+  'productos', coalesce((select jsonb_agg(jsonb_build_object(
+      'nombre', p.nombre, 'marca', p.marca, 'ean', p.ean, 'precio', p.precio, 'precio_lista', p.precio_lista,
+      'tienda', p.tienda, 'tienda_id', p_tienda, 'url', p.url, 'imagen', p.imagen,
+      'todas_tiendas', array[p.tienda] || coalesce(o.tiendas, '{}'),
+      'todos_precios', array[p.precio] || coalesce(o.precios, '{}'),
+      'todas_urls', array[p.url] || coalesce(o.urls, '{}')) order by p.puesto)
+    from pagina p left join otras o using (prod)), '[]')
+)
+$$;
+
+revoke all on function public.catalogo_tienda from public;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    grant execute on function public.catalogo_tienda to anon, authenticated, service_role;
   end if;
 end $$;
 

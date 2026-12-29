@@ -10,6 +10,7 @@ export interface HuinchaItem {
   emoji?: string;
   iconType?: string;
   isActive?: boolean;
+  rel?: string;
 }
 
 export interface Props {
@@ -54,6 +55,7 @@ const {
         {items.map((item) => (
           <a
             href={item.url}
+            rel={item.rel}
             class={`huincha-card ${item.isActive ? 'huincha-card--active' : ''}`}
             role="listitem"
             title={`Ver ofertas en ${item.name}`}

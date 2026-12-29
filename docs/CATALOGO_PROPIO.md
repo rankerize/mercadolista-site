@@ -33,7 +33,7 @@ la función que usa la web). Los dos se pueden repetir.
 
 - Las tablas viven en el esquema `catalogo`, no en `public`. En el Supabase del VPS toda tabla nueva
   de `public` nace con permisos de lectura y escritura para visitantes; `catalogo` no se expone en la
-  API ni da permisos a nadie. La web solo puede llamar `public.catalogo_plp`.
+  API ni da permisos a nadie. La web solo puede llamar `public.catalogo_plp`, `public.catalogo_tienda` y `public.catalogo_sitemap`.
 - `verificar.sql` comprueba esos permisos y falla si algo quedó abierto. Hay que correrlo después de
   cada cambio de esquema.
 - `catalogo.vitrina` es lo que se puede mostrar, ya unido y en el orden del árbol. Cada carga la
@@ -260,6 +260,8 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
   reiniciar la aplicación. Usa las `SUPABASE_URL` y `SUPABASE_ANON_KEY` que ya están ahí. **Apagar:**
   borrar la variable y reiniciar. Agregarla a mano en el panel: la API de Hostinger reemplaza todas.
 - La web llama a la función `catalogo_plp` por HTTPS, como cualquier función de Supabase.
+- `catalogo_tienda` da los productos de una sola tienda para [sus páginas](funciones/tiendas.md). Necesita las columnas
+  `en_tiendas` y `otra_min` de la vitrina: al instalar `plp.sql` se rehace la vitrina. Instálala antes de publicar la web.
   `servir-local.mjs` imita esa API sobre la base de prueba (`CATALOGO_URL`, solo para local).
 - Si está apagado, si el catálogo no responde, si la categoría tiene menos de 12 ofertas copiadas o si
   la ciudad no es Bogotá, la página sigue como antes: precios guardados o búsqueda en vivo.
@@ -294,7 +296,7 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
   299.572 ofertas y 174.942 filas en la vitrina, iguales a las locales. La base pasó de 20 a 285 MB. Por la
   API pública, Arroz tarda 0,03 s y Moda entre 0,3 y 0,6 s; las tablas no se pueden leer ni cambiar.
   Los archivos de la carga están en `/opt/catalogo/carga-inicial/`.
-- Para deshacer la carga: `drop function public.catalogo_plp; drop schema catalogo cascade;`.
+- Para deshacer la carga: `drop function public.catalogo_plp, public.catalogo_tienda, public.catalogo_sitemap; drop schema catalogo cascade;`.
 - Pendiente para publicar: ver la sección siguiente.
 
 ### Copia diaria en el VPS

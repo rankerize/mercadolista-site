@@ -1,29 +1,41 @@
 # Páginas de tienda
 
-**Rutas:** `/tiendas`, `/tiendas/{tienda}` (`exito`, `carulla`, `jumbo`, `olimpica`, `d1`, `alkosto`, `ktronix`, `falabella`, `easy`, `pricesmart`)
+**Rutas:** `/tiendas`, `/tiendas/{tienda}`, `/tiendas/{tienda}/{categoría}` (`exito`, `carulla`, `jumbo`, `olimpica`, `d1`, `alkosto`, `ktronix`, `falabella`, `easy`, `pricesmart`)
 
 ## Qué muestra cada una
 
-- En cuántos productos esa tienda es la más barata, empata o pierde frente a las demás.
-- Hasta 12 productos donde es la más barata, con el precio de la siguiente tienda.
-- Hasta 12 rebajas, con el precio anterior que anuncia la tienda. D1 no lo publica: ahí sale una selección de su surtido.
-- Enlaces a las colecciones donde tiene tres productos o más, y a las otras tiendas.
-- Texto, consejos y preguntas propias.
+Es un listado como el de las categorías (`PlpView` con `esTienda`), pero con los productos de una sola tienda:
+
+- Categorías arriba, en la huincha, y en el filtro lateral, con cuántos productos hay en cada una. Al entrar en una salen sus subcategorías; en la última, sus hermanas.
+- Filtros de marca, precio y descuento, orden y páginas de 20 productos (`?pagina=2`).
+- El precio de esa tienda y, debajo, el del mismo producto en las otras.
+- Orden inicial «Donde más ahorras»: primero donde la tienda es la más barata; entre esos, lo que venden más tiendas.
+- En la primera página, texto, consejos y preguntas propias.
+
+La primera página y las siguientes, hasta la 50, están abiertas a Google. Las de categoría (`/tiendas/olimpica/alimentos-y-bebidas`) son `noindex, follow` y sus enlaces `nofollow`: son para navegar. Abrirlas a Google es una decisión pendiente.
 
 ## De dónde salen los datos
 
-De los precios guardados cada día de Bogotá ([búsquedas guardadas](busquedas-guardadas.md)), no del catálogo propio: el catálogo solo copia cuatro tiendas. Abrir estas páginas nunca consulta a las tiendas.
+| Tienda | Fuente | Categorías |
+|---|---|---|
+| Éxito, Carulla, Jumbo y Olímpica | Catálogo propio, completo: `public.catalogo_tienda` ([catálogo](../CATALOGO_PROPIO.md)) | El árbol del sitio |
+| Las demás | Precios guardados cada día ([búsquedas guardadas](busquedas-guardadas.md)): una parte de su surtido | Los temas guardados con tres productos o más: «Leche», «Arroz» |
+
+Todo es de Bogotá. Abrir estas páginas nunca consulta a las tiendas. Si el catálogo falla, está apagado o no tiene la función instalada, las cuatro primeras también usan los precios guardados.
+
+Sobre los precios guardados:
 
 - La lectura pesa unos 7 MB. Se hace una vez por hora y en memoria solo queda el resumen.
-- Si la base falla, se muestra lo último que se leyó. Sin nada guardado, la página sale con su texto y sin productos.
+- Si la base falla, se muestra lo último que se leyó. Sin nada guardado, la página avisa que no hay productos por ahora.
+- **En desarrollo** no salen productos si `.env` no tiene `SUPABASE_URL` y `SUPABASE_ANON_KEY` (y `CATALOGO=activado` para el catálogo).
 
 ## Reglas
 
 - Se compara solo el mismo código de barras y con el precio para cualquier medio de pago.
 - Falabella y PriceSmart no publican el código de barras: sus páginas no dicen en qué son más baratas.
 - PriceSmart aparece porque vende en Bogotá, aunque no esté en todas las ciudades.
-- No se muestran diferencias de más del triple ni descuentos de más del 70 %: suelen ser saldos o errores.
-- No se muestran accesorios: se usa el mismo filtro de las colecciones (`isProduct`).
+- Una diferencia de más del triple no cuenta como ahorro, y en los precios guardados no se muestran descuentos de más del 70 %: suelen ser saldos o errores.
+- En los precios guardados no se muestran accesorios: se usa el mismo filtro de las colecciones (`isProduct`).
 - Se usa el distintivo de color de cada tienda, no su logo, y se aclara que Mercado Lista es independiente.
 
 ## Desde dónde se llega
@@ -36,7 +48,9 @@ De los precios guardados cada día de Bogotá ([búsquedas guardadas](busquedas-
 | Qué | Archivo |
 |---|---|
 | Cálculo y textos | `src/lib/tiendas.ts` |
+| Productos, filtros y categorías | `src/lib/tiendaPlp.ts`, `/api/tienda` |
+| Consulta al catálogo | `public.catalogo_tienda`, en `scripts/catalogo/plp.sql` |
 | Páginas | `src/pages/tiendas/` |
-| Tarjetas de producto | `src/components/FichasTienda.astro` |
+| Listado | `src/components/PlpView.astro` |
 | Sitemap | `scripts/generate-sitemap.mjs` |
-| Pruebas | `tests/tiendas.test.ts` |
+| Pruebas | `tests/tiendas.test.ts`, `tests/tiendaPlp.test.ts` |

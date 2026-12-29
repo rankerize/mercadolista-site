@@ -7,7 +7,7 @@ import { createServer } from 'node:http';
 
 const [port = '54399', container = 'catalogo-fase0'] = process.argv.slice(2);
 const TIPOS = {
-  p_categoria: 'text', p_ciudad: 'text', p_tiendas: 'text[]', p_marcas: 'text[]', p_min: 'numeric', p_max: 'numeric',
+  p_tienda: 'text', p_categoria: 'text', p_ciudad: 'text', p_tiendas: 'text[]', p_marcas: 'text[]', p_min: 'numeric', p_max: 'numeric',
   p_descuento: 'boolean', p_orden: 'text', p_pagina: 'int', p_por_pagina: 'int', p_vivo: 'jsonb',
 };
 const literal = (value) => `'${String(value).replace(/\0/g, '').replace(/'/g, "''")}'`;
@@ -19,8 +19,8 @@ const sqlValue = (value, type) => {
 
 createServer((req, res) => {
   const reply = (status, body) => res.writeHead(status, { 'Content-Type': 'application/json' }).end(body);
-  const funcion = req.url.match(/^\/rest\/v1\/rpc\/(catalogo_plp|catalogo_sitemap)$/)?.[1];
-  if (req.method !== 'POST' || !funcion) return reply(404, '{"message":"Solo existen catalogo_plp y catalogo_sitemap"}');
+  const funcion = req.url.match(/^\/rest\/v1\/rpc\/(catalogo_plp|catalogo_tienda|catalogo_sitemap)$/)?.[1];
+  if (req.method !== 'POST' || !funcion) return reply(404, '{"message":"Solo existen catalogo_plp, catalogo_tienda y catalogo_sitemap"}');
   const chunks = [];
   req.on('data', (chunk) => chunks.push(chunk));
   req.on('end', () => {
