@@ -10,6 +10,7 @@ De dónde salen los precios y cómo agregar o arreglar una tienda.
 | Alkosto, Ktronix | Algolia | No | Sí |
 | Falabella | Datos incluidos en su página web | No | No |
 | Megatiendas (solo Cartagena) | VTEX | Sí | Sí |
+| PriceSmart (6 ciudades con club) | Bloomreach | Sí, por club | No |
 
 La lista está en `src/lib/providers/index.ts`. Las 12 ciudades, en `src/lib/cities.ts`.
 
@@ -19,10 +20,21 @@ Con `cities: ['cartagena']` la tienda solo se consulta en esas ciudades: buscado
 
 Megatiendas también publica precios para otras ciudades (Santa Marta, entre ellas). Para sumarlas basta añadir su id a `cities`.
 
+## PriceSmart
+
+- Se vende solo a socios: por eso la tienda se llama «PriceSmart (socios)».
+- Un club por ciudad: Bogotá (Salitre), Medellín (Las Américas), Cali (Cañasgordas), Barranquilla, Bucaramanga y Pereira. En las otras seis ciudades no se consulta.
+- Solo salen los productos con existencias en ese club.
+- En lo que se vende por peso, el buscador da el precio de la bandeja y el del kilo: el peso se calcula y se añade al nombre.
+- «25 Unidades / 500 g» se reescribe como «25x500 g» para que el precio por unidad de medida salga bien.
+- Sin código de barras no entra en las páginas de producto ni en el «más barata en» de `/tiendas`.
+- **Riesgo asumido al publicar:** sus términos prohíben recopilar información (revisado el 29 de diciembre de 2026) y su `robots.txt` bloquea raspadores y agentes de IA. Falta el permiso escrito de la tienda.
+
 ## Cómo consulta cada conector
 
 - **VTEX** (`src/lib/providers/vtex.ts`): primero pide la región de la ciudad y luego los productos. Máximo 50 por consulta.
 - **Algolia** (`src/lib/providers/algolia.ts`): lee en la portada de la tienda los datos de su buscador, los recuerda 6 horas y consulta.
+- **Bloomreach** (`src/lib/providers/pricesmart.ts`): consulta el buscador de PriceSmart con los datos públicos que la tienda envía a cada visitante, guardados en `STORES`. Si la tienda los cambia, hay que actualizarlos.
 - **Falabella** (`src/lib/providers/falabella.ts`): extrae los productos del JSON incluido en la página.
 
 Cada consulta espera máximo 12 segundos. Si una tienda falla, las demás se muestran.

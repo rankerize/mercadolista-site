@@ -291,3 +291,12 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **No incluido:** inicio, pie de página y `/tiendas` siguen con las nueve tiendas.
 - **Pendiente:** actualizar el proceso de búsquedas del VPS para que lo guardado de Cartagena la incluya; guardar por escrito el permiso de la tienda.
 - **Revisadas y no conectadas:** PriceSmart (sus términos prohíben recopilar información), Makro (sin acceso autorizado a sus precios) e Ísimo (sin tienda en línea).
+
+---
+
+## 2026-12-29 — PriceSmart
+
+- **Hecho:** PriceSmart se consulta en las 6 ciudades con club: buscador, por unidad, lista, categorías, seguimiento de precios y `/tiendas/pricesmart`.
+- **Corregido de paso:** el precio por kilo o litro de «6x200 ml» no multiplicaba el número de empaques, en cualquier tienda.
+- **Cambia la decisión anterior:** se había dejado fuera porque sus términos prohíben recopilar información. Se conectó y publicó a pedido, con esa advertencia; falta su permiso por escrito.
+- **Pendiente:** actualizar el proceso de búsquedas del VPS; mientras no se haga, lo guardado no la incluye. No está en el catálogo propio (no publica código de barras).

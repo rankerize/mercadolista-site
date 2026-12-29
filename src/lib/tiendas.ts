@@ -1,12 +1,12 @@
 // Páginas /tiendas y /tiendas/{tienda}: qué se encuentra en cada tienda y dónde sale más barata.
-// Todo sale de los precios guardados cada día (search_pages), que ya reúnen a las nueve tiendas:
+// Todo sale de los precios guardados cada día (search_pages), que ya reúnen a las diez tiendas:
 // abrir una de estas páginas nunca consulta a las tiendas.
 import { eanValido, enlaceProducto } from './enlaceProducto';
 import type { ContenidoSeo } from './guiasDepartamentos';
 import { PREGUNTA_PRECIOS } from './guiasDepartamentos';
 import { cop } from './normalize';
 import { STORE_CARD_NAMES } from './payments';
-import { STORES } from './providers';
+import { atiende, STORES } from './providers';
 import { cacheConfig } from './searchCache';
 import { seedSlug } from './searchKeys';
 import { SEEDS } from './searchSeeds';
@@ -26,8 +26,8 @@ const TIPOS: Record<string, string> = {
   hogar: 'Hogar y construcción',
 };
 
-// Las páginas de tienda usan los precios guardados de Bogotá: las de una sola ciudad no tienen.
-export const TIENDAS: Tienda[] = STORES.filter((s) => !s.cities).map((s) => ({
+// Las páginas de tienda usan los precios guardados de Bogotá: solo entran las que venden allí.
+export const TIENDAS: Tienda[] = STORES.filter((s) => atiende(s, 'bogota')).map((s) => ({
   id: s.id, nombre: s.name, tipo: s.id === 'ktronix' ? 'Tecnología' : TIPOS[s.kind], sitio: s.site,
 }));
 
@@ -96,6 +96,14 @@ const TEXTOS: Record<string, { intro: string; consejos: [string, string][]; preg
       ['No confundas los precios', 'El más bajo puede exigir la Tarjeta CMR. Mercado Lista compara con el precio para cualquier medio de pago.'],
     ],
     pregunta: ['¿Por qué no se dice en qué productos Falabella es la más barata?', 'Porque no publica el código de barras en sus listados y sin él no se puede asegurar que sea el mismo producto. Busca el modelo exacto para comparar sus precios con los de las otras tiendas.'],
+  },
+  pricesmart: {
+    intro: 'PriceSmart es un club de compras: para comprar necesitas su membresía. Vende mercado, aseo, tecnología y hogar, muchas veces en empaques grandes.',
+    consejos: [
+      ['Compara por unidad, no por empaque', 'Sus paquetes suelen traer más cantidad: mira el precio por gramo, mililitro o unidad.'],
+      ['Suma la membresía', 'Ten en cuenta cuánto cuesta y cuánto compras al año antes de decidir.'],
+    ],
+    pregunta: ['¿Necesito membresía para comprar en PriceSmart?', 'Sí. PriceSmart vende a sus socios, así que para comprar a los precios que ves aquí necesitas una membresía vigente.'],
   },
   easy: {
     intro: 'Easy se dedica al hogar, la construcción, la ferretería y el jardín, y también vende electrodomésticos y productos de aseo.',

@@ -19,7 +19,7 @@ import { alternatesFor } from '../src/lib/categorySynonyms';
 describe('lista de compras', () => {
   it('consulta únicamente supermercados', async () => {
     await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], DEFAULT_CITY);
-    expect([...new Set(consultadas)].sort()).toEqual(['carulla', 'd1', 'exito', 'jumbo', 'olimpica']);
+    expect([...new Set(consultadas)].sort()).toEqual(['carulla', 'd1', 'exito', 'jumbo', 'olimpica', 'pricesmart']);
   });
 
   it('busca «extravirgen» y «extra virgen»', () => {

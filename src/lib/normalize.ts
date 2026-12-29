@@ -310,8 +310,12 @@ export function unitPrice(name: string, price: number): { amount: number; per: s
   const [base, factor] = config;
   let total = quantity * factor;
   const pack = PACK_RE.exec(name);
+  // «6x200 ml»: el número de empaques va antes de la medida.
+  const multipack = MULTIPACK_PREFIX_RE.exec(name.slice(0, match.index));
   if (pack) {
     total *= parseInt(pack[1], 10);
+  } else if (multipack && parseInt(multipack[1], 10) >= 2) {
+    total *= parseInt(multipack[1], 10);
   }
   if (total <= 0) return null;
   return { amount: Number((price / total).toFixed(2)), per: base };

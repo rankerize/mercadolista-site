@@ -31,6 +31,7 @@ export function rutaProducto(storeId: string, url: string): string | null {
 /**
  * Null si la tienda ya no lo vende o está agotado. Lanza error si la tienda no responde.
  * El nombre solo hace falta en Alkosto y Ktronix, que no se pueden consultar por dirección.
+ * PriceSmart tampoco, pero se busca por el número que trae la dirección.
  */
 export async function precioActual(
   { store_id, url, name }: { store_id: string; url: string; name: string },
@@ -47,7 +48,9 @@ export async function precioActual(
   } else if (store.type === 'falabella') {
     hallado = parseFalabellaProduct(await fetchFalabella(limpia));
   } else {
-    const [resultado] = await searchStores(name, city, 24, (id) => id === store_id);
+    // PriceSmart encuentra por el número del producto (último tramo de la ruta), no por el nombre.
+    const consulta = store.type === 'pricesmart' ? ruta.split('/').pop()! : name;
+    const [resultado] = await searchStores(consulta, city, 24, (id) => id === store_id);
     if (resultado.error) throw new Error(resultado.error);
     hallado = resultado.offers.find((o) => rutaProducto(store_id, o.url) === ruta);
   }

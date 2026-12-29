@@ -1,6 +1,6 @@
 # Páginas de tienda
 
-**Rutas:** `/tiendas`, `/tiendas/{tienda}` (`exito`, `carulla`, `jumbo`, `olimpica`, `d1`, `alkosto`, `ktronix`, `falabella`, `easy`)
+**Rutas:** `/tiendas`, `/tiendas/{tienda}` (`exito`, `carulla`, `jumbo`, `olimpica`, `d1`, `alkosto`, `ktronix`, `falabella`, `easy`, `pricesmart`)
 
 ## Qué muestra cada una
 
@@ -20,7 +20,8 @@ De los precios guardados cada día de Bogotá ([búsquedas guardadas](busquedas-
 ## Reglas
 
 - Se compara solo el mismo código de barras y con el precio para cualquier medio de pago.
-- Falabella no publica el código de barras: su página no dice en qué es más barata.
+- Falabella y PriceSmart no publican el código de barras: sus páginas no dicen en qué son más baratas.
+- PriceSmart aparece porque vende en Bogotá, aunque no esté en todas las ciudades.
 - No se muestran diferencias de más del triple ni descuentos de más del 70 %: suelen ser saldos o errores.
 - No se muestran accesorios: se usa el mismo filtro de las colecciones (`isProduct`).
 - Se usa el distintivo de color de cada tienda, no su logo, y se aclara que Mercado Lista es independiente.

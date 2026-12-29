@@ -20,6 +20,7 @@ Cada tienda tiene su página en `https://mercadolista.com/tiendas/{tienda}`, por
 - **Ktronix**: Especialistas en tecnología y telefonía.
 - **Falabella**: Precios normales, ofertas web y precios exclusivos con Tarjeta CMR Falabella.
 - **Easy**: Hogar, construcción y remodelación con Tarjeta Cencosud.
+- **PriceSmart**: Club de compras; requiere membresía. En Bogotá, Medellín, Cali, Barranquilla, Bucaramanga y Pereira.
 
 ### Tiendas Internacionales con Envío a Colombia
 - **Amazon**: Precios convertidos a pesos colombianos (COP), cálculo de flete o verificación de envío internacional gratuito según el monto mínimo.

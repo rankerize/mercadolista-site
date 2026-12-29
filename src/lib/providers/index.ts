@@ -2,6 +2,7 @@ import type { City, Offer, StoreOutcome } from '../types';
 import { type VtexStoreConfig, searchVtex } from './vtex';
 import { type AlgoliaStoreConfig, searchAlgolia } from './algolia';
 import { type FalabellaStoreConfig, searchFalabella } from './falabella';
+import { type PricesmartStoreConfig, searchPricesmart } from './pricesmart';
 import { alternatesFor } from '../categorySynonyms';
 
 export type StoreDef = {
@@ -11,10 +12,16 @@ export type StoreDef = {
   | ({ type: 'vtex' } & VtexStoreConfig)
   | ({ type: 'algolia' } & AlgoliaStoreConfig)
   | ({ type: 'falabella' } & FalabellaStoreConfig)
+  | ({ type: 'pricesmart' } & PricesmartStoreConfig)
 );
 
 export const atiende = (store: { cities?: readonly string[] }, cityId: string): boolean =>
   !store.cities || store.cities.includes(cityId);
+
+// Un club por ciudad. En Bogotá, Salitre; en Cali, Cañasgordas; en Medellín, Las Américas.
+const CLUBES_PRICESMART = {
+  bogota: '6105', medellin: '6106', cali: '6102', barranquilla: '6101', bucaramanga: '6109', pereira: '6104',
+};
 
 export const STORES: readonly StoreDef[] = [
   { type: 'vtex', id: 'exito', name: 'Éxito', kind: 'supermercado', site: 'https://www.exito.com', api_root: 'https://exitocol.vtexcommercestable.com.br', region_root: 'https://exitocol.vtexcommercestable.com.br' },
@@ -27,6 +34,8 @@ export const STORES: readonly StoreDef[] = [
   { type: 'falabella', id: 'falabella', name: 'Falabella', kind: 'tecnologia', site: 'https://www.falabella.com.co' },
   { type: 'vtex', id: 'easy', name: 'Easy', kind: 'hogar', site: 'https://www.easy.com.co', api_root: 'https://www.easy.com.co' },
   { type: 'vtex', id: 'megatiendas', name: 'Megatiendas', kind: 'supermercado', site: 'https://www.megatiendas.co', api_root: 'https://www.megatiendas.co', cities: ['cartagena'] },
+  // Datos públicos del buscador de la tienda. «(socios)» avisa que se necesita membresía.
+  { type: 'pricesmart', id: 'pricesmart', name: 'PriceSmart (socios)', kind: 'supermercado', site: 'https://www.pricesmart.com', account_id: '7024', auth_key: 'ev7libhybjg5h1d1', domain_key: 'pricesmart_bloomreach_io_es', clubs: CLUBES_PRICESMART, cities: Object.keys(CLUBES_PRICESMART) },
 ] as const;
 
 export function storeCatalog(): { id: string; name: string; kind: string }[] {
@@ -51,6 +60,8 @@ export async function searchStores(query: string, city: City, limit = 16, includ
         offers = await searchAlgolia(store, query, limit);
       } else if (store.type === 'falabella') {
         offers = await searchFalabella(store, query, limit);
+      } else if (store.type === 'pricesmart') {
+        offers = await searchPricesmart(store, query, city, limit);
       }
       return {
         store_id: store.id,
