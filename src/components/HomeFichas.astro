@@ -1,5 +1,6 @@
 ---
 // Productos con su precio en cada tienda; cada fila abre el producto en esa tienda.
+import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos } from '../lib/homePrecios';
 import type { Ficha } from '../lib/vitrinasHome';
 
@@ -12,6 +13,10 @@ interface Props {
   grupos: { nombre: string; verTodos: { texto: string; url: string }; fichas: Ficha[] }[];
 }
 const { id, titulo, nota, destacada = false, grupos } = Astro.props;
+const destino = (f: Ficha) => {
+  const href = enlaceProducto(f.ean, f.nombre);
+  return href ? { href } : { href: f.precios[0].url, target: '_blank', rel: 'noopener nofollow' };
+};
 ---
 
 <section class:list={['home-seccion', 'fichas', { destacada }]} id={id} aria-labelledby={`${id}-title`}>
@@ -29,7 +34,7 @@ const { id, titulo, nota, destacada = false, grupos } = Astro.props;
       <ul class="fichas-lista">
         {g.fichas.map((f) => (
           <li>
-            <a class="fichas-producto" href={f.precios[0].url} target="_blank" rel="noopener nofollow">
+            <a class="fichas-producto" {...destino(f)}>
               <img src={f.imagen} alt="" width="220" height="150" loading="lazy" />
               <span>{f.nombre}</span>
               <strong>{pesos(f.precios[0].precio)}</strong>

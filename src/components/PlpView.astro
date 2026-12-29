@@ -3,6 +3,7 @@ import CategoryHuincha, { type HuinchaItem } from './CategoryHuincha.astro';
 import CategorySeoFaq from './CategorySeoFaq.astro';
 import SeguirModal from './SeguirModal.astro';
 import { cop } from '../lib/normalize';
+import { enlaceProducto } from '../lib/enlaceProducto';
 import type { PaginaCatalogo } from '../lib/catalogoPlp';
 
 interface Crumb {
@@ -450,6 +451,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
               const discountPct = hasDiscount ? Math.round(((o.list_price - o.price) / o.list_price) * 100) : 0;
               const brand = catalogo ? o.brand : detectBrand(o.name);
               const isWinner = idx === 0;
+              const pagina = enlaceProducto(o.ean, o.name, city.id);
 
               return (
                 <article
@@ -475,7 +477,9 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 
                   <div class="card-thumb-wrap">
                     {o.image ? (
-                      <img src={o.image} alt={o.name} class="card-thumb" width="140" height="140" loading="lazy" />
+                      pagina
+                        ? <a class="card-thumb-link" href={pagina} tabindex="-1" aria-hidden="true"><img src={o.image} alt="" class="card-thumb" width="140" height="140" loading="lazy" /></a>
+                        : <img src={o.image} alt={o.name} class="card-thumb" width="140" height="140" loading="lazy" />
                     ) : (
                       <div class="card-thumb-fallback">📱</div>
                     )}
@@ -495,7 +499,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 
                   <div class="card-content">
                     <span class="card-brand-label">{brand}</span>
-                    <h3 class="card-title" title={o.name}>{o.name}</h3>
+                    <h3 class="card-title" title={o.name}>{pagina ? <a href={pagina}>{o.name}</a> : o.name}</h3>
                     {o.unit_price && (
                       <div class="card-unit-price">{cop(o.unit_price)} / {o.unit_label}</div>
                     )}
@@ -576,6 +580,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 <script>
       import { openCatAddModal } from '../scripts/catAddToList';
       import { escapeHtml } from '../lib/normalize';
+      import { enlaceProducto } from '../lib/enlaceProducto';
 
       // Contenedor principal con metadatos
       const pageContainer = document.getElementById('cat-page-container');
@@ -856,6 +861,8 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
       function cardHtml(o: any, brand: string, isWinner: boolean): string {
         const hasDiscount = o.list_price && o.list_price > o.price;
         const discountPct = hasDiscount ? Math.round(((o.list_price - o.price) / o.list_price) * 100) : 0;
+        const pagina = enlaceProducto(o.ean, o.name, currentCity);
+        const foto = `<img src="${escapeHtml(o.image || '')}" alt="${pagina ? '' : escapeHtml(o.name)}" class="card-thumb" width="140" height="140" loading="lazy" />`;
         const storePillClass = `store-pill store-pill--${o.store_name.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
 
         return `
@@ -876,7 +883,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 
             <div class="card-thumb-wrap">
               ${o.image ? `
-                <img src="${escapeHtml(o.image)}" alt="${escapeHtml(o.name)}" class="card-thumb" width="140" height="140" loading="lazy" />
+                ${pagina ? `<a class="card-thumb-link" href="${escapeHtml(pagina)}" tabindex="-1" aria-hidden="true">${foto}</a>` : foto}
               ` : `
                 <div class="card-thumb-fallback">📱</div>
               `}
@@ -896,7 +903,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 
             <div class="card-content">
               <span class="card-brand-label">${escapeHtml(brand)}</span>
-              <h3 class="card-title" title="${escapeHtml(o.name)}">${escapeHtml(o.name)}</h3>
+              <h3 class="card-title" title="${escapeHtml(o.name)}">${pagina ? `<a href="${escapeHtml(pagina)}">${escapeHtml(o.name)}</a>` : escapeHtml(o.name)}</h3>
               ${o.unit_price ? `
                 <div class="card-unit-price">${formatCop(o.unit_price)} / ${escapeHtml(o.unit_label || '')}</div>
               ` : ''}
@@ -2135,6 +2142,24 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
+      }
+
+      .card-thumb-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .card-title a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .card-title a:hover {
+        color: #0e6a45;
+        text-decoration: underline;
       }
 
       .card-thumb-fallback {

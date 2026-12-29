@@ -5,6 +5,7 @@ import { copiaDiaria } from './copiaDiaria';
 import { listaVtex, VTEX, type Articulo } from './tiendasHome';
 
 export interface OpcionBasico {
+  ean?: string;
   tienda: string;
   nombre: string;
   producto: string;
@@ -84,7 +85,7 @@ export function cumple(nombre: string, r: Regla): boolean {
 export function armarBasico(r: Regla, porTienda: { id: string; nombre: string; articulos: Articulo[] }[]): Basico {
   const opciones = porTienda.flatMap(({ id, nombre, articulos }): OpcionBasico[] => {
     const a = articulos.filter((x) => cumple(x.nombre, r)).sort((x, y) => x.precio - y.precio)[0];
-    return a ? [{ tienda: id, nombre, producto: a.nombre, imagen: a.imagen, precio: a.precio, url: a.url }] : [];
+    return a ? [{ ean: a.ean, tienda: id, nombre, producto: a.nombre, imagen: a.imagen, precio: a.precio, url: a.url }] : [];
   });
   return { id: r.id, nombre: r.nombre, medida: r.medida, buscar: r.buscar, opciones: opciones.sort((a, b) => a.precio - b.precio) };
 }

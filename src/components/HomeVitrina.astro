@@ -1,5 +1,6 @@
 ---
 // Productos por sección con el precio más bajo, el más alto y dónde queda cada tienda.
+import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos, tiendasEn, type ProductoHome } from '../lib/homePrecios';
 
 interface Props {
@@ -24,7 +25,7 @@ const { grupos, fecha } = Astro.props;
         const max = p.precios.at(-1)!.precio;
         return (
           <li>
-            <a href={p.precios[0].url} target="_blank" rel="noopener nofollow">
+            <a href={enlaceProducto(p.ean, p.nombre)}>
               <img src={p.imagen} alt="" width="220" height="150" loading="lazy" />
               <span class="vitrina-nombre">{p.nombre}</span>
               <span class="vitrina-precio">{pesos(min)}</span>

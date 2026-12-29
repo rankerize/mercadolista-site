@@ -1,0 +1,446 @@
+---
+// Página de producto: el mismo código de barras, con su precio en cada tienda.
+import '../../styles/styles.css';
+import AddToListModal from '../../components/AddToListModal.astro';
+import GoogleAdSense from '../../components/GoogleAdSense.astro';
+import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
+import Nav from '../../components/Nav.astro';
+import SeguirModal from '../../components/SeguirModal.astro';
+import { CITIES, findCity } from '../../lib/cities';
+import { eanDeRuta, enlaceProducto } from '../../lib/enlaceProducto';
+import { pesos, tiendasEn } from '../../lib/homePrecios';
+import { unitPrice } from '../../lib/normalize';
+import { buscarProducto, Ocupado, type Producto } from '../../lib/producto';
+
+const BASE = 'https://mercadolista.com';
+const ean = eanDeRuta(Astro.params.slug);
+const city = findCity(Astro.url.searchParams.get('ciudad'));
+const enBogota = city.id === 'bogota';
+
+let p: Producto | null = null;
+let falla = false;
+if (ean) {
+  try {
+    p = await buscarProducto(ean, city, Astro.request.headers.get('user-agent'));
+  } catch (err) {
+    falla = true;
+    if (!(err instanceof Ocupado)) console.error(`[producto] ${ean}:`, err instanceof Error ? err.message : err);
+  }
+}
+if (falla) {
+  Astro.response.status = 503;
+  Astro.response.headers.set('Retry-After', '120');
+} else if (!p) Astro.response.status = 404;
+
+// Un enlace viejo o escrito a mano sirve igual, pero para los buscadores hay una sola dirección.
+// Si faltó una tienda, el nombre puede salir de otra: ahí se conserva la dirección visitada.
+const ruta = p && !p.fallaron.length ? enlaceProducto(p.ean, p.nombre)! : Astro.url.pathname;
+const canonical = `${BASE}${ruta}`;
+
+const precios = p?.precios ?? [];
+const propios = precios.filter((o) => !o.vendedor);
+const comparables = propios.length ? propios : precios;
+const mejor = comparables[0];
+const caro = comparables.at(-1);
+const ahorro = mejor && caro ? caro.precio - mejor.precio : 0;
+const empatadas = mejor
+  ? tiendasEn(comparables.map((o) => ({ tienda: o.tienda, nombre: o.nombre, precio: o.precio, url: o.url })), mejor.precio)
+  : '';
+const medida = p?.mercado && mejor ? unitPrice(p.nombre, mejor.precio) : null;
+const hora = p && new Date(p.medido_en).toLocaleString('es-CO', { timeZone: 'America/Bogota', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
+const lista = (n: string[]) => (n.length < 2 ? (n[0] ?? '') : `${n.slice(0, -1).join(', ')} y ${n.at(-1)}`);
+
+const titulo = p ? `${p.nombre}: precio en ${precios.length > 1 ? `${precios.length} tiendas` : 'Colombia'} · Mercado Lista` : 'Producto no disponible · Mercado Lista';
+const descripcion = p && mejor
+  ? `${p.nombre} desde ${pesos(mejor.precio)} en ${empatadas}. Compara el precio en ${lista(precios.map((o) => o.nombre))} antes de comprar.`
+  : 'Compara precios entre tiendas de Colombia.';
+
+const oferta = (o: (typeof precios)[number]) => ({
+  '@type': 'Offer', price: o.precio.toFixed(0), priceCurrency: 'COP', url: o.url,
+  availability: 'https://schema.org/InStock', seller: { '@type': 'Organization', name: o.vendedor ?? o.nombre },
+});
+const schemas = p && mejor
+  ? [
+      {
+        '@context': 'https://schema.org', '@type': 'Product', name: p.nombre, image: p.imagenes, gtin: p.ean.padStart(13, '0'),
+        ...(p.marca ? { brand: { '@type': 'Brand', name: p.marca } } : {}),
+        offers: {
+          '@type': 'AggregateOffer', priceCurrency: 'COP', offerCount: precios.length,
+          lowPrice: Math.min(...precios.map((o) => o.precio)).toFixed(0), highPrice: Math.max(...precios.map((o) => o.precio)).toFixed(0),
+          offers: precios.map(oferta),
+        },
+      },
+      {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [['Inicio', `${BASE}/`], ['Categorías', `${BASE}/categoria`], [p.nombre, canonical]]
+          .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+      },
+    ]
+  : [];
+// «<» escapado: un nombre con </script> cerraría la etiqueta.
+const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <GoogleAnalytics />
+    <GoogleAdSense />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {p && mejor ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {p?.imagenes[0] && <meta property="og:image" content={p.imagenes[0]} />}
+    <meta name="theme-color" content="#0e6a45" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    {schemas.map((s) => <script type="application/ld+json" set:html={json(s)} />)}
+  </head>
+  <body>
+    <Nav />
+
+    <main class="pdp">
+      {!p && (
+        <section class="pdp-vacio">
+          <h1>{falla ? 'Las tiendas no respondieron' : 'No encontramos este producto'}</h1>
+          <p>{falla ? 'Intenta de nuevo en un par de minutos.' : `Ninguna tienda lo publica en ${city.name} en este momento.`}</p>
+          <p class="pdp-vacio-acciones">
+            {falla && <a class="pdp-boton" href={Astro.url.pathname + Astro.url.search}>Intentar de nuevo</a>}
+            <a class:list={['pdp-boton', { 'pdp-boton--claro': falla }]} href="/">Buscar otro producto</a>
+          </p>
+        </section>
+      )}
+
+      {p && (
+        <Fragment>
+          <nav class="pdp-migas" aria-label="Miga de pan">
+            <a href="/">Inicio</a>
+            <a href="/categoria">Categorías</a>
+            {p.seccion && <a href={`/search/?query=${encodeURIComponent(p.seccion.toLowerCase())}`}>{p.seccion}</a>}
+          </nav>
+
+          <div class="pdp-arriba">
+            <section class="pdp-galeria" aria-label="Fotos del producto">
+              <div class="pdp-visor">
+                <div class="pdp-foto" id="pdp-foto" tabindex={p.imagenes.length > 1 ? 0 : undefined} role="group" aria-label="Fotos, desliza para pasarlas">
+                  {p.imagenes.map((src, i) => (
+                    <div><img src={src} alt={i === 0 ? p!.nombre : `${p!.nombre}, foto ${i + 1}`} width="800" height="800" draggable="false" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} /></div>
+                  ))}
+                  {!p.imagenes.length && <div>Sin foto</div>}
+                </div>
+                {p.imagenes.length > 1 && (
+                  <Fragment>
+                    <button type="button" class="pdp-flecha" data-paso="-1" aria-label="Foto anterior" disabled>‹</button>
+                    <button type="button" class="pdp-flecha pdp-flecha--sig" data-paso="1" aria-label="Foto siguiente">›</button>
+                  </Fragment>
+                )}
+              </div>
+              {p.imagenes.length > 1 && (
+                <div class="pdp-minis">
+                  {p.imagenes.map((src, i) => (
+                    <button type="button" data-foto={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ver foto ${i + 1} de ${p.imagenes.length}`}>
+                      <img src={src.replace('-800-800', '-160-160')} alt="" width="64" height="64" loading="lazy" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            <section class="pdp-compra" aria-label="Precio y compra">
+              {p.marca && <p class="pdp-marca">{p.marca}</p>}
+              <h1>{p.nombre}</h1>
+
+              {mejor ? (
+                <Fragment>
+                  <p class="pdp-precio">{pesos(mejor.precio)}</p>
+                  <p class="pdp-donde">
+                    {comparables.length < 2
+                      ? `Solo lo encontramos en ${mejor.nombre}`
+                      : ahorro > 0
+                        ? `El precio más bajo${p.fallaron.length ? ' que encontramos' : ''} está en ${empatadas}`
+                        : `Mismo precio en ${empatadas}`}
+                    {medida && <span> · {pesos(medida.amount)} por {medida.per}</span>}
+                  </p>
+                  {ahorro > 0 && <p class="pdp-ahorro">Te ahorras {pesos(ahorro)} frente a {caro!.nombre}</p>}
+
+                  <a class="pdp-boton pdp-comprar" href={mejor.url} target="_blank" rel="noopener nofollow">Comprar en {mejor.nombre}</a>
+                  <div class="pdp-extras">
+                    <button type="button" class="pdp-boton pdp-boton--claro" id="pdp-lista" data-name={p.nombre} data-store={mejor.nombre} data-price={mejor.precio} data-image={p.imagenes[0] ?? ''}>
+                      Agregar a mi lista
+                    </button>
+                    <button type="button" class="pdp-boton pdp-boton--claro btn-seguir" data-store-id={mejor.tienda} data-url={mejor.url} data-name={p.nombre} data-detalle={`${mejor.nombre} · ${pesos(mejor.precio)}`} data-ciudad={city.id}>
+                      Avísame si baja
+                    </button>
+                  </div>
+                </Fragment>
+              ) : (
+                <p class="pdp-donde">Está agotado en {city.name}. Prueba con otra ciudad.</p>
+              )}
+
+              <div class="pdp-tiendas-titulo">
+                <h2>Precio en cada tienda</h2>
+                <label>
+                  <span class="pdp-oculto">Ciudad</span>
+                  <select id="pdp-ciudad">
+                    {CITIES.map((c) => <option value={c.id} selected={c.id === city.id}>{c.name}</option>)}
+                  </select>
+                </label>
+              </div>
+              <ul class="pdp-tiendas">
+                {precios.map((o) => (
+                  <li>
+                    <a class:list={{ gana: o.precio === mejor!.precio && comparables.includes(o) }} href={o.url} target="_blank" rel="noopener nofollow">
+                      <span class="pdp-tienda">
+                        {o.nombre}
+                        {o.vendedor && <small>Lo vende {o.vendedor}</small>}
+                      </span>
+                      <span class="pdp-monto">
+                        {pesos(o.precio)}
+                        {o.precio > mejor!.precio && <small>{pesos(o.precio - mejor!.precio)} más</small>}
+                      </span>
+                      <span class="pdp-ir">Ir a la tienda</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p class="pdp-nota">
+                El precio puede cambiar en la tienda. Lo consultamos el {hora}
+                {!hora!.endsWith('.') && '.'}
+                {p.agotadas.length > 0 && ` Agotado en ${lista(p.agotadas)}.`}
+                {p.fallaron.length > 0 && ` No respondió: ${lista(p.fallaron)}.`}
+                {' '}Falabella no publica el código de barras, así que no la podemos comparar aquí.
+              </p>
+            </section>
+          </div>
+
+          {p.ficha && (
+            <section class="pdp-seccion" aria-labelledby="pdp-ficha">
+              <h2 id="pdp-ficha">Características</h2>
+              <dl class="pdp-datos">
+                {p.ficha.datos.map(([campo, valor]) => <div><dt>{campo}</dt><dd>{valor}</dd></div>)}
+              </dl>
+              <p class="pdp-nota">Datos publicados por {p.ficha.tienda}. Código de barras {p.ean}.</p>
+            </section>
+          )}
+
+          {p.similares && (
+            <section class="pdp-seccion" aria-labelledby="pdp-similares">
+              <h2 id="pdp-similares">Otras opciones parecidas</h2>
+              <ul class="pdp-parecidos">
+                {p.similares.productos.map((a) => {
+                  const interno = enlaceProducto(a.ean, a.nombre, city.id);
+                  return (
+                    <li>
+                      <a href={interno ?? a.url} {...(interno ? {} : { target: '_blank', rel: 'noopener nofollow' })}>
+                        <img src={a.imagen} alt="" width="200" height="160" loading="lazy" />
+                        <span>{a.nombre}</span>
+                        <strong>{pesos(a.precio)}</strong>
+                        <small>en {p.similares!.tienda}</small>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+        </Fragment>
+      )}
+    </main>
+
+    {mejor && (
+      <div class="pdp-barra">
+        <p><strong>{pesos(mejor.precio)}</strong><span>en {mejor.nombre}</span></p>
+        <a class="pdp-boton" href={mejor.url} target="_blank" rel="noopener nofollow">Comprar</a>
+      </div>
+    )}
+
+    <footer class="pdp-pie"><p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios para Colombia</p></footer>
+
+    <AddToListModal />
+    <SeguirModal />
+
+    <script>
+      import { openCatAddModal } from '../../scripts/catAddToList';
+
+      // La galería es una tira que se desliza: con el dedo ya funciona sola; aquí van el ratón, las flechas y las miniaturas.
+      const tira = document.querySelector<HTMLElement>('#pdp-foto');
+      const minis = [...document.querySelectorAll<HTMLButtonElement>('[data-foto]')];
+      if (tira && minis.length) {
+        const flechas = document.querySelectorAll<HTMLButtonElement>('[data-paso]');
+        const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        let actual = 0;
+        const ir = (n: number) => tira.scrollTo({ left: Math.max(0, Math.min(n, minis.length - 1)) * tira.clientWidth, behavior: suave });
+
+        minis.forEach((mini, i) => mini.addEventListener('click', () => ir(i)));
+        flechas.forEach((f) => f.addEventListener('click', () => ir(actual + Number(f.dataset.paso))));
+        tira.addEventListener('keydown', (e) => {
+          const paso = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+          if (!paso) return;
+          e.preventDefault();
+          ir(actual + paso);
+        });
+        tira.addEventListener('scroll', () => {
+          const n = Math.round(tira.scrollLeft / tira.clientWidth);
+          if (n === actual) return;
+          actual = n;
+          minis.forEach((m, i) => m.setAttribute('aria-pressed', String(i === n)));
+          flechas.forEach((f) => { f.disabled = f.dataset.paso === '-1' ? n === 0 : n === minis.length - 1; });
+          // Mueve solo la fila de miniaturas, no la página.
+          const fila = minis[n].parentElement!;
+          fila.scrollTo({ left: minis[n].offsetLeft - (fila.clientWidth - minis[n].offsetWidth) / 2, behavior: suave });
+        }, { passive: true });
+
+        let agarre: { x: number; desde: number; foto: number } | null = null;
+        tira.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          agarre = { x: e.clientX, desde: tira.scrollLeft, foto: actual };
+          tira.setPointerCapture(e.pointerId);
+          tira.classList.add('agarrada');
+        });
+        tira.addEventListener('pointermove', (e) => { if (agarre) tira.scrollLeft = agarre.desde - (e.clientX - agarre.x); });
+        const soltar = (e: PointerEvent) => {
+          if (!agarre) return;
+          const movido = e.clientX - agarre.x;
+          const destino = agarre.foto + (Math.abs(movido) > 50 ? -Math.sign(movido) : 0);
+          agarre = null;
+          ir(destino);
+          // El ajuste automático vuelve cuando termina el movimiento, para que no dé un salto.
+          setTimeout(() => { if (!agarre) tira.classList.remove('agarrada'); }, 450);
+        };
+        tira.addEventListener('pointerup', soltar);
+        tira.addEventListener('pointercancel', soltar);
+      }
+
+      document.querySelector<HTMLSelectElement>('#pdp-ciudad')?.addEventListener('change', (e) => {
+        const url = new URL(location.href);
+        const ciudad = (e.target as HTMLSelectElement).value;
+        if (ciudad === 'bogota') url.searchParams.delete('ciudad');
+        else url.searchParams.set('ciudad', ciudad);
+        location.href = url.href;
+      });
+
+      document.querySelector<HTMLElement>('#pdp-lista')?.addEventListener('click', (e) => {
+        const { name, store, price, image } = (e.currentTarget as HTMLElement).dataset;
+        openCatAddModal({ name: name!, store_name: store, price: Number(price), image: image || undefined });
+      });
+    </script>
+
+    <style>
+      .pdp { width: min(1200px, calc(100% - 2rem)); padding: 1.1rem 0 3rem; font-variant-numeric: tabular-nums; }
+      .pdp h1, .pdp h2, .pdp p, .pdp ul, .pdp dl, .pdp dd { margin: 0; }
+      .pdp ul { padding: 0; list-style: none; }
+      .pdp-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+      .pdp-migas { display: flex; flex-wrap: wrap; font-size: 0.9rem; }
+      .pdp-migas a { padding: 0.4rem 0; color: var(--muted); text-decoration: none; }
+      .pdp-migas a:hover { color: var(--pine); text-decoration: underline; }
+      .pdp-migas a + a::before { content: '/'; display: inline-block; margin: 0 0.5rem; color: #b9ad99; }
+
+      .pdp-arriba { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); align-items: start; margin-top: 0.7rem; }
+
+      .pdp-galeria { position: sticky; top: 5rem; min-width: 0; }
+      .pdp-visor { position: relative; }
+      .pdp-foto { display: flex; aspect-ratio: 1; max-height: calc(100vh - 12.5rem); width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .pdp-foto::-webkit-scrollbar, .pdp-minis::-webkit-scrollbar { display: none; }
+      .pdp-foto[tabindex] { cursor: grab; }
+      .pdp-foto.agarrada { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+      .pdp-foto > div { display: grid; flex: 0 0 100%; place-items: center; min-width: 0; padding: clamp(1rem, 3vw, 2.2rem); scroll-snap-align: start; scroll-snap-stop: always; }
+      .pdp-foto img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+      .pdp-flecha { position: absolute; top: 50%; left: 0.8rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: -1.375rem; padding: 0 0 0.25rem; background: var(--card); border: 1px solid #cfc3ae; border-radius: 50%; color: var(--ink); font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+      .pdp-flecha--sig { right: 0.8rem; left: auto; }
+      .pdp-flecha:hover { border-color: var(--pine); color: var(--pine); }
+      .pdp-flecha:disabled { visibility: hidden; }
+      .pdp-minis { position: relative; display: flex; gap: 0.5rem; margin-top: 0.8rem; overflow-x: auto; scrollbar-width: none; }
+      .pdp-minis button { flex: none; width: 72px; height: 72px; padding: 5px; background: #fff; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+      .pdp-minis button[aria-pressed='true'] { padding: 4px; border: 2px solid var(--pine); }
+      .pdp-minis button:focus-visible { outline-offset: -3px; }
+      .pdp-minis img { width: 100%; height: 100%; object-fit: contain; }
+
+      .pdp-marca { color: var(--muted); font-weight: 500; }
+      .pdp-compra h1 { margin-top: 0.2rem; font-family: inherit; font-size: clamp(1.45rem, 2.4vw, 1.95rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+      .pdp-compra .pdp-precio { margin-top: 1rem; color: var(--pine); font-size: clamp(2.5rem, 5vw, 3.4rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+      .pdp-compra .pdp-donde { margin-top: 0.5rem; font-weight: 500; line-height: 1.4; }
+      .pdp-donde span { color: var(--muted); font-weight: 400; }
+      .pdp-compra .pdp-ahorro { display: inline-block; margin-top: 0.8rem; padding: 0.4rem 0.75rem; background: #fbe6dc; border-radius: 8px; color: #8f3417; font-weight: 600; }
+
+      .pdp-boton { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: 0.6rem 1.3rem; background: var(--pine); border: 1px solid var(--pine); border-radius: 12px; color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+      .pdp-boton:hover { background: var(--pine-deep); }
+      .pdp-boton--claro { background: var(--card); border-color: #cfc3ae; color: var(--ink); }
+      .pdp-boton--claro:hover { background: #fff; border-color: var(--pine); }
+      .pdp :focus-visible, .pdp-barra :focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+      .pdp-comprar { width: 100%; min-height: 3.5rem; margin-top: 1.2rem; font-size: 1.1rem; }
+      .pdp-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.6rem; }
+
+      .pdp-tiendas-titulo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; }
+      .pdp-tiendas-titulo h2 { font-family: inherit; font-size: 1.2rem; font-weight: 600; }
+      .pdp-tiendas-titulo select { min-height: 2.75rem; padding: 0.3rem 0.7rem; background: var(--card); border: 1px solid #cfc3ae; border-radius: 10px; color: inherit; font: inherit; }
+      .pdp .pdp-tiendas { margin-top: 0.7rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+      .pdp-tiendas li + li { border-top: 1px solid var(--line); }
+      .pdp-tiendas a { display: grid; grid-template-columns: minmax(0, 1fr) auto 7rem; gap: 1rem; align-items: center; min-height: 3.9rem; padding: 0.6rem 1rem; color: inherit; text-decoration: none; }
+      .pdp-tiendas a:hover { background: #fff; }
+      .pdp-tiendas a.gana { background: var(--stamp); }
+      .pdp-tiendas small { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
+      .pdp-tienda { font-weight: 600; }
+      .pdp-monto { font-size: 1.15rem; font-weight: 600; text-align: right; }
+      .gana .pdp-monto { color: var(--pine); }
+      .pdp-ir { color: var(--pine); font-weight: 600; text-align: right; text-decoration: underline; text-underline-offset: 3px; }
+      .pdp .pdp-nota { max-width: 70ch; margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+      .pdp-seccion { margin-top: clamp(2.5rem, 5vw, 4rem); }
+      .pdp-seccion h2 { font-family: Fraunces, Georgia, serif; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 640; letter-spacing: -0.02em; }
+      .pdp .pdp-datos { columns: 2; column-gap: 3rem; margin-top: 1rem; }
+      .pdp-datos div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; line-height: 1.35; }
+      .pdp-datos dt { color: var(--muted); }
+      .pdp-datos dd { font-weight: 500; overflow-wrap: anywhere; }
+
+      .pdp .pdp-parecidos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+      .pdp-parecidos a { display: flex; flex-direction: column; height: 100%; padding: 1rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: inherit; text-decoration: none; }
+      .pdp-parecidos a:hover { border-color: var(--pine); }
+      .pdp-parecidos img { width: 100%; height: 160px; object-fit: contain; mix-blend-mode: multiply; }
+      .pdp-parecidos span { display: -webkit-box; margin: 0.8rem 0 auto; overflow: hidden; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+      .pdp-parecidos strong { margin-top: 0.6rem; font-size: 1.35rem; font-weight: 600; }
+      .pdp-parecidos small { color: var(--muted); font-size: 0.9rem; }
+
+      .pdp-vacio { max-width: 36rem; padding: clamp(3rem, 10vw, 7rem) 0; }
+      .pdp-vacio h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+      .pdp .pdp-vacio p { margin-top: 1rem; }
+      .pdp-vacio-acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+      .pdp-barra { display: none; }
+      .pdp-pie { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+      @media (max-width: 860px) {
+        .pdp-arriba { grid-template-columns: minmax(0, 1fr); }
+        .pdp-galeria { position: static; }
+        .pdp-foto { aspect-ratio: 1 / 0.82; max-height: none; }
+        .pdp-flecha { display: none; }
+        .pdp-minis button { width: 60px; height: 60px; }
+        .pdp .pdp-datos { columns: 1; }
+        .pdp .pdp-parecidos { display: flex; margin-inline: -1rem; padding: 0 1rem 0.5rem; overflow-x: auto; scroll-padding: 1rem; scroll-snap-type: x mandatory; }
+        .pdp-parecidos li { flex: 0 0 min(62%, 240px); scroll-snap-align: start; }
+        .pdp-tiendas a { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.8rem; }
+        .pdp-ir { font-size: 0; text-decoration: none; }
+        .pdp-ir::after { content: '›'; font-size: 1.6rem; line-height: 1; }
+        /* Comprar siempre a mano, como en la app de una tienda. */
+        .pdp-barra { position: sticky; bottom: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+        .pdp-barra p { display: grid; margin: 0; line-height: 1.2; }
+        .pdp-barra strong { color: var(--pine); font-size: 1.3rem; font-weight: 600; }
+        .pdp-barra span { color: var(--muted); font-size: 0.9rem; }
+        .pdp-barra .pdp-boton { flex: 0 1 11rem; }
+      }
+      @media (max-width: 400px) { .pdp-extras .pdp-boton { padding-inline: 0.6rem; font-size: 0.95rem; } }
+    </style>
+    <style is:global>
+      /* .btn-seguir es un enlace en las tarjetas; aquí es un botón más. */
+      .pdp-extras .btn-seguir { padding: 0.6rem 1.3rem; border: 1px solid #cfc3ae; background: var(--card); color: var(--ink); font-size: inherit; text-align: center; text-decoration: none; }
+    </style>
+  </body>
+</html>

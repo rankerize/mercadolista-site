@@ -1,5 +1,6 @@
 ---
 // Portada: un producto y lo que cuesta en cada tienda.
+import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos, type ProductoHome } from '../lib/homePrecios';
 
 interface Props {
@@ -17,7 +18,7 @@ const mayor = (p: ProductoHome) => p.precios.at(-1)!.precio;
       <div class="duelo-top">
         <img src={p.imagen} alt="" width="150" height="150" loading={i === 0 ? 'eager' : 'lazy'} />
         <div>
-          <p class="duelo-nombre">{p.nombre}</p>
+          <p class="duelo-nombre"><a href={enlaceProducto(p.ean, p.nombre)}>{p.nombre}</a></p>
           <p class="duelo-dif">{pesos(mayor(p) - menor(p))} de diferencia</p>
         </div>
       </div>
@@ -69,6 +70,8 @@ const mayor = (p: ProductoHome) => p.precios.at(-1)!.precio;
   .duelo-top { display: grid; grid-template-columns: 140px 1fr; gap: 1.1rem; align-items: center; }
   .duelo-top img { width: 140px; height: 140px; object-fit: contain; mix-blend-mode: multiply; }
   .duelo-nombre { font-size: 1.12rem; font-weight: 600; line-height: 1.3; min-height: 2.6em; display: flex; align-items: end; }
+  .duelo-nombre a { color: inherit; text-decoration: none; }
+  .duelo-nombre a:hover { text-decoration: underline; }
   .duelo .duelo-dif { margin-top: 0.4rem; color: var(--pine); font-weight: 600; }
   .duelo-filas { list-style: none; margin: 0.8rem 0 0; padding: 0; }
   .duelo-filas a {

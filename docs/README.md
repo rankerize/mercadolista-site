@@ -8,6 +8,7 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 |---|---|---|
 | [Página de inicio](funciones/home.md) | `/` | ✅ Publicada |
 | [Buscador](funciones/buscador.md) | `/`, `/search/` | ✅ Publicado |
+| [Página de producto](funciones/pagina-de-producto.md) | `/producto/…` | ✅ Publicada |
 | [Compra por unidad](funciones/compra-por-unidad.md) | `/` | ✅ Publicada |
 | [Lista de compras](funciones/lista-de-compras.md) | `/` | ✅ Publicada |
 | [Cuentas, listas compartidas y modo compra](funciones/listas-compartidas.md) | `/perfil` | ✅ Publicado |

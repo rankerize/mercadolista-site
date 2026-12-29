@@ -13,6 +13,8 @@ const ORDEN = ['exito', 'jumbo', 'alkosto', 'falabella', 'olimpica', 'd1', 'caru
 const HERMANAS: Record<string, string> = { alkosto: 'ktronix', ktronix: 'alkosto' };
 
 export interface Destacado {
+  /** Falabella no lo publica. */
+  ean?: string;
   nombre: string;
   marca: string | null;
   imagen: string;
@@ -59,7 +61,7 @@ export function elegir(lista: Articulo[], max = MAX): Articulo[] {
 export function comparar(id: string, a: Articulo, porTienda: EnTienda[]): Destacado {
   const { nombre, marca, imagen, precio, url } = a;
   const otras = preciosDe(claveEan(a.ean), porTienda.filter(([t]) => t !== id && t !== HERMANAS[id]));
-  return { nombre, marca, imagen, precio, url, otras };
+  return { ean: claveEan(a.ean), nombre, marca, imagen, precio, url, otras };
 }
 
 /** Colecciones que Falabella enlaza desde su portada. */

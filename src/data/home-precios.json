@@ -1,24 +1,24 @@
 {
-  "medido_en": "2026-12-27T20:00:31.418Z",
+  "medido_en": "2026-12-29T01:55:21.441Z",
   "precios": {
     "7707284458406": [
       {
         "tienda": "exito",
         "nombre": "Éxito",
-        "precio": 39480,
+        "precio": 49350,
         "url": "https://www.exito.com/cafe-molido-cumbre-juan-valdez-454-gr-3027175/p"
-      },
-      {
-        "tienda": "carulla",
-        "nombre": "Carulla",
-        "precio": 42480,
-        "url": "https://www.carulla.com/cafe-molido-cumbre-juan-valdez-454-gr-3027175/p"
       },
       {
         "tienda": "jumbo",
         "nombre": "Jumbo",
         "precio": 49400,
         "url": "https://www.jumbocolombia.com/cafe-juan-valdez-cumbre-molido-454gr/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 53100,
+        "url": "https://www.carulla.com/cafe-molido-cumbre-juan-valdez-454-gr-3027175/p"
       },
       {
         "tienda": "olimpica",
@@ -28,12 +28,6 @@
       }
     ],
     "7704353489859": [
-      {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 278175,
-        "url": "https://www.olimpica.com/horno-microondas-haceb-0-7---20l-pl-push/p"
-      },
       {
         "tienda": "exito",
         "nombre": "Éxito",
@@ -51,15 +45,15 @@
         "nombre": "Alkosto",
         "precio": 319900,
         "url": "https://www.alkosto.com/horno-microondas-haceb-07-pies-20-litros-plata-push/p/7704353489859"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 326392,
+        "url": "https://www.olimpica.com/horno-microondas-haceb-0-7---20l-pl-push/p"
       }
     ],
     "7500435160544": [
-      {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 33225,
-        "url": "https://www.jumbocolombia.com/detergente-liquido-ariel-doble-poder-concentrado-de-1-8l/p"
-      },
       {
         "tienda": "olimpica",
         "nombre": "Olímpica",
@@ -73,6 +67,12 @@
         "url": "https://www.exito.com/detergente-liquido-ariel-18-ml-3115462/p"
       },
       {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 44300,
+        "url": "https://www.jumbocolombia.com/detergente-liquido-ariel-doble-poder-concentrado-de-1-8l/p"
+      },
+      {
         "tienda": "carulla",
         "nombre": "Carulla",
         "precio": 46600,
@@ -83,7 +83,7 @@
       {
         "tienda": "olimpica",
         "nombre": "Olímpica",
-        "precio": 11475,
+        "precio": 13500,
         "url": "https://www.olimpica.com/arroz-diana-3-kg-7702511000038-518233/p"
       },
       {
@@ -115,7 +115,7 @@
       {
         "tienda": "jumbo",
         "nombre": "Jumbo",
-        "precio": 11592,
+        "precio": 14490,
         "url": "https://www.jumbocolombia.com/azucar-manuelita-alta-pureza-x-2-5-kilo/p"
       },
       {
@@ -133,12 +133,6 @@
     ],
     "7702367001029": [
       {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 13080,
-        "url": "https://www.jumbocolombia.com/atun-van-camps-aceite-lomito-3und-52g-c-u-drenado-21359/p"
-      },
-      {
         "tienda": "exito",
         "nombre": "Éxito",
         "precio": 15500,
@@ -151,6 +145,12 @@
         "url": "https://www.carulla.com/lomitos-de-atun-en-aceite-tripack-117627/p"
       },
       {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 15990,
+        "url": "https://www.jumbocolombia.com/atun-van-camps-aceite-lomito-3und-52g-c-u-drenado-21359/p"
+      },
+      {
         "tienda": "olimpica",
         "nombre": "Olímpica",
         "precio": 15990,
@@ -158,12 +158,6 @@
       }
     ],
     "7701018076430": [
-      {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 44175,
-        "url": "https://www.jumbocolombia.com/aceite-premier-girasol-x2700ml/p"
-      },
       {
         "tienda": "olimpica",
         "nombre": "Olímpica",
@@ -177,6 +171,12 @@
         "url": "https://www.exito.com/aceite-girasol-premier-2700-ml-3139673/p"
       },
       {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 58900,
+        "url": "https://www.jumbocolombia.com/aceite-premier-girasol-x2700ml/p"
+      },
+      {
         "tienda": "carulla",
         "nombre": "Carulla",
         "precio": 60100,
@@ -185,16 +185,16 @@
     ],
     "7702001163083": [
       {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 8467,
-        "url": "https://www.olimpica.com/beb-alpina-avena-original-natural-1000g/p"
-      },
-      {
         "tienda": "jumbo",
         "nombre": "Jumbo",
         "precio": 11290,
         "url": "https://www.jumbocolombia.com/avena-original-natural-1000g-3524498/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 11290,
+        "url": "https://www.olimpica.com/beb-alpina-avena-original-natural-1000g/p"
       },
       {
         "tienda": "exito",
@@ -210,12 +210,6 @@
       }
     ],
     "7509546000350": [
-      {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 9590,
-        "url": "https://www.jumbocolombia.com/crema-dental-colgate-triple-accion-150-ml-0605765/p"
-      },
       {
         "tienda": "olimpica",
         "nombre": "Olímpica",
@@ -233,26 +227,32 @@
         "nombre": "Carulla",
         "precio": 13700,
         "url": "https://www.carulla.com/crema-dental-triple-accion-x-150-ml-742540/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 13700,
+        "url": "https://www.jumbocolombia.com/crema-dental-colgate-triple-accion-150-ml-0605765/p"
       }
     ],
     "7702001012138": [
       {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 42623,
+        "url": "https://www.olimpica.com/queso-parmesano-rallado-alpina-500-g-7702001012138-2007747/p"
+      },
+      {
         "tienda": "exito",
         "nombre": "Éxito",
-        "precio": 52400,
+        "precio": 65500,
         "url": "https://www.exito.com/queso-parmesano-x-500-gr-755094/p"
       },
       {
         "tienda": "carulla",
         "nombre": "Carulla",
-        "precio": 52400,
+        "precio": 65500,
         "url": "https://www.carulla.com/queso-parmesano-x-500-gr-755094/p"
-      },
-      {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 60890,
-        "url": "https://www.olimpica.com/queso-parmesano-rallado-alpina-500-g-7702001012138-2007747/p"
       },
       {
         "tienda": "jumbo",
@@ -289,28 +289,28 @@
       {
         "tienda": "olimpica",
         "nombre": "Olímpica",
-        "precio": 5977939,
+        "precio": 6859930,
         "url": "https://www.olimpica.com/televisor-samsung-75-pulgadas-189cm-neo-qled-4k-qn75qn70h/p"
       }
     ],
     "1200130019463": [
       {
+        "tienda": "alkosto",
+        "nombre": "Alkosto",
+        "precio": 739900,
+        "url": "https://www.alkosto.com/parlante-jbl-inalambrico-bluetooth-charge-6-45w-negro/p/1200130019463"
+      },
+      {
         "tienda": "exito",
         "nombre": "Éxito",
-        "precio": 739900,
+        "precio": 1249900,
         "url": "https://www.exito.com/parlantes-jbl-jblcharge6blkam-45w-negro-negro-3245759/p"
       },
       {
         "tienda": "carulla",
         "nombre": "Carulla",
-        "precio": 739900,
+        "precio": 1249900,
         "url": "https://www.carulla.com/parlantes-jbl-jblcharge6blkam-45w-negro-negro-3245759/p"
-      },
-      {
-        "tienda": "alkosto",
-        "nombre": "Alkosto",
-        "precio": 739900,
-        "url": "https://www.alkosto.com/parlante-jbl-inalambrico-bluetooth-charge-6-45w-negro/p/1200130019463"
       }
     ],
     "0195951409382": [
@@ -399,12 +399,6 @@
     ],
     "7702073030535": [
       {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 133520,
-        "url": "https://www.olimpica.com/olla-a-presion-imusa-aluminio-6l-smart/p"
-      },
-      {
         "tienda": "exito",
         "nombre": "Éxito",
         "precio": 155773,
@@ -415,6 +409,12 @@
         "nombre": "Carulla",
         "precio": 155773,
         "url": "https://www.carulla.com/olla-a-presion-imusa-smart-6-litros-27718/p"
+      },
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 166900,
+        "url": "https://www.olimpica.com/olla-a-presion-imusa-aluminio-6l-smart/p"
       },
       {
         "tienda": "jumbo",
@@ -453,7 +453,7 @@
       {
         "tienda": "jumbo",
         "nombre": "Jumbo",
-        "precio": 54240,
+        "precio": 67800,
         "url": "https://www.jumbocolombia.com/crema-corporal-lubriderm-reparacion-intensiva-946-ml-3399165/p"
       },
       {
@@ -477,22 +477,22 @@
     ],
     "7500435116886": [
       {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 31990,
+        "url": "https://www.olimpica.com/maquina-de-afeitar-prestobarb3-desechable-x-6-unidades-7500435116886--2099558/p"
+      },
+      {
         "tienda": "exito",
         "nombre": "Éxito",
-        "precio": 27510,
+        "precio": 39300,
         "url": "https://www.exito.com/of-pb3-regular-x-6-und-pe-esp-914267/p"
       },
       {
         "tienda": "carulla",
         "nombre": "Carulla",
-        "precio": 28210,
+        "precio": 40300,
         "url": "https://www.carulla.com/of-pb3-regular-x-6-und-pe-esp-914267/p"
-      },
-      {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 31990,
-        "url": "https://www.olimpica.com/maquina-de-afeitar-prestobarb3-desechable-x-6-unidades-7500435116886--2099558/p"
       },
       {
         "tienda": "jumbo",
@@ -502,12 +502,6 @@
       }
     ],
     "7702010631795": [
-      {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 32844,
-        "url": "https://www.jumbocolombia.com/cepillo-de-dientes-medio-colgate-360--x5-und/p"
-      },
       {
         "tienda": "exito",
         "nombre": "Éxito",
@@ -525,6 +519,12 @@
         "nombre": "Carulla",
         "precio": 46500,
         "url": "https://www.carulla.com/cepillo-dental-360-base-x-5-und-medio-728866/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 46920,
+        "url": "https://www.jumbocolombia.com/cepillo-de-dientes-medio-colgate-360--x5-und/p"
       }
     ],
     "7701021147585": [
@@ -555,12 +555,6 @@
     ],
     "0194735178285": [
       {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 83930,
-        "url": "https://www.jumbocolombia.com/barbie-alberca-glam-con-muneca-308365/p"
-      },
-      {
         "tienda": "alkosto",
         "nombre": "Alkosto",
         "precio": 83930,
@@ -587,16 +581,16 @@
     ],
     "7702521104825": [
       {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 34872,
+        "url": "https://www.jumbocolombia.com/cat-chow-hogarenos-forty-defense-x-1-5-kg-purina/p"
+      },
+      {
         "tienda": "olimpica",
         "nombre": "Olímpica",
         "precio": 41950,
         "url": "https://www.olimpica.com/alimento-gato-cat-chow-adulto-hog-fortde-1-5kg-7702521104825-1156561/p"
-      },
-      {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 43590,
-        "url": "https://www.jumbocolombia.com/cat-chow-hogarenos-forty-defense-x-1-5-kg-purina/p"
       },
       {
         "tienda": "exito",
@@ -727,5 +721,34 @@
         "url": "https://www.olimpica.com/barra-sonido-samsung-2ch-20w-hw-b400f-zl/p"
       }
     ]
+  },
+  "imagenes": {
+    "7707284458406": "https://exitocol.vteximg.com.br/arquivos/ids/38601328-500-500/Cafe-Molido-Cumbre-JUAN-VALDEZ-454-gr-3054603_a.jpg?v=639330343153930000",
+    "7704353489859": "https://carulla.vteximg.com.br/arquivos/ids/26299051-500-500/Microondas-HACEB-07-20L-INOX-9003706-3877812_a.jpg?v=639251061133930000",
+    "7500435160544": "https://exitocol.vteximg.com.br/arquivos/ids/38564687-500-500/Detergente-Liquido-ARIEL-18-ml-3362316_a.jpg?v=639329974257900000",
+    "7702511000038": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/186321-500-500/7702511000038.jpg?v=637813981854430000",
+    "7702406000150": "https://exitocol.vteximg.com.br/arquivos/ids/38597797-500-500/Azucar-Blanc-MANUELITA-2500-gr-271622_a.jpg?v=639330292305500000",
+    "7702367001029": "https://exitocol.vteximg.com.br/arquivos/ids/38532606-500-500/Lomitos-De-Atun-En-Aceite-Tripack-166744_a.jpg?v=639329804910470000",
+    "7701018076430": "https://exitocol.vteximg.com.br/arquivos/ids/38606906-500-500/Aceite-Girasol-PREMIER-2700-ml-3452372_a.jpg?v=639330412071170000",
+    "7702001163083": "https://exitocol.vteximg.com.br/arquivos/ids/38563082-500-500/Bebida-Avena-Original-ALPINA-95057-ml-3266818_a.jpg?v=639329955973200000",
+    "7509546000350": "https://exitocol.vteximg.com.br/arquivos/ids/38519569-500-500/Crema-Dental-Triple-Accion-X-150-ml-147120_a.jpg?v=639329720404570000",
+    "7702001012138": "https://carulla.vteximg.com.br/arquivos/ids/28211752-500-500/Queso-Parmesano-X-500-gr-322791_a.jpg?v=639329792492630000",
+    "8806099025175": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/984435-500-500/8806099025175-1.jpg?v=639334514845870000",
+    "1200130019463": "https://exitocol.vteximg.com.br/arquivos/ids/36320555-500-500/Parlantes-JBL-JBLCHARGE6BLKAM-45W-Negro-Negro-3823730_a.jpg?v=639275825257570000",
+    "0195951409382": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/956785-500-500/195951409382-1.jpg?v=639256801334000000",
+    "6942351427744": "https://exitocol.vteximg.com.br/arquivos/ids/37543040-500-500/Televisor-HISENSE-43-pulgadas-QLED-Fhd-Smart-TV-43Q4SV-3810784_a.jpg?v=639312171907100000",
+    "7704353446654": "https://exitocol.vteximg.com.br/arquivos/ids/35924583-500-500/Lavadora-HACEB-Carga-Superior-18-kg-40-lb-9002781-3374656_a.jpg?v=639270736648600000",
+    "7702073030535": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/200836-500-500/7702073030535-1.jpg?v=637814148671400000",
+    "7702561724182": "https://exitocol.vteximg.com.br/arquivos/ids/34737651-500-500/SARTEN-ULTRA-30-TAPA-DE-VIDRI-UNIVERSAL-L72418-1504470_a.jpg?v=639222419316230000",
+    "7501007528434": "https://carulla.vteximg.com.br/arquivos/ids/28199800-500-500/Cr-Corporal-Reparacion-Intensi-1186952_a.jpg?v=639329725342270000",
+    "7500435116886": "https://exitocol.vteximg.com.br/arquivos/ids/38517199-500-500/Of-Pb3-Regular-X-6-Und-Pe-Esp-1278764_a.jpg?v=639329710887370000",
+    "7702010631795": "https://exitocol.vteximg.com.br/arquivos/ids/38520121-500-500/Cepillo-Dental-360-Base-X-5-Und-Medio-114143_a.jpg?v=639329722546000000",
+    "7701021147585": "https://exitocol.vteximg.com.br/arquivos/ids/38556835-500-500/Panal-winny-et4-ultratri-x-50-u-702486_a.jpg?v=639329883648130000",
+    "0194735178285": "https://exitocol.vteximg.com.br/arquivos/ids/35278711-500-500/Muneca-Alberca-Glam-BARBIE-3517986_a.jpg?v=639250807097170000",
+    "7702521104825": "https://exitocol.vteximg.com.br/arquivos/ids/34388847-500-500/Alimento-Para-Gatos-Cat-Chow-Hogarenos-X-15-Kilos-295376_a.jpg?v=639211372872370000",
+    "7500569086055": "https://exitocol.vteximg.com.br/arquivos/ids/36486769-500-500/Morral-XTREM-3784339_a.jpg?v=639280183092670000",
+    "0840493602639": "https://exitocol.vteximg.com.br/arquivos/ids/39325320-500-500/Celular-MOTOROLA-Moto-G06-128-GB-4-GB-RAM-Verde-3753964_a.jpg?v=639340910149570000",
+    "6942351427843": "https://exitocol.vteximg.com.br/arquivos/ids/38931706-500-500/Televisor-HISENSE-55-pulgadas-ULED-Uhd-4K-Smart-TV-55U6ESV-3825758_a.jpg?v=639335544364700000",
+    "8806097046462": "https://exitocol.vteximg.com.br/arquivos/ids/36299698-500-500/Barra-de-Sonido-SAMSUNG-B400FZL-24-W-20-Negro-negro-3734334_a.jpg?v=639275168140770000"
   }
 }

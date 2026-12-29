@@ -1,5 +1,6 @@
 ---
 // Lo más destacado de cada tienda, comparado con las demás por código de barras.
+import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos, tiendasEn } from '../lib/homePrecios';
 import { fechaCorta } from '../lib/copiaDiaria';
 import type { Destacado, Portal } from '../lib/portalesHome';
@@ -18,6 +19,11 @@ const nota = (p: Portal) =>
   (p.id === 'falabella'
     ? 'Falabella no publica el código de barras, así que aquí solo va su precio.'
     : 'Precios de Bogotá. Si otra tienda vende el mismo producto, te decimos a cuánto.');
+
+const destino = (d: Destacado) => {
+  const href = enlaceProducto(d.ean, d.nombre);
+  return href ? { href } : { href: d.url, target: '_blank', rel: 'noopener nofollow' };
+};
 
 function comparacion(d: Destacado) {
   const mejor = d.otras?.[0];
@@ -46,7 +52,7 @@ function comparacion(d: Destacado) {
           const c = comparacion(d);
           return (
             <li>
-              <a class="portales-producto" href={d.url} target="_blank" rel="noopener nofollow">
+              <a class="portales-producto" {...destino(d)}>
                 <img src={d.imagen} alt="" width="220" height="150" loading="lazy" />
                 <span class="portales-marca">{d.marca}</span>
                 <span class="portales-nombre">{d.nombre}</span>

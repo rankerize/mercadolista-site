@@ -1,6 +1,7 @@
 ---
 // Franja del mercado básico: la opción más barata de cada tienda en el mismo tamaño.
-import type { Basico } from '../lib/basicosHome';
+import type { Basico, OpcionBasico } from '../lib/basicosHome';
+import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos, tiendasEn } from '../lib/homePrecios';
 
 interface Props {
@@ -8,6 +9,10 @@ interface Props {
   fecha: string;
 }
 const { basicos, fecha } = Astro.props;
+const destino = (o: OpcionBasico) => {
+  const href = enlaceProducto(o.ean, o.producto);
+  return href ? { href } : { href: o.url, target: '_blank', rel: 'noopener nofollow' };
+};
 ---
 
 <section class="home-seccion basicos" aria-labelledby="basicos-title">
@@ -20,7 +25,7 @@ const { basicos, fecha } = Astro.props;
       const ahorro = b.opciones.at(-1)!.precio - mejor.precio;
       return (
         <li>
-          <a class="basicos-mejor" href={mejor.url} target="_blank" rel="noopener nofollow">
+          <a class="basicos-mejor" {...destino(mejor)}>
             <span class="basicos-foto"><img src={mejor.imagen} alt="" width="200" height="150" loading={i < 4 ? 'eager' : 'lazy'} /></span>
             <span class="basicos-nombre">{b.nombre} <span>{b.medida}</span></span>
             <span class="basicos-precio">{pesos(mejor.precio)}</span>

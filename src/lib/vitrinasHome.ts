@@ -8,6 +8,8 @@ import { ALGOLIA, listaAlgolia, listaVtex, preciosEnTiendas, VTEX, type Articulo
 const MAX = 8;
 
 export interface Ficha {
+  /** Abre la página del producto; sin código, la tarjeta lleva a la tienda. */
+  ean?: string;
   nombre: string;
   imagen: string;
   /** De menor a mayor; cada uno lleva al producto en su tienda. */
@@ -53,7 +55,7 @@ export function candidatos(listas: Articulo[][], sirve: (nombre: string) => bool
 export function armarFichas(lista: Articulo[], porTienda: EnTienda[]): Ficha[] {
   const porMarca = new Map<string, number>();
   return lista
-    .map((a) => ({ marca: (a.marca ?? '').toLowerCase(), nombre: a.nombre, imagen: a.imagen, precios: preciosDe(claveEan(a.ean), porTienda) }))
+    .map((a) => ({ ean: claveEan(a.ean), marca: (a.marca ?? '').toLowerCase(), nombre: a.nombre, imagen: a.imagen, precios: preciosDe(claveEan(a.ean), porTienda) }))
     .filter((f) => {
       const van = porMarca.get(f.marca) ?? 0;
       if (f.precios.length < 2 || van >= 3) return false;
@@ -61,7 +63,7 @@ export function armarFichas(lista: Articulo[], porTienda: EnTienda[]): Ficha[] {
       return true;
     })
     .slice(0, MAX)
-    .map(({ nombre, imagen, precios }) => ({ nombre, imagen, precios }));
+    .map(({ ean, nombre, imagen, precios }) => ({ ean, nombre, imagen, precios }));
 }
 
 /** «iPhone 18 Pro Max, 256 GB». null si no es un iPhone 18 nuevo con capacidad clara. */
@@ -75,21 +77,22 @@ export function modeloIphone(nombre: string): string | null {
   return `iPhone 18${variante}, ${gb >= 1000 ? `${gb / 1000}\u00a0TB` : `${gb}\u00a0GB`}`;
 }
 
-type EnVenta = { tienda: string; nombreTienda: string; nombre: string; imagen: string; precio: number; url: string };
+type EnVenta = { tienda: string; nombreTienda: string; nombre: string; imagen: string; precio: number; url: string; ean?: string };
 
 /** Agrupa por modelo y capacidad; de cada tienda queda el color más barato. */
 export function fichasIphone(ofertas: EnVenta[]): Ficha[] {
-  const grupos = new Map<string, { imagen: string; tiendas: Map<string, PrecioTienda> }>();
+  const grupos = new Map<string, { imagen: string; tiendas: Map<string, PrecioTienda>; conCodigo?: EnVenta }>();
   for (const o of ofertas) {
     const modelo = modeloIphone(o.nombre);
     if (!modelo) continue;
     const g = grupos.get(modelo) ?? { imagen: o.imagen, tiendas: new Map() };
     grupos.set(modelo, g);
+    if (o.ean && (!g.conCodigo || o.precio < g.conCodigo.precio)) g.conCodigo = o;
     const actual = g.tiendas.get(o.tienda);
     if (!actual || o.precio < actual.precio) g.tiendas.set(o.tienda, { tienda: o.tienda, nombre: o.nombreTienda, precio: o.precio, url: o.url });
   }
   return [...grupos]
-    .map(([nombre, g]) => ({ nombre, imagen: g.imagen, precios: [...g.tiendas.values()].sort((a, b) => a.precio - b.precio) }))
+    .map(([nombre, g]) => ({ ...(g.conCodigo ? { ean: claveEan(g.conCodigo.ean) } : {}), nombre, imagen: g.imagen, precios: [...g.tiendas.values()].sort((a, b) => a.precio - b.precio) }))
     .filter((f) => f.precios.length > 1)
     .sort((a, b) => a.precios[0].precio - b.precios[0].precio);
 }

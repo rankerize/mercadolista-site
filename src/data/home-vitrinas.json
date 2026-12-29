@@ -1,73 +1,33 @@
 {
-  "medido_en": "2026-12-27T20:00:40.736Z",
+  "medido_en": "2026-12-29T01:55:29.910Z",
   "celulares": [
     {
-      "nombre": "Celular SAMSUNG Galaxy A27, 256GB, 5G, Azul, RAM 8GB, Batería 5000mAh, Cámara 50Mpx",
-      "imagen": "https://cdn.dam.alkosto.com/products/8806099361136/8806099361136-001.webp/celular-samsung-galaxy-a27-256gb-5g-azul-ram-8gb-bateria-5000mah-camara-50mpx?w=310",
+      "ean": "840493626635",
+      "nombre": "Celular MOTOROLA Edge 60 Fusion, 128GB, 5G, Azul, RAM 8GB, Batería 5200mAh, Cámara 50Mpx",
+      "imagen": "https://cdn.dam.alkosto.com/products/840493626635/840493626635-001.webp/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb-bateria-5200mah-camara-50mpx?w=310",
       "precios": [
         {
           "tienda": "alkosto",
           "nombre": "Alkosto",
-          "precio": 1079050,
-          "url": "https://www.alkosto.com/celular-samsung-galaxy-a27-256gb-5g-azul-ram-8gb-bateria/p/8806099361136"
+          "precio": 999050,
+          "url": "https://www.alkosto.com/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb/p/840493626635"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
-          "precio": 1079050,
-          "url": "https://www.ktronix.com/celular-samsung-galaxy-a27-256gb-5g-azul-ram-8gb-bateria/p/8806099361136"
-        },
-        {
-          "tienda": "carulla",
-          "nombre": "Carulla",
-          "precio": 1099900,
-          "url": "https://www.carulla.com/celular-samsung-galaxy-a27-256-gb-8-gb-ram-azul-3257522/p"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1129900,
-          "url": "https://www.jumbocolombia.com/celular-samsung-galaxy-a27-5g-8gb-256gb-azul-443016/p"
-        },
-        {
-          "tienda": "exito",
-          "nombre": "Éxito",
-          "precio": 1499900,
-          "url": "https://www.exito.com/celular-samsung-galaxy-a27-256-gb-8-gb-ram-azul-3257522/p"
-        }
-      ]
-    },
-    {
-      "nombre": "Celular MOTOROLA G17 Power, 256GB, 4G, Celeste, RAM 4GB, Batería 6000mAh, Cámara 50Mpx",
-      "imagen": "https://cdn.dam.alkosto.com/products/840493616766/840493616766-001.webp/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb-bateria-6000mah-camara-50mpx?w=310",
-      "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 719050,
-          "url": "https://www.alkosto.com/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb/p/840493616766"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 719050,
-          "url": "https://www.ktronix.com/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb/p/840493616766"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 719900,
-          "url": "https://www.jumbocolombia.com/celular-motorola-g17-power-4gb-256gb-celeste-3743780/p"
+          "precio": 999050,
+          "url": "https://www.ktronix.com/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb/p/840493626635"
         },
         {
           "tienda": "olimpica",
           "nombre": "Olímpica",
-          "precio": 1599900,
-          "url": "https://www.olimpica.com/celular-motorola-g17-power-celeste-256gb/p"
+          "precio": 2299900,
+          "url": "https://www.olimpica.com/celular-motorola-edge-60-fusion-azul-128gb/p"
         }
       ]
     },
     {
+      "ean": "6932554400705",
       "nombre": "Celular REDMI Note 17 256 4G Negro",
       "imagen": "https://cdn.dam.alkosto.com/products/6932554400705/6932554400705-001.webp/celular-redmi-note-17-256-4g-negro?w=310",
       "precios": [
@@ -104,6 +64,7 @@
       ]
     },
     {
+      "ean": "840493610641",
       "nombre": "Celular MOTOROLA G67, 256GB, 5G, Gris, RAM 8GB, Batería 5200mAh, Cámara 50Mpx",
       "imagen": "https://cdn.dam.alkosto.com/products/840493610641/840493610641-001.webp/celular-motorola-g67-256gb-5g-gris-ram-8gb-bateria-5200mah-camara-50mpx?w=310",
       "precios": [
@@ -128,60 +89,75 @@
       ]
     },
     {
-      "nombre": "Celular MOTOROLA Edge 60 Fusion, 128GB, 5G, Azul, RAM 8GB, Batería 5200mAh, Cámara 50Mpx",
-      "imagen": "https://cdn.dam.alkosto.com/products/840493626635/840493626635-001.webp/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb-bateria-5200mah-camara-50mpx?w=310",
-      "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 999050,
-          "url": "https://www.alkosto.com/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb/p/840493626635"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 999050,
-          "url": "https://www.ktronix.com/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb/p/840493626635"
-        },
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 2299900,
-          "url": "https://www.olimpica.com/celular-motorola-edge-60-fusion-azul-128gb/p"
-        }
-      ]
-    },
-    {
+      "ean": "8806097667063",
       "nombre": "Celular SAMSUNG Galaxy A17, 256GB, 4G, Negro, RAM 8GB, Batería 5000mAh, Cámara 50Mpx",
       "imagen": "https://cdn.dam.alkosto.com/products/8806097667063/8806097667063-001.webp/celular-samsung-galaxy-a17-256gb-4g-negro-ram-8gb-bateria-5000mah-camara-50mpx?w=310",
       "precios": [
         {
           "tienda": "alkosto",
           "nombre": "Alkosto",
-          "precio": 849050,
+          "precio": 969050,
           "url": "https://www.alkosto.com/celular-samsung-galaxy-a17-256gb-4g-negro-ram-8gb-bateria/p/8806097667063"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
-          "precio": 849050,
+          "precio": 969050,
           "url": "https://www.ktronix.com/celular-samsung-galaxy-a17-256gb-4g-negro-ram-8gb-bateria/p/8806097667063"
         },
         {
           "tienda": "exito",
           "nombre": "Éxito",
-          "precio": 849900,
+          "precio": 999900,
           "url": "https://www.exito.com/celular-samsung-galaxy-a17-256-gb-8-gb-ram-negro-3225939/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 999900,
+          "url": "https://www.carulla.com/celular-samsung-galaxy-a17-256-gb-8-gb-ram-negro-3225939/p"
         },
         {
           "tienda": "olimpica",
           "nombre": "Olímpica",
-          "precio": 849915,
+          "precio": 999900,
           "url": "https://www.olimpica.com/celular-samsung-a17-lte-8gb-256gb-negro/p"
         }
       ]
     },
     {
+      "ean": "840493616766",
+      "nombre": "Celular MOTOROLA G17 Power, 256GB, 4G, Celeste, RAM 4GB, Batería 6000mAh, Cámara 50Mpx",
+      "imagen": "https://cdn.dam.alkosto.com/products/840493616766/840493616766-001.webp/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb-bateria-6000mah-camara-50mpx?w=310",
+      "precios": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 719050,
+          "url": "https://www.alkosto.com/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb/p/840493616766"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 719050,
+          "url": "https://www.ktronix.com/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb/p/840493616766"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 719900,
+          "url": "https://www.jumbocolombia.com/celular-motorola-g17-power-4gb-256gb-celeste-3743780/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 1599900,
+          "url": "https://www.olimpica.com/celular-motorola-g17-power-celeste-256gb/p"
+        }
+      ]
+    },
+    {
+      "ean": "6939093009321",
       "nombre": "Celular REDMI Note 17, 256GB, 4G, Morado, RAM 6GB, Batería 7700mAh, Cámara 50Mpx",
       "imagen": "https://cdn.dam.alkosto.com/products/6939093009321/6939093009321-001.webp/celular-redmi-note-17-256gb-4g-morado-ram-6gb-bateria-7700mah-camara-50mpx?w=310",
       "precios": [
@@ -212,26 +188,83 @@
       ]
     },
     {
-      "nombre": "iPhone 17, 256GB, 5G, Negro, RAM 8GB, Cámara 48Mpx",
-      "imagen": "https://cdn.dam.alkosto.com/products/195950643480/195950643480-001.webp/iphone-17-256gb-5g-negro-ram-8gb-camara-48mpx?w=310",
+      "ean": "8806097866008",
+      "nombre": "Celular SAMSUNG Galaxy A17 128GB LTE 4G Azul",
+      "imagen": "https://cdn.dam.alkosto.com/products/8806097866008/8806097866008-001.webp/celular-samsung-galaxy-a17-128gb-lte-4g-azul?w=310",
       "precios": [
         {
           "tienda": "alkosto",
           "nombre": "Alkosto",
-          "precio": 4199010,
-          "url": "https://www.alkosto.com/iphone-17-256gb-5g-negro-ram-8gb-camara-48mpx/p/195950643480"
+          "precio": 599050,
+          "url": "https://www.alkosto.com/celular-samsung-galaxy-a17-128gb-lte-4g-azul/p/8806097866008"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
-          "precio": 4199010,
-          "url": "https://www.ktronix.com/iphone-17-256gb-5g-negro-ram-8gb-camara-48mpx/p/195950643480"
+          "precio": 599050,
+          "url": "https://www.ktronix.com/celular-samsung-galaxy-a17-128gb-lte-4g-azul/p/8806097866008"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 679900,
+          "url": "https://www.exito.com/celular-samsung-galaxy-a17-128-gb-4-gb-ram-azul-claro-3257465/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 679900,
+          "url": "https://www.carulla.com/celular-samsung-galaxy-a17-128-gb-4-gb-ram-azul-claro-3257465/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 764900,
+          "url": "https://www.jumbocolombia.com/celular-samsung-galaxy-a17-lte-4gb-128gb-azul-claro-443010/p"
+        }
+      ]
+    },
+    {
+      "ean": "6932554442958",
+      "nombre": "Celular REDMI Note 17, 256GB, 4G, Azul, RAM 6GB, Batería 7700mAh, Cámara 50Mpx",
+      "imagen": "https://cdn.dam.alkosto.com/products/6932554442958/6932554442958-001.webp/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria-7700mah-camara-50mpx?w=310",
+      "precios": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 899050,
+          "url": "https://www.alkosto.com/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria/p/6932554442958"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 899050,
+          "url": "https://www.ktronix.com/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria/p/6932554442958"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 899900,
+          "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-note-17-6gb-256gb-sky-teal-459630/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 949900,
+          "url": "https://www.exito.com/celular-xiaomi-redmi-note-17-6256-az-256-gb-6-gb-ram-azul-3264502/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 949900,
+          "url": "https://www.carulla.com/celular-xiaomi-redmi-note-17-6256-az-256-gb-6-gb-ram-azul-3264502/p"
         }
       ]
     }
   ],
   "televisores": [
     {
+      "ean": "7705191046365",
       "nombre": "TV CHALLENGER 43\" 43KG90 FHD LED Smart TV Google",
       "imagen": "https://cdn.dam.alkosto.com/products/7705191046365/7705191046365-001.webp/tv-challenger-43-pulgadas-108-cm-43kg90-fhd-led-smart-tv-google?w=310",
       "precios": [
@@ -280,6 +313,7 @@
       ]
     },
     {
+      "ean": "7705191047652",
       "nombre": "TV CHALLENGER 55\" 55TG2770 4K-UHD LED Smart TV Google",
       "imagen": "https://cdn.dam.alkosto.com/products/7705191047652/7705191047652-001.webp/tv-challenger-55-pulgadas-139-cm-55tg2770-4k-uhd-led-smart-tv-google?w=310",
       "precios": [
@@ -316,15 +350,10 @@
       ]
     },
     {
+      "ean": "7709492639271",
       "nombre": "Televisor CAIXUN 40 pulgadas QLED Fhd Smart TV C40KAFGQ control remoto, manual de uso, base de mesa.",
       "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37291153-400-400/Televisor-CAIXUN-40-pulgadas-QLED-Fhd-Smart-TV-C40KAFGQ-3892873_a.jpg?v=639305422118600000",
       "precios": [
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 759960,
-          "url": "https://www.olimpica.com/televisor-caixun-40-pulgadas-101cm-google-qled-fhd-c40kafgq/p"
-        },
         {
           "tienda": "jumbo",
           "nombre": "Jumbo",
@@ -342,10 +371,17 @@
           "nombre": "Carulla",
           "precio": 829900,
           "url": "https://www.carulla.com/televisor-caixun-40-pulgadas-qled-fhd-smart-tv-c40kafgq-3265042/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 854954,
+          "url": "https://www.olimpica.com/televisor-caixun-40-pulgadas-101cm-google-qled-fhd-c40kafgq/p"
         }
       ]
     },
     {
+      "ean": "8806097978336",
       "nombre": "TV SAMSUNG 65\" 65U8000H 4K-UHD LED Crystal Smart TV con IA",
       "imagen": "https://cdn.dam.alkosto.com/products/8806097978336/8806097978336-001.webp/tv-samsung-65-pulgadas-1651-cm-65u8000h-4k-uhd-led-crystal-smart-tv-con-ia?w=310",
       "precios": [
@@ -382,12 +418,13 @@
         {
           "tienda": "olimpica",
           "nombre": "Olímpica",
-          "precio": 2251133,
+          "precio": 2486326,
           "url": "https://www.olimpica.com/televisor-samsung-65-pulgadas-163cm-uhd-4k-un65u8000h/p"
         }
       ]
     },
     {
+      "ean": "8806096846483",
       "nombre": "TV LG 70\" 70NU850BPSD NANO 4K-UHD LED Smart TV con IA",
       "imagen": "https://cdn.dam.alkosto.com/products/8806096846483/8806096846483-001.webp/tv-lg-70-pulgadas-177-cm-70nu850bpsd-nano-4k-uhd-led-smart-tv-con-ia?w=310",
       "precios": [
@@ -418,15 +455,10 @@
       ]
     },
     {
+      "ean": "8806099123215",
       "nombre": "TV SAMSUNG 75\" 75U8500H 4K-UHD LED Crystal Smart TV con IA",
       "imagen": "https://cdn.dam.alkosto.com/products/8806099123215/8806099123215-001.webp/tv-samsung-75-pulgadas-1905-cm-75u8500h-4k-uhd-led-crystal-smart-tv-con-ia?w=310",
       "precios": [
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 2890941,
-          "url": "https://www.olimpica.com/televisor-samsung-75-pulgadas-189cm-uhd-4k-un75u8500h/p"
-        },
         {
           "tienda": "exito",
           "nombre": "Éxito",
@@ -456,10 +488,17 @@
           "nombre": "Ktronix",
           "precio": 2899900,
           "url": "https://www.ktronix.com/tv-samsung-75-pulgadas-1905-cm-75u8500h-4k-uhd-led-crystal/p/8806099123215"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 3233934,
+          "url": "https://www.olimpica.com/televisor-samsung-75-pulgadas-189cm-uhd-4k-un75u8500h/p"
         }
       ]
     },
     {
+      "ean": "8806096753453",
       "nombre": "TV LG 50\" 50QNED70BSA 4K-UHD QNED Mini LED Smart TV WebOS con IA",
       "imagen": "https://cdn.dam.alkosto.com/products/8806096753453/8806096753453-001.webp/tv-lg-50-pulgadas-127-cm-50qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia?w=310",
       "precios": [
@@ -490,6 +529,7 @@
       ]
     },
     {
+      "ean": "8806097960829",
       "nombre": "TV SAMSUNG 50\" 50M75H 4K-UHD Mini LED Smart TV con IA",
       "imagen": "https://cdn.dam.alkosto.com/products/8806097960829/8806097960829-001.webp/tv-samsung-50-pulgadas-127-cm-50m75h-4k-uhd-mini-led-smart-tv-con-ia?w=310",
       "precios": [
@@ -506,22 +546,23 @@
           "url": "https://www.ktronix.com/tv-samsung-50-pulgadas-127-cm-50m75h-4k-uhd-mini-led-smart/p/8806097960829"
         },
         {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 1747136,
-          "url": "https://www.olimpica.com/televisor-samsung-50-pulgadas-125cm-mini-led-4k-un50m75h/p"
-        },
-        {
           "tienda": "jumbo",
           "nombre": "Jumbo",
           "precio": 1749900,
           "url": "https://www.jumbocolombia.com/televisor-samsung-50-pulgadas-mini-led-smart-tv-un50m75hakxzl-3746505/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 1910930,
+          "url": "https://www.olimpica.com/televisor-samsung-50-pulgadas-125cm-mini-led-4k-un50m75h/p"
         }
       ]
     }
   ],
   "tv32": [
     {
+      "ean": "7705191046389",
       "nombre": "TV CHALLENGER 32\" 32KG90 HD LED Smart TV Google",
       "imagen": "https://cdn.dam.alkosto.com/products/7705191046389/7705191046389-001.webp/tv-challenger-32-pulgadas-80-cm-32kg90-hd-led-smart-tv-google?w=310",
       "precios": [
@@ -570,6 +611,7 @@
       ]
     },
     {
+      "ean": "7705946476911",
       "nombre": "TV KALLEY 32\" 32GQ200 FHD QLED Smart TV Google",
       "imagen": "https://cdn.dam.alkosto.com/products/7705946476911/7705946476911-001.webp/tv-kalley-32-pulgadas-80-cm-32gq200-fhd-qled-smart-tv-google?w=310",
       "precios": [
@@ -600,15 +642,10 @@
       ]
     },
     {
+      "ean": "7709562439268",
       "nombre": "Televisor CAIXUN 32 pulgadas QLED Hd Smart TV C32KAHGQ control remoto, manual de uso, base de mesa.",
       "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37291161-400-400/Televisor-CAIXUN-32-pulgadas-QLED-Hd-Smart-TV-C32KAHGQ-3892875_a.jpg?v=639305422161900000",
       "precios": [
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 580863,
-          "url": "https://www.olimpica.com/televisor-caixun-32-pulgadas-81cm-google-qled-hd-c32kahgq/p"
-        },
         {
           "tienda": "exito",
           "nombre": "Éxito",
@@ -626,10 +663,17 @@
           "nombre": "Jumbo",
           "precio": 649900,
           "url": "https://www.jumbocolombia.com/televisor-caixun-32-smart-tv-qled-4k-c32kahgq-450268/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 659358,
+          "url": "https://www.olimpica.com/televisor-caixun-32-pulgadas-81cm-google-qled-hd-c32kahgq/p"
         }
       ]
     },
     {
+      "ean": "7707138090561",
       "nombre": "TV HYUNDAI 32\" HYLED3258QR HD QLED Smart TV Roku",
       "imagen": "https://cdn.dam.alkosto.com/products/7707138090561/7707138090561-001.webp/tv-hyundai-32-pulgadas-813-cm-hyled3258qr-hd-qled-smart-tv-roku?w=310",
       "precios": [
@@ -660,6 +704,7 @@
       ]
     },
     {
+      "ean": "7705191047614",
       "nombre": "TV CHALLENGER 32\" 32KR14 T2 HD LED Smart TV Roku",
       "imagen": "https://cdn.dam.alkosto.com/products/7705191047614/7705191047614-001.webp/tv-challenger-32-pulgadas-80-cm-32kr14-t2-hd-led-smart-tv-roku?w=310",
       "precios": [
@@ -690,6 +735,7 @@
       ]
     },
     {
+      "ean": "6921732899332",
       "nombre": "TV TCL 32\" 32S5K FHD QLED Smart TV Google",
       "imagen": "https://cdn.dam.alkosto.com/products/6921732899332/6921732899332-001.webp/tv-tcl-32-pulgadas-81-cm-32s5k-fhd-qled-smart-tv-google?w=310",
       "precios": [
@@ -714,6 +760,7 @@
       ]
     },
     {
+      "ean": "7701002141014",
       "nombre": "Televisor FINLANDEK 32 pulgadas LED Hd Smart TV FILED3202iR",
       "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/36300234-400-400/Televisor-FINLANDEK-32-pulgadas-LED-Hd-Smart-TV-FILED3202iR-3820987_a.jpg?v=639275171780670000",
       "precios": [
@@ -732,6 +779,7 @@
       ]
     },
     {
+      "ean": "6973230615891",
       "nombre": "Televisor iFFALCON 32 pulgadas LED Fhd Smart TV 32S45AR",
       "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37354541-400-400/Televisor-iFFALCON-32-pulgadas-LED-Fhd-Smart-TV-32S45AR-3932781_a.jpg?v=639307194873900000",
       "precios": [
@@ -752,6 +800,7 @@
   ],
   "portatiles": [
     {
+      "ean": "828132113647",
       "nombre": "Computador Portátil LENOVO IdeaPad Slim 3 15.6\", Intel U300, RAM 8GB, Disco SSD 256GB, Gris",
       "imagen": "https://cdn.dam.alkosto.com/products/828132113647/828132113647-001.webp/computador-portatil-lenovo-ideapad-slim-3-156-pulgadas-intel-u300-ram-8gb-disco-ssd-256gb-gris?w=310",
       "precios": [
@@ -776,6 +825,7 @@
       ]
     },
     {
+      "ean": "199276612137",
       "nombre": "Computador Portátil Lenovo idepad Slim 3 15.6\" Tactil, AMD Ryzen 5, RAM 8GB, Disco SSD 512GB, Azul",
       "imagen": "https://cdn.dam.alkosto.com/products/199276612137/199276612137-001.webp/computador-portatil-lenovo-idepad-slim-3-156-pulgadas-tactil-amd-ryzen-5-ram-8gb-disco-ssd-512gb-azul?w=310",
       "precios": [
@@ -806,60 +856,7 @@
       ]
     },
     {
-      "nombre": "Computador Portátil HP 15\" fd0131la Táctil, Intel Core i3, RAM 8GB, Disco SSD 512GB, Azul",
-      "imagen": "https://cdn.dam.alkosto.com/products/198990787213/198990787213-001.webp/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel-core-i3-ram-8gb-disco-ssd-512gb-azul?w=310",
-      "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 1849070,
-          "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 1849070,
-          "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1999000,
-          "url": "https://www.jumbocolombia.com/portatil-hp-15-fd0131la-touch-intel-core-i3-465686/p"
-        },
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 1999600,
-          "url": "https://www.olimpica.com/computador-portatil-hp-15-fd0131la-core-i3-n305-8gb-512gb-ssd-15-6-fhd-tactil-windows-11/p"
-        }
-      ]
-    },
-    {
-      "nombre": "Computador Portátil LENOVO Ideapad Slim 3, 14\" OLED, Intel Core 5, RAM 8GB, Disco SSD 512GB, Azul",
-      "imagen": "https://cdn.dam.alkosto.com/products/199276486547/199276486547-001.webp/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled-intel-core-5-ram-8gb-disco-ssd-512gb-azul?w=310",
-      "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 2299070,
-          "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 2299070,
-          "url": "https://www.ktronix.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 2399900,
-          "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-intel-core-i5-ia-ram-8gb-512gb-447866/p"
-        }
-      ]
-    },
-    {
+      "ean": "4711636576710",
       "nombre": "Computador Portátil ASUS Vivobook Go 15.6\" E1504TA, Intel Procesador N150, RAM 8GB, Disco 256GB, Negro",
       "imagen": "https://cdn.dam.alkosto.com/products/4711636576710/4711636576710-001.webp/computador-portatil-asus-vivobook-go-156-pulgadas-e1504ta-intel-procesador-n150-ram-8gb-disco-256gb-negro?w=310",
       "precios": [
@@ -896,6 +893,63 @@
       ]
     },
     {
+      "ean": "198990787213",
+      "nombre": "Computador Portátil HP 15\" fd0131la Táctil, Intel Core i3, RAM 8GB, Disco SSD 512GB, Azul",
+      "imagen": "https://cdn.dam.alkosto.com/products/198990787213/198990787213-001.webp/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel-core-i3-ram-8gb-disco-ssd-512gb-azul?w=310",
+      "precios": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 1849070,
+          "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 1849070,
+          "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 1999000,
+          "url": "https://www.jumbocolombia.com/portatil-hp-15-fd0131la-touch-intel-core-i3-465686/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 1999600,
+          "url": "https://www.olimpica.com/computador-portatil-hp-15-fd0131la-core-i3-n305-8gb-512gb-ssd-15-6-fhd-tactil-windows-11/p"
+        }
+      ]
+    },
+    {
+      "ean": "199276486547",
+      "nombre": "Computador Portátil LENOVO Ideapad Slim 3, 14\" OLED, Intel Core 5, RAM 8GB, Disco SSD 512GB, Azul",
+      "imagen": "https://cdn.dam.alkosto.com/products/199276486547/199276486547-001.webp/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled-intel-core-5-ram-8gb-disco-ssd-512gb-azul?w=310",
+      "precios": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 2299070,
+          "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 2299070,
+          "url": "https://www.ktronix.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 2399900,
+          "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-intel-core-i5-ia-ram-8gb-512gb-447866/p"
+        }
+      ]
+    },
+    {
+      "ean": "821844165904",
       "nombre": "Computador Portátil HP Omnibook 14\" 14-hy0030la, AMD Ryzen 3, RAM 8GB, Disco SSD 512GB, Negro",
       "imagen": "https://cdn.dam.alkosto.com/products/821844165904/821844165904-001.webp/computador-portatil-hp-omnibook-14-pulgadas-14-hy0030la-amd-ryzen-3-ram-8gb-disco-ssd-512gb-negro?w=310",
       "precios": [
@@ -926,6 +980,7 @@
       ]
     },
     {
+      "ean": "826581474418",
       "nombre": "Computador Portátil HP 15\" fd1151la Táctil, Intel Core 5, RAM 8GB, Disco SSD 512GB, Plateado",
       "imagen": "https://cdn.dam.alkosto.com/products/826581474418/826581474418-001.webp/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel-core-5-ram-8gb-disco-ssd-512gb-plateado?w=310",
       "precios": [
@@ -944,6 +999,7 @@
       ]
     },
     {
+      "ean": "4711636625630",
       "nombre": "Computador Portátil ASUS Vivobook 15.6\" X1504MA, Intel Core 5 Serie 3, RAM 8GB, Disco SSD 512GB, Azul",
       "imagen": "https://cdn.dam.alkosto.com/products/4711636625630/4711636625630-001.webp/computador-portatil-asus-vivobook-156-pulgadas-x1504ma-intel-core-5-serie-3--ram-8gb--disco-ssd-512gb--azul?w=310",
       "precios": [
@@ -970,15 +1026,10 @@
   ],
   "neveras": [
     {
+      "ean": "7704712418391",
       "nombre": "Nevera MABE No Frost Congelador Superior 230 Litros RMA247FXCG Grafito",
       "imagen": "https://cdn.dam.alkosto.com/products/7704712418391/7704712418391-001.webp/nevera-mabe-no-frost-congelador-superior-230-litros-rma247fxcg-grafito?w=310",
       "precios": [
-        {
-          "tienda": "easy",
-          "nombre": "Easy",
-          "precio": 1499900,
-          "url": "https://www.easy.com.co/nevera-no-frost-247l-rma247fxcg-grafito-mabe-1528072/p"
-        },
         {
           "tienda": "olimpica",
           "nombre": "Olímpica",
@@ -1004,6 +1055,12 @@
           "url": "https://www.jumbocolombia.com/nevera-no-frost-247l-brutos-grafito-mabe-rma247fxcg-436488/p"
         },
         {
+          "tienda": "easy",
+          "nombre": "Easy",
+          "precio": 1539900,
+          "url": "https://www.easy.com.co/nevera-no-frost-247l-rma247fxcg-grafito-mabe-1528072/p"
+        },
+        {
           "tienda": "alkosto",
           "nombre": "Alkosto",
           "precio": 1539900,
@@ -1018,6 +1075,7 @@
       ]
     },
     {
+      "ean": "7909569469194",
       "nombre": "Nevera ELECTROLUX Frost Congelador Inferior 173 Litros ERB163HB Negro",
       "imagen": "https://cdn.dam.alkosto.com/products/7909569469194/7909569469194-001.webp/nevera-electrolux-frost-congelador-inferior-173-litros-erb163hb-negro?w=310",
       "precios": [
@@ -1060,6 +1118,7 @@
       ]
     },
     {
+      "ean": "7704353458428",
       "nombre": "Nevera HACEB No frost Congelador Superior 391 litros N404 Manija Integrada Dispensador de Agua Gris Plomo",
       "imagen": "https://cdn.dam.alkosto.com/products/7704353458428/7704353458428-001.webp/nevera-haceb-no-frost-congelador-superior-391-litros-n404-manija-integrada-dispensador-agua-gris-plomo?w=310",
       "precios": [
@@ -1108,6 +1167,7 @@
       ]
     },
     {
+      "ean": "7704712518350",
       "nombre": "Nevera MABE No Frost Congelador Superior 394 Litros RMP415YCC Black Steel",
       "imagen": "https://cdn.dam.alkosto.com/products/7704712518350/7704712518350-001.webp/nevera-mabe-no-frost-congelador-superior-394-litros-rmp415ycc-black-steel?w=310",
       "precios": [
@@ -1144,13 +1204,14 @@
       ]
     },
     {
+      "ean": "8806096495742",
       "nombre": "Nevera LG No Frost Congelador Superior 217 Litros VT22BPY Gris",
       "imagen": "https://cdn.dam.alkosto.com/products/8806096495742/8806096495742-001.webp/nevera-lg-no-frost-congelador-superior-217-litros-vt22bpy-gris?w=310",
       "precios": [
         {
           "tienda": "jumbo",
           "nombre": "Jumbo",
-          "precio": 1469900,
+          "precio": 1499900,
           "url": "https://www.jumbocolombia.com/nevera-lg-top-freezer-217-litros-multi-air-flow-vt22bpy-plata-mate-387674/p"
         },
         {
@@ -1186,6 +1247,7 @@
       ]
     },
     {
+      "ean": "7704353474985",
       "nombre": "Nevera HACEB No Frost Congelador Superior 226 Litros con Dispensador de Agua Manija Integrada Inverter N243 Gris Titanio",
       "imagen": "https://cdn.dam.alkosto.com/products/7704353474985/7704353474985-001.webp/nevera-haceb-no-frost-congelador-superior-226-litros-con-dispensador-agua-manija-integrada-inverter-n243-gris-titanio?w=310",
       "precios": [
@@ -1222,49 +1284,51 @@
       ]
     },
     {
-      "nombre": "Nevera MABE No Frost Congelador Superior 394 Litros RMP415YCU Inox",
-      "imagen": "https://cdn.dam.alkosto.com/products/7704712107424/7704712107424-001.webp/nevera-mabe-no-frost-congelador-superior-394-litros-rmp415ycu-inox?w=310",
+      "ean": "7909569530825",
+      "nombre": "Nevera ELECTROLUX No Frost Congelador Superior 323 Litros Inverter ERT34A3C6DC Negro",
+      "imagen": "https://cdn.dam.alkosto.com/products/7909569530825/7909569530825-001.webp/nevera-electrolux-no-frost-congelador-superior-323-litros-inverter-ert34a3c6dc-negro?w=310",
       "precios": [
         {
           "tienda": "olimpica",
           "nombre": "Olímpica",
-          "precio": 1934900,
-          "url": "https://www.olimpica.com/nevera-no-frost-415-l-brutos-inox-mabe-rmp415ycu/p"
+          "precio": 1563447,
+          "url": "https://www.olimpica.com/nevera-electrolux-top-mount-inverter-340-lts-negra/p"
         },
         {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1999900,
-          "url": "https://www.jumbocolombia.com/nevera-no-frost-415-l-brutos-inox-mabe-rmp415ycu-368615/p"
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 1681443,
+          "url": "https://www.exito.com/nevera-electrolux-no-frost-323-litros-ert34a3c6dc-negro-3255879/p"
         },
         {
-          "tienda": "easy",
-          "nombre": "Easy",
-          "precio": 1999900,
-          "url": "https://www.easy.com.co/nevera-no-frost-415l-rmp415ycu-inox-mabe-1482189/p"
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 1681443,
+          "url": "https://www.carulla.com/nevera-electrolux-no-frost-323-litros-ert34a3c6dc-negro-3255879/p"
         },
         {
           "tienda": "alkosto",
           "nombre": "Alkosto",
-          "precio": 1999900,
-          "url": "https://www.alkosto.com/nevera-mabe-no-frost-congelador-superior-394-litros/p/7704712107424"
+          "precio": 1699900,
+          "url": "https://www.alkosto.com/nevera-electrolux-no-frost-congelador-superior-323-litros/p/7909569530825"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
-          "precio": 1999900,
-          "url": "https://www.ktronix.com/nevera-mabe-no-frost-congelador-superior-394-litros/p/7704712107424"
+          "precio": 1699900,
+          "url": "https://www.ktronix.com/nevera-electrolux-no-frost-congelador-superior-323-litros/p/7909569530825"
         }
       ]
     },
     {
+      "ean": "7705191041766",
       "nombre": "Nevera No Frost CHALLENGER 300 Litros CR317 Titanium",
       "imagen": "https://cdn.dam.alkosto.com/products/7705191041766/7705191041766-001.webp/nevera-no-frost-challenger-300-litros-cr317-titanium?w=310",
       "precios": [
         {
           "tienda": "jumbo",
           "nombre": "Jumbo",
-          "precio": 1679900,
+          "precio": 1729900,
           "url": "https://www.jumbocolombia.com/nevera-challenger--317lt-lumina-cr317-panel-digita/p"
         },
         {
@@ -1296,15 +1360,10 @@
   ],
   "lavadoras": [
     {
+      "ean": "8806096621363",
       "nombre": "Lavadora LG Carga Superior 20 Kilos WT20NBTX6T Negro Brillante",
       "imagen": "https://cdn.dam.alkosto.com/products/8806096621363/8806096621363-001.webp/lavadora-lg-carga-superior-20-kilos-wt20nbtx6t-negro-brillante?w=310",
       "precios": [
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1899900,
-          "url": "https://www.jumbocolombia.com/lavadora-carga-superior-20-kg-lg-wt20nbtx6t-431323/p"
-        },
         {
           "tienda": "exito",
           "nombre": "Éxito",
@@ -1316,6 +1375,12 @@
           "nombre": "Carulla",
           "precio": 1979000,
           "url": "https://www.carulla.com/lavadora-c-superior-20-k-negra-lg-carga-superior-20-kg-44lb-wt20nbtx6tanbecol-3247532/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 1979900,
+          "url": "https://www.jumbocolombia.com/lavadora-carga-superior-20-kg-lg-wt20nbtx6t-431323/p"
         },
         {
           "tienda": "alkosto",
@@ -1338,6 +1403,7 @@
       ]
     },
     {
+      "ean": "757638389853",
       "nombre": "Lavadora MABE Semi Automática Carga Superior 11 Kilos LMD1123HBAB0 Blanca",
       "imagen": "https://cdn.dam.alkosto.com/products/757638389853/757638389853-001.webp/lavadora-mabe-semi-automatica-carga-superior-11-kilos-lmd1123hbab0-blanca?w=310",
       "precios": [
@@ -1354,12 +1420,6 @@
           "url": "https://www.easy.com.co/lavadora-semi-automatica-propela-11-kg/p"
         },
         {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 599900,
-          "url": "https://www.jumbocolombia.com/lavadora-semiautomat-mabe-lmd1123hbab0-11kg-blanca/p"
-        },
-        {
           "tienda": "alkosto",
           "nombre": "Alkosto",
           "precio": 599900,
@@ -1370,10 +1430,60 @@
           "nombre": "Ktronix",
           "precio": 599900,
           "url": "https://www.ktronix.com/lavadora-mabe-semi-automatica-carga-superior-11-kilos/p/757638389853"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 629900,
+          "url": "https://www.jumbocolombia.com/lavadora-semiautomat-mabe-lmd1123hbab0-11kg-blanca/p"
         }
       ]
     },
     {
+      "ean": "8806091466976",
+      "nombre": "Lavadora LG Carga Frontal 22 Kilos WM22VV26R Gris",
+      "imagen": "https://cdn.dam.alkosto.com/products/8806091466976/8806091466976-001.webp/lavadora-lg-carga-frontal-22-kilos-wm22vv26r-gris?w=310",
+      "precios": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 3391000,
+          "url": "https://www.exito.com/lavadora-carga-frontal-22kg48lbs-lg-carga-frontal-22-kg-48lb-wm22vv26rassecol-3221614/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 3391000,
+          "url": "https://www.carulla.com/lavadora-carga-frontal-22kg48lbs-lg-carga-frontal-22-kg-48lb-wm22vv26rassecol-3221614/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 3391900,
+          "url": "https://www.jumbocolombia.com/lavadora-carga-frontal-22kg-6-motion-gris-wm22vv26r-200590/p"
+        },
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 3391900,
+          "url": "https://www.alkosto.com/lavadora-lg-carga-frontal-22-kilos-wm22vv26r-gris/p/8806091466976"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 3391900,
+          "url": "https://www.ktronix.com/lavadora-lg-carga-frontal-22-kilos-wm22vv26r-gris/p/8806091466976"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 3391947,
+          "url": "https://www.olimpica.com/lavadora-lg-22kg-wm22vv26r-assecol/p"
+        }
+      ]
+    },
+    {
+      "ean": "8806096671344",
       "nombre": "Lavadora LG Carga Superior 13 Kilos WT13NVTB Negro",
       "imagen": "https://cdn.dam.alkosto.com/products/8806096671344/8806096671344-001.webp/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro?w=310",
       "precios": [
@@ -1416,87 +1526,10 @@
       ]
     },
     {
-      "nombre": "Lavadora LG Carga Superior 19 Kilos WT19OVTB Negro",
-      "imagen": "https://cdn.dam.alkosto.com/products/8806096625446/8806096625446-001.webp/lavadora-lg-carga-superior-19-kilos-wt19ovtb-negro?w=310",
-      "precios": [
-        {
-          "tienda": "exito",
-          "nombre": "Éxito",
-          "precio": 1699000,
-          "url": "https://www.exito.com/lavadora-c-superior-19-k-negra-lg-carga-superior-19-kg-42-lb-wt19ovtbanbecol-3238314/p"
-        },
-        {
-          "tienda": "carulla",
-          "nombre": "Carulla",
-          "precio": 1699000,
-          "url": "https://www.carulla.com/lavadora-c-superior-19-k-negra-lg-carga-superior-19-kg-42-lb-wt19ovtbanbecol-3238314/p"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1699900,
-          "url": "https://www.jumbocolombia.com/lavadora-carga-superior-automatica-19-kg-lg-wt19ovtb-negro-421245/p"
-        },
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 1699900,
-          "url": "https://www.alkosto.com/lavadora-lg-carga-superior-19-kilos-wt19ovtb-negro/p/8806096625446"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 1699900,
-          "url": "https://www.ktronix.com/lavadora-lg-carga-superior-19-kilos-wt19ovtb-negro/p/8806096625446"
-        }
-      ]
-    },
-    {
-      "nombre": "Lavadora MABE Carga Superior 20 Kilos LMA0220WDGAB0 Gris",
-      "imagen": "https://cdn.dam.alkosto.com/products/757638430685/757638430685-001.webp/lavadora-mabe-carga-superior-20-kilos-lma0220wdgab0-gris?w=310",
-      "precios": [
-        {
-          "tienda": "easy",
-          "nombre": "Easy",
-          "precio": 1649900,
-          "url": "https://www.easy.com.co/lavadora-automatica-mabe-20kg-lma0220wdgab0-diamond-gray-1503177/p"
-        },
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 1675900,
-          "url": "https://www.olimpica.com/lavadora-mabe-carga-superior-20-kilos-lma0220wdgab0-gris/p"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1719900,
-          "url": "https://www.jumbocolombia.com/lavadora-aqua-saver-green-lma0220wdgab0-402805/p"
-        },
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 1749900,
-          "url": "https://www.alkosto.com/lavadora-mabe-carga-superior-20-kilos-lma0220wdgab0-gris/p/757638430685"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 1749900,
-          "url": "https://www.ktronix.com/lavadora-mabe-carga-superior-20-kilos-lma0220wdgab0-gris/p/757638430685"
-        }
-      ]
-    },
-    {
+      "ean": "7704353459197",
       "nombre": "Lavadora HACEB Carga Superior 22 Kilos con Panel Digital Gris",
       "imagen": "https://cdn.dam.alkosto.com/products/7704353459197/7704353459197-001.webp/lavadora-haceb-carga-superior-22-kilos-con-panel-digital-gris?w=310",
       "precios": [
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 2024925,
-          "url": "https://www.olimpica.com/lavadora-haceb-cs-22-kilogramos-digital-gc/p"
-        },
         {
           "tienda": "jumbo",
           "nombre": "Jumbo",
@@ -1516,6 +1549,12 @@
           "url": "https://www.ktronix.com/lavadora-haceb-carga-superior-22-kilos-con-panel-digital/p/7704353459197"
         },
         {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 2132921,
+          "url": "https://www.olimpica.com/lavadora-haceb-cs-22-kilogramos-digital-gc/p"
+        },
+        {
           "tienda": "easy",
           "nombre": "Easy",
           "precio": 2149900,
@@ -1524,42 +1563,7 @@
       ]
     },
     {
-      "nombre": "Lavadora MABE Carga Superior 14 Kilos LMA4120WDGAB0 Gris",
-      "imagen": "https://cdn.dam.alkosto.com/products/757638383349/757638383349-001.webp/lavadora-mabe-carga-superior-14-kilos-lma4120wdgab0-gris?w=310",
-      "precios": [
-        {
-          "tienda": "easy",
-          "nombre": "Easy",
-          "precio": 1339900,
-          "url": "https://www.easy.com.co/lavadora-automatica-14-kg-mabe/p"
-        },
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 1383900,
-          "url": "https://www.olimpica.com/lavadora-automatica-propela-14-kg-diamond-gray-mabe---lma4120wdgab0/p"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1399900,
-          "url": "https://www.jumbocolombia.com/lavadora-mabe-propela-14kg-lma4120wdgab0-diamond/p"
-        },
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 1399900,
-          "url": "https://www.alkosto.com/lavadora-mabe-carga-superior-14-kilos-lma4120wdgab0-gris/p/757638383349"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 1399900,
-          "url": "https://www.ktronix.com/lavadora-mabe-carga-superior-14-kilos-lma4120wdgab0-gris/p/757638383349"
-        }
-      ]
-    },
-    {
+      "ean": "7704353446654",
       "nombre": "Lavadora HACEB Carga Superior 18 Kilos IVY Digital Gris Coal",
       "imagen": "https://cdn.dam.ktronix.com/products/7704353446654/7704353446654-001.webp/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris-coal?w=310",
       "precios": [
@@ -1606,10 +1610,85 @@
           "url": "https://www.jumbocolombia.com/lavadora-haceb-ivy-18kg-digital-gris-cargasup/p"
         }
       ]
+    },
+    {
+      "ean": "757638430708",
+      "nombre": "Lavadora MABE Carga Superior 11 Kilos LMA1120WDGAB0 Diamond gray",
+      "imagen": "https://cdn.dam.alkosto.com/products/757638430708/757638430708-001.webp/lavadora-mabe-carga-superior-11-kilos-lma1120wdgab0-diamond-gray?w=310",
+      "precios": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 1042900,
+          "url": "https://www.olimpica.com/lavadora-aqua-saver-green-automatica-11-kg-diamond-gray-mabe---lma1120wdgab/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 1099900,
+          "url": "https://www.jumbocolombia.com/lavadora-aqua-saver-green-11-kg-lma1120wdgab0-427768/p"
+        },
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 1099900,
+          "url": "https://www.alkosto.com/lavadora-mabe-carga-superior-11-kilos-lma1120wdgab0/p/757638430708"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 1099900,
+          "url": "https://www.ktronix.com/lavadora-mabe-carga-superior-11-kilos-lma1120wdgab0/p/757638430708"
+        }
+      ]
+    },
+    {
+      "ean": "7861106359729",
+      "nombre": "Lavadora ELECTROLUX Carga Superior 12 Kilos EWIW12F6USVG Gris",
+      "imagen": "https://cdn.dam.alkosto.com/products/7861106359729/7861106359729-001.webp/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg-gris?w=310",
+      "precios": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 1088133,
+          "url": "https://www.olimpica.com/lavadora-electrolux-impeller-digital-12-kilos-gris/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 1149900,
+          "url": "https://www.jumbocolombia.com/lavadora-electrolux-cargsup-12kg-ewiw12f6usvs-gris-469378/p"
+        },
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 1149900,
+          "url": "https://www.alkosto.com/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg/p/7861106359729"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 1149900,
+          "url": "https://www.ktronix.com/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg/p/7861106359729"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 1151952,
+          "url": "https://www.exito.com/lavadora-electrolux-carga-superior-12-kg-26-lb-ewiw12f6usvs-3148326/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 1151952,
+          "url": "https://www.carulla.com/lavadora-electrolux-carga-superior-12-kg-26-lb-ewiw12f6usvs-3148326/p"
+        }
+      ]
     }
   ],
   "iphone": [
     {
+      "ean": "195951415048",
       "nombre": "iPhone 18 Pro, 256 GB",
       "imagen": "https://cdn.dam.alkosto.com/products/195951415048/195951415048-001.webp/iphone-18-pro-256gb-5g-borgona-camara-48mpx?w=310",
       "precios": [
@@ -1652,20 +1731,21 @@
       ]
     },
     {
+      "ean": "195951409405",
       "nombre": "iPhone 18 Pro Max, 256 GB",
-      "imagen": "https://cdn.dam.alkosto.com/products/195951409382/195951409382-001.webp/iphone-18-pro-max-256gb-5g-negro-camara-48mpx?w=310",
+      "imagen": "https://cdn.dam.alkosto.com/products/195951409405/195951409405-001.webp/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx?w=310",
       "precios": [
         {
           "tienda": "alkosto",
           "nombre": "Alkosto",
           "precio": 5899010,
-          "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-negro-camara-48mpx/p/195951409382"
+          "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
           "precio": 5899010,
-          "url": "https://www.ktronix.com/iphone-18-pro-max-256gb-5g-negro-camara-48mpx/p/195951409382"
+          "url": "https://www.ktronix.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405"
         },
         {
           "tienda": "jumbo",
@@ -1694,20 +1774,21 @@
       ]
     },
     {
+      "ean": "195951415093",
       "nombre": "iPhone 18 Pro, 512 GB",
-      "imagen": "https://cdn.dam.alkosto.com/products/195951415086/195951415086-001.webp/iphone-18-pro-512gb-5g-borgona-camara-48mpx?w=310",
+      "imagen": "https://cdn.dam.alkosto.com/products/195951415093/195951415093-001.webp/iphone-18-pro-512gb-5g-azul-camara-48mpx?w=310",
       "precios": [
         {
           "tienda": "alkosto",
           "nombre": "Alkosto",
           "precio": 6299010,
-          "url": "https://www.alkosto.com/iphone-18-pro-512gb-5g-borgona-camara-48mpx/p/195951415086"
+          "url": "https://www.alkosto.com/iphone-18-pro-512gb-5g-azul-camara-48mpx/p/195951415093"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
           "precio": 6299010,
-          "url": "https://www.ktronix.com/iphone-18-pro-512gb-5g-borgona-camara-48mpx/p/195951415086"
+          "url": "https://www.ktronix.com/iphone-18-pro-512gb-5g-azul-camara-48mpx/p/195951415093"
         },
         {
           "tienda": "falabella",
@@ -1718,6 +1799,7 @@
       ]
     },
     {
+      "ean": "195951409443",
       "nombre": "iPhone 18 Pro Max, 512 GB",
       "imagen": "https://cdn.dam.alkosto.com/products/195951409443/195951409443-001.webp/iphone-18-pro-max-512gb-5g-borgona-camara-48mpx?w=310",
       "precios": [
@@ -1742,6 +1824,7 @@
       ]
     },
     {
+      "ean": "195951415130",
       "nombre": "iPhone 18 Pro, 1 TB",
       "imagen": "https://cdn.dam.alkosto.com/products/195951415130/195951415130-001.webp/iphone-18-pro-1-tera-5g-azul-camara-48mpx?w=310",
       "precios": [
@@ -1766,6 +1849,32 @@
       ]
     },
     {
+      "ean": "195951409498",
+      "nombre": "iPhone 18 Pro Max, 1 TB",
+      "imagen": "https://cdn.dam.alkosto.com/products/195951409498/195951409498-001.webp/iphone-18-pro-max-1-tera-5g-azul-camara-48mpx?w=310",
+      "precios": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 8869010,
+          "url": "https://www.alkosto.com/iphone-18-pro-max-1-tera-5g-azul-camara-48mpx/p/195951409498"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 8869010,
+          "url": "https://www.ktronix.com/iphone-18-pro-max-1-tera-5g-azul-camara-48mpx/p/195951409498"
+        },
+        {
+          "tienda": "falabella",
+          "nombre": "Falabella",
+          "precio": 8959900,
+          "url": "https://www.falabella.com.co/falabella-co/product/73730338/iphone-18-pro-max-1tb-azul"
+        }
+      ]
+    },
+    {
+      "ean": "195951415178",
       "nombre": "iPhone 18 Pro, 2 TB",
       "imagen": "https://cdn.dam.alkosto.com/products/195951415178/195951415178-001.webp/iphone-18-pro-2-teras-5g-azul-camara-48mpx?w=310",
       "precios": [
@@ -1790,6 +1899,7 @@
       ]
     },
     {
+      "ean": "195951409535",
       "nombre": "iPhone 18 Pro Max, 2 TB",
       "imagen": "https://cdn.dam.alkosto.com/products/195951409535/195951409535-001.webp/iphone-18-pro-max-2-teras-5g-azul-camara-48mpx?w=310",
       "precios": [
