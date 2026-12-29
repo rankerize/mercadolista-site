@@ -35,7 +35,7 @@ El home, las categorías, la búsqueda y las colecciones, por la foto o el nombr
 - **Falabella no publica el código de barras**, así que no entra en la comparación. Sus productos llevan directo a la tienda.
 - Los códigos internos de una tienda (empiezan por 2 o no pasan el dígito de control) no tienen página: el mismo número es otra cosa en cada una.
 - **Tope de consultas:** cada página nueva pregunta a ocho tiendas. Para que los buscadores no hagan que nos bloqueen, hay 10 páginas nuevas por minuto para robots y 60 para personas. Lo ya guardado no cuenta.
-- No hay mapa del sitio de productos todavía. Los buscadores llegan por los enlaces.
+- **Mapa del sitio:** `sitemap-productos.xml` solo lleva lo que venden dos o más cadenas distintas. Las demás páginas también se pueden indexar; los buscadores llegan a ellas por los enlaces. Ver [SEO](seo-medicion-y-legal.md).
 
 ## Archivos
 

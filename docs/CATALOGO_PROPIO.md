@@ -243,6 +243,9 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
   una sola consulta. Tras un fallo, la web deja descansar la base 15 segundos y sigue como siempre.
 - **Datos viejos:** solo salen las tiendas con una copia completa de los últimos 3 días. La que se
   atrasa vuelve a buscarse en vivo; si se atrasan todas, la página funciona como sin catálogo.
+- **Ofertas que faltan:** la web solo muestra lo que salió en la última copia completa de cada tienda. Lo
+  que falta se conserva 3 días por si vuelve, pero no se enseña: de 283 revisadas el 29 de diciembre de
+  2026, 260 estaban agotadas o ya no existían.
 - **Precios que no se muestran** (la base los conserva): el que cuesta 10 veces o más que el mismo código
   de barras en otra oferta (51 ofertas; queda el barato, que suele ser un saldo real) y las verduras por
   unidad de Olímpica cuando el mismo enlace vende el kilo (65).

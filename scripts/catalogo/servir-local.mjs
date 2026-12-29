@@ -19,7 +19,8 @@ const sqlValue = (value, type) => {
 
 createServer((req, res) => {
   const reply = (status, body) => res.writeHead(status, { 'Content-Type': 'application/json' }).end(body);
-  if (req.method !== 'POST' || req.url !== '/rest/v1/rpc/catalogo_plp') return reply(404, '{"message":"Solo existe catalogo_plp"}');
+  const funcion = req.url.match(/^\/rest\/v1\/rpc\/(catalogo_plp|catalogo_sitemap)$/)?.[1];
+  if (req.method !== 'POST' || !funcion) return reply(404, '{"message":"Solo existen catalogo_plp y catalogo_sitemap"}');
   const chunks = [];
   req.on('data', (chunk) => chunks.push(chunk));
   req.on('end', () => {
@@ -40,6 +41,6 @@ createServer((req, res) => {
     psql.stderr.on('data', (chunk) => { error += chunk; });
     psql.on('close', (code) => (code === 0 ? reply(200, Buffer.concat(out)) : reply(500, JSON.stringify({ message: error.trim() }))));
     // Con el papel de un visitante y su límite de tiempo, como en Supabase.
-    psql.stdin.end(`set role anon; set statement_timeout = '3s'; select public.catalogo_plp(${args.join(', ')});\n`);
+    psql.stdin.end(`set role anon; set statement_timeout = '3s'; select public.${funcion}(${args.join(', ')});\n`);
   });
 }).listen(Number(port), '127.0.0.1', () => console.log(`Catálogo local en http://127.0.0.1:${port}`));

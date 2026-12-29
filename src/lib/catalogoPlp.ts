@@ -162,7 +162,7 @@ async function conTurno<T>(tarea: () => Promise<T>): Promise<T> {
 
 // Usa la dirección y la clave pública de los precios guardados (searchCache.ts): es el mismo Supabase.
 // CATALOGO_URL la reemplaza solo para probar contra la base local (scripts/catalogo/servir-local.mjs).
-function conexion(): { url: string; key?: string } | null {
+export function conexion(): { url: string; key?: string } | null {
   if (process.env.CATALOGO_URL) return { url: process.env.CATALOGO_URL.replace(/\/$/, '') };
   if (!/^(activado|1|true|s[ií])$/i.test(process.env.CATALOGO?.trim() ?? '')) return null;
   const { SUPABASE_URL: url, SUPABASE_ANON_KEY: key } = process.env;

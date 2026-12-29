@@ -29,6 +29,10 @@ begin
     select o.producto_id, o.tienda_id, o.url, o.imagen, o.visto_en, o.nombre_tienda, pr.ciudad, pr.precio, pr.precio_lista,
            min(pr.precio) over (partition by o.producto_id, pr.ciudad) as minimo
     from ofertas o join precios pr on pr.oferta_id = o.id and pr.precio > 0
+    -- Solo lo que salió en la última copia completa de su tienda: lo que falta casi siempre está
+    -- agotado. De 283 revisadas en las tiendas el 29 de diciembre de 2026, 260 ya no se vendían.
+    join (select tienda_id, max(fin) as fin from sincronizaciones where estado = 'completa' group by 1) s
+      on s.tienda_id = o.tienda_id and o.visto_en >= s.fin
     where o.activa
   ), kilos as (
     select distinct tienda_id, url from ofertas where activa and nombre_tienda ~* '\mx ?kg\.?\s*$'
@@ -157,5 +161,32 @@ revoke all on function public.catalogo_plp from public;
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'anon') then
     grant execute on function public.catalogo_plp to anon, authenticated, service_role;
+  end if;
+end $$;
+
+-- Lo que va en sitemap-productos.xml: [código, nombre] de lo que venden dos o más cadenas distintas.
+-- Éxito y Carulla cuentan como una: son del mismo grupo y casi siempre tienen el mismo precio.
+-- El nombre sale de la misma tienda que usa la página de producto (PREFERENCIA en src/lib/producto.ts),
+-- aunque ahí esté agotado: así la dirección coincide con la canónica.
+create or replace function public.catalogo_sitemap() returns jsonb language sql stable security definer
+set search_path = catalogo, pg_temp set jit = off set work_mem = '32MB' as $$
+with elegidos as materialized (
+  select ean from (
+    select ean, case tienda_id when 'carulla' then 'exito' else tienda_id end as cadena from vitrina
+    where ciudad = 'bogota' and ean is not null and tienda_id in (
+      select tienda_id from sincronizaciones where estado = 'completa' group by 1 having max(fin) > now() - interval '3 days')
+  ) v group by ean having min(cadena) <> max(cadena)
+), nombres as (
+  select distinct on (e.ean) e.ean, o.nombre_tienda
+  from elegidos e join productos p on p.ean = e.ean join ofertas o on o.producto_id = p.id
+  order by e.ean, array_position(array['jumbo', 'olimpica', 'exito', 'carulla'], o.tienda_id), o.activa desc, o.url
+)
+select coalesce(jsonb_agg(jsonb_build_array(ean, nombre_tienda) order by ean), '[]') from nombres
+$$;
+
+revoke all on function public.catalogo_sitemap from public;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    grant execute on function public.catalogo_sitemap to anon, authenticated, service_role;
   end if;
 end $$;

@@ -13,6 +13,15 @@
 | `sitemap-collection.xml` | Colecciones fijas |
 | `sitemap-search.xml` | Vacío a propósito: `/search/` no se indexa |
 | `sitemap-busquedas.xml` | Lo genera el servidor con las [búsquedas guardadas](busquedas-guardadas.md); 612 páginas el 28 de diciembre |
+| `sitemap-productos.xml` | Lo genera el servidor con el [catálogo](../CATALOGO_PROPIO.md): productos que venden dos o más cadenas; 13.983 el 29 de diciembre |
+
+**`sitemap-productos.xml`** (`src/lib/sitemapProductos.ts` y `public.catalogo_sitemap` en `scripts/catalogo/plp.sql`):
+
+- Éxito y Carulla cuentan como una sola cadena: son del mismo grupo y casi siempre tienen el mismo precio.
+- Son cerca de 14.000 a propósito: las páginas de producto aceptan 10 nuevas por minuto de los robots, unas 14.400 al día.
+- Se guarda 6 horas en memoria. Con el catálogo apagado responde 404; si la base falla, la última lista o 503.
+- No lleva `lastmod`, porque no se guarda cuándo cambió cada precio.
+- Antes de publicarlo hay que instalar la función: aplicar `plp.sql` en Supabase y después `verificar.sql`.
 
 `public/robots.txt` bloquea `/api/` y permite buscadores y asistentes de IA. `public/llms.txt` describe el sitio para ellos.
 

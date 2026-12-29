@@ -1,4 +1,4 @@
--- Comprueba que un visitante solo puede llamar catalogo_plp. Falla si algo quedó abierto.
+-- Comprueba que un visitante solo puede llamar catalogo_plp y catalogo_sitemap. Falla si algo quedó abierto.
 -- No cambia datos: todo se deshace al final.
 begin;
 do $$
@@ -22,6 +22,7 @@ begin
     exception when insufficient_privilege then null;
     end;
     if public.catalogo_plp('no-existe') ->> 'total' <> '0' then raise exception 'Respuesta inesperada de catalogo_plp'; end if;
+    if jsonb_typeof(public.catalogo_sitemap()) <> 'array' then raise exception 'Respuesta inesperada de catalogo_sitemap'; end if;
     reset role;
   end loop;
   raise notice 'Permisos correctos';
