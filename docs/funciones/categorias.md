@@ -26,6 +26,19 @@ Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el s
 - El texto no lleva precios, porcentajes de ahorro ni modelos, porque caducan, y debe valer para todas las subcategorías donde sale.
 - `src/components/CategorySeoFaq.astro` lo muestra, con los datos `FAQPage`. Las colecciones usan el mismo componente con [su propio texto](busquedas-guardadas.md).
 
+## Páginas 2, 3, 4…
+
+Con el [catálogo](../CATALOGO_PROPIO.md) encendido, cada página de una categoría tiene su dirección: `/categoria/moda?pagina=3`.
+
+- El paginador sale en el HTML con enlaces normales, para que Google llegue a los productos que no están en la primera. En el navegador el cambio es sin recargar, y «atrás» y «adelante» funcionan.
+- Con filtros, otro orden u otra ciudad la página no tiene dirección propia: el paginador usa botones y no crea direcciones nuevas para Google.
+- Cada página lleva su número en el título y la descripción, y su canónica es ella misma. La guía, las preguntas y la insignia «Menor precio» solo salen en la primera.
+- De la 51 en adelante (`MAX_INDEXABLE`) abren para las personas, pero llevan `noindex` y sus enlaces `nofollow`.
+- Las páginas siguientes no lanzan la búsqueda en vivo desde el servidor: usan lo que esté en memoria y el navegador completa. Así un robot no consulta a las tiendas en cada página.
+- Una página que ya no existe, o cualquiera mientras el catálogo no responda, lleva a la primera con un 302.
+
+Sin catálogo no cambia nada: todos los productos van en el HTML y el navegador los reparte en páginas.
+
 ## Archivos
 
 | Parte | Archivo |
@@ -35,6 +48,7 @@ Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el s
 | Árbol de categorías | `src/data/taxco-tree.json`, `src/lib/collectionTaxonomy.ts` |
 | Taxonomía anterior | `src/lib/taxonomy.ts`, `src/lib/catalog.ts` |
 | Lectura del catálogo | `src/lib/catalogoPlp.ts` |
+| Paginador, título y direcciones de cada página | `src/lib/paginacion.ts` |
 
 ## Cómo corregir una categoría
 

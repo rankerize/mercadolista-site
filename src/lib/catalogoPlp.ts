@@ -108,11 +108,12 @@ const vivo = new Map<string, { vence: number; ofertas: Promise<OfertaViva[]> }>(
 // respuesta del catálogo lo corrige: la que se quede atrás vuelve a buscarse en vivo.
 let alDia = [...TIENDAS_COPIADAS].sort();
 
-function buscarVivo(categoria: CategoriaPlp, city: City): Promise<OfertaViva[]> {
+function buscarVivo(categoria: CategoriaPlp, city: City, soloMemoria: boolean): Promise<OfertaViva[]> | null {
   const copiadas = new Set(alDia);
   const key = `${city.id}:${categoria.id}:${alDia}`;
   const hit = vivo.get(key);
   if (hit && hit.vence > Date.now()) return hit.ofertas;
+  if (soloMemoria) return null;
   const ofertas = searchWithAlternates(categoria.query, city, 50, (id) => !copiadas.has(id))
     .then((outcomes) => {
       // Con una tienda caída se vuelve a intentar pronto, no en diez minutos.
@@ -229,6 +230,10 @@ export function catalogoDisponible(city: City): boolean {
   return conexion() !== null && CIUDADES.has(city.id);
 }
 
+/**
+ * `esperaVivoMs`: cuánto se espera a las tiendas que no están copiadas. Con 0 solo se usa lo que ya
+ * esté en memoria: así un buscador que recorre miles de páginas no las consulta en cada una.
+ */
 export async function paginaCatalogo(
   categoria: CategoriaPlp,
   city: City,
@@ -244,8 +249,10 @@ export async function paginaCatalogo(
       const usadas = String(alDia);
       let vivoListo = true;
       let reloj: ReturnType<typeof setTimeout> | undefined;
-      const vivas = await Promise.race([
-        buscarVivo(categoria, city),
+      const busqueda = buscarVivo(categoria, city, esperaVivoMs <= 0);
+      if (!busqueda) vivoListo = false;
+      const vivas = !busqueda ? [] : await Promise.race([
+        busqueda,
         new Promise<OfertaViva[]>((resolve) => {
           reloj = setTimeout(() => { vivoListo = false; resolve([]); }, Math.max(limite - Date.now(), 0));
         }),

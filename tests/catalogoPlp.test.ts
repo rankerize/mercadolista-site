@@ -133,6 +133,16 @@ describe('Página de categoría desde el catálogo', () => {
     }
   });
 
+  it('en las páginas siguientes no consulta las tiendas en vivo, solo usa lo que ya tenía', async () => {
+    vi.stubEnv('CATALOGO_URL', 'http://catalogo');
+    const fetch = vi.fn(async (_url: string, _init?: RequestInit) => Response.json(datos));
+    vi.stubGlobal('fetch', fetch);
+    const pagina = await paginaCatalogo(arroz, bogota, { pagina: 2 }, 0);
+    expect(pagina).toMatchObject({ vivoListo: false });
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual(['http://catalogo/rest/v1/rpc/catalogo_plp']);
+    expect(JSON.parse(String(fetch.mock.calls[0][1]!.body))).toMatchObject({ p_pagina: 2, p_vivo: [] });
+  });
+
   it('tras un fallo deja descansar la base, pero sigue sirviendo lo que ya tenía', async () => {
     vi.useFakeTimers();
     vi.stubEnv('CATALOGO_URL', 'http://catalogo');

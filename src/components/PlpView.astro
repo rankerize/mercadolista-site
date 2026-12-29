@@ -6,6 +6,7 @@ import SeguirModal from './SeguirModal.astro';
 import { cop } from '../lib/normalize';
 import { enlaceProducto } from '../lib/enlaceProducto';
 import { verdictCard } from '../lib/verdictCard';
+import { pagerHtml } from '../lib/paginacion';
 import type { PaginaCatalogo } from '../lib/catalogoPlp';
 
 interface Crumb {
@@ -31,8 +32,8 @@ interface Props {
   contenidoSeo?: ContenidoSeo | null;
   /** Página de categoría: la consulta usa sus reglas. Una búsqueda libre o una colección, no. */
   esCategoria?: boolean;
-  /** Página del catálogo propio: `offers` es la primera de varias y los filtros van al servidor. */
-  catalogo?: (PaginaCatalogo & { id: string }) | null;
+  /** Página del catálogo propio: `offers` es una de varias y los filtros van al servidor. */
+  catalogo?: (PaginaCatalogo & { id: string; pagina: number; ruta: string }) | null;
   /** Fecha del guardado que se está mostrando; null si los precios son en vivo. */
   updatedAt?: string | null;
   /** Presentaciones y búsquedas relacionadas: «Leche 1 litro», «Leche six pack». */
@@ -108,6 +109,9 @@ const huincha = catalogo
   ? huinchaItems.map((item) => (item.countStr?.endsWith(' refs') ? { ...item, countStr: undefined } : item))
   : huinchaItems;
 const total = catalogo ? catalogo.total : topOffers.length;
+const paginaActual = catalogo?.pagina ?? 1;
+// Sin catálogo, las páginas las reparte el navegador.
+const pager = catalogo ? pagerHtml({ pagina: paginaActual, paginas: Math.ceil(total / 20), total, ruta: catalogo.ruta }) : '';
 const fechaPrecios = catalogo?.fecha
   ? new Date(catalogo.fecha).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' })
   : null;
@@ -117,11 +121,11 @@ const textoSeo = contenidoSeo ?? (rutaGuia ? contenidoCategoria(rutaGuia, nombre
 const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - brandCounts[a]);
 
 
-const card = verdict ? verdictCard(verdict, offers) : null;
+const card = verdict ? verdictCard(verdict, offers, paginaActual > 1) : null;
 const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheaper.name, city.id) || card.cheaper.url : null;
 ---
 
-    <main class="cat-page-container" id="cat-page-container" data-query={query} data-modo={esCategoria ? 'categoria' : undefined} data-city={city.id} data-initial-count={topOffers.length} data-catalogo={catalogo?.id} data-total={total} data-vivo-pendiente={catalogo && !catalogo.vivoListo ? '1' : undefined}>
+    <main class="cat-page-container" id="cat-page-container" data-query={query} data-modo={esCategoria ? 'categoria' : undefined} data-city={city.id} data-initial-count={topOffers.length} data-catalogo={catalogo?.id} data-total={total} data-pagina={paginaActual} data-ruta={catalogo?.ruta} data-vivo-pendiente={catalogo && !catalogo.vivoListo ? '1' : undefined}>
       {/* ── Miga de pan (Breadcrumb) ─────────────────────────────────── */}
       <nav class="breadcrumb-nav" aria-label="Navegación de miga de pan">
         <ol class="breadcrumb-list">
@@ -465,7 +469,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
               const hasDiscount = o.list_price && o.list_price > o.price;
               const discountPct = hasDiscount ? Math.round(((o.list_price - o.price) / o.list_price) * 100) : 0;
               const brand = catalogo ? o.brand : detectBrand(o.name);
-              const isWinner = idx === 0;
+              const isWinner = idx === 0 && paginaActual === 1;
               const pagina = enlaceProducto(o.ean, o.name, city.id);
 
               return (
@@ -567,7 +571,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
             })}
           </div>
 
-          <nav class="offers-pager" id="product-pager" aria-label="Páginas de productos" hidden></nav>
+          <nav class="offers-pager" id="product-pager" aria-label="Páginas de productos" hidden={!pager} set:html={pager} />
 
           {/* Estado de sin resultados */}
           <div class="no-filter-results" id="no-filter-results" style="display: none;">
@@ -592,6 +596,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       import { escapeHtml } from '../lib/normalize';
       import { enlaceProducto } from '../lib/enlaceProducto';
       import { verdictCard } from '../lib/verdictCard';
+      import { leerPagina, pagerHtml, tituloPagina } from '../lib/paginacion';
 
       // Contenedor principal con metadatos
       const pageContainer = document.getElementById('cat-page-container');
@@ -601,7 +606,8 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       const initialCount = Number(pageContainer?.dataset.initialCount || 0);
       // Grilla: 4 columnas × 5 filas = 20 productos por página
       const PLP_PAGE_SIZE = 20;
-      let currentPage = 1;
+      let currentPage = Number(pageContainer?.dataset.pagina || 1);
+      let paginaMostrada = currentPage;
       let lastFilterKey = '';
 
       // Elementos del DOM
@@ -760,10 +766,10 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       }
 
       // Veredicto ganador
-      function renderVerdict(v: any, offers: any[] = []) {
+      function renderVerdict(v: any, offers: any[] = [], incompleta = false) {
         if (verdictSlot) {
           if (v) {
-            const card = verdictCard(v, offers);
+            const card = verdictCard(v, offers, incompleta);
             const cheaper = card.cheaper;
             const cheaperHref = cheaper ? enlaceProducto(cheaper.ean, cheaper.name, currentCity) || cheaper.url || '' : '';
             verdictSlot.innerHTML = `
@@ -965,18 +971,37 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         `;
       }
 
+      function filtrosCatalogo() {
+        return {
+          stores: selectedValues('.filter-store-check'),
+          brands: selectedValues('.filter-brand-check'),
+          priceVal: document.querySelector<HTMLInputElement>('.filter-price-radio:checked')?.value || 'all',
+          onlyDiscounts: (document.getElementById('check-only-discounts') as HTMLInputElement | null)?.checked ?? false,
+          sortVal: sortSelect?.value || 'price-asc',
+        };
+      }
+      const claveFiltros = () => JSON.stringify(Object.values(filtrosCatalogo()));
+      // Solo sin filtros y en el orden de siempre la página tiene dirección propia.
+      const conDireccion = () => modoCatalogo && claveFiltros() === JSON.stringify([[], [], 'all', false, 'price-asc']);
+
+      // Deja en la dirección y en el título la página que se está viendo.
+      function anotarPagina() {
+        const n = conDireccion() ? currentPage : 1;
+        const url = new URL(location.href);
+        if (n > 1) url.searchParams.set('pagina', String(n));
+        else url.searchParams.delete('pagina');
+        if (url.href !== location.href) history.pushState(null, '', url);
+        document.title = tituloPagina(document.title, n);
+      }
+
       // Pide al servidor la página actual del catálogo con los filtros marcados.
       // `silenciosa`: suma las tiendas en vivo que no alcanzaron a salir en la primera carga.
       async function loadCatalogPage(silenciosa = false) {
         if (!grid) return;
-        const stores = selectedValues('.filter-store-check');
-        const brands = selectedValues('.filter-brand-check');
-        const priceVal = document.querySelector<HTMLInputElement>('.filter-price-radio:checked')?.value || 'all';
-        const onlyDiscounts = (document.getElementById('check-only-discounts') as HTMLInputElement | null)?.checked ?? false;
-        const sortVal = sortSelect?.value || 'price-asc';
-        const filterKey = JSON.stringify([stores, brands, priceVal, onlyDiscounts, sortVal]);
+        const { stores, brands, priceVal, onlyDiscounts, sortVal } = filtrosCatalogo();
+        const filterKey = claveFiltros();
         if (filterKey !== lastFilterKey) {
-          if (lastFilterKey) currentPage = 1;
+          currentPage = 1;
           lastFilterKey = filterKey;
         }
         renderActiveChips(stores, brands, priceVal, onlyDiscounts);
@@ -999,15 +1024,18 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
             Object.fromEntries(page.stores.map((x: any) => [x.nombre, x.cuenta])),
             Object.fromEntries(page.brands.map((x: any) => [x.nombre, x.cuenta])),
           );
-          renderVerdict(page.verdict, page.offers);
+          renderVerdict(page.verdict, page.offers, currentPage > 1 || sortVal !== 'price-asc');
           const conInsignia = currentPage === 1 && sortVal === 'price-asc';
           grid.innerHTML = page.offers.map((o: any, idx: number) => cardHtml(o, o.brand, conInsignia && idx === 0)).join('');
           if (liveLoader) liveLoader.style.display = 'none';
           grid.style.display = page.total > 0 ? 'grid' : 'none';
           if (noResultsBox) noResultsBox.style.display = page.total > 0 ? 'none' : 'block';
           renderCatalogCounts();
+          paginaMostrada = currentPage;
+          anotarPagina();
         } catch (err) {
           if (turno !== peticion) return;
+          currentPage = paginaMostrada;
           console.warn('Error al cargar la categoría:', err);
           // Lo que ya se ve sigue sirviendo; si no hay nada, se busca en vivo.
           if (!grid.children.length) {
@@ -1047,36 +1075,20 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
 
       function renderPlpPager(pages: number, total: number) {
         if (!pager) return;
-        pager.replaceChildren();
+        const ruta = conDireccion() ? pageContainer?.dataset.ruta : null;
+        pager.innerHTML = pagerHtml({ pagina: currentPage, paginas: pages, total, ruta });
         pager.hidden = pages <= 1;
-        if (pages <= 1) return;
-
-        const goTo = (target: number) => {
-          currentPage = target;
-          applyFiltersAndSort();
-          grid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-
-        const prev = document.createElement('button');
-        prev.type = 'button';
-        prev.className = 'btn-page';
-        prev.textContent = '← Anterior';
-        prev.disabled = currentPage === 1;
-        prev.addEventListener('click', () => goTo(currentPage - 1));
-
-        const info = document.createElement('span');
-        info.className = 'pager-info';
-        info.textContent = `Página ${currentPage} de ${pages} · ${total} productos`;
-
-        const next = document.createElement('button');
-        next.type = 'button';
-        next.className = 'btn-page';
-        next.textContent = 'Siguiente →';
-        next.disabled = currentPage === pages;
-        next.addEventListener('click', () => goTo(currentPage + 1));
-
-        pager.append(prev, info, next);
       }
+
+      pager?.addEventListener('click', (e) => {
+        const destino = (e.target as HTMLElement).closest<HTMLElement>('[data-pagina]');
+        // Con Ctrl, Cmd o Mayús el enlace se abre aparte, como cualquier otro.
+        if (!destino || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        currentPage = Number(destino.dataset.pagina);
+        applyFiltersAndSort();
+        grid?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
 
       function applyFiltersAndSort() {
         if (!grid) return;
@@ -1246,15 +1258,31 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         }
       }
 
-      function resetAllFilters() {
+      function desmarcarFiltros() {
         document.querySelectorAll<HTMLInputElement>('.filter-store-check').forEach(c => c.checked = false);
         document.querySelectorAll<HTMLInputElement>('.filter-brand-check').forEach(c => c.checked = false);
         const allRadio = document.querySelector<HTMLInputElement>('.filter-price-radio[value="all"]');
         if (allRadio) allRadio.checked = true;
         const discountCheck = document.getElementById('check-only-discounts') as HTMLInputElement | null;
         if (discountCheck) discountCheck.checked = false;
+      }
+
+      function resetAllFilters() {
+        desmarcarFiltros();
         applyFiltersAndSort();
       }
+
+      // Atrás y adelante: las direcciones guardadas son siempre de la lista sin filtros.
+      window.addEventListener('popstate', () => {
+        const n = leerPagina(new URLSearchParams(location.search).get('pagina'));
+        if (!modoCatalogo || (n === currentPage && conDireccion())) return;
+        desmarcarFiltros();
+        if (sortSelect) sortSelect.value = 'price-asc';
+        if (mobileSortSelect) mobileSortSelect.value = 'price-asc';
+        lastFilterKey = claveFiltros();
+        currentPage = n;
+        void loadCatalogPage();
+      });
 
       // Listeners
       sidebar?.addEventListener('change', applyFiltersAndSort);
@@ -1279,6 +1307,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
           void loadCatalogPage();
           return;
         }
+        anotarPagina();
         fetchLiveCategoryOffers(query, currentCity);
       });
 
@@ -1320,6 +1349,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       // INICIO / HIDRATACIÓN AUTOMÁTICA
       // Si SSR vino vacío (0 ofertas), dispara de inmediato la consulta en vivo
       if (modoCatalogo) {
+        lastFilterKey = claveFiltros();
         renderCatalogCounts();
         if (pageContainer?.dataset.vivoPendiente) void loadCatalogPage(true);
       } else if (initialCount === 0 && query) {

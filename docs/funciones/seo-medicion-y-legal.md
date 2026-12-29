@@ -23,6 +23,8 @@
 - No lleva `lastmod`, porque no se guarda cuándo cambió cada precio.
 - Antes de publicarlo hay que instalar la función: aplicar `plp.sql` en Supabase y después `verificar.sql`.
 
+Las [páginas 2, 3, 4… de las categorías](categorias.md#páginas-2-3-4) no van en ningún sitemap: Google llega por los enlaces del paginador.
+
 `public/robots.txt` bloquea `/api/` y permite buscadores y asistentes de IA. `public/llms.txt` describe el sitio para ellos.
 
 ## Medición y anuncios

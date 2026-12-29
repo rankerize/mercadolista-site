@@ -25,12 +25,13 @@ export interface VerdictCard {
   cheaper: CardOffer | null;
 }
 
-export function verdictCard(verdict: CardVerdict, offers: CardOffer[] = []): VerdictCard {
+/** `incompleta`: la lista no trae las más baratas (página 2, otro orden) y no se puede afirmar que lo sea. */
+export function verdictCard(verdict: CardVerdict, offers: CardOffer[] = [], incompleta = false): VerdictCard {
   let cheaper: CardOffer | null = null;
   for (const offer of offers) {
     if (offer.price > 0 && offer.price < verdict.price && (!cheaper || offer.price < cheaper.price)) cheaper = offer;
   }
-  if (!cheaper) return { tag: 'MENOR PRECIO HOY', title: verdict.headline || verdict.name, cheaper: null };
+  if (!cheaper && !incompleta) return { tag: 'MENOR PRECIO HOY', title: verdict.headline || verdict.name, cheaper: null };
   // «El mejor precio está en…» sería falso aquí: se nombra el producto que se está comparando.
   return { tag: verdict.same_product ? 'MISMO PRODUCTO, MEJOR PRECIO' : 'OFERTA DESTACADA', title: verdict.name, cheaper };
 }

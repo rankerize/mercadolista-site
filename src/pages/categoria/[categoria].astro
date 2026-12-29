@@ -11,13 +11,14 @@ import {
 } from '../../lib/collectionTaxonomy';
 import { getResults, logSearch } from '../../lib/searchCache';
 import { findCity } from '../../lib/cities';
+import { leerPagina, MAX_INDEXABLE, rutaPagina, tituloPagina } from '../../lib/paginacion';
 import { cop } from '../../lib/normalize';
 import Nav from '../../components/Nav.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
 import CategoryHuincha, { type HuinchaItem } from '../../components/CategoryHuincha.astro';
 import PlpView from '../../components/PlpView.astro';
-import { paginaCatalogo } from '../../lib/catalogoPlp';
+import { paginaCatalogo, PLP_POR_PAGINA } from '../../lib/catalogoPlp';
 import AddToListModal from '../../components/AddToListModal.astro';
 
 const { categoria } = Astro.params;
@@ -74,7 +75,9 @@ const cat = legacyCat || {
 
 const items = legacyCat ? getItemsByCategory(legacyCat.id) : [];
 const BASE = 'https://mercadolista.com';
-const canonicalUrl = `${BASE}/categoria/${collNode?.slugPath || cat.id}`;
+const ruta = `/categoria/${collNode?.slugPath || cat.id}`;
+const pagina = leerPagina(Astro.url.searchParams.get('pagina'));
+const canonicalUrl = `${BASE}${rutaPagina(ruta, pagina)}`;
 
 // Huincha dinámica con subcategorías de nivel 2 y movimiento suave
 const huinchaNav = collNode ? getHuinchaNavigation(collNode) : null;
@@ -90,7 +93,10 @@ const huinchaItems: HuinchaItem[] = huinchaNav ? huinchaNav.items : getTaxChildr
 const city = findCity('bogota');
 const query = collNode?.query || cat.nombre.toLowerCase();
 // «lacteos» o «despensa» son alias de un departamento entero: esas siguen con su búsqueda.
-const catalogo = collNode && collNode.slugPath === categoria ? await paginaCatalogo(collNode, city, {}, 1500) : null;
+const catalogo = collNode && collNode.slugPath === categoria ? await paginaCatalogo(collNode, city, { pagina }, pagina > 1 ? 0 : 1500) : null;
+const paginas = catalogo ? Math.max(1, Math.ceil(catalogo.total / PLP_POR_PAGINA)) : 1;
+// La página ya no existe, o el catálogo no responde y no hay páginas: la categoría sí abre.
+if (pagina > paginas) return Astro.redirect(ruta, 302);
 let liveOffers: any[] = catalogo?.offers ?? [];
 let verdict: any = catalogo?.verdict ?? null;
 
@@ -126,8 +132,9 @@ const rootDepartments = getRootDepartments();
     <GoogleAdSense />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Precios {cat.nombre} en Colombia hoy · Mercado Lista</title>
-    <meta name="description" content={`Compara precios de ${cat.nombre.toLowerCase()} en Falabella, Éxito, Alkosto, D1, Jumbo y más tiendas de Colombia. Precios actualizados cada día.`} />
+    <title>{tituloPagina(`Precios ${cat.nombre} en Colombia hoy · Mercado Lista`, pagina)}</title>
+    {pagina > MAX_INDEXABLE && <meta name="robots" content="noindex, follow" />}
+    <meta name="description" content={`${pagina > 1 ? `Página ${pagina} de ${paginas}. ` : ''}Compara precios de ${cat.nombre.toLowerCase()} en Falabella, Éxito, Alkosto, D1, Jumbo y más tiendas de Colombia. Precios actualizados cada día.`} />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={`Precios ${cat.nombre} en Colombia hoy`} />
     <meta property="og:description" content={`Precios actualizados de ${items.length} productos de ${cat.nombre.toLowerCase()} en supermercados y tiendas colombianas.`} />
@@ -159,7 +166,7 @@ const rootDepartments = getRootDepartments();
       city={city}
       crumbs={crumbData}
       offers={liveOffers}
-      catalogo={catalogo && collNode ? { id: collNode.id, ...catalogo } : null}
+      catalogo={catalogo && collNode ? { id: collNode.id, pagina, ruta, ...catalogo } : null}
       verdict={verdict}
       updatedAt={updatedAt}
       related={related}
@@ -167,7 +174,7 @@ const rootDepartments = getRootDepartments();
       huinchaKicker={huinchaNav?.kicker || `CATEGORÍAS DE ${cat.nombre.toUpperCase()} (NIVEL 2)`}
       huinchaSubtitle={huinchaNav?.subtitle || `Navegue entre nuestras categorías oficiales con precios comparados cada día`}
       esCategoria
-      rutaGuia={collNode?.slugPath || cat.id}
+      rutaGuia={pagina > 1 ? undefined : collNode?.slugPath || cat.id}
     />
 
     <AddToListModal />

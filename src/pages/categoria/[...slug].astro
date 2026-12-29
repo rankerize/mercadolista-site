@@ -10,8 +10,9 @@ import {
   getCollectionBreadcrumbItems,
 } from '../../lib/collectionTaxonomy';
 import { getResults, logSearch } from '../../lib/searchCache';
-import { paginaCatalogo } from '../../lib/catalogoPlp';
+import { paginaCatalogo, PLP_POR_PAGINA } from '../../lib/catalogoPlp';
 import { findCity } from '../../lib/cities';
+import { leerPagina, MAX_INDEXABLE, rutaPagina, tituloPagina } from '../../lib/paginacion';
 import { cop } from '../../lib/normalize';
 import Nav from '../../components/Nav.astro';
 import AddToListModal from '../../components/AddToListModal.astro';
@@ -103,12 +104,21 @@ const children = getTaxChildren(taxPath);
 const isLeaf   = collNode ? collNode.childIds.length === 0 : children.length === 0;
 
 const BASE         = 'https://mercadolista.com';
-const canonicalUrl = `${BASE}/categoria/${collNode ? collNode.slugPath : taxPath}`;
+const ruta         = `/categoria/${collNode ? collNode.slugPath : taxPath}`;
+const pagina       = leerPagina(Astro.url.searchParams.get('pagina'));
+const canonicalUrl = `${BASE}${rutaPagina(ruta, pagina)}`;
 const ciudadParam  = Astro.url.searchParams.get('ciudad') || 'bogota';
 const city         = findCity(ciudadParam);
 
 // Con catálogo propio la página sale completa de la base; las tiendas que faltan se suman en vivo.
-const catalogo = collNode ? await paginaCatalogo(collNode, city, {}, 1500) : null;
+const catalogo = collNode ? await paginaCatalogo(collNode, city, { pagina }, pagina > 1 ? 0 : 1500) : null;
+const paginas = catalogo ? Math.max(1, Math.ceil(catalogo.total / PLP_POR_PAGINA)) : 1;
+// La página ya no existe, o el catálogo no responde y no hay páginas: la categoría sí abre.
+if (pagina > paginas) {
+  return Astro.redirect(ciudadParam === 'bogota' ? ruta : `${ruta}?ciudad=${encodeURIComponent(ciudadParam)}`, 302);
+}
+const titulo      = tituloPagina(node.titleSeo, pagina);
+const descripcion = pagina > 1 ? `Página ${pagina} de ${paginas}. ${node.metaDesc}` : node.metaDesc;
 
 // Sin catálogo: lo guardado a las 4 a. m. si existe; si no, en vivo con un tope de 4 s y el cliente completa.
 let report: Record<string, any> | null = null;
@@ -161,7 +171,7 @@ const itemListSchema = topOffers.length > 0 ? {
   numberOfItems: topOffers.length,
   itemListElement: topOffers.map((o, idx) => ({
     '@type': 'ListItem',
-    position: idx + 1,
+    position: (pagina - 1) * PLP_POR_PAGINA + idx + 1,
     item: {
       '@type': 'Product',
       name: o.name,
@@ -275,10 +285,11 @@ const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre
     <GoogleAdSense />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{node.titleSeo}</title>
-    <meta name="description" content={node.metaDesc} />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {pagina > MAX_INDEXABLE && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:title" content={node.titleSeo} />
+    <meta property="og:title" content={titulo} />
     <meta property="og:description" content={verdict
       ? `${verdict.headline} · ${cop(verdict.price)} en ${verdict.store_name}`
       : node.metaDesc} />
@@ -304,14 +315,14 @@ const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre
       city={city}
       crumbs={crumbData}
       offers={topOffers}
-      catalogo={catalogo && collNode ? { id: collNode.id, ...catalogo } : null}
+      catalogo={catalogo && collNode ? { id: collNode.id, pagina, ruta, ...catalogo } : null}
       verdict={verdict}
       errorMsg={errorMsg}
       huinchaItems={huinchaItems}
       huinchaKicker={huinchaKicker}
       huinchaSubtitle={huinchaSubtitle}
       esCategoria
-      rutaGuia={collNode ? collNode.slugPath : taxPath}
+      rutaGuia={pagina > 1 ? undefined : collNode ? collNode.slugPath : taxPath}
       updatedAt={updatedAt}
       related={related}
     />
