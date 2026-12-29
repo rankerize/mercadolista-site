@@ -28,7 +28,7 @@ Ninguna avisa por su cuenta si falla: hay que mirar el registro.
 2. Unir los cambios en una carpeta aparte (`git worktree`), no en la de trabajo.
 3. Correr `npm test` y `npm run build` con todo unido.
 4. Los asistentes de IA **piden el visto bueno** de la persona con quien trabajan, diciendo qué se publica. El equipo con permiso de escritura publica directo ([cómo trabajar](../../CONTRIBUTING.md)).
-5. Después de publicar, abrir las páginas principales en el sitio y `/sitemap-productos.xml` hasta que responda 200 ([ERR-031](../BITACORA_DE_ERRORES.md)).
+5. Después de publicar, abrir las páginas principales en el sitio.
 
 `package.json` declara módulos ES, pero Hostinger carga el arranque con `require()`. Por eso el archivo **debe ser `server.cjs`** ([ERR-005](../BITACORA_DE_ERRORES.md)).
 

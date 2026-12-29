@@ -19,7 +19,8 @@
 
 - Éxito y Carulla cuentan como una sola cadena: son del mismo grupo y casi siempre tienen el mismo precio.
 - Son cerca de 14.000 a propósito: las páginas de producto aceptan 10 nuevas por minuto de los robots, unas 14.400 al día.
-- Se guarda 6 horas en memoria. Con el catálogo apagado responde 404; si la base falla, la última lista o 503.
+- La lista se calcula cada noche al rehacer la vitrina y queda en `catalogo.sitemap`. Si tiene más de 3 días, la función la devuelve vacía.
+- La web la guarda 6 horas en memoria. Con el catálogo apagado responde 404; si la base falla, la última lista o 503.
 - No lleva `lastmod`, porque no se guarda cuándo cambió cada precio.
 - Antes de publicarlo hay que instalar la función: aplicar `plp.sql` en Supabase y después `verificar.sql`.
 

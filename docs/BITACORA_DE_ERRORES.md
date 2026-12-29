@@ -362,10 +362,10 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Fecha:** 2026-12-29 (en producción)
 * **Componente:** SEO / Catálogo / Supabase
 * **Síntoma / Mensaje Exacto:** `/sitemap-productos.xml` respondió 503 dos veces seguidas y a la tercera cargó, en 3,2 segundos.
-* **Causa Raíz (Root Cause):** al reiniciarse, la web pierde la lista guardada y la vuelve a pedir. La consulta tarda 0,5 s con los datos en memoria. Hipótesis: en frío pasa de los 3 segundos que Supabase da a los visitantes, y la corta.
-* **Solución Aplicada o Workaround:** ninguna definitiva. Se recupera al volver a abrirlo y dura seis horas guardado. Propuesta: dejar la lista calculada en una tabla al terminar la copia nocturna.
-* **Regla Preventiva:** después de cada publicación, abrir `/sitemap-productos.xml` hasta que responda 200.
-* **Estado:** **abierto.**
+* **Causa Raíz (Root Cause):** al reiniciarse, la web pierde la lista guardada y la vuelve a pedir. La consulta tarda 0,5 s con los datos en memoria. Lee unas 30.000 páginas de datos (cerca de 230 MB) cada vez; hipótesis: en frío pasa de los 3 segundos que Supabase da a los visitantes, y la corta.
+* **Solución Aplicada o Workaround:** la lista queda calculada en `catalogo.sitemap` cada vez que se rehace la vitrina. En una base temporal recién reiniciada, un visitante la leyó en 11 milésimas de segundo. Instalado en Supabase el 2026-12-29: la misma lista de 13.983 productos, en 0,1 s por la API.
+* **Regla Preventiva:** después de cada publicación, lo que un visitante pide a la base debe estar calculado de antes si recorre tablas completas. Medirlo también en frío.
+* **Estado:** resuelto el 2026-12-29.
 
 ---
 

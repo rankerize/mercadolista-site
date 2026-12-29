@@ -232,7 +232,7 @@ De ERR-021 a ERR-032 en `BITACORA_DE_ERRORES.md`. Siguen abiertos ERR-013, ERR-0
 ### Pendientes, por prioridad
 
 1. **Desarrollo:** revisar la copia del 30 de diciembre, la primera con el catálogo encendido y Astro 7, y la carga del VPS.
-2. **Desarrollo:** dejar calculado el sitemap de productos cada noche, para que no falle al publicar (ERR-031).
+2. ~~Dejar calculado el sitemap de productos cada noche (ERR-031).~~ Hecho el mismo 29 de diciembre.
 3. **César:** enviar `https://mercadolista.com/sitemap.xml` en Search Console.
 4. **Desarrollo:** arreglar el botón «Ingresar» (ERR-029) y las etiquetas de los filtros (ERR-030).
 5. **César:** cambiar la clave de Resend (ERR-015) y poner `GEMINI_API_KEY` en Hostinger (ERR-013).

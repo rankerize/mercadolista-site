@@ -7,7 +7,7 @@ begin
   foreach rol in array array['anon', 'authenticated'] loop
     if has_schema_privilege(rol, 'catalogo', 'usage') then raise exception '% entra al esquema catalogo', rol; end if;
     execute format('set local role %I', rol);
-    foreach t in array array['tiendas', 'categorias', 'productos', 'ofertas', 'precios', 'sincronizaciones', 'vitrina'] loop
+    foreach t in array array['tiendas', 'categorias', 'productos', 'ofertas', 'precios', 'sincronizaciones', 'vitrina', 'sitemap'] loop
       foreach accion in array array['select 1 from catalogo.%I limit 1', 'delete from catalogo.%I', 'insert into catalogo.%I default values'] loop
         begin
           execute format(accion, t);
