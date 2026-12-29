@@ -6,6 +6,8 @@ Construido en **Astro 7 (SSR)** con Node.js y TypeScript. Los usuarios y las lis
 
 La documentación, con un archivo por función y las bitácoras, empieza en [`docs/README.md`](docs/README.md). Las reglas para agentes están en [`AGENTS.md`](AGENTS.md).
 
+**¿Vas a programar aquí?** Empieza por [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ---
 
 ## Características
