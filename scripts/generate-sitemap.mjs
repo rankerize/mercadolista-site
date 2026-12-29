@@ -31,6 +31,12 @@ addUrl('page', '/perfil', '0.8', 'weekly');
 addUrl('page', '/privacidad', '0.5', 'monthly');
 addUrl('page', '/terminos', '0.5', 'monthly');
 
+// Las tiendas de STORES (src/lib/providers/index.ts); tests/tiendas.test.ts avisa si falta una.
+addUrl('page', '/tiendas', '0.8', 'daily');
+for (const id of ['exito', 'carulla', 'jumbo', 'olimpica', 'd1', 'alkosto', 'ktronix', 'falabella', 'easy']) {
+  addUrl('page', `/tiendas/${id}`, '0.8', 'daily');
+}
+
 // 2. categoria: índice de categorías, árbol TaxCo y taxonomía CSV
 addUrl('categoria', '/categoria', '0.9', 'daily');
 

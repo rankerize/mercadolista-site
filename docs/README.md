@@ -15,6 +15,7 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 | [Compras internacionales](funciones/compras-internacionales.md) | `/` | ✅ Publicada |
 | [Categorías](funciones/categorias.md) | `/categoria` | ✅ Publicadas, con el catálogo propio encendido |
 | [Búsquedas guardadas y colecciones](funciones/busquedas-guardadas.md) | `/collection` | ✅ Activas |
+| [Páginas de tienda](funciones/tiendas.md) | `/tiendas` | ✅ Publicadas |
 | [Alertas de ofertas por correo](funciones/alertas-por-correo.md) | `/alertas` | ✅ Activas |
 | [Avísame si baja](funciones/avisame-si-baja.md) | Botón en productos | ✅ Activo |
 | [Asistente](funciones/asistente.md) | `/asistente` | 🟡 Sin IA en producción |

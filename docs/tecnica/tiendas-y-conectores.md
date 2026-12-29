@@ -34,3 +34,4 @@ Cada consulta espera máximo 12 segundos. Si una tienda falla, las demás se mue
 3. Añadir el nombre de su tarjeta en `src/lib/payments.ts`, si tiene.
 4. Revisar dónde hay listas de tiendas propias: `src/lib/tiendasHome.ts` y `src/lib/portalesHome.ts`.
 5. Escribir una prueba con una respuesta real guardada.
+6. Darle página en `/tiendas`: su texto en `src/lib/tiendas.ts` y su dirección en `scripts/generate-sitemap.mjs`. Un test avisa si falta.
