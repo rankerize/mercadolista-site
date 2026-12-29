@@ -51,7 +51,7 @@ const datos = await resumenTiendas();
     <main class="cat-page-container">
       <Migas migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Tiendas' }]} />
       <h1>Tiendas</h1>
-      <p>Elige una tienda para ver sus rebajas de hoy y en qué productos sale más barata que las demás. Los precios son de Bogotá.</p>
+      <p>Elige una tienda para ver sus rebajas de hoy y en qué productos sale más barata que las demás. Los precios son de Bogotá o, si la tienda no vende allí, de su ciudad.</p>
       <ul class="tiendas-lista" role="list">
         {TIENDAS.map((t) => {
           const gana = datos?.tiendas[t.id]?.gana ?? 0;
@@ -59,7 +59,7 @@ const datos = await resumenTiendas();
             <li>
               <a href={`/tiendas/${t.id}`}>
                 <SelloTienda tienda={t.id} lado={48} />
-                <span><strong>{t.nombre}</strong><small>{t.tipo}</small>{gana >= 3 && <small>{`Más barata en ${gana.toLocaleString('es-CO')} productos`}</small>}</span>
+                <span><strong>{t.nombre}</strong><small>{t.tipo}{t.soloSocios && ' · Solo socios'}{t.ciudad.id !== 'bogota' && ` · ${t.ciudad.name}`}</small>{gana >= 3 && <small>{`Más barata en ${gana.toLocaleString('es-CO')} productos`}</small>}</span>
               </a>
             </li>
           );

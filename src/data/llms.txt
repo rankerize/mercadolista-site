@@ -8,19 +8,7 @@ Mercado Lista (https://mercadolista.com) es una plataforma web inteligente dise�
 
 Cada tienda tiene su página en `https://mercadolista.com/tiendas/{tienda}`, por ejemplo `/tiendas/falabella`.
 
-### Supermercados y Consumo Masivo
-- **Éxito**: Catálogo completo de supermercado y promociones con Tarjeta Éxito / Tuya.
-- **Carulla**: Productos frescos, licores y ofertas con Tarjeta Carulla / Mastercard.
-- **Jumbo (Cencosud)**: Descuentos regulares y precios especiales con Tarjeta Cencosud.
-- **Olímpica**: Precios locales y promociones con Tarjeta Olímpica.
-- **D1**: Precios bajos en marcas propias y productos de canasta familiar.
-
-### Tecnología y Hogar
-- **Alkosto**: Ofertas en electrodomésticos, cómputo y tecnología con Tarjeta Alkosto.
-- **Ktronix**: Especialistas en tecnología y telefonía.
-- **Falabella**: Precios normales, ofertas web y precios exclusivos con Tarjeta CMR Falabella.
-- **Easy**: Hogar, construcción y remodelación con Tarjeta Cencosud.
-- **PriceSmart**: Club de compras; requiere membresía. En Bogotá, Medellín, Cali, Barranquilla, Bucaramanga y Pereira.
+{{tiendas}}
 
 ### Tiendas Internacionales con Envío a Colombia
 - **Amazon**: Precios convertidos a pesos colombianos (COP), cálculo de flete o verificación de envío internacional gratuito según el monto mínimo.

@@ -33,6 +33,7 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 ## Parte técnica
 
 - [Cómo trabajar en el proyecto](../CONTRIBUTING.md): instalar, publicar cambios y cuidados
+- [Agregar una tienda](tecnica/agregar-una-tienda.md)
 - [Tiendas y conectores](tecnica/tiendas-y-conectores.md)
 - [Rutas de la API](tecnica/api.md)
 - [Publicación, servidores y variables](tecnica/despliegue-y-variables.md)

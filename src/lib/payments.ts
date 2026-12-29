@@ -1,15 +1,9 @@
+import { FICHAS } from './fichasTiendas';
 import { parseCop, stripAccents } from './normalize';
 
-export const STORE_CARD_NAMES: Record<string, string> = {
-  jumbo: 'Tarjeta Cencosud',
-  easy: 'Tarjeta Cencosud',
-  exito: 'Tarjeta Éxito',
-  carulla: 'Tarjeta Carulla',
-  olimpica: 'Tarjeta Olímpica',
-  alkosto: 'Tarjeta Alkosto',
-  ktronix: 'Tarjeta Ktronix',
-  falabella: 'Tarjeta CMR',
-};
+export const STORE_CARD_NAMES: Record<string, string> = Object.fromEntries(
+  FICHAS.flatMap((f) => (f.tarjeta ? [[f.id, f.tarjeta]] : [])),
+);
 
 const TEASER_TOKENS: Record<string, string[]> = {
   jumbo: ['tmc', 'cencosud'],

@@ -57,7 +57,7 @@ const t = totales(items, tiendas);
 
 <script>
   import { totales, type ItemCanasta } from '../lib/canastaHome';
-  import { estiloSello, selloDe } from '../lib/sellosTienda';
+  import { selloDe } from '../scripts/sellos';
 
   const caja = document.querySelector<HTMLElement>('.canasta');
   if (caja) {
@@ -82,8 +82,9 @@ const t = totales(items, tiendas);
         li.querySelector('[data-nombre]')!.textContent = fila.nombre;
         const id = tiendas.find((x) => x.nombre === fila.nombre)!.id;
         const sello = li.querySelector<HTMLElement>('[data-sello]')!;
-        sello.style.cssText = `--lado:26px;${estiloSello(id)}`;
-        sello.textContent = selloDe(id).letra;
+        const { letra, fondo, texto } = selloDe(id);
+        sello.style.cssText = `--lado:26px;background:${fondo};color:${texto}`;
+        sello.textContent = letra;
         li.querySelector('[data-total]')!.textContent = pesos(fila.total);
         li.querySelector<HTMLElement>('.canasta-barra')!.style.width = `${(fila.total / t.ultima.total) * 100}%`;
       });

@@ -132,11 +132,13 @@ async function enAlgolia(store: Algolia, ean: string): Promise<EnUnaTienda | nul
 }
 
 // Los títulos de Jumbo y Olímpica traen la marca escrita normal; los de Éxito, en mayúsculas.
-const PREFERENCIA = ['jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'exito', 'carulla', 'megatiendas'];
+// Las que no están aquí van al final.
+const PREFERENCIA = ['jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'exito', 'carulla'];
+const turno = (tienda: string) => (PREFERENCIA.includes(tienda) ? PREFERENCIA.indexOf(tienda) : PREFERENCIA.length);
 
 export function armarProducto(ean: string, halladas: EnUnaTienda[], fallaron: string[], medido: Date): Omit<Producto, 'similares'> | null {
   if (!halladas.length) return null;
-  const enOrden = [...halladas].sort((a, b) => PREFERENCIA.indexOf(a.tienda) - PREFERENCIA.indexOf(b.tienda));
+  const enOrden = [...halladas].sort((a, b) => turno(a.tienda) - turno(b.tienda));
   const conMas = <T>(de: (h: EnUnaTienda) => T[]) => enOrden.reduce((a, b) => (de(b).length > de(a).length ? b : a));
   const conFicha = conMas((h) => h.datos);
   return {

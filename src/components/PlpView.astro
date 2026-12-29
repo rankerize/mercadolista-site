@@ -4,6 +4,7 @@ import CategorySeoFaq from './CategorySeoFaq.astro';
 import { contenidoCategoria, type ContenidoSeo } from '../lib/guiasDepartamentos';
 import SeguirModal from './SeguirModal.astro';
 import { cop } from '../lib/normalize';
+import { estiloSello, SELLOS } from '../lib/sellosTienda';
 import { enlaceProducto } from '../lib/enlaceProducto';
 import { verdictCard } from '../lib/verdictCard';
 import { pagerHtml } from '../lib/paginacion';
@@ -124,6 +125,9 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 const card = verdict ? verdictCard(verdict, offers, paginaActual > 1) : null;
 const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheaper.name, city.id) || card.cheaper.url : null;
 ---
+
+{/* El color de cada tienda sale de su ficha. */}
+<style is:inline set:html={Object.keys(SELLOS).map((id) => `.store-pill.store-pill--${id}{${estiloSello(id)}}`).join('')}></style>
 
     <main class="cat-page-container" id="cat-page-container" data-query={query} data-modo={esCategoria ? 'categoria' : undefined} data-city={city.id} data-initial-count={topOffers.length} data-catalogo={catalogo?.id} data-total={total} data-pagina={paginaActual} data-ruta={catalogo?.ruta} data-vivo-pendiente={catalogo && !catalogo.vivoListo ? '1' : undefined}>
       {/* ── Miga de pan (Breadcrumb) ─────────────────────────────────── */}
@@ -450,7 +454,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
               <div class="cat-live-spinner"></div>
               <div class="cat-live-loader-text">
                 <h3 class="cat-live-loading-title">Consultando precios en tiempo real…</h3>
-                <p class="cat-live-loading-subtitle">Buscando "{query}" en Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto y Falabella</p>
+                <p class="cat-live-loading-subtitle">Buscando "{query}" en las tiendas de tu ciudad</p>
               </div>
             </div>
             <div class="cat-skeleton-grid">
@@ -483,7 +487,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
                   role="listitem"
                 >
                   <div class="card-top-badges">
-                    <span class={`store-pill store-pill--${o.store_name.toLowerCase().replace(/[^a-z0-9]/g, '')}`}>
+                    <span class={`store-pill store-pill--${o.store_id}`}>
                       {o.store_name}
                     </span>
                     {hasDiscount && discountPct > 0 && (
@@ -885,7 +889,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         const discountPct = hasDiscount ? Math.round(((o.list_price - o.price) / o.list_price) * 100) : 0;
         const pagina = enlaceProducto(o.ean, o.name, currentCity);
         const foto = `<img src="${escapeHtml(o.image || '')}" alt="${pagina ? '' : escapeHtml(o.name)}" class="card-thumb" width="140" height="140" loading="lazy" />`;
-        const storePillClass = `store-pill store-pill--${o.store_name.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+        const storePillClass = `store-pill store-pill--${escapeHtml(o.store_id)}`;
 
         return `
           <article
@@ -2149,41 +2153,6 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         color: #334155;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-      }
-
-      .store-pill--falabella {
-        background: #0e6a45;
-        color: #ffffff;
-      }
-
-      .store-pill--pricesmartsocios {
-        background: #00508f;
-        color: #ffffff;
-      }
-
-      .store-pill--alkosto, .store-pill--ktronix {
-        background: #1e3a8a;
-        color: #ffffff;
-      }
-
-      .store-pill--exito {
-        background: #fef08a;
-        color: #854d0e;
-      }
-
-      .store-pill--jumbo {
-        background: #fee2e2;
-        color: #991b1b;
-      }
-
-      .store-pill--carulla {
-        background: #ecfdf5;
-        color: #065f46;
-      }
-
-      .store-pill--d1 {
-        background: #dbeafe;
-        color: #1e40af;
       }
 
       .discount-pill {

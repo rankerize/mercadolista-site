@@ -1,16 +1,16 @@
 ---
 // Pie de página de todo el sitio. Lo que cada página quiera añadir (una nota, por ejemplo) va en el slot.
 import SelloTienda from './SelloTienda.astro';
-import { TIENDAS } from '../lib/tiendas';
+import { porFila, TIENDAS } from '../lib/tiendas';
 ---
 
 <footer class="pie">
   <div class="pie-dentro">
     <nav aria-labelledby="pie-tiendas">
       <h2 id="pie-tiendas"><a href="/tiendas">Tiendas que comparamos</a></h2>
-      <ul class="pie-tiendas" style={`--n:${TIENDAS.length}`}>
+      <ul class="pie-tiendas" style={`--n:${TIENDAS.length};--movil:${porFila(TIENDAS.length)}`}>
         {TIENDAS.map((t) => (
-          <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={44} />{t.nombre.replace(' (socios)', '')}</a></li>
+          <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={44} />{t.nombre}</a></li>
         ))}
       </ul>
     </nav>
@@ -45,5 +45,5 @@ import { TIENDAS } from '../lib/tiendas';
   .pie .pie-enlaces { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.18); }
   .pie-enlaces a { display: inline-block; padding: 0.55rem 0; }
   .pie-legal { margin: 0.8rem 0 0; font-size: 0.85rem; }
-  @media (max-width: 720px) { .pie .pie-tiendas { grid-template-columns: repeat(5, minmax(0, 1fr)); } .pie-tiendas a { font-size: 0.8rem; } }
+  @media (max-width: 720px) { .pie .pie-tiendas { grid-template-columns: repeat(var(--movil), minmax(0, 1fr)); } .pie-tiendas a { font-size: 0.8rem; } }
 </style>

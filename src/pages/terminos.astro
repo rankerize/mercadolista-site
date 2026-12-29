@@ -1,4 +1,5 @@
 ---
+import { FICHAS } from '../lib/fichasTiendas';
 // src/pages/terminos.astro
 import '../styles/styles.css';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
@@ -50,7 +51,7 @@ import PieSitio from '../components/PieSitio.astro';
 
         <h2>2. Naturaleza del Servicio</h2>
         <p>
-          Mercado Lista es una herramienta digital de carácter puramente <strong>informativo y comparativo</strong>. Su propósito es facilitar a los consumidores en Colombia la comparación de precios públicos de productos de consumo masivo, tecnología y hogar en distintas cadenas de supermercados y plataformas de comercio electrónico (como Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella, Easy, Megatiendas, PriceSmart, Amazon, eBay y AliExpress).
+          Mercado Lista es una herramienta digital de carácter puramente <strong>informativo y comparativo</strong>. Su propósito es facilitar a los consumidores en Colombia la comparación de precios públicos de productos de consumo masivo, tecnología y hogar en distintas cadenas de supermercados y plataformas de comercio electrónico (como {FICHAS.map((f) => f.nombre).join(', ')}, Amazon, eBay y AliExpress).
         </p>
         <p>
           <strong>Mercado Lista no vende directamente ninguno de los productos listados</strong>, no procesa pagos por compra de víveres ni gestiona envíos o devoluciones. Cualquier transacción de compraventa se celebra de forma exclusiva entre el usuario y la tienda o comercio final correspondiente.

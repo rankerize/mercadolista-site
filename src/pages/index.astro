@@ -20,8 +20,8 @@ import HomeBasicos from '../components/HomeBasicos.astro';
 import HomeFichas from '../components/HomeFichas.astro';
 import { basicosHome } from '../lib/basicosHome';
 import { fechaCorta } from '../lib/copiaDiaria';
-import { TIENDAS } from '../lib/tiendas';
-import { atiende, STORES } from '../lib/providers';
+import { porFila, tiendasEn } from '../lib/tiendas';
+import { SELLOS } from '../lib/sellosTienda';
 import { portalesHome } from '../lib/portalesHome';
 import { vitrinasHome } from '../lib/vitrinasHome';
 import { comparable, preciosHome, TIENDAS_HOME } from '../lib/homePrecios';
@@ -44,11 +44,7 @@ Astro.response.headers.set('Vary', 'Cookie');
 Astro.response.headers.set('Cache-Control', 'private, no-cache');
 
 const [datos, portales, vitrinas, basicos] = await Promise.all([preciosHome(conPrecios), portalesHome(conPrecios), vitrinasHome(conPrecios), basicosHome(conPrecios)]);
-// Las tiendas que venden en la ciudad elegida. Las que no tienen página propia abren su sitio.
-const tiendasCiudad = STORES.filter((s) => atiende(s, elegida.id)).map((s) => {
-  const propia = TIENDAS.some((t) => t.id === s.id);
-  return { id: s.id, nombre: s.name.replace(' (socios)', ''), soloSocios: s.name.includes('(socios)'), propia, url: propia ? `/tiendas/${s.id}` : s.site };
-});
+const tiendasCiudad = tiendasEn(elegida.id);
 const fechaVitrinas = vitrinas && fechaCorta(vitrinas.medido_en);
 const elegir = (eans: string[]) => eans.map((ean) => datos?.productos.get(ean)).filter(comparable);
 const portada = elegir(PORTADA);
@@ -267,9 +263,9 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
 
         <div class="home-tiendas">
           <p>En {elegida.name} comparamos en</p>
-          <ul style={`--n:${tiendasCiudad.length}`}>
+          <ul style={`--n:${tiendasCiudad.length};--movil:${porFila(tiendasCiudad.length)}`}>
             {tiendasCiudad.map((t) => (
-              <li><a href={t.url} target={t.propia ? undefined : '_blank'} rel={t.propia ? undefined : 'noopener'}><SelloTienda tienda={t.id} lado={38} />{t.nombre}{t.soloSocios && <small>Solo socios</small>}</a></li>
+              <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={38} />{t.nombre}{t.soloSocios && <small>Solo socios</small>}</a></li>
             ))}
           </ul>
         </div>
@@ -336,6 +332,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
 
     <AssistantChatWidget />
 
+    <script is:inline type="application/json" id="sellos" set:html={JSON.stringify(SELLOS)} />
     <script src="../scripts/app.ts"></script>
 
     <script>
@@ -421,7 +418,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
       .home-tiendas small { margin-top: -0.25rem; color: var(--muted); font-size: 0.7rem; }
       .home-tiendas a :global(.sello) { transition: transform 0.18s; }
       .home-tiendas a:hover :global(.sello) { transform: translateY(-4px); }
-      @media (max-width: 560px) { .home-tiendas ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      @media (max-width: 560px) { .home-tiendas ul { grid-template-columns: repeat(var(--movil), minmax(0, 1fr)); } }
       .home-top:not(:has(#tab-local.is-active)) .home-tiendas { display: none; }
       .results:not([hidden]) { margin-bottom: 2rem; }
       #status:empty { min-height: 0; margin: 0; }

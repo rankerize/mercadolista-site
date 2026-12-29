@@ -1,119 +1,50 @@
 // Páginas /tiendas y /tiendas/{tienda}: qué se encuentra en cada tienda y dónde sale más barata.
-// Todo sale de los precios guardados cada día (search_pages), que ya reúnen a las diez tiendas:
-// abrir una de estas páginas nunca consulta a las tiendas.
+// Los precios salen de lo guardado cada día (search_pages) en Bogotá. De la tienda que no está allí se lee
+// una muestra una vez al día (`muestraDe`); las demás no se consultan al abrir estas páginas.
 import { eanValido, enlaceProducto } from './enlaceProducto';
 import type { ContenidoSeo } from './guiasDepartamentos';
 import { PREGUNTA_PRECIOS } from './guiasDepartamentos';
 import { cop } from './normalize';
 import { STORE_CARD_NAMES } from './payments';
-import { atiende, STORES } from './providers';
+import { findCity } from './cities';
+import { copiaDiaria } from './copiaDiaria';
+import { FICHAS, type FichaTienda } from './fichasTiendas';
+import { atiende, searchStores } from './providers';
 import { cacheConfig } from './searchCache';
 import { seedSlug } from './searchKeys';
 import { SEEDS } from './searchSeeds';
 import { isProduct } from './searchSnapshot';
-import type { Offer } from './types';
+import type { City, Offer } from './types';
 
 export interface Tienda {
   id: string;
   nombre: string;
   tipo: string;
   sitio: string;
+  soloSocios: boolean;
+  /** De dónde son los precios de su página: Bogotá o, si no vende allí, su primera ciudad. */
+  ciudad: City;
 }
 
-const TIPOS: Record<string, string> = {
+const TIPOS: Record<FichaTienda['clase'], string> = {
   supermercado: 'Supermercado',
   tecnologia: 'Tecnología y hogar',
   hogar: 'Hogar y construcción',
 };
 
-// Las páginas de tienda usan los precios guardados de Bogotá: solo entran las que venden allí.
-export const TIENDAS: Tienda[] = STORES.filter((s) => atiende(s, 'bogota')).map((s) => ({
-  id: s.id, nombre: s.name, tipo: s.id === 'ktronix' ? 'Tecnología' : TIPOS[s.kind], sitio: s.site,
+const vendeEn = (f: FichaTienda, ciudad: string) => atiende({ cities: f.ciudades }, ciudad);
+
+export const TIENDAS: Tienda[] = FICHAS.map((f) => ({
+  id: f.id, nombre: f.nombre, tipo: f.tipo ?? TIPOS[f.clase], sitio: f.sitio, soloSocios: f.soloSocios ?? false,
+  ciudad: findCity(vendeEn(f, 'bogota') ? 'bogota' : f.ciudades![0]),
 }));
 
-/** Texto propio de cada tienda. Nada que caduque: los números se calculan con los precios del día. */
-const TEXTOS: Record<string, { intro: string; consejos: [string, string][]; pregunta: [string, string] }> = {
-  exito: {
-    intro: 'Éxito reúne mercado, aseo, tecnología y electrodomésticos en un mismo sitio, así que sirve para comparar tanto una bolsa de arroz como un televisor.',
-    consejos: [
-      ['Compara también con Carulla', 'Son del mismo grupo y muchos productos cuestan igual en las dos.'],
-      ['Mira quién vende', 'Algunos productos los vende y despacha otro comercio dentro del sitio. La ficha lo indica.'],
-    ],
-    pregunta: ['¿Éxito y Carulla tienen los mismos precios?', 'En muchos productos sí, porque son del mismo grupo, pero no siempre. Abre el producto en Mercado Lista para ver los dos precios juntos.'],
-  },
-  carulla: {
-    intro: 'Carulla es un supermercado con buena variedad de frescos, quesos, panadería y vinos. Aquí se ve cuándo cobra lo mismo que las demás y cuándo conviene mirar otra tienda.',
-    consejos: [
-      ['Revisa el mismo producto en Éxito', 'Son del mismo grupo: si el precio es igual, decide por el envío.'],
-      ['Compara los frescos por peso', 'En carnes, quesos y frutas, mira el precio por gramo o por kilo.'],
-    ],
-    pregunta: ['¿Carulla es más cara que los demás supermercados?', 'Depende del producto. Las marcas que venden todos se pueden comparar una por una; en los productos propios o de selección, compara por peso con uno parecido.'],
-  },
-  jumbo: {
-    intro: 'Jumbo combina supermercado con hogar, electrodomésticos y tecnología. Varias de sus ofertas tienen dos precios: el normal y otro con la tarjeta de la tienda.',
-    consejos: [
-      ['Separa los dos precios', 'Mira cuál aplica a cualquier medio de pago y cuál exige la tarjeta.'],
-      ['Compara los paquetes por unidad', 'En promociones por cantidad, divide el total entre las unidades que recibes.'],
-    ],
-    pregunta: ['¿Jumbo y Easy son la misma empresa?', 'Las dos marcas son de Cencosud y comparten tarjeta, pero son tiendas distintas: Jumbo es supermercado y Easy se dedica al hogar y la construcción.'],
-  },
-  olimpica: {
-    intro: 'Olímpica vende mercado, aseo, cuidado personal y electrodomésticos. Sus rebajas cambian con frecuencia, por eso conviene comparar el precio del día.',
-    consejos: [
-      ['Confirma si es por kilo o por unidad', 'En frutas y verduras, un mismo producto puede venderse de las dos formas.'],
-      ['Compara el precio final', 'Un descuento grande no siempre deja el precio más bajo: míralo frente a las otras tiendas.'],
-    ],
-    pregunta: ['¿Los precios de Olímpica cambian según la ciudad?', 'Pueden cambiar. Los de esta página son de Bogotá; en el buscador puedes elegir otra ciudad.'],
-  },
-  d1: {
-    intro: 'D1 trabaja con un surtido corto y muchas marcas propias. Por eso casi no comparte códigos de barras con las demás tiendas: la comparación justa es por contenido y tipo de producto.',
-    consejos: [
-      ['Compara por gramo, mililitro o unidad', 'Las marcas propias vienen en tamaños distintos a los de las marcas conocidas.'],
-      ['Lee la etiqueta', 'Revisa los ingredientes y el contenido antes de cambiar tu marca habitual.'],
-    ],
-    pregunta: ['¿Por qué D1 aparece en menos productos?', 'Porque su surtido es más corto que el de un hipermercado y muchas de sus marcas solo se venden allí.'],
-  },
-  alkosto: {
-    intro: 'Alkosto es una de las tiendas para comparar televisores, celulares, computadores y electrodomésticos. Casi todo su catálogo tiene código de barras, así que se puede comparar el mismo modelo.',
-    consejos: [
-      ['Compara la referencia exacta', 'Dos equipos con nombre parecido pueden cambiar en memoria, tamaño o año.'],
-      ['Revisa también Ktronix', 'Son de la misma empresa y suelen tener el mismo precio; puede cambiar la disponibilidad.'],
-    ],
-    pregunta: ['¿Alkosto y Ktronix tienen los mismos precios?', 'En la mayoría de los productos que comparten, sí: son de la misma empresa. Aun así, revisa los dos, porque pueden cambiar la promoción o la disponibilidad.'],
-  },
-  ktronix: {
-    intro: 'Ktronix se especializa en tecnología: celulares, computadores, audio, video y videojuegos. Aquí puedes ver qué ofrece hoy y si otra tienda tiene el mismo modelo por menos.',
-    consejos: [
-      ['Confirma la capacidad y la conexión', 'En celulares y portátiles, revisa memoria, almacenamiento y si es 4G o 5G.'],
-      ['Compara la garantía', 'Pregunta cuánto dura, quién responde y qué necesitas para reclamarla.'],
-    ],
-    pregunta: ['¿Qué diferencia hay entre Ktronix y Alkosto?', 'Son de la misma empresa. Ktronix se enfoca en tecnología y Alkosto suma electrodomésticos, hogar y otras categorías.'],
-  },
-  falabella: {
-    intro: 'Falabella vende tecnología, hogar, electrodomésticos, moda y belleza, propia y de otros comercios. Muchos productos muestran un precio normal y otro con su tarjeta.',
-    consejos: [
-      ['Mira quién vende y despacha', 'En los productos de otros comercios pueden cambiar el envío y la forma de hacer una devolución.'],
-      ['No confundas los precios', 'El más bajo puede exigir la Tarjeta CMR. Mercado Lista compara con el precio para cualquier medio de pago.'],
-    ],
-    pregunta: ['¿Por qué no se dice en qué productos Falabella es la más barata?', 'Porque no publica el código de barras en sus listados y sin él no se puede asegurar que sea el mismo producto. Busca el modelo exacto para comparar sus precios con los de las otras tiendas.'],
-  },
-  pricesmart: {
-    intro: 'PriceSmart es un club de compras: para comprar necesitas su membresía. Vende mercado, aseo, tecnología y hogar, muchas veces en empaques grandes.',
-    consejos: [
-      ['Compara por unidad, no por empaque', 'Sus paquetes suelen traer más cantidad: mira el precio por gramo, mililitro o unidad.'],
-      ['Suma la membresía', 'Ten en cuenta cuánto cuesta y cuánto compras al año antes de decidir.'],
-    ],
-    pregunta: ['¿Necesito membresía para comprar en PriceSmart?', 'Sí. PriceSmart vende a sus socios, así que para comprar a los precios que ves aquí necesitas una membresía vigente.'],
-  },
-  easy: {
-    intro: 'Easy se dedica al hogar, la construcción, la ferretería y el jardín, y también vende electrodomésticos y productos de aseo.',
-    consejos: [
-      ['Revisa las medidas', 'En muebles, pisos y accesorios, confirma el tamaño antes de comparar el precio.'],
-      ['Suma el envío y la instalación', 'En productos grandes pueden cambiar cuál tienda conviene.'],
-    ],
-    pregunta: ['¿En Easy se consigue mercado?', 'No es un supermercado. Tiene aseo y algunos productos para la casa; para alimentos, compara en Éxito, Carulla, Jumbo, Olímpica y D1.'],
-  },
-};
+export const tiendasEn = (ciudad: string): Tienda[] => TIENDAS.filter((t) => vendeEn(fichaDe(t.id), ciudad));
+
+export const fichaDe = (id: string): FichaTienda => FICHAS.find((f) => f.id === id)!;
+
+/** Cuántas por fila en celular, sin dejar una sola en la última. */
+export const porFila = (n: number): number => [5, 4, 3].find((c) => n % c !== 1) ?? 5;
 
 export interface Ficha {
   nombre: string;
@@ -181,7 +112,8 @@ function variados(lista: Producto[]): Offer[] {
     .map((p) => p.oferta);
 }
 
-export function resumirTiendas(filas: FilaGuardada[]): ResumenTiendas {
+/** `ciudad` va en los enlaces a producto cuando no es Bogotá: allí puede no venderse. */
+export function resumirTiendas(filas: FilaGuardada[], ciudad?: string): ResumenTiendas {
   // Una oferta por tienda y producto: el mismo artículo sale en «Leche» y en «Leche entera».
   const porTienda = new Map<string, Map<string, Producto>>();
   const porEan = new Map<string, Map<string, Offer>>();
@@ -239,7 +171,7 @@ export function resumirTiendas(filas: FilaGuardada[]): ResumenTiendas {
     const rivalDe = new Map(ganados.map((g) => [g.oferta, g.rival]));
 
     const ficha = (o: Offer): Ficha => {
-      const producto = enlaceProducto(o.ean, o.name);
+      const producto = enlaceProducto(o.ean, o.name, ciudad);
       const rival = rivalDe.get(o);
       const descuento = descuentoDe(o);
       const creible = descuento > 0 && descuento <= DESCUENTO_MAX;
@@ -275,7 +207,7 @@ const num = (n: number) => n.toLocaleString('es-CO');
 
 export function contenidoTienda(tienda: Tienda, r: ResumenTienda | null, fecha: string | null): ContenidoSeo {
   const { nombre, id } = tienda;
-  const texto = TEXTOS[id];
+  const texto = fichaDe(id);
   const tarjeta = STORE_CARD_NAMES[id];
   const parrafos = [texto.intro];
   const faqs = [{ question: texto.pregunta[0], answer: texto.pregunta[1] }];
@@ -286,7 +218,7 @@ export function contenidoTienda(tienda: Tienda, r: ResumenTienda | null, fecha: 
     faqs.unshift({
       question: `¿${nombre} es más barata que las otras tiendas?`,
       answer:
-        `Depende del producto. El ${fecha}, en Bogotá, comparamos ${num(r.comparables)} productos de ${nombre} con el mismo código de barras en otra tienda: ` +
+        `Depende del producto. El ${fecha}, en ${tienda.ciudad.name}, comparamos ${num(r.comparables)} productos de ${nombre} con el mismo código de barras en otra tienda: ` +
         `tuvo el precio más bajo en ${num(r.gana)}, empató en ${num(r.empata)} y otra tienda fue más barata en ${num(pierde)}.` +
         (mejor?.otra ? ` Por ejemplo, ${mejor.nombre} costaba ${cop(mejor.precio)} en ${nombre} y ${cop(mejor.otra.precio)} en ${mejor.otra.nombre}.` : ''),
     });
@@ -336,4 +268,45 @@ export function resumenTiendas(): Promise<ResumenTiendas | null> {
   );
   memoria = entrada;
   return entrada.datos;
+}
+
+// Lo que se busca en la tienda que no está en lo guardado.
+export const MUESTRA: Record<FichaTienda['clase'], string[]> = {
+  supermercado: ['Leche', 'Huevos', 'Arroz', 'Aceite', 'Café', 'Pasta', 'Atún', 'Azúcar', 'Pan tajado', 'Queso', 'Detergente', 'Papel higiénico', 'Shampoo', 'Pañales'],
+  tecnologia: ['Celular', 'Televisor 55 pulgadas', 'Portátil', 'Audífonos inalámbricos', 'Nevera', 'Lavadora', 'Smartwatch', 'Freidora de aire'],
+  hogar: ['Nevera', 'Lavadora', 'Freidora de aire', 'Licuadora', 'Ventilador', 'Aspiradora', 'Microondas', 'Olla arrocera'],
+};
+interface Muestra { medido_en: string; datos: ResumenTiendas | null }
+
+/** Busca la muestra en la tienda y, si publica códigos de barras, en las de su clase que venden en la misma ciudad. */
+export async function leerMuestra(tienda: Tienda, pausa = 300): Promise<Muestra> {
+  const { clase, sinCodigoDeBarras } = fichaDe(tienda.id);
+  const entra = (id: string) => id === tienda.id || (!sinCodigoDeBarras && fichaDe(id).clase === clase);
+  const medido_en = new Date().toISOString();
+  const filas: FilaGuardada[] = [];
+  for (const nombre of MUESTRA[clase]) {
+    const semilla = SEEDS.find((s) => s.name === nombre);
+    if (!semilla) continue;
+    const halladas = await searchStores(semilla.queries[0], tienda.ciudad, 24, entra);
+    filas.push({ slug: seedSlug(semilla), title: nombre, offers: halladas.flatMap((h) => h.offers), refreshed_at: medido_en });
+    // Una tras otra y con pausa: varias a la vez hacen que las tiendas respondan con error 500.
+    await new Promise((r) => setTimeout(r, pausa));
+  }
+  const datos = resumirTiendas(filas, tienda.ciudad.id);
+  if (!datos.tiendas[tienda.id].productos) throw new Error('la tienda no devolvió productos');
+  return { medido_en, datos };
+}
+
+const muestras = new Map(TIENDAS.map((t) => [
+  t.id,
+  copiaDiaria<Muestra>(`la muestra de ${t.nombre}`, { medido_en: new Date(0).toISOString(), datos: null }, () => leerMuestra(t)),
+]));
+
+/** Lo que muestra su página. La primera visita tras publicar puede salir sin productos mientras se lee la muestra. */
+export async function resumenDe(tienda: Tienda): Promise<{ fecha: string; resumen: ResumenTienda } | null> {
+  const enBogota = tienda.ciudad.id === 'bogota';
+  let datos = enBogota ? await resumenTiendas() : null;
+  // Sin nada guardado de ninguna tienda la base está caída: no se consulta a las tiendas por eso.
+  if (!enBogota || (datos && !datos.tiendas[tienda.id].productos)) datos = (await muestras.get(tienda.id)!())?.datos ?? null;
+  return datos && { fecha: datos.fecha, resumen: datos.tiendas[tienda.id] };
 }

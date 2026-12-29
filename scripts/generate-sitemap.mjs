@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { FICHAS } from '../src/lib/fichasTiendas.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -31,9 +32,9 @@ addUrl('page', '/perfil', '0.8', 'weekly');
 addUrl('page', '/privacidad', '0.5', 'monthly');
 addUrl('page', '/terminos', '0.5', 'monthly');
 
-// Las tiendas de STORES (src/lib/providers/index.ts); tests/tiendas.test.ts avisa si falta una.
+// Una página por cada ficha de tienda.
 addUrl('page', '/tiendas', '0.8', 'daily');
-for (const id of ['exito', 'carulla', 'jumbo', 'olimpica', 'd1', 'alkosto', 'ktronix', 'falabella', 'easy', 'pricesmart']) {
+for (const { id } of FICHAS) {
   addUrl('page', `/tiendas/${id}`, '0.8', 'daily');
 }
 

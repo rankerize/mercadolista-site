@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { searchStores, STORES } from '../src/lib/providers';
 import { findCity } from '../src/lib/cities';
-import { TIENDAS } from '../src/lib/tiendas';
+import { TIENDAS, tiendasEn } from '../src/lib/tiendas';
 import { VTEX, vtexEn } from '../src/lib/tiendasHome';
 
 const ids = async (ciudad: string) => {
@@ -24,9 +24,11 @@ describe('Megatiendas, solo en Cartagena', () => {
     expect(vtexEn('bogota').map((s) => s.id)).not.toContain('megatiendas');
   });
 
-  it('no entra en el inicio ni en las páginas de tienda', () => {
+  it('no entra en los precios nacionales del inicio, pero tiene su página con los de Cartagena', () => {
     expect(STORES.map((s) => s.id)).toContain('megatiendas');
     expect(VTEX.map((s) => s.id)).not.toContain('megatiendas');
-    expect(TIENDAS.map((t) => t.id)).not.toContain('megatiendas');
+    expect(TIENDAS.find((t) => t.id === 'megatiendas')?.ciudad.id).toBe('cartagena');
+    expect(tiendasEn('cartagena').map((t) => t.id)).toContain('megatiendas');
+    expect(tiendasEn('bogota').map((t) => t.id)).not.toContain('megatiendas');
   });
 });

@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { STORES } from '../src/lib/providers';
-import { TIENDAS, contenidoTienda, resumirTiendas, type FilaGuardada } from '../src/lib/tiendas';
+import { resumirTiendas, type FilaGuardada } from '../src/lib/tiendas';
 import type { Offer } from '../src/lib/types';
 
 const EAN = '7702001041510';
@@ -43,19 +42,5 @@ describe('resumirTiendas', () => {
     ])]);
     expect(tiendas.falabella.rebajas.map((f) => f.nombre)).toEqual(['Celular Marca X 128 GB']);
     expect(tiendas.falabella.rebajas[0]).toMatchObject({ externo: true, descuento: 10, antes: 1_000_000 });
-  });
-});
-
-describe('páginas de tienda', () => {
-  it('cada tienda tiene texto propio y sale en el sitemap', () => {
-    // El sitemap se rehace al compilar: lo que cuenta es la lista del generador.
-    const sitemap = readFileSync('scripts/generate-sitemap.mjs', 'utf8');
-    const intros = TIENDAS.map((t) => {
-      expect(sitemap).toContain(`'${t.id}'`);
-      const contenido = contenidoTienda(t, null, null);
-      expect(contenido.faqs.length).toBeGreaterThanOrEqual(4);
-      return contenido.parrafos[0];
-    });
-    expect(new Set(intros).size).toBe(TIENDAS.length);
   });
 });

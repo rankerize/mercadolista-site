@@ -1,4 +1,5 @@
 import { ciudadGuardada, guardarCiudad } from './ciudad';
+import { selloDe } from './sellos';
 import {
   loginWithGoogle,
   logoutUser,
@@ -273,20 +274,6 @@ let currentUserId: string | null = null;
 let currentUserObj: any = null;
 let savedLists: SavedList[] = [];
 
-const STORE_COLOR: Record<string, string> = {
-  exito: '#f2c200',
-  carulla: '#1f8f4e',
-  jumbo: '#00a34a',
-  olimpica: '#d21f3c',
-  alkosto: '#e23b2f',
-  ktronix: '#111111',
-  falabella: '#6fbf4a',
-  easy: '#f18a00',
-  d1: '#e10600',
-  megatiendas: '#0a46b4',
-  pricesmart: '#00508f',
-};
-
 function money(value: number): string {
   return new Intl.NumberFormat('es-CO', {
     style: 'currency',
@@ -337,7 +324,7 @@ function paymentLine(offer: any): HTMLElement | null {
 function storeMark(id: string, name: string): HTMLElement {
   const wrap = el('span', 'store');
   const dot = document.createElement('i');
-  dot.style.setProperty('--store', STORE_COLOR[id] || '#0e6a45');
+  dot.style.setProperty('--store', selloDe(id).fondo);
   wrap.append(dot, document.createTextNode(name));
   return wrap;
 }

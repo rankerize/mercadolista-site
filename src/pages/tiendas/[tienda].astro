@@ -8,7 +8,7 @@ import Migas from '../../components/Migas.astro';
 import SelloTienda from '../../components/SelloTienda.astro';
 import FichasTienda from '../../components/FichasTienda.astro';
 import CategorySeoFaq from '../../components/CategorySeoFaq.astro';
-import { TIENDAS, contenidoTienda, resumenTiendas } from '../../lib/tiendas';
+import { TIENDAS, contenidoTienda, fichaDe, resumenDe } from '../../lib/tiendas';
 
 const BASE = 'https://mercadolista.com';
 const ruta = Astro.params.tienda ?? '';
@@ -19,21 +19,15 @@ if (!tienda) {
   Astro.response.status = 404;
 }
 
-const datos = tienda ? await resumenTiendas() : null;
-const r = (tienda && datos?.tiendas[tienda.id]) || null;
+const datos = tienda ? await resumenDe(tienda) : null;
+const r = datos?.resumen ?? null;
 const fecha = datos?.fecha
   ? new Date(datos.fecha).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' })
   : null;
 const nombre = tienda?.nombre ?? 'Tienda no encontrada';
 const canonicalUrl = `${BASE}/tiendas/${tienda?.id ?? ''}`;
-const titulo = tienda ? `Precios de ${nombre} en Colombia hoy · Mercado Lista` : `${nombre} · Mercado Lista`;
-// Falabella no publica el código de barras y D1 no anuncia precios anteriores.
-const PROMESA: Record<string, string> = {
-  falabella: 'rebajas de hoy, productos para comparar con otras tiendas y qué revisar antes de comprar.',
-  pricesmart: 'qué vende, qué tiene rebajado, cómo comparar sus empaques grandes y qué saber de la membresía.',
-  d1: 'en qué productos sale más barata que otras tiendas, qué vende y cómo comparar sus marcas.',
-};
-const meta = `Precios de ${nombre} en Colombia: ${PROMESA[tienda?.id ?? ''] ?? 'en qué sale más barata que otras tiendas, qué tiene rebajado hoy y qué revisar antes de comprar.'}`;
+const titulo = tienda ? `Precios de ${nombre} en ${tienda.ciudad.id === 'bogota' ? 'Colombia' : tienda.ciudad.name} hoy · Mercado Lista` : `${nombre} · Mercado Lista`;
+const meta = `Precios de ${nombre} en ${tienda && tienda.ciudad.id !== 'bogota' ? tienda.ciudad.name : 'Colombia'}: ${(tienda && fichaDe(tienda.id).promesa) ?? 'en qué sale más barata que otras tiendas, qué tiene rebajado hoy y qué revisar antes de comprar.'}`;
 const migas = [
   { name: 'Inicio', item: BASE },
   { name: 'Tiendas', item: `${BASE}/tiendas` },
@@ -83,7 +77,7 @@ const migas = [
         <div>
           <h1>{nombre}</h1>
           {tienda
-            ? <p>{tienda.tipo}{r && r.productos > 0 && fecha && ` · ${r.productos.toLocaleString('es-CO')} productos revisados en Bogotá el ${fecha}`}</p>
+            ? <p>{tienda.tipo}{tienda.soloSocios && ' · Solo socios'}{r && r.productos > 0 && fecha && ` · ${r.productos.toLocaleString('es-CO')} productos revisados en ${tienda.ciudad.name} el ${fecha}`}</p>
             : <p><a href="/tiendas">Ver todas las tiendas</a></p>}
         </div>
         {tienda && <a class="tienda-sitio" href={tienda.sitio} target="_blank" rel="noopener nofollow">Ir a {nombre}</a>}
@@ -124,7 +118,7 @@ const migas = [
         <section aria-labelledby="colecciones">
           <h2 id="colecciones">Qué comparar en {nombre}</h2>
           <ul class="tienda-enlaces" role="list">
-            {r.colecciones.map((c) => <li><a href={`/collection/${c.slug}`}>{c.titulo}</a></li>)}
+            {r.colecciones.map((c) => <li><a href={`/collection/${c.slug}${tienda && tienda.ciudad.id !== 'bogota' ? `?ciudad=${tienda.ciudad.id}` : ''}`}>{c.titulo}</a></li>)}
           </ul>
         </section>
       )}

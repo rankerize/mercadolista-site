@@ -321,3 +321,12 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Permisos:** César confirmó que ya hay permiso de todas las tiendas. Esto cierra los pendientes de permisos de las entradas anteriores.
 - **Pendiente nuestro, en orden:** incluir Megatiendas y PriceSmart en el proceso diario del VPS; crear la página de Megatiendas con precios de Cartagena; copiar las cinco tiendas que faltan al catálogo (mapeo de Falabella, guiones del VPS y medir la base).
 - **Por confirmar:** si el permiso incluye usar los logos oficiales.
+
+---
+
+## 2026-12-29 — Ficha única por tienda
+
+- **Hecho:** los datos de las 11 tiendas, antes repartidos en unos diez archivos, están en `src/lib/fichasTiendas.ts`. De ahí salen buscador, inicio, pie, `/tiendas`, colores, sitemap, `/llms.txt`, términos y privacidad. Guía: `docs/tecnica/agregar-una-tienda.md`.
+- **Estreno:** página de Megatiendas con precios de Cartagena, leídos una vez al día.
+- **Cambios que se ven:** las etiquetas de tienda en las categorías y los puntos de color de los resultados usan ahora los mismos colores del distintivo.
+- **Pendiente:** actualizar el proceso diario del VPS para guardar Megatiendas y PriceSmart.

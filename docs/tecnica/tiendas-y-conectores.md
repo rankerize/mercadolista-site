@@ -35,7 +35,7 @@ Megatiendas también publica precios para otras ciudades (Santa Marta, entre ell
 
 - **VTEX** (`src/lib/providers/vtex.ts`): primero pide la región de la ciudad y luego los productos. Máximo 50 por consulta.
 - **Algolia** (`src/lib/providers/algolia.ts`): lee en la portada de la tienda los datos de su buscador, los recuerda 6 horas y consulta.
-- **Bloomreach** (`src/lib/providers/pricesmart.ts`): consulta el buscador de PriceSmart con los datos públicos que la tienda envía a cada visitante, guardados en `STORES`. Si la tienda los cambia, hay que actualizarlos.
+- **Bloomreach** (`src/lib/providers/pricesmart.ts`): consulta el buscador de PriceSmart con los datos públicos que la tienda envía a cada visitante, guardados en su ficha (`src/lib/fichasTiendas.ts`). Si la tienda los cambia, hay que actualizarlos.
 - **Falabella** (`src/lib/providers/falabella.ts`): extrae los productos del JSON incluido en la página.
 
 Cada consulta espera máximo 12 segundos. Si una tienda falla, las demás se muestran.
@@ -49,9 +49,4 @@ Cada consulta espera máximo 12 segundos. Si una tienda falla, las demás se mue
 
 ## Agregar una tienda
 
-1. Averiguar qué sistema usa y revisar sus términos.
-2. Si es VTEX o Algolia, añadirla a `STORES`. Si no, crear su conector con la misma salida (`Offer`, en `src/lib/types.ts`).
-3. Añadir el nombre de su tarjeta en `src/lib/payments.ts`, si tiene.
-4. Revisar dónde hay listas de tiendas propias: `src/lib/tiendasHome.ts` y `src/lib/portalesHome.ts`.
-5. Escribir una prueba con una respuesta real guardada.
-6. Darle página en `/tiendas`: su texto en `src/lib/tiendas.ts` y su dirección en `scripts/generate-sitemap.mjs`. Un test avisa si falta.
+Sigue la guía [agregar una tienda](agregar-una-tienda.md): se llena una ficha y el resto del sitio se arma solo.

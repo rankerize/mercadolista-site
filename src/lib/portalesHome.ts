@@ -9,7 +9,8 @@ import { parseFalabella } from './providers/falabella';
 import { ALGOLIA, limpiarNombre, listaAlgolia, listaVtex, preciosEnTiendas, VTEX, type Articulo } from './tiendasHome';
 
 const MAX = 8;
-const ORDEN = ['exito', 'jumbo', 'alkosto', 'falabella', 'olimpica', 'd1', 'carulla', 'ktronix', 'easy'];
+// Las tiendas nacionales nuevas entran al final sin tocar esta lista.
+const ORDEN = [...new Set(['exito', 'jumbo', 'alkosto', 'falabella', 'olimpica', 'd1', 'carulla', 'ktronix', 'easy', ...VTEX.map((s) => s.id), ...ALGOLIA.map((s) => s.id)])];
 // Son la misma empresa y publican el mismo precio: compararlas entre sí no dice nada.
 const HERMANAS: Record<string, string> = { alkosto: 'ktronix', ktronix: 'alkosto' };
 

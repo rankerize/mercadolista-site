@@ -28,7 +28,7 @@
 
 Las [páginas 2, 3, 4… de las categorías](categorias.md#páginas-2-3-4) no van en ningún sitemap: Google llega por los enlaces del paginador.
 
-`public/robots.txt` bloquea `/api/` y permite buscadores y asistentes de IA. `public/llms.txt` describe el sitio para ellos.
+`public/robots.txt` bloquea `/api/` y permite buscadores y asistentes de IA. `/llms.txt` (`src/data/llms.txt` y las fichas de tiendas) describe el sitio para ellos.
 
 ## Medición y anuncios
 

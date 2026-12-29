@@ -4,6 +4,7 @@ import { type AlgoliaStoreConfig, searchAlgolia } from './algolia';
 import { type FalabellaStoreConfig, searchFalabella } from './falabella';
 import { type PricesmartStoreConfig, searchPricesmart } from './pricesmart';
 import { alternatesFor } from '../categorySynonyms';
+import { FICHAS } from '../fichasTiendas';
 
 export type StoreDef = {
   /** Ids de `cities.ts` donde se consulta. Sin lista, la tienda es nacional. */
@@ -18,25 +19,10 @@ export type StoreDef = {
 export const atiende = (store: { cities?: readonly string[] }, cityId: string): boolean =>
   !store.cities || store.cities.includes(cityId);
 
-// Un club por ciudad. En Bogotá, Salitre; en Cali, Cañasgordas; en Medellín, Las Américas.
-const CLUBES_PRICESMART = {
-  bogota: '6105', medellin: '6106', cali: '6102', barranquilla: '6101', bucaramanga: '6109', pereira: '6104',
-};
-
-export const STORES: readonly StoreDef[] = [
-  { type: 'vtex', id: 'exito', name: 'Éxito', kind: 'supermercado', site: 'https://www.exito.com', api_root: 'https://exitocol.vtexcommercestable.com.br', region_root: 'https://exitocol.vtexcommercestable.com.br' },
-  { type: 'vtex', id: 'carulla', name: 'Carulla', kind: 'supermercado', site: 'https://www.carulla.com', api_root: 'https://carulla.vtexcommercestable.com.br', region_root: 'https://carulla.vtexcommercestable.com.br' },
-  { type: 'vtex', id: 'jumbo', name: 'Jumbo', kind: 'supermercado', site: 'https://www.jumbocolombia.com', api_root: 'https://www.jumbocolombia.com' },
-  { type: 'vtex', id: 'olimpica', name: 'Olímpica', kind: 'supermercado', site: 'https://www.olimpica.com', api_root: 'https://www.olimpica.com' },
-  { type: 'vtex', id: 'd1', name: 'D1', kind: 'supermercado', site: 'https://www.d1.com.co', api_root: 'https://www.d1.com.co' },
-  { type: 'algolia', id: 'alkosto', name: 'Alkosto', kind: 'tecnologia', site: 'https://www.alkosto.com', home_url: 'https://www.alkosto.com/' },
-  { type: 'algolia', id: 'ktronix', name: 'Ktronix', kind: 'tecnologia', site: 'https://www.ktronix.com', home_url: 'https://www.ktronix.com/' },
-  { type: 'falabella', id: 'falabella', name: 'Falabella', kind: 'tecnologia', site: 'https://www.falabella.com.co' },
-  { type: 'vtex', id: 'easy', name: 'Easy', kind: 'hogar', site: 'https://www.easy.com.co', api_root: 'https://www.easy.com.co' },
-  { type: 'vtex', id: 'megatiendas', name: 'Megatiendas', kind: 'supermercado', site: 'https://www.megatiendas.co', api_root: 'https://www.megatiendas.co', cities: ['cartagena'] },
-  // Datos públicos del buscador de la tienda. «(socios)» avisa que se necesita membresía.
-  { type: 'pricesmart', id: 'pricesmart', name: 'PriceSmart (socios)', kind: 'supermercado', site: 'https://www.pricesmart.com', account_id: '7024', auth_key: 'ev7libhybjg5h1d1', domain_key: 'pricesmart_bloomreach_io_es', clubs: CLUBES_PRICESMART, cities: Object.keys(CLUBES_PRICESMART) },
-] as const;
+// «(socios)» avisa en los resultados que se necesita membresía.
+export const STORES: readonly StoreDef[] = FICHAS.map((f) => ({
+  id: f.id, name: f.soloSocios ? `${f.nombre} (socios)` : f.nombre, kind: f.clase, site: f.sitio, cities: f.ciudades, ...f.conexion,
+}));
 
 export function storeCatalog(): { id: string; name: string; kind: string }[] {
   return STORES.map((s) => ({ id: s.id, name: s.name, kind: s.kind }));
