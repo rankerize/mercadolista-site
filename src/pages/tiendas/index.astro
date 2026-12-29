@@ -51,7 +51,7 @@ const datos = await resumenTiendas();
     <main class="cat-page-container">
       <Migas migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Tiendas' }]} />
       <h1>Tiendas</h1>
-      <p>Elige una tienda para ver sus rebajas de hoy y en qué productos sale más barata que las demás. Los precios son de Bogotá.</p>
+      <p>Elige una tienda para ver sus productos por categoría y en cuáles sale más barata que las demás. Los precios son de Bogotá.</p>
       <ul class="tiendas-lista" role="list">
         {TIENDAS.map((t) => {
           const gana = datos?.tiendas[t.id]?.gana ?? 0;

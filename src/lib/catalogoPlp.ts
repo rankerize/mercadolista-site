@@ -174,32 +174,37 @@ export function conexion(): { url: string; key?: string } | null {
   return url && key ? { url: url.replace(/\/$/, ''), key } : null;
 }
 
-async function pedirCatalogo(body: string): Promise<any> {
+class SinFuncion extends Error {}
+
+async function pedirCatalogo(funcion: string, body: string): Promise<any> {
   // Pudo fallar otra consulta mientras esta hacía fila.
   if (Date.now() < pausaHasta) throw new Error('en pausa tras un fallo');
   const { url, key } = conexion()!;
   try {
-    const res = await fetch(`${url}/rest/v1/rpc/catalogo_plp`, {
+    const res = await fetch(`${url}/rest/v1/rpc/${funcion}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...(key ? { apikey: key, Authorization: `Bearer ${key}` } : {}) },
       body,
       signal: AbortSignal.timeout(4000),
     });
+    // La función no está instalada: la base está bien y las demás consultas siguen.
+    if (res.status === 404) throw new SinFuncion(funcion);
     if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 200)}`);
     return await res.json();
   } catch (err) {
+    if (err instanceof SinFuncion) throw err;
     // Si la base no da abasto, insistir la empeora y hace esperar a cada visita.
     pausaHasta = Date.now() + PAUSA_MS;
     throw err;
   }
 }
 
-function consultar(params: Record<string, unknown>): Promise<any> {
+export function consultar(params: Record<string, unknown>, funcion = 'catalogo_plp'): Promise<any> {
   const body = JSON.stringify(params);
-  const key = createHash('sha1').update(body).digest('base64');
+  const key = createHash('sha1').update(funcion + body).digest('base64');
   const hit = paginas.get(key);
   if (hit && hit.vence > Date.now()) return hit.datos;
-  const datos = conTurno(() => pedirCatalogo(body));
+  const datos = conTurno(() => pedirCatalogo(funcion, body));
   paginas.delete(key);
   paginas.set(key, { vence: Date.now() + PAGINA_MS, datos });
   datos.catch(() => paginas.delete(key));
@@ -207,7 +212,7 @@ function consultar(params: Record<string, unknown>): Promise<any> {
   return datos;
 }
 
-function vista(p: any): OfertaVista {
+export function vista(p: any): OfertaVista {
   const medida = unitPrice(p.nombre, p.precio);
   return {
     store_id: p.tienda_id, store_name: p.tienda, name: p.nombre, brand: p.marca, price: p.precio,
