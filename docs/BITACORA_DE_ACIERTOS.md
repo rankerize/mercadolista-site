@@ -124,6 +124,21 @@ Lo que funcionó y conviene repetir. Cada entrada dice qué se hizo, con qué da
 
 ---
 
+### OK-016: Consultar Hostinger con Claude in Chrome
+* **Fecha:** 2026-12-29
+* **Qué se hizo:** hPanel se consultó con la extensión Claude in Chrome (herramientas `mcp__claude-in-chrome__*`), sobre el Chrome de la persona. Necesita la extensión instalada con su cuenta de Claude y la sesión de Hostinger abierta en Chrome; la contraseña la escribe la persona.
+* **Rutas** (todas bajo `https://hpanel.hostinger.com`):
+  - Dominios, vencimiento y autorrenovación: `/domains`
+  - DNS y nameservers: `/domain/mercadolista.com/dns`
+  - Tablero del sitio: `/websites/mercadolista.com`
+  - Registros de ejecución: `/websites/mercadolista.com/runtime-logs`
+  - Compilación y versión exacta de Node: «Ver detalles» del último despliegue, en el tablero.
+* **Resultado:** ese día se leyeron el dominio (vence el 18 de octubre de 2027), los DNS y el registro de compilación (Node v22.24.0; el tablero solo dice `22.x`).
+* **Lo que no funcionó:** el conector MCP del plugin de Hostinger siguió en `needs_auth` después de iniciar sesión, y el navegador integrado de la app quedó en la verificación de Cloudflare.
+* **Cuándo repetirlo:** para consultar el estado de producción cuando el conector no esté disponible. Solo consulta: cualquier cambio en hPanel (DNS, variables, redistribuir) requiere el visto bueno de César antes.
+
+---
+
 ## Plantilla
 
 ```
