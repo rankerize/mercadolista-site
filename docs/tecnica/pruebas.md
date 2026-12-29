@@ -21,7 +21,7 @@ El 29 de diciembre de 2026, el commit `00dfdd6` de `main` pasaba **252 pruebas**
 | `tests/paginacion.test.ts` | Páginas de cada categoría |
 | `tests/plpSeo.test.ts`, `tests/verdictCard.test.ts` | Títulos, textos y recuadro de las categorías |
 
-En GitHub corren solas, junto con la compilación, en cada propuesta y en cada cambio de `main` (`.github/workflows/pruebas.yml`). No bloquean la publicación hasta que se active la protección de `main`.
+En GitHub corren solas, junto con la compilación, en cada propuesta y en cada cambio de `main` (`.github/workflows/pruebas.yml`). **No bloquean la publicación**: si fallan tras subir a `main`, el cambio ya está en línea.
 
 ## Lo que no cubren
 

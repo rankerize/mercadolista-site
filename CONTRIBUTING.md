@@ -20,7 +20,7 @@ npm run dev
 
 El sitio abre en `http://localhost:3001`. **No necesitas ninguna clave:** los precios se consultan en vivo a las tiendas. Si vas a tocar una función que sí las usa, copia `.env.example` como `.env` y pide los valores a César por un canal privado.
 
-## Proponer un cambio
+## Hacer un cambio
 
 1. Trae lo último y crea una rama:
 
@@ -50,11 +50,37 @@ El sitio abre en `http://localhost:3001`. **No necesitas ninguna clave:** los pr
    git restore dist public && git clean -fd dist
    ```
 
-5. Sube tu rama y abre una propuesta (*pull request*) hacia `main`. Las pruebas corren solas y César la revisa.
+5. Publica, de una de estas dos formas.
 
-**Nadie sube directo a `main`:** lo que entra ahí se publica en mercadolista.com en cerca de un minuto.
+## Publicar
 
-Las propuestas pequeñas se revisan y publican más rápido. Mejor tres de un tema cada una que una grande con todo.
+**Lo que entra a `main` se publica en mercadolista.com en cerca de un minuto.** Quien tiene permiso de escritura puede hacerlo sin esperar aprobación.
+
+**Directo**, para cambios que ya probaste. Trae primero lo que hayan subido los demás:
+
+```bash
+git pull --rebase origin main
+```
+
+Si entró algo nuevo, repite las pruebas y la compilación. Después sube:
+
+```bash
+git push origin HEAD:main
+```
+
+Nunca uses `--force` en `main`: borraría el trabajo de otra persona.
+
+**Con una propuesta** (*pull request*), si el cambio es grande o quieres otra opinión. Sube tu rama, abre la propuesta hacia `main` y únela cuando las pruebas pasen.
+
+Al terminar:
+
+1. Abre en el sitio las páginas que cambiaste.
+2. Mira que las pruebas hayan pasado en la pestaña **Actions** de GitHub. Corren solas, pero **no detienen la publicación**: si fallan, el cambio ya está en línea.
+3. Si algo se dañó, deshazlo con un cambio nuevo y vuelve a subir:
+
+   ```bash
+   git revert CÓDIGO_DEL_CAMBIO
+   ```
 
 ## Dónde está cada cosa
 
@@ -75,13 +101,13 @@ Las propuestas pequeñas se revisan y publican más rápido. Mejor tres de un te
 - **No consultes las tiendas en masa.** Pueden bloquear el servidor y dejar al sitio sin precios.
 - **Nunca subas claves**, ni en el código, ni en la documentación, ni en una captura. Si se te escapa una, avisa enseguida: hay que cambiarla.
 - **Los secretos se leen con `process.env`**, nunca con `import.meta.env`, porque quedarían escritos en los archivos compilados.
-- **Los procesos del VPS y las funciones de Supabase no se actualizan al publicar.** Si tu cambio los toca, dilo en la propuesta.
+- **Los procesos del VPS y las funciones de Supabase no se actualizan al publicar.** Si tu cambio los toca, avísale a César: se instalan aparte.
 - Antes de pelear con un error raro, búscalo en la [bitácora de errores](docs/BITACORA_DE_ERRORES.md). Si resuelves uno nuevo, anótalo.
 
 ## Quién hace qué
 
-| | Programador | César |
+| | Equipo con permiso de escritura | César |
 |---|---|---|
-| Crear ramas y proponer cambios | Sí | Sí |
-| Aprobar y publicar | No | Sí |
-| Hostinger, VPS, Supabase y claves | No | Sí |
+| Cambiar el código y publicar | Sí | Sí |
+| Invitar personas al repositorio | No | Sí |
+| Hostinger, VPS, Supabase y claves | Según el acceso que dé César | Sí |
