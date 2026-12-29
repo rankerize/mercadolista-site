@@ -149,3 +149,26 @@ describe('Tiendas VTEX regionales y nacionales', () => {
     expect(r.offers).toHaveLength(16);
   });
 });
+
+describe('página de una tienda con pocos productos guardados', () => {
+  it('usa su muestra diaria en vez de mostrar uno solo', async () => {
+    vi.resetModules();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    vi.stubEnv('SUPABASE_URL', 'https://db.test');
+    vi.stubEnv('SUPABASE_ANON_KEY', 'publica');
+    const guardada = { slug: 'olla-arrocera', title: 'Olla arrocera', refreshed_at: '2026-12-29T09:00:00Z', offers: [
+      { store_id: 'tugo', store_name: 'Tugó', name: 'Olla arrocera', brand: null, price: 90000, list_price: null, url: 'https://www.tugo.co/olla/p', image: null, ean: null, categories: [] },
+    ] };
+    const mueble = (n: number) => ({ productName: `Silla ${n}`, brand: 'Tugó', linkText: `silla-${n}`, categories: ['/Sillas/'], items: [{ images: [], sellers: [{ sellerId: '1', commertialOffer: { Price: 100000 + n, ListPrice: 100000 + n, IsAvailable: true, AvailableQuantity: 3 } }] }] });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => Response.json(String(url).includes('search_pages') ? [guardada] : Array.from({ length: 24 }, (_, i) => mueble(i)))));
+    const { fichaDe, resumenDe, TIENDAS: tiendas } = await import('../src/lib/tiendas');
+    expect(fichaDe('tugo').muestra?.length).toBeGreaterThan(0);
+    const pedido = resumenDe(tiendas.find((t) => t.id === 'tugo')!);
+    await vi.advanceTimersByTimeAsync(10_000);
+    await pedido;
+    const r = await resumenDe(tiendas.find((t) => t.id === 'tugo')!);
+    expect(r!.resumen.productos).toBeGreaterThanOrEqual(20);
+    vi.useRealTimers();
+    vi.unstubAllEnvs();
+  });
+});

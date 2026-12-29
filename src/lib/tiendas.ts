@@ -263,11 +263,17 @@ const muestras = new Map(TIENDAS.map((t) => [
   copiaDiaria<Muestra>(`la muestra de ${t.nombre}`, { medido_en: new Date(0).toISOString(), datos: null }, () => leerMuestra(t)),
 ]));
 
+/** Con menos en lo guardado se usa la muestra: las búsquedas fijas casi no traen muebles, lo que vende Tugó. */
+const POCOS = 5;
+
 /** Lo que muestra su página. La primera visita tras publicar puede salir sin productos mientras se lee la muestra. */
 export async function resumenDe(tienda: Tienda): Promise<{ fecha: string; resumen: ResumenTienda } | null> {
   const enBogota = tienda.ciudad.id === 'bogota';
   let datos = enBogota ? await resumenTiendas() : null;
   // Sin nada guardado de ninguna tienda la base está caída: no se consulta a las tiendas por eso.
-  if (!enBogota || (datos && !datos.tiendas[tienda.id].productos)) datos = (await muestras.get(tienda.id)!())?.datos ?? null;
+  if (!enBogota || (datos && datos.tiendas[tienda.id].productos < POCOS)) {
+    const muestra = (await muestras.get(tienda.id)!())?.datos;
+    if (muestra || !datos?.tiendas[tienda.id].productos) datos = muestra ?? null;
+  }
   return datos && { fecha: datos.fecha, resumen: datos.tiendas[tienda.id] };
 }

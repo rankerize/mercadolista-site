@@ -49,7 +49,8 @@ export interface SnapshotRow {
   indexable: boolean;
 }
 
-const MAX_STORED = 600;
+// Con 25 tiendas en Bogotá, «portátil» pasa de 600 y el recorte quitaría los más caros.
+const MAX_STORED = 1000;
 /** Lo que se pinta en una página; el resto sigue disponible para las presentaciones. */
 export const MAX_SHOWN = 120;
 /** Dos presentaciones que comparten casi las mismas ofertas son la misma página. */
