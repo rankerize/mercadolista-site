@@ -277,6 +277,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
 
     <script>
       import { openCatAddModal } from '../../scripts/catAddToList';
+      import { guardarCiudad } from '../../scripts/ciudad';
 
       // La galería es una tira que se desliza: con el dedo ya funciona sola; aquí van el ratón, las flechas y las miniaturas.
       const tira = document.querySelector<HTMLElement>('#pdp-foto');
@@ -327,9 +328,17 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
         tira.addEventListener('pointercancel', soltar);
       }
 
+      document.addEventListener('ciudad', (e) => {
+        const selector = document.querySelector<HTMLSelectElement>('#pdp-ciudad');
+        const id = (e as CustomEvent<string>).detail;
+        if (!selector || selector.value === id) return;
+        selector.value = id;
+        selector.dispatchEvent(new Event('change'));
+      });
       document.querySelector<HTMLSelectElement>('#pdp-ciudad')?.addEventListener('change', (e) => {
         const url = new URL(location.href);
         const ciudad = (e.target as HTMLSelectElement).value;
+        guardarCiudad(ciudad);
         if (ciudad === 'bogota') url.searchParams.delete('ciudad');
         else url.searchParams.set('ciudad', ciudad);
         location.href = url.href;

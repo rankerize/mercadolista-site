@@ -1,6 +1,7 @@
 ---
 import { getDrawerDepartments } from '../lib/collectionTaxonomy';
 import CameraSearchModal from './CameraSearchModal.astro';
+import CiudadModal from './CiudadModal.astro';
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
 const drawerDepartments = getDrawerDepartments();
@@ -55,6 +56,10 @@ const drawerDepartments = getDrawerDepartments();
 
     <!-- Acciones de la derecha -->
     <div class="ml-nav__actions">
+      <button type="button" id="nav-ciudad" class="ml-nav__ciudad" title="Cambiar de ciudad" aria-haspopup="dialog">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+        <span id="nav-ciudad-nombre">Bogotá</span>
+      </button>
 
       <!-- Lista / Carrito -->
       <button
@@ -92,6 +97,8 @@ const drawerDepartments = getDrawerDepartments();
     </div>
   </div>
 </nav>
+
+<CiudadModal />
 
 <!-- Overlay -->
 <div class="ml-overlay" id="ml-overlay" aria-hidden="true"></div>
@@ -466,6 +473,26 @@ const drawerDepartments = getDrawerDepartments();
     flex-shrink: 0;
   }
 
+  .ml-nav__ciudad {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    min-height: 2.25rem;
+    padding: 0 0.6rem;
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #1d1a16;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .ml-nav__ciudad:hover { background: #f3f8f5; }
+  .ml-nav__ciudad svg { flex: none; color: #0e6a45; }
+  .ml-nav__ciudad span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
   .ml-nav__action-btn {
     display: inline-flex;
     align-items: center;
@@ -578,14 +605,18 @@ const drawerDepartments = getDrawerDepartments();
 
     .ml-nav__brand {
       order: 2;
-      font-size: 0.95rem;
+      gap: 0.3rem;
+      font-size: 0.9rem;
     }
 
     /* Fila 1: Acciones (Carrito, Login) a la derecha */
     .ml-nav__actions {
       order: 3;
-      margin-left: auto;
-      gap: 0.35rem;
+      /* Cede espacio antes de saltar a otra fila: el nombre de la ciudad se recorta. */
+      flex: 1 1 0;
+      min-width: 0;
+      justify-content: flex-end;
+      gap: 0.15rem;
     }
 
     /* Fila 2: Buscador a pantalla completa (100% width) */
@@ -610,10 +641,16 @@ const drawerDepartments = getDrawerDepartments();
       padding: 0.42rem 0.9rem;
     }
 
+    .ml-nav__ciudad { max-width: 7.2rem; padding: 0 0.5rem; border-color: #d5ddd8; font-size: 0.8125rem; }
     .ml-action-label { display: none; }
     .ml-menu-label   { display: none; }
     .ml-nav__perfil-link { display: none; }
     .ml-nav__username { max-width: 60px; }
+  }
+
+  @media (max-width: 380px) {
+    .ml-nav__brand img { display: none; }
+    .ml-nav__action-btn { padding-inline: 0.35rem; }
   }
 
   /* ── Overlay ── */

@@ -263,6 +263,12 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 
 ### Decisiones y pendientes
 
-1. **César:** decidir si el inicio renueva precios cada 6 horas. Hoy son 24, y puede mostrar un precio distinto al de la página de producto, que consulta en el momento.
+1. **Decidido por César:** el inicio sigue renovando precios cada 24 horas. Puede mostrar un precio distinto al de la página de producto, que consulta en el momento.
 2. **Desarrollo, cuando César lo pida:** rediseñar las tarjetas de categorías (un producto por tarjeta, orden por relevancia, quitar «Despacho express»).
 3. Siguen abiertos los pendientes de la entrada anterior.
+
+### Añadido el mismo día: ciudad única para todo el sitio
+
+- Ventana para elegir la ciudad en la primera visita (solo se abre sola en el inicio) y botón de ciudad en el menú. Detalle en `docs/funciones/home.md`.
+- **Error corregido:** el inicio guardaba la ciudad como `comparador-ciudad` y las categorías como `mercadolista_city`, así que no la compartían. Regla: leerla y escribirla solo con `src/scripts/ciudad.ts`.
+- **Pendiente, si César lo pide:** destacados del inicio por ciudad, empezando por Medellín, Cali y Barranquilla.

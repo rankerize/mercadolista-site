@@ -593,6 +593,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
 
 <script>
       import { openCatAddModal } from '../scripts/catAddToList';
+      import { ciudadGuardada, guardarCiudad } from '../scripts/ciudad';
       import { escapeHtml } from '../lib/normalize';
       import { enlaceProducto } from '../lib/enlaceProducto';
       import { verdictCard } from '../lib/verdictCard';
@@ -1298,7 +1299,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       // Cambio de ciudad en selector de control
       citySelect?.addEventListener('change', () => {
         currentCity = citySelect.value;
-        localStorage.setItem('mercadolista_city', currentCity);
+        guardarCiudad(currentCity);
         // El catálogo solo tiene precios de Bogotá; en las demás ciudades se busca en vivo.
         modoCatalogo = Boolean(catalogoId) && currentCity === 'bogota';
         peticion++;
@@ -1346,18 +1347,29 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         applyFiltersAndSort();
       });
 
+      document.addEventListener('ciudad', (e) => {
+        const id = (e as CustomEvent<string>).detail;
+        if (!citySelect || citySelect.value === id) return;
+        citySelect.value = id;
+        citySelect.dispatchEvent(new Event('change'));
+      });
+
+      // La página llega con precios de Bogotá: si la persona eligió otra ciudad, se consulta esa.
+      // Una ciudad escrita en la dirección manda sobre la guardada.
+      const elegida = new URLSearchParams(location.search).has('ciudad') ? null : ciudadGuardada();
+      const cambiaCiudad = Boolean(citySelect && elegida && elegida !== citySelect.value
+        && [...citySelect.options].some((o) => o.value === elegida));
+
       // INICIO / HIDRATACIÓN AUTOMÁTICA
       // Si SSR vino vacío (0 ofertas), dispara de inmediato la consulta en vivo
-      if (modoCatalogo) {
+      if (cambiaCiudad) {
+        citySelect!.value = elegida!;
+        citySelect!.dispatchEvent(new Event('change'));
+      } else if (modoCatalogo) {
         lastFilterKey = claveFiltros();
         renderCatalogCounts();
         if (pageContainer?.dataset.vivoPendiente) void loadCatalogPage(true);
       } else if (initialCount === 0 && query) {
-        const storedCity = localStorage.getItem('mercadolista_city');
-        if (storedCity && citySelect) {
-          citySelect.value = storedCity;
-          currentCity = storedCity;
-        }
         fetchLiveCategoryOffers(query, currentCity);
       } else {
         applyFiltersAndSort();

@@ -1,0 +1,41 @@
+// La ciudad elegida, una sola para todo el sitio.
+const CLAVE = 'comparador-ciudad';
+const PREGUNTADA = 'ciudad-preguntada';
+
+/** null si la persona todavía no ha elegido. */
+export function ciudadGuardada(): string | null {
+  try {
+    // Las categorías la guardaban con otro nombre.
+    return localStorage.getItem(CLAVE) || localStorage.getItem('mercadolista_city');
+  } catch {
+    return null;
+  }
+}
+
+/** Guarda la ciudad y avisa a la página con el evento `ciudad`. */
+export function guardarCiudad(id: string): void {
+  const antes = ciudadGuardada();
+  try {
+    localStorage.setItem(CLAVE, id);
+    localStorage.removeItem('mercadolista_city');
+  } catch {
+    // Sin almacenamiento la elección vale solo para esta página.
+  }
+  if (antes !== id) document.dispatchEvent(new CustomEvent('ciudad', { detail: id }));
+}
+
+export function yaSePregunto(): boolean {
+  try {
+    return Boolean(ciudadGuardada() || localStorage.getItem(PREGUNTADA));
+  } catch {
+    return true;
+  }
+}
+
+export function marcarPreguntada(): void {
+  try {
+    localStorage.setItem(PREGUNTADA, '1');
+  } catch {
+    // Se volverá a preguntar en la próxima visita.
+  }
+}
