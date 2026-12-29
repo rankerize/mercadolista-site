@@ -227,14 +227,15 @@ No se tocaron las cuentas, las listas de usuarios, las reglas de Firestore, las 
 
 ### Errores y fricciones
 
-De ERR-021 a ERR-030 en `BITACORA_DE_ERRORES.md`. Siguen abiertos ERR-013, ERR-015, ERR-029 y ERR-030. Aciertos: de OK-011 a OK-015.
+De ERR-021 a ERR-032 en `BITACORA_DE_ERRORES.md`. Siguen abiertos ERR-013, ERR-015, ERR-029, ERR-030 y ERR-031. Aciertos: de OK-011 a OK-015.
 
 ### Pendientes, por prioridad
 
 1. **Desarrollo:** revisar la copia del 30 de diciembre, la primera con el catálogo encendido y Astro 7, y la carga del VPS.
-2. **César:** enviar `https://mercadolista.com/sitemap.xml` en Search Console.
-3. **Desarrollo:** arreglar el botón «Ingresar» (ERR-029) y las etiquetas de los filtros (ERR-030).
-4. **César:** cambiar la clave de Resend (ERR-015) y poner `GEMINI_API_KEY` en Hostinger (ERR-013).
-5. **César:** guardar por escrito los permisos de las tiendas, sobre todo el de Olímpica.
-6. **Desarrollo, cuando César lo pida:** avisar por correo si falla la copia, bajar el tiempo de las categorías y sumar las cinco tiendas que faltan, después de leer sus términos.
-7. **SEO:** en unas semanas, ver en Search Console cuántas páginas nuevas leyó Google y si conviene mover el tope de 50.
+2. **Desarrollo:** dejar calculado el sitemap de productos cada noche, para que no falle al publicar (ERR-031).
+3. **César:** enviar `https://mercadolista.com/sitemap.xml` en Search Console.
+4. **Desarrollo:** arreglar el botón «Ingresar» (ERR-029) y las etiquetas de los filtros (ERR-030).
+5. **César:** cambiar la clave de Resend (ERR-015) y poner `GEMINI_API_KEY` en Hostinger (ERR-013).
+6. **César:** guardar por escrito los permisos de las tiendas, sobre todo el de Olímpica.
+7. **Desarrollo, cuando César lo pida:** avisar por correo si falla la copia, bajar el tiempo de las categorías y sumar las cinco tiendas que faltan, después de leer sus términos.
+8. **SEO:** en unas semanas, ver en Search Console cuántas páginas nuevas leyó Google y si conviene mover el tope de 50.

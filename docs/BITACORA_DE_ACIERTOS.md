@@ -95,7 +95,7 @@ Lo que funcionó y conviene repetir. Cada entrada dice qué se hizo, con qué da
 ### OK-012: Encender con un interruptor y volver solo a lo anterior
 * **Fecha:** 2026-12-29
 * **Qué se hizo:** el catálogo se publicó apagado y se encendió después con la variable `CATALOGO`. Si la base falla o los datos tienen más de tres días, la web vuelve sola a los precios guardados o a la consulta en vivo.
-* **Resultado:** se encendió sin publicar código ese día y sin errores en la base. Una caída simulada no tumbó las páginas.
+* **Resultado:** se encendió sin publicar código. En seis horas de ese día hubo 462 consultas de categorías a la base y ninguna falló. Una caída simulada no tumbó las páginas.
 * **Cuándo repetirlo:** en todo cambio grande de dónde salen los datos.
 
 ---

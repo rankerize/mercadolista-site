@@ -355,3 +355,25 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Solución Aplicada o Workaround:** Ninguna todavía. Basta con quitar `:global(...)` en las reglas de `.active-filter-chip` y `.btn-reset-chips`.
 * **Regla Preventiva:** Dentro de `<style is:global>` no se escribe `:global()`. Leer los avisos de la compilación.
 * **Estado:** **abierto**; no afecta el funcionamiento.
+
+---
+
+### ERR-031: El sitemap de productos falla justo después de publicar
+* **Fecha:** 2026-12-29 (en producción)
+* **Componente:** SEO / Catálogo / Supabase
+* **Síntoma / Mensaje Exacto:** `/sitemap-productos.xml` respondió 503 dos veces seguidas y a la tercera cargó, en 3,2 segundos.
+* **Causa Raíz (Root Cause):** al reiniciarse, la web pierde la lista guardada y la vuelve a pedir. La consulta tarda 0,5 s con los datos en memoria. Hipótesis: en frío pasa de los 3 segundos que Supabase da a los visitantes, y la corta.
+* **Solución Aplicada o Workaround:** ninguna definitiva. Se recupera al volver a abrirlo y dura seis horas guardado. Propuesta: dejar la lista calculada en una tabla al terminar la copia nocturna.
+* **Regla Preventiva:** después de cada publicación, abrir `/sitemap-productos.xml` hasta que responda 200.
+* **Estado:** **abierto.**
+
+---
+
+### ERR-032: Se afirmó que la base no tenía errores mirando un registro que no los anota
+* **Fecha:** 2026-12-29
+* **Componente:** Supabase / Revisión
+* **Síntoma / Mensaje Exacto:** el registro de `supabase-db` no mostraba cortes, aunque la API había devuelto dos errores 500.
+* **Causa Raíz (Root Cause):** en este Supabase, `log_min_messages` está en `fatal`, así que las consultas cortadas no quedan escritas.
+* **Solución Aplicada o Workaround:** se revisó el registro de `supabase-envoy`: en seis horas, 462 consultas de categorías sin fallos y 2 de 8 del sitemap fallidas (ERR-031).
+* **Regla Preventiva:** para saber si fallan consultas, contar los códigos de respuesta en `docker logs supabase-envoy`, no en `supabase-db`.
+* **Estado:** resuelto.
