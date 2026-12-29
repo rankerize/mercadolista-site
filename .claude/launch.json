@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "mercadolista", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "../Comparador de precios-producto", "run", "dev"], "port": 3001 }
+  ]
+}
