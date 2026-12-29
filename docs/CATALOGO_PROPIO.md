@@ -226,7 +226,7 @@ Los conectores y los mapeos de D1 (126 categorías), Easy (607), Alkosto (271) y
 revisados. **Estas cinco tiendas todavía no se copian en el VPS**, así que la web las busca en vivo.
 Falta, en este orden:
 
-1. Leer los términos de uso de las cinco.
+1. ~~Leer los términos de uso de las cinco.~~ César confirmó el 29 de diciembre de 2026 que ya hay permiso de todas las tiendas.
 2. Crear `taxonomia/mapeo-falabella-taxco.csv`: sin él, `repartir.mjs` falla con Falabella.
 3. Que `vps/copiar.sh` use el guion de cada tienda (hoy solo `sync-vtex.mjs`) y `vps/empaquetar.sh`
    incluya `sync-algolia.mjs` y `sync-falabella.mjs`.

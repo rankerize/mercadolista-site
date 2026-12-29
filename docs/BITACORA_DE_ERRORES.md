@@ -377,3 +377,14 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Solución Aplicada o Workaround:** se revisó el registro de `supabase-envoy`: en seis horas, 462 consultas de categorías sin fallos y 2 de 8 del sitemap fallidas (ERR-031).
 * **Regla Preventiva:** para saber si fallan consultas, contar los códigos de respuesta en `docker logs supabase-envoy`, no en `supabase-db`.
 * **Estado:** resuelto.
+
+---
+
+### ERR-033: `npm test` ejecuta pruebas de worktrees antiguos dentro de `.claude/worktrees/`
+* **Fecha:** 2026-12-29
+* **Componente:** Pruebas / Vitest / Entorno local
+* **Síntoma / Mensaje Exacto:** Al correr `npm test`, Vitest ejecutó 92 archivos de prueba en lugar de 30 y reportó fallo en `.claude/worktrees/feat-tiendas-vtex/tests/tiendas.test.ts` (un worktree antiguo), mientras que las 312 pruebas del repositorio en `tests/` pasaron todas.
+* **Causa Raíz (Root Cause):** `vitest` busca archivos `*.test.ts` recursivamente y no excluye el directorio `.claude/worktrees/` por defecto.
+* **Solución Aplicada o Workaround:** Ejecutar `npx vitest run --exclude ".claude/**"` para validar solo las pruebas del repositorio actual.
+* **Regla Preventiva:** Añadir `.claude/**` a `test.exclude` en la configuración de Vitest cuando se toque la configuración de pruebas, y limpiar worktrees que ya no se usen.
+* **Estado:** **abierto** (solo afecta entorno local cuando hay worktrees en `.claude/worktrees/`).

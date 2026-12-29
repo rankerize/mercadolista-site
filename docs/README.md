@@ -24,6 +24,12 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 | [Black Friday](funciones/black-friday.md) | `/page/black-friday` | 🟡 Campaña terminada |
 | [SEO, medición y legal](funciones/seo-medicion-y-legal.md) | Todo el sitio | 🟡 Confirmar código de AdSense |
 
+## SEO
+
+- [Plan y estado del SEO](seo/SEO.md): sitemaps, indexación, reglas y orden de trabajo.
+- [Todas las URL](seo/urls-seo.xlsx): título, meta, textos, FAQ y pendientes de cada página.
+- [Unión de categorías antiguas](seo/union-categorias.xlsx): destino 301 e historial de las 156 rutas unidas.
+
 ## Parte técnica
 
 - [Cómo trabajar en el proyecto](../CONTRIBUTING.md): instalar, publicar cambios y cuidados

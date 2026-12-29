@@ -42,6 +42,7 @@ Para tiendas VTEX de catálogo único sin vendedores por región (`Mercacentro`,
 - «25 Unidades / 500 g» se reescribe como «25x500 g» para que el precio por unidad de medida salga bien.
 - Sin código de barras no entra en las páginas de producto ni en el «más barata en» de `/tiendas`.
 - **Riesgo asumido al publicar:** sus términos prohíben recopilar información (revisado el 29 de diciembre de 2026) y su `robots.txt` bloquea raspadores y agentes de IA. Falta el permiso escrito de la tienda.
+- **Actualización del 29 de diciembre de 2026:** César confirmó que ya hay permiso de todas las tiendas. El documento no está en el repositorio.
 
 ## Cómo consulta cada conector
 

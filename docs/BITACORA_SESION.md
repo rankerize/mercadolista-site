@@ -303,6 +303,27 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 
 ---
 
+## 2026-12-29 — Sincronización de `main` y publicación de documentación SEO
+
+- **Hecho:**
+  - Se limpiaron worktrees huérfanos (`git worktree prune`), se pasó la carpeta principal a `main` y se sincronizó con `origin/main` (incorporando `b148a25` unión de categorías antiguas, `2a7277b` Megatiendas en Cartagena y `f627635` PriceSmart).
+  - Se publicaron en `main` (`a5c628c`) los documentos que seguían sin subir desde `feat/sinonimos-categorias`: `docs/README.md`, `docs/funciones/seo-medicion-y-legal.md`, `docs/seo/SEO.md`, `docs/seo/urls-seo.xlsx`, `docs/seo/union-categorias.xlsx` y `docs/diseno/home-propuesta.html`. Se dejó fuera `.claude/launch.json`.
+- **Verificación:** 30 archivos / 312 pruebas del repo aprobadas (`npx vitest run --exclude ".claude/**"`) y `npm run build` completado sin errores.
+- **Zonas protegidas:** no se modificó código de producción, Firebase, Supabase, sitemaps ni variables de Hostinger.
+- **Incidencia anotada:** `ERR-033` en `BITACORA_DE_ERRORES.md` (Vitest recoge pruebas de `.claude/worktrees/`).
+- **Pendiente:** siguen abiertos los pendientes técnicos de las entradas anteriores (ERR-013, ERR-015, ERR-029, ERR-030 y actualización del VPS para Megatiendas y PriceSmart).
+
+---
+
+## 2026-12-29 — Tiendas por ciudad en el inicio
+
+- **Hecho:** la fila «En {ciudad} comparamos en», la cantidad de tiendas y el mensaje de búsqueda salen de la ciudad elegida. Antes, en Cartagena faltaba Megatiendas y sobraba PriceSmart.
+- **Permisos:** César confirmó que ya hay permiso de todas las tiendas. Esto cierra los pendientes de permisos de las entradas anteriores.
+- **Pendiente nuestro, en orden:** incluir Megatiendas y PriceSmart en el proceso diario del VPS; crear la página de Megatiendas con precios de Cartagena; copiar las cinco tiendas que faltan al catálogo (mapeo de Falabella, guiones del VPS y medir la base).
+- **Por confirmar:** si el permiso incluye usar los logos oficiales.
+
+---
+
 ## 2026-12-29 — Ampliación masiva de tiendas VTEX (regionales, droguerías y hogar)
 
 - **Hecho:**
@@ -313,7 +334,7 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
   - **Conector VTEX (`vtex.ts`, `producto.ts`, `homePrecios.ts`):** soporte `regional: false` mediante `vtexHeaders()` para tiendas VTEX de catálogo único sin vendedores regionales, manteniendo la exigencia de región en las tiendas regionalizadas (`ERR-012`).
   - **Inicio protegido (`tiendasHome.ts`):** `VTEX` queda acotado a las 6 VTEX del inicio para no romper las vitrinas ni el compilador diario del home, mientras `vtexEn(cityId)` incluye todas las tiendas de la ciudad.
   - **Páginas de tienda, sellos y sitemap:** sellos de color para todas las nuevas tiendas y páginas `/tiendas/{id}` + sitemap para las 9 nuevas que atienden Bogotá.
-- **Pendiente:** actualizar el proceso de búsquedas del VPS (`npm run build:busquedas`) cuando se publique en `main` para que las páginas guardadas incluyan las tiendas nuevas; revisar permisos por escrito con los comercios.
+- **Pendiente:** actualizar el proceso de búsquedas del VPS (`npm run build:busquedas`) cuando se publique en `main` para que las páginas guardadas incluyan las tiendas nuevas.
 
 ---
 
@@ -331,4 +352,4 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
   - **El Súper** (`src/lib/providers/elsuper.ts`, Bucaramanga, Typesense + EAN).
   - Total de tiendas en Colombia: **31 tiendas** (15 supermercados, 5 droguerías, 11 tecnología/hogar/departamentos), con 25 páginas en `/tiendas` (las que atienden Bogotá).
 - **Inicio protegido:** `VTEX` y `ALGOLIA` en `src/lib/tiendasHome.ts` mantienen únicamente las tiendas fijas del home.
-- **Pendiente:** confirmación del usuario para integrar a `main` y subir (`git push`), y actualizar el proceso diario de búsquedas del VPS (`npm run build:busquedas`).
+- **Pendiente:** actualizar el proceso diario de búsquedas del VPS (`npm run build:busquedas`) tras el despliegue.

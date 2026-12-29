@@ -2,6 +2,8 @@
 
 **Estado:** publicado, con un asunto por corregir
 
+> El plan de SEO y el estado de cada URL están en [`docs/seo/SEO.md`](../seo/SEO.md).
+
 ## Sitemaps
 
 `npm run build` ejecuta `scripts/generate-sitemap.mjs` y crea un índice en `/sitemap.xml`:

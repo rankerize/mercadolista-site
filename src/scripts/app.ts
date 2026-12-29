@@ -221,9 +221,9 @@ const DEFAULT_LIST = [
 const MODES = {
   local: {
     endpoint: '/api/buscar',
-    status: 'Buscando en las tiendas disponibles para {ciudad}…',
+    status: 'Buscando en las tiendas de {ciudad}…',
     placeholder: 'Ej. leche entera colanta, arroz roa, televisor 55',
-    lead: 'Compara el precio de hoy en las tiendas de tu ciudad.',
+    lead: lead.textContent ?? '', // lo arma el servidor: depende de la ciudad
     footnote: 'Precios de {ciudad} cuando la tienda los publica para esa zona. Pueden cambiar según la sede y las promociones. Confirma el valor antes de pagar.',
     examples: [
       ['leche entera colanta', 'Leche Colanta'],
@@ -234,7 +234,7 @@ const MODES = {
   },
   unit: {
     endpoint: '/api/unidad',
-    status: 'Buscando precios por unidad en las tiendas disponibles para {ciudad}…',
+    status: 'Buscando en las tiendas de {ciudad}…',
     placeholder: 'Ej. huevos, leche, arroz, aceite',
     lead: 'Elige la unidad, un mínimo y la categoría. Con 900 mililitros entran esa presentación y las más grandes.',
     footnote: 'La unidad sale de la cantidad escrita en el nombre. El gramo y el mililitro salen del peso o del volumen. La ciudad es {ciudad}. Confirma el tamaño en la tienda antes de pagar.',
@@ -247,7 +247,7 @@ const MODES = {
   },
   list: {
     endpoint: '/api/lista',
-    status: 'Buscando {n} productos en los supermercados disponibles para {ciudad}…',
+    status: 'Buscando {n} productos en los supermercados de {ciudad}…',
     placeholder: '',
     lead: 'Arma tu lista con nombre, marca, formato y cantidad. Te dice dónde sale más barato cada producto y cuánto cuesta toda la lista.',
     footnote: 'Busca el tamaño exacto que pides; si una tienda no lo tiene, acepta hasta 10 % de diferencia y lo señala. Cada producto suma un solo empaque. Si la tarjeta de la tienda es más barata, usa ese precio. Ciudad: {ciudad}.',
