@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const searchStores = vi.fn();
-vi.mock('../src/lib/providers', () => ({ searchStores: (...args: unknown[]) => searchStores(...args) }));
+vi.mock('../src/lib/providers', async (original) => ({ ...(await original<typeof import('../src/lib/providers')>()), searchStores: (...args: unknown[]) => searchStores(...args) }));
 
 import { clearMemory, findCached, getResults, logSearch } from '../src/lib/searchCache';
 import { buildRow, deriveVariants, spreadByStore, mergeOutcomes } from '../src/lib/searchSnapshot';
@@ -130,7 +130,7 @@ describe('lectura de lo guardado', () => {
     database = {};
     searchStores.mockResolvedValue(outcomes(OFFERS));
     const result = await getResults('leche paca de 6', bogota);
-    expect(searchStores).toHaveBeenCalledWith('leche', bogota, undefined);
+    expect(searchStores).toHaveBeenCalledWith('leche', bogota, undefined, expect.any(Function));
     expect(result.report.offers.map((o: any) => o.price)).toEqual([21000, 27000, 28000]);
   });
 

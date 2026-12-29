@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { CATEGORIES } from '../../lib/catalog';
 import { findCity } from '../../lib/cities';
 import { searchStores } from '../../lib/providers';
+import { tiendasPara } from '../../lib/mercado';
 import { buildUnitReport, type UnitFilters } from '../../lib/units';
 import { checkRateLimit, rateLimitResponse } from '../../lib/rateLimit';
 
@@ -62,7 +63,7 @@ export const GET: APIRoute = async ({ request, url }) => {
 
   try {
     const city = findCity(ciudadParam);
-    const outcomes = await searchStores(query, city);
+    const outcomes = await searchStores(query, city, undefined, tiendasPara(query));
     const filters: UnitFilters = {
       basis: unidad as UnitFilters['basis'],
       categoryId: categoria,

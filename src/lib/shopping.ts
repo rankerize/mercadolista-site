@@ -20,6 +20,8 @@ export const ANY_BRAND = 'TODAS';
 const PARALLEL_ITEMS = 2;
 const OPTIONS_LIMIT = 4;
 const SIZE_TOLERANCE = 0.005;
+// Si una tienda no tiene el tamaño exacto se acepta uno parecido, siempre señalado.
+const NEAR_TOLERANCE = 0.1;
 
 export interface ListItem {
   name: string;
@@ -89,7 +91,8 @@ function getCandidates(item: ListItem, offers: Offer[]): Record<string, any>[] {
     if (!measure || measure.basis !== basis) continue;
 
     const packQuantity = measure.quantity;
-    if (Math.abs(packQuantity - item.quantity) > item.quantity * SIZE_TOLERANCE) {
+    const gap = Math.abs(packQuantity - item.quantity);
+    if (gap > item.quantity * NEAR_TOLERANCE + 1e-9) {
       continue;
     }
 
@@ -109,21 +112,30 @@ function getCandidates(item: ListItem, offers: Offer[]): Record<string, any>[] {
       unit_price: measure.amount,
       unit_label: measure.per,
       total: Number(packPrice.toFixed(2)),
+      approx: gap > item.quantity * SIZE_TOLERANCE,
     });
   }
 
+  // Primero los del tamaño exacto, por precio; los parecidos se comparan por precio por unidad,
+  // para que un empaque más pequeño no gane solo por traer menos.
   candidates.sort((a, b) => {
+    if (a.approx !== b.approx) return a.approx ? 1 : -1;
+    if (a.approx && a.unit_price !== b.unit_price) return a.unit_price - b.unit_price;
     if (a.total !== b.total) return a.total - b.total;
     return a.unit_price - b.unit_price;
   });
 
-  return candidates;
+  const conExacto = new Set(candidates.filter((c) => !c.approx).map((c) => c.store_id));
+  return candidates.filter((c) => !c.approx || !conExacto.has(c.store_id));
 }
 
 function itemDetail(item: ListItem, winner: Record<string, any>): string {
   const basis = itemBasis(item);
   const each = basis === 'unidad' ? 'cada una' : `el ${winner.unit_label}`;
   let text = `Empaque de ${winner.pack_quantity_label} a ${cop(winner.pack_price)}. Sale a ${copExact(winner.unit_price)} ${each}.`;
+  if (winner.approx) {
+    text = `Tamaño parecido: pediste ${quantityText(item.quantity, basis)}. ${text}`;
+  }
   if (winner.from_card) {
     text += ` Precio con ${winner.payment_label}; el precio normal del empaque es ${cop(winner.shelf_price)}.`;
   }
@@ -140,6 +152,7 @@ export function buildListReport(
   const storeTotals = new Map<string, number>();
   const storeFound = new Map<string, Set<number>>();
   const storeErrors = new Map<string, string>();
+  const storeApprox = new Map<string, string[]>();
   const storeHits = new Map<string, number>();
   let total = 0.0;
   const missing: string[] = [];
@@ -168,6 +181,7 @@ export function buildListReport(
 
     for (const [storeId, option] of bestByStore.entries()) {
       storeTotals.set(storeId, (storeTotals.get(storeId) || 0) + option.total);
+      if (option.approx) storeApprox.set(storeId, [...(storeApprox.get(storeId) ?? []), item.name]);
       if (!storeFound.has(storeId)) storeFound.set(storeId, new Set());
       storeFound.get(storeId)!.add(index);
     }
@@ -203,6 +217,7 @@ export function buildListReport(
       store_name: name,
       total: found.size > 0 ? Number((storeTotals.get(storeId) || 0).toFixed(2)) : null,
       missing: lacking,
+      approx: storeApprox.get(storeId) ?? [],
     });
   }
 
@@ -210,6 +225,8 @@ export function buildListReport(
     if (a.missing.length !== b.missing.length) {
       return a.missing.length - b.missing.length;
     }
+    // Con lo mismo encontrado, va antes la tienda que tiene los tamaños pedidos.
+    if (a.approx.length !== b.approx.length) return a.approx.length - b.approx.length;
     const valA = a.total !== null ? a.total : Infinity;
     const valB = b.total !== null ? b.total : Infinity;
     return valA - valB;

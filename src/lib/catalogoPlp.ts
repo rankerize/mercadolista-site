@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import type { City, Offer, StoreOutcome } from './types';
 import { searchWithAlternates } from './providers';
+import { tiendasPara } from './mercado';
 import { buildReport } from './ranking';
 import { cop, tokens, unitPrice } from './normalize';
 
@@ -116,7 +117,8 @@ function buscarVivo(categoria: CategoriaPlp, city: City, soloMemoria: boolean): 
   const hit = vivo.get(key);
   if (hit && hit.vence > Date.now()) return hit.ofertas;
   if (soloMemoria) return null;
-  const ofertas = searchWithAlternates(categoria.query, city, 50, (id) => !copiadas.has(id))
+  const incluye = tiendasPara(categoria.query);
+  const ofertas = searchWithAlternates(categoria.query, city, 50, (id) => !copiadas.has(id) && incluye(id))
     .then((outcomes) => {
       // Con una tienda caída se vuelve a intentar pronto, no en diez minutos.
       const entry = vivo.get(key);

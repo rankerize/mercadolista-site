@@ -250,7 +250,7 @@ const MODES = {
     status: 'Buscando {n} productos en Éxito, Jumbo, Carulla, Olímpica y D1 para {ciudad}…',
     placeholder: '',
     lead: 'Arma tu lista con nombre, marca, formato y cantidad. Te dice dónde sale más barato cada producto y cuánto cuesta toda la lista.',
-    footnote: 'Solo cuenta empaques del tamaño exacto que pides: 1000 gramos trae empaques de 1 kilo, no de 500 gramos ni de 2 kilos. Cada producto suma un solo empaque. Si la tarjeta de la tienda es más barata, usa ese precio. Ciudad: {ciudad}.',
+    footnote: 'Busca el tamaño exacto que pides; si una tienda no lo tiene, acepta hasta 10 % de diferencia y lo señala. Cada producto suma un solo empaque. Si la tarjeta de la tienda es más barata, usa ese precio. Ciudad: {ciudad}.',
     examples: [] as [string, string][],
   },
   intl: {
@@ -827,7 +827,9 @@ function renderList(report: any) {
   copy.append(el('p', 'kicker', 'Lista de compras'));
   copy.append(el('h2', null, report.found ? 'Comprando cada producto donde sale más barato' : 'No encontré los productos de la lista'));
   if (report.found) copy.append(el('p', 'price', money(report.total)));
+  const parecidos = report.items.filter((it: any) => it.winner?.approx).length;
   let summary = `Encontré ${report.found} de ${report.count} productos con el formato que pediste.`;
+  if (parecidos) summary += ` ${parecidos} con un tamaño parecido, no exacto.`;
   if (report.missing.length) summary += ` Sin resultado: ${report.missing.join(', ')}.`;
   copy.append(el('p', 'detail', summary));
   const single = report.best_single_store;
@@ -862,7 +864,7 @@ function renderList(report: any) {
         }
         const g = storeGroups.get(sName)!;
         g.total += it.winner.total || 0;
-        g.items.push(`◻ ${it.winner.name} (${money(it.winner.total)})`);
+        g.items.push(`◻ ${it.winner.name} (${money(it.winner.total)})${it.winner.approx ? ` · tamaño parecido: ${it.winner.pack_quantity_label}` : ''}`);
       }
 
       let text = `🛒 *Mercado Óptimo - Mercado Lista*\n`;
@@ -1009,7 +1011,8 @@ function renderList(report: any) {
     if (item.options && item.options.length) {
       const others = el('ul', 'list-options');
       for (const option of item.options) {
-        others.append(el('li', null, `${option.store_name}: ${money(option.total)} · ${option.name}`));
+        const aviso = option.approx ? ` · tamaño parecido: ${option.pack_quantity_label}` : '';
+        others.append(el('li', null, `${option.store_name}: ${money(option.total)} · ${option.name}${aviso}`));
       }
       info.append(el('p', 'list-options-title', 'Otras opciones, no se suman al total:'), others);
     }
@@ -1040,6 +1043,7 @@ function renderList(report: any) {
       right.append(el('strong', null, money(store.total)));
       right.append(el('span', null, `Le falta: ${store.missing.join(', ')}`));
     }
+    if (store.approx?.length) right.append(el('span', null, `Tamaño parecido en: ${store.approx.join(', ')}`));
     row.append(right);
     compare.append(row);
   }

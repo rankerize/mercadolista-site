@@ -5,6 +5,7 @@
  */
 import type { City, Offer, StoreOutcome } from './types';
 import { searchStores } from './providers';
+import { tiendasPara } from './mercado';
 import { buildReport, type MatchMode } from './ranking';
 import { alternatesFor } from './categorySynonyms';
 import { tokens } from './normalize';
@@ -132,7 +133,14 @@ function ageHours(row: CachedRow): number {
 
 function fromRow(row: CachedRow, query: string, offers: Offer[], title: string, mode: MatchMode = 'search'): SearchResult {
   // En categorías cuenta la consulta de la página: de ella salen los sinónimos.
-  const report = reportFromOffers(mode === 'category' ? query : row.query, offers, row.stores, mode);
+  // Lo guardado de noche trae todas las tiendas.
+  const incluye = tiendasPara(query);
+  const report = reportFromOffers(
+    mode === 'category' ? query : row.query,
+    offers.filter((o) => incluye(o.store_id)),
+    row.stores.filter((s) => incluye(s.id)),
+    mode,
+  );
   report.query = query;
   return { report, updatedAt: row.refreshed_at, title, variants: row.variants ?? [], indexable: row.indexable };
 }
@@ -197,9 +205,10 @@ async function searchLive(
   { timeoutMs = 8000, limit, mode = 'search' }: LiveOptions,
 ): Promise<SearchResult> {
   const filtered = key && hasFilter(key.filter);
+  const incluye = tiendasPara(query);
   const search = (text: string): Promise<StoreOutcome[]> =>
     withTimeout(
-      Promise.all([text, ...alternatesFor(text)].map((q) => searchStores(q, city, limit))).then(mergeOutcomes),
+      Promise.all([text, ...alternatesFor(text)].map((q) => searchStores(q, city, limit, incluye))).then(mergeOutcomes),
       timeoutMs,
     );
   const title = key?.title ?? query;

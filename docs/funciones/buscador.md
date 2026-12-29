@@ -1,5 +1,7 @@
 # Buscador de productos
 
+> Si lo buscado es de mercado (alimentos, aseo, cuidado del cabello o del bebé) solo se muestran supermercados: ni tecnología ni hogar (`src/lib/mercado.ts`).
+
 **Rutas:** `/` (pestaña «Un producto»), `/search/?query=…` · **API:** `GET /api/buscar`, `GET /api/sugerencias` · **Estado:** publicado
 
 ## Qué hace

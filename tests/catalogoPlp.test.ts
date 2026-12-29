@@ -9,7 +9,7 @@ import { nombraProducto } from '../src/lib/normalize';
 import { TIENDAS } from '../scripts/catalogo/tiendas.mjs';
 import type { Offer, StoreOutcome } from '../src/lib/types';
 
-vi.mock('../src/lib/providers', () => ({ searchWithAlternates: vi.fn(async () => []) }));
+vi.mock('../src/lib/providers', async (original) => ({ ...(await original<typeof import('../src/lib/providers')>()), searchWithAlternates: vi.fn(async () => []) }));
 
 const oferta = (name: string, price = 1000, ean: string | null = null): Offer => ({
   store_id: 'alkosto', store_name: 'Alkosto', name, brand: null, price, list_price: null, url: `https://x/${name}`, image: null, ean, categories: [],

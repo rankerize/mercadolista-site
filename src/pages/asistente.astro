@@ -308,7 +308,7 @@ import { CITIES } from '../lib/cities';
           const matchedItem = quoteReport?.items ? quoteReport.items[idx] : null;
           let priceTag = '';
           if (matchedItem && matchedItem.winner) {
-            priceTag = `<span style="font-weight: 600; color: #0e6a45; font-size: 0.88rem;">${cop(matchedItem.winner.total || matchedItem.winner.price)} <small style="font-weight: 400; color: var(--muted);">(${escapeHtml(matchedItem.winner.store_name)})</small></span>`;
+            priceTag = `<span style="font-weight: 600; color: #0e6a45; font-size: 0.88rem;">${cop(matchedItem.winner.total || matchedItem.winner.price)}${matchedItem.winner.approx ? ` (${escapeHtml(matchedItem.winner.pack_quantity_label)}, tamaño parecido)` : ''} <small style="font-weight: 400; color: var(--muted);">(${escapeHtml(matchedItem.winner.store_name)})</small></span>`;
           } else {
             priceTag = `<span style="font-size: 0.8rem; color: var(--muted);">Cotizando…</span>`;
           }
