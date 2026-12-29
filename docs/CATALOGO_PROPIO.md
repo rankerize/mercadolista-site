@@ -351,3 +351,17 @@ ssh vps-fala systemctl disable --now catalogo.timer    # apagarla
 
 - Decidido y hecho: la base es el Supabase autoalojado y la web lo usa desde el 2026-12-29.
 - Falta decidir si se suman D1, Easy, Alkosto, Ktronix y Falabella. Antes hay que leer sus términos.
+
+## PriceSmart (29 de diciembre de 2026)
+
+Se copia con las otras cuatro (`sync-bloomreach.mjs`), solo el club de Salitre, que es el de Bogotá.
+
+- Unos 3.100 productos y 220 peticiones por pasada: primero la tienda entera y luego cada categoría.
+- Sus 200 categorías están asignadas a mano en `taxonomia/mapeo-pricesmart-taxco.csv`. Una categoría nueva de la
+  tienda queda sin destino hasta agregarla ahí.
+- No publica código de barras: cada producto sale en tarjeta aparte, sin compararse con otras tiendas.
+- Se instaló con el riesgo ya anotado: sus términos prohíben recopilar información.
+- Para quitarla: sacarla de `TIENDAS_COPIADAS` y de `copiar.sh`, y en la base
+  `delete from catalogo.sincronizaciones where tienda_id = 'pricesmart';
+  delete from catalogo.productos where id in (select producto_id from catalogo.ofertas where tienda_id = 'pricesmart') and ean is null;
+  delete from catalogo.ofertas where tienda_id = 'pricesmart'; select catalogo.armar_vitrina();`

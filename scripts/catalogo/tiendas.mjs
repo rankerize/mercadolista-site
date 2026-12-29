@@ -21,6 +21,17 @@ export const TIENDAS_ALGOLIA = {
   ktronix: { nombre: 'Ktronix', sitio: 'https://www.ktronix.com' },
 };
 
+// PriceSmart publica su catálogo en Bloomreach (sync-bloomreach.mjs). Mismos datos que STORES en
+// src/lib/providers/index.ts. Se copia el club de Salitre, el de Bogotá.
+export const TIENDAS_BLOOMREACH = {
+  pricesmart: {
+    nombre: 'PriceSmart (socios)',
+    sitio: 'https://www.pricesmart.com',
+    club: '6105',
+    buscador: { account_id: '7024', auth_key: 'ev7libhybjg5h1d1', domain_key: 'pricesmart_bloomreach_io_es' },
+  },
+};
+
 // Falabella es sobre todo vendedores externos. Como en Éxito y Carulla, se copia solo lo que vende
 // directamente (unos 29.800 productos). Las categorías madre salen de los filtros de su buscador:
 // si abre una nueva, hay que agregarla aquí.
@@ -69,4 +80,5 @@ export const TIENDAS_FALABELLA = {
 const conMotor = (tiendas, motor) => Object.entries(tiendas).map(([id, tienda]) => [id, { ...tienda, motor }]);
 export const TIENDAS = Object.fromEntries([
   ...conMotor(TIENDAS_VTEX, 'vtex'), ...conMotor(TIENDAS_ALGOLIA, 'algolia'), ...conMotor(TIENDAS_FALABELLA, 'falabella'),
+  ...conMotor(TIENDAS_BLOOMREACH, 'bloomreach'),
 ]);

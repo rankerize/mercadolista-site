@@ -9,10 +9,14 @@ revoke all on schema catalogo from public;
 create table if not exists catalogo.tiendas (
   id text primary key,
   nombre text not null,
-  motor text not null check (motor in ('vtex', 'algolia', 'falabella')),
+  motor text not null check (motor in ('vtex', 'algolia', 'falabella', 'bloomreach')),
   sitio text not null,
   activa boolean not null default true
 );
+
+-- Las bases creadas antes de PriceSmart no admiten su motor.
+alter table catalogo.tiendas drop constraint if exists tiendas_motor_check;
+alter table catalogo.tiendas add constraint tiendas_motor_check check (motor in ('vtex', 'algolia', 'falabella', 'bloomreach'));
 
 -- Árbol TaxCo. Una sección ocupa los lugares de «desde» a «hasta», así que una página lee un
 -- tramo seguido de la vitrina en vez de recorrer el árbol.

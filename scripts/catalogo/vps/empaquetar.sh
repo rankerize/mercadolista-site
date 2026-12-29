@@ -6,7 +6,7 @@ salida="$(cd "$(dirname "${1:?falta la salida}")" && pwd)/$(basename "$1")"
 cd "$(dirname "$0")/../../.."
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/app/scripts/catalogo" "$tmp/app/src/data" "$tmp/app/taxonomia"
-cp scripts/catalogo/{sync-vtex,tiendas,repartir,reparto,cargar-local}.mjs "$tmp/app/scripts/catalogo/"
+cp scripts/catalogo/{sync-vtex,sync-bloomreach,tiendas,repartir,reparto,cargar-local}.mjs "$tmp/app/scripts/catalogo/"
 cp src/data/taxco-tree.json "$tmp/app/src/data/"
 cp taxonomia/mapeo-*-taxco.csv "$tmp/app/taxonomia/"
 cp scripts/catalogo/vps/copiar.sh scripts/catalogo/vps/catalogo.{service,timer} "$tmp/"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copia diaria del catálogo en el VPS. Se instala en /opt/catalogo/ (ver docs/CATALOGO_PROPIO.md).
-#   copiar.sh                        las cuatro tiendas, de a dos
+#   copiar.sh                        todas las tiendas, de a dos
 #   copiar.sh jumbo exito            solo esas
 #   copiar.sh --ensayo jumbo         copia y muestra el resumen, sin tocar la base
 #
@@ -11,7 +11,7 @@ umask 077
 
 BASE_DIR="/opt/catalogo"
 IMAGE="node:22-alpine"
-TIENDAS=(jumbo olimpica exito carulla)
+TIENDAS=(jumbo olimpica exito carulla pricesmart)
 
 sql() { docker exec -i supabase-db psql -U postgres -d postgres -X -q -At -v ON_ERROR_STOP=1 "$@"; }
 
@@ -32,7 +32,9 @@ una_tienda() {
   trap 'docker rm -f "catalogo-'"$tienda"'" >/dev/null 2>&1 || true; rm -rf "'"$dir"'"' EXIT
   chown 65534:65534 "$dir"
 
-  nodo "catalogo-$tienda" 40m "$dir" bridge /app/scripts/catalogo/sync-vtex.mjs "$tienda" /datos > "$dir.log" 2>&1 \
+  local guion=sync-vtex.mjs
+  [ "$tienda" != pricesmart ] || guion=sync-bloomreach.mjs
+  nodo "catalogo-$tienda" 40m "$dir" bridge "/app/scripts/catalogo/$guion" "$tienda" /datos > "$dir.log" 2>&1 \
     || { echo "$tienda: la copia no terminó"; tail -3 "$dir.log"; rm -f "$dir.log"; return 1; }
   resumen="$(tail -1 "$dir.log")"; rm -f "$dir.log"
   echo "$tienda: ${resumen:0:700}"
