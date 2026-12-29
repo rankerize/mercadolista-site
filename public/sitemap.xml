@@ -2,18 +2,26 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
     <loc>https://mercadolista.com/sitemap-page.xml</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://mercadolista.com/sitemap-categoria.xml</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://mercadolista.com/sitemap-search.xml</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </sitemap>
   <sitemap>
     <loc>https://mercadolista.com/sitemap-collection.xml</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://mercadolista.com/sitemap-busquedas.xml</loc>
+    <lastmod>2026-12-29</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://mercadolista.com/sitemap-productos.xml</loc>
+    <lastmod>2026-12-29</lastmod>
   </sitemap>
 </sitemapindex>

@@ -7,18 +7,23 @@ De dónde salen los precios y cómo agregar o arreglar una tienda.
 | Tienda | Sistema | ¿Precio por ciudad? | ¿Código de barras? |
 |---|---|---|---|
 | Éxito, Carulla, Jumbo, Olímpica, D1, Easy | VTEX | Sí | Sí |
+| Megatiendas (Cartagena, Barranquilla y Santa Marta) | VTEX | Sí | Sí |
+| Euro Supermercados (Medellín) | VTEX | Sí | Sí |
+| Mercacentro (Ibagué y Bogotá), Mercaldas (Manizales y Pereira) | VTEX (catálogo único) | No (`regional: false`) | Sí |
+| La Rebaja, Locatel (nacionales) y Droguerías Colsubsidio (7 ciudades) | VTEX | Sí | Sí |
+| Pepe Ganga (nacional) | VTEX | Sí | Sí |
+| Home Sentry, Panamericana, Tugó, Haceb (nacionales) | VTEX (catálogo único) | No (`regional: false`) | Sí (excepto referencias propias) |
 | Alkosto, Ktronix | Algolia | No | Sí |
 | Falabella | Datos incluidos en su página web | No | No |
-| Megatiendas (solo Cartagena) | VTEX | Sí | Sí |
 | PriceSmart (6 ciudades con club) | Bloomreach | Sí, por club | No |
 
 La lista está en `src/lib/providers/index.ts`. Las 12 ciudades, en `src/lib/cities.ts`.
 
-## Tiendas de una sola ciudad
+## Tiendas por ciudad
 
-Con `cities: ['cartagena']` la tienda solo se consulta en esas ciudades: buscador, por unidad, lista, categorías y página de producto. No entra en el inicio ni en `/tiendas`, que son iguales para todo el país o usan precios de Bogotá.
+Con `cities: ['medellin']` la tienda solo se consulta en esas ciudades: buscador, por unidad, lista (si `kind === 'supermercado'`), categorías y página de producto. Solo las que atienden Bogotá aparecen en `/tiendas` (que se calcula con los precios guardados de Bogotá), y el inicio mantiene sus 6 tiendas VTEX fijas (`EN_HOME` en `src/lib/tiendasHome.ts`).
 
-Megatiendas también publica precios para otras ciudades (Santa Marta, entre ellas). Para sumarlas basta añadir su id a `cities`.
+Para tiendas VTEX de catálogo único sin vendedores por región (`Mercacentro`, `Mercaldas`, `Home Sentry`, `Panamericana`, `Tugó` y `Haceb`), se indica `regional: false` en `STORES` y `vtexHeaders` omite `/api/checkout/pub/regions`. Las tiendas regionalizadas siguen exigiendo `regionId` para no devolver precios de otra ciudad ([ERR-012](../BITACORA_DE_ERRORES.md)).
 
 ## PriceSmart
 

@@ -300,3 +300,17 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Corregido de paso:** el precio por kilo o litro de «6x200 ml» no multiplicaba el número de empaques, en cualquier tienda.
 - **Cambia la decisión anterior:** se había dejado fuera porque sus términos prohíben recopilar información. Se conectó y publicó a pedido, con esa advertencia; falta su permiso por escrito.
 - **Pendiente:** actualizar el proceso de búsquedas del VPS; mientras no se haga, lo guardado no la incluye. No está en el catálogo propio (no publica código de barras).
+
+---
+
+## 2026-12-29 — Ampliación masiva de tiendas VTEX (regionales, droguerías y hogar)
+
+- **Hecho:**
+  - **Megatiendas** ampliada a `cartagena`, `barranquilla` y `santa-marta` (regiones VTEX verificadas en vivo).
+  - **Supermercados regionales VTEX:** Euro Supermercados (`medellin`), Mercacentro (`ibague`, `bogota`) y Mercaldas (`manizales`, `pereira`).
+  - **Droguerías y salud VTEX (`kind: 'drogueria'`):** La Rebaja (nacional), Locatel (nacional) y Droguerías Colsubsidio (7 ciudades verificadas). No entran en búsquedas exclusivas de alimentos/mercado ni en listas de mercado.
+  - **Hogar, departamentos, tecnología y electrodomésticos VTEX:** Pepe Ganga, Home Sentry, Panamericana, Tugó y Haceb (nacionales).
+  - **Conector VTEX (`vtex.ts`, `producto.ts`, `homePrecios.ts`):** soporte `regional: false` mediante `vtexHeaders()` para tiendas VTEX de catálogo único sin vendedores regionales, manteniendo la exigencia de región en las tiendas regionalizadas (`ERR-012`).
+  - **Inicio protegido (`tiendasHome.ts`):** `VTEX` queda acotado a las 6 VTEX del inicio para no romper las vitrinas ni el compilador diario del home, mientras `vtexEn(cityId)` incluye todas las tiendas de la ciudad.
+  - **Páginas de tienda, sellos y sitemap:** sellos de color para todas las nuevas tiendas y páginas `/tiendas/{id}` + sitemap para las 9 nuevas que atienden Bogotá.
+- **Pendiente:** actualizar el proceso de búsquedas del VPS (`npm run build:busquedas`) cuando se publique en `main` para que las páginas guardadas incluyan las tiendas nuevas; revisar permisos por escrito con los comercios.

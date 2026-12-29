@@ -18,9 +18,10 @@ export interface Articulo {
 type Vtex = Extract<StoreDef, { type: 'vtex' }>;
 type Algolia = Extract<StoreDef, { type: 'algolia' }>;
 const TODAS_VTEX = STORES.filter((s): s is Vtex => s.type === 'vtex');
-/** Las nacionales: las que entran en el inicio. */
-export const VTEX = TODAS_VTEX.filter((s) => !s.cities);
-/** Las nacionales más las propias de una ciudad. */
+const EN_HOME = new Set(['exito', 'carulla', 'jumbo', 'olimpica', 'd1', 'easy']);
+/** Las VTEX que entran en el inicio (básicos, vitrinas y destacados). */
+export const VTEX = TODAS_VTEX.filter((s) => EN_HOME.has(s.id));
+/** Todas las VTEX que atienden una ciudad (buscador y página de producto). */
 export const vtexEn = (cityId: string) => TODAS_VTEX.filter((s) => atiende(s, cityId));
 export const ALGOLIA = STORES.filter((s): s is Algolia => s.type === 'algolia');
 

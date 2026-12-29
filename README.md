@@ -12,7 +12,7 @@ La documentación, con un archivo por función y las bitácoras, empieza en [`do
 
 ## Características
 
-- **Que Quieres comprar**: Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella y Easy, en la ciudad elegida. Además, Megatiendas en Cartagena y PriceSmart (socios) en las ciudades con club.
+- **Que Quieres comprar**: hasta 22 tiendas en Colombia según la ciudad elegida (Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella, Easy, PriceSmart, Megatiendas, Euro Supermercados, Mercacentro, Mercaldas, La Rebaja, Locatel, Droguerías Colsubsidio, Pepe Ganga, Home Sentry, Panamericana, Tugó y Haceb).
 - **Compra x Unidad**: precio por gramo, mililitro o unidad.
 - **Lista de Compras**: cotiza hasta 15 productos, por comercio o producto a producto. Se puede guardar, compartir y comprar en modo checklist.
 - **Compras Internacionales**: Amazon, eBay y AliExpress, con flete publicado y conversión a COP.

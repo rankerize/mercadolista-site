@@ -33,7 +33,21 @@ export const STORES: readonly StoreDef[] = [
   { type: 'algolia', id: 'ktronix', name: 'Ktronix', kind: 'tecnologia', site: 'https://www.ktronix.com', home_url: 'https://www.ktronix.com/' },
   { type: 'falabella', id: 'falabella', name: 'Falabella', kind: 'tecnologia', site: 'https://www.falabella.com.co' },
   { type: 'vtex', id: 'easy', name: 'Easy', kind: 'hogar', site: 'https://www.easy.com.co', api_root: 'https://www.easy.com.co' },
-  { type: 'vtex', id: 'megatiendas', name: 'Megatiendas', kind: 'supermercado', site: 'https://www.megatiendas.co', api_root: 'https://www.megatiendas.co', cities: ['cartagena'] },
+  { type: 'vtex', id: 'megatiendas', name: 'Megatiendas', kind: 'supermercado', site: 'https://www.megatiendas.co', api_root: 'https://www.megatiendas.co', cities: ['cartagena', 'barranquilla', 'santa-marta'] },
+  // Supermercados regionales VTEX
+  { type: 'vtex', id: 'euro', name: 'Euro Supermercados', kind: 'supermercado', site: 'https://www.eurosupermercados.com.co', api_root: 'https://www.eurosupermercados.com.co', cities: ['medellin'] },
+  { type: 'vtex', id: 'mercacentro', name: 'Mercacentro', kind: 'supermercado', site: 'https://www.mercacentro.com', api_root: 'https://www.mercacentro.com', regional: false, cities: ['ibague', 'bogota'] },
+  { type: 'vtex', id: 'mercaldas', name: 'Mercaldas', kind: 'supermercado', site: 'https://www.mercaldas.com', api_root: 'https://www.mercaldas.com', regional: false, cities: ['manizales', 'pereira'] },
+  // Droguerías y salud VTEX
+  { type: 'vtex', id: 'larebaja', name: 'La Rebaja', kind: 'drogueria', site: 'https://www.larebajavirtual.com', api_root: 'https://www.larebajavirtual.com' },
+  { type: 'vtex', id: 'locatel', name: 'Locatel', kind: 'drogueria', site: 'https://www.locatelcolombia.com', api_root: 'https://www.locatelcolombia.com' },
+  { type: 'vtex', id: 'colsubsidio', name: 'Droguerías Colsubsidio', kind: 'drogueria', site: 'https://www.drogueriascolsubsidio.com', api_root: 'https://www.drogueriascolsubsidio.com', cities: ['bogota', 'barranquilla', 'bucaramanga', 'cartagena', 'santa-marta', 'villavicencio', 'manizales'] },
+  // Hogar, departamentos, tecnología y electrodomésticos VTEX
+  { type: 'vtex', id: 'pepeganga', name: 'Pepe Ganga', kind: 'hogar', site: 'https://www.pepeganga.com', api_root: 'https://www.pepeganga.com' },
+  { type: 'vtex', id: 'homesentry', name: 'Home Sentry', kind: 'hogar', site: 'https://www.homesentry.co', api_root: 'https://www.homesentry.co', regional: false },
+  { type: 'vtex', id: 'panamericana', name: 'Panamericana', kind: 'tecnologia', site: 'https://www.panamericana.com.co', api_root: 'https://www.panamericana.com.co', regional: false },
+  { type: 'vtex', id: 'tugo', name: 'Tugó', kind: 'hogar', site: 'https://www.tugo.co', api_root: 'https://www.tugo.co', regional: false },
+  { type: 'vtex', id: 'haceb', name: 'Haceb', kind: 'hogar', site: 'https://www.haceb.com', api_root: 'https://www.haceb.com', regional: false },
   // Datos públicos del buscador de la tienda. «(socios)» avisa que se necesita membresía.
   { type: 'pricesmart', id: 'pricesmart', name: 'PriceSmart (socios)', kind: 'supermercado', site: 'https://www.pricesmart.com', account_id: '7024', auth_key: 'ev7libhybjg5h1d1', domain_key: 'pricesmart_bloomreach_io_es', clubs: CLUBES_PRICESMART, cities: Object.keys(CLUBES_PRICESMART) },
 ] as const;

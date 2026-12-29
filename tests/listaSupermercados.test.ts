@@ -13,13 +13,28 @@ vi.mock('../src/lib/providers', async (original) => {
 });
 
 import { makeItem, searchList } from '../src/lib/shopping';
-import { DEFAULT_CITY } from '../src/lib/cities';
+import { DEFAULT_CITY, findCity } from '../src/lib/cities';
 import { alternatesFor } from '../src/lib/categorySynonyms';
 
 describe('lista de compras', () => {
-  it('consulta únicamente supermercados', async () => {
+  it('consulta únicamente supermercados disponibles en la ciudad', async () => {
+    consultadas.length = 0;
     await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], DEFAULT_CITY);
-    expect([...new Set(consultadas)].sort()).toEqual(['carulla', 'd1', 'exito', 'jumbo', 'olimpica', 'pricesmart']);
+    expect([...new Set(consultadas)].sort()).toEqual([
+      'carulla', 'd1', 'exito', 'jumbo', 'mercacentro', 'olimpica', 'pricesmart',
+    ]);
+
+    consultadas.length = 0;
+    await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], findCity('medellin'));
+    expect([...new Set(consultadas)].sort()).toEqual([
+      'carulla', 'd1', 'euro', 'exito', 'jumbo', 'olimpica', 'pricesmart',
+    ]);
+
+    consultadas.length = 0;
+    await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], findCity('manizales'));
+    expect([...new Set(consultadas)].sort()).toEqual([
+      'carulla', 'd1', 'exito', 'jumbo', 'mercaldas', 'olimpica',
+    ]);
   });
 
   it('busca «extravirgen» y «extra virgen»', () => {

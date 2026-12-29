@@ -7,7 +7,7 @@ import { fechaCorta } from './copiaDiaria';
 import { copiaPorCiudad, type CiudadHome } from './ciudadesHome';
 import { STORES, type StoreDef } from './providers';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
-import { getRegionId, vtexSegment } from './providers/vtex';
+import { vtexHeaders } from './providers/vtex';
 
 /** Las tiendas que suman la canasta. Alkosto entra en la comparación, pero no vende mercado. */
 export const TIENDAS_HOME = ['exito', 'carulla', 'jumbo', 'olimpica'] as const;
@@ -81,12 +81,12 @@ export async function pedirVtex(store: TiendaVtex, filtro: string, ciudad: Ciuda
 }
 
 async function pedirConReintento(store: TiendaVtex, filtro: string, ciudad: CiudadHome): Promise<any> {
-  const region = await getRegionId(store, findCity(ciudad));
-  if (!region) throw new Error(`${store.name} no publica precios para ${findCity(ciudad).name}`);
+  const headers = await vtexHeaders(store, findCity(ciudad));
+  if (!headers) throw new Error(`${store.name} no publica precios para ${findCity(ciudad).name}`);
   for (let intento = 0; ; intento++) {
     try {
       const res = await fetch(`${store.api_root}/api/catalog_system/pub/products/search?${filtro}&_from=0&_to=49`, {
-        headers: { Accept: 'application/json', Cookie: `vtex_segment=${vtexSegment(region)}`, 'User-Agent': 'Mozilla/5.0' },
+        headers,
         signal: AbortSignal.timeout(12000),
       });
       if (!res.ok) throw new Error(`${store.name}: HTTP ${res.status}`);

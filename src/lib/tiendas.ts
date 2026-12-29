@@ -1,5 +1,5 @@
 // Páginas /tiendas y /tiendas/{tienda}: qué se encuentra en cada tienda y dónde sale más barata.
-// Todo sale de los precios guardados cada día (search_pages), que ya reúnen a las diez tiendas:
+// Todo sale de los precios guardados cada día (search_pages):
 // abrir una de estas páginas nunca consulta a las tiendas.
 import { eanValido, enlaceProducto } from './enlaceProducto';
 import type { ContenidoSeo } from './guiasDepartamentos';
@@ -22,6 +22,7 @@ export interface Tienda {
 
 const TIPOS: Record<string, string> = {
   supermercado: 'Supermercado',
+  drogueria: 'Droguería y salud',
   tecnologia: 'Tecnología y hogar',
   hogar: 'Hogar y construcción',
 };
@@ -112,6 +113,78 @@ const TEXTOS: Record<string, { intro: string; consejos: [string, string][]; preg
       ['Suma el envío y la instalación', 'En productos grandes pueden cambiar cuál tienda conviene.'],
     ],
     pregunta: ['¿En Easy se consigue mercado?', 'No es un supermercado. Tiene aseo y algunos productos para la casa; para alimentos, compara en Éxito, Carulla, Jumbo, Olímpica y D1.'],
+  },
+  mercacentro: {
+    intro: 'Mercacentro es una cadena de supermercados con presencia en Ibagué y Bogotá que vende mercado, aseo, electrodomésticos y hogar con catálogo en línea.',
+    consejos: [
+      ['Compara su marca propia por gramo o litro', 'En granos, arroz y despensa básica suele tener presentaciones familiares que compiten frente a las marcas tradicionales.'],
+      ['Revisa cobertura de entrega', 'Su operación principal está en Ibagué y Bogotá; confirma la zona de domicilio antes de pedir.'],
+    ],
+    pregunta: ['¿En qué ciudades compara Mercado Lista a Mercacentro?', 'En Ibagué y Bogotá. Cuando eliges cualquiera de esas dos ciudades, Mercacentro entra en el buscador y en la lista de compras.'],
+  },
+  larebaja: {
+    intro: 'La Rebaja es una de las redes de droguerías con mayor cobertura en Colombia: vende medicamentos, cuidado personal, bebé, dermocosmética y productos de aseo.',
+    consejos: [
+      ['Compara cuidado personal con supermercados', 'En champú, pañales y aseo personal el mismo código de barras puede cambiar bastante entre una droguería y un supermercado.'],
+      ['Verifica la presentación exacta', 'En medicamentos y suplementos, revisa los miligramos y el número de tabletas o mililitros antes de comparar.'],
+    ],
+    pregunta: ['¿La Rebaja tiene precios distintos según la ciudad?', 'Sí. Al elegir tu ciudad en Mercado Lista, consultamos el punto de venta asignado a esa zona.'],
+  },
+  locatel: {
+    intro: 'Locatel reúne droguería, cuidado personal, bienestar, nutrición y equipos médicos para el hogar en Colombia.',
+    consejos: [
+      ['Revisa fórmulas y cuidado del bebé', 'En leches infantiles, pañales y dermocosmética conviene revisar Locatel junto con los supermercados.'],
+      ['Confirma si aplica descuento de afiliado', 'Aquí ves el precio publicado para cualquier visitante; confirma en la tienda si tienes beneficios adicionales.'],
+    ],
+    pregunta: ['¿Qué tipo de productos conviene comparar en Locatel?', 'Cuidado personal, dermocosmética, vitaminas, productos de bebé y equipos de salud en casa, donde muchas veces compite con supermercados y otras droguerías.'],
+  },
+  colsubsidio: {
+    intro: 'Droguerías Colsubsidio ofrece medicamentos, cuidado personal, dermocosmética y productos para bebé con cobertura en Bogotá y varias ciudades del país.',
+    consejos: [
+      ['Compara el precio al público', 'Mercado Lista muestra el precio publicado en la tienda en línea para cualquier comprador.'],
+      ['Revisa disponibilidad en tu ciudad', 'Su tienda web publica inventario por ciudad; elige la tuya en el selector superior para ver el precio vigente.'],
+    ],
+    pregunta: ['¿Necesito estar afiliado a Colsubsidio para comprar en su droguería?', 'No para comprar a precio público en línea. Algunos beneficios o convenios adicionales se validan directamente en el portal de la droguería.'],
+  },
+  pepeganga: {
+    intro: 'Pepe Ganga es un almacén por departamento enfocado en juguetería, bebé, hogar, cocina, pequeños electrodomésticos y cuidado personal.',
+    consejos: [
+      ['Compara pequeños electrodomésticos', 'En licuadoras, freidoras de aire y cafeteras suele competir directamente con Alkosto, Éxito y Falabella.'],
+      ['Revisa la referencia en juguetería y bebé', 'En coches, sillas y juguetes, confirma el modelo exacto para comparar el mismo artículo.'],
+    ],
+    pregunta: ['¿Qué categorías se pueden comparar en Pepe Ganga?', 'Electrodomésticos pequeños, cocina, hogar, bebés, juguetería y cuidado personal en todo el país.'],
+  },
+  homesentry: {
+    intro: 'Home Sentry se especializa en artículos para el hogar, cocina, organización, muebles y decoración con envíos a Colombia.',
+    consejos: [
+      ['Verifica dimensiones y material', 'En muebles, utensilios y organizadores, compara medidas y materiales además del precio.'],
+      ['Incluye el costo de envío', 'En artículos voluminosos el flete puede variar según la ciudad de destino.'],
+    ],
+    pregunta: ['¿Los precios de Home Sentry cambian por ciudad?', 'Su tienda en línea maneja un catálogo único nacional; el envío y los tiempos de entrega dependen de la dirección final.'],
+  },
+  panamericana: {
+    intro: 'Panamericana combina librería y papelería con tecnología, computadores, audífonos, accesorios de oficina y hogar.',
+    consejos: [
+      ['Compárala en tecnología y oficina', 'En audífonos, teclados, impresoras y sillas de estudio suele competir con Ktronix, Alkosto y Falabella.'],
+      ['Revisa la referencia del fabricante', 'En accesorios y tintas, verifica el código exacto para asegurar compatibilidad.'],
+    ],
+    pregunta: ['¿En Panamericana solo se comparan libros y papelería?', 'No. También tiene un catálogo amplio de tecnología, audio, oficina y hogar que entra en las comparaciones de Mercado Lista.'],
+  },
+  tugo: {
+    intro: 'Tugó es una tienda especializada en muebles, sillas de oficina, iluminación y decoración para el hogar en Colombia.',
+    consejos: [
+      ['Compara medidas y armado', 'Antes de decidir por precio, revisa si el mueble viene desarmado y si incluye servicio de ensamble.'],
+      ['Mira opciones en Easy y Home Sentry', 'En sillas, escritorios y lámparas conviene comparar el diseño y las dimensiones entre tiendas de hogar.'],
+    ],
+    pregunta: ['¿Tugó publica códigos de barras para comparar el mismo mueble?', 'La mayoría de sus muebles son referencias propias de la marca, así que conviene comparar por tipo de mueble, medidas y materiales.'],
+  },
+  haceb: {
+    intro: 'Haceb es la tienda oficial directa del fabricante colombiano de electrodomésticos: neveras, lavadoras, estufas, hornos y calentadores.',
+    consejos: [
+      ['Compara directo de fábrica frente a minoristas', 'Muchas veces la misma nevera o lavadora Haceb cambia de precio entre la tienda oficial, Alkosto, Éxito y Falabella.'],
+      ['Revisa garantía e instalación', 'Verifica si la instalación o el envío están incluidos al comprar directo en la marca.'],
+    ],
+    pregunta: ['¿Siempre es más barato comprar directo en Haceb?', 'No siempre: en campañas o con descuentos puntuales un almacén minorista puede tener el mismo modelo más barato. Comparar el código de barras te lo confirma al instante.'],
   },
 };
 

@@ -4,7 +4,7 @@ import { claveEan } from './homePrecios';
 import type { City } from './types';
 import { ALGOLIA, articulosVtex, limpiarNombre, VTEX, vtexEn, type Articulo } from './tiendasHome';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
-import { getRegionId, vtexSegment } from './providers/vtex';
+import { vtexHeaders } from './providers/vtex';
 
 export interface PrecioProducto {
   tienda: string;
@@ -102,11 +102,11 @@ export function leerVtex(payload: unknown, store: Pick<Vtex, 'id' | 'name' | 'si
 }
 
 async function pedir(store: Vtex, filtro: string, city: City): Promise<unknown> {
-  const region = await getRegionId(store, city);
-  // Sin región la tienda responde con precios de otra ciudad.
-  if (!region) return [];
+  const headers = await vtexHeaders(store, city);
+  // Sin región la tienda responde con precios de otra ciudad (salvo las de catálogo único).
+  if (!headers) return [];
   const res = await fetch(`${store.api_root}/api/catalog_system/pub/products/search?${filtro}`, {
-    headers: { Accept: 'application/json', Cookie: `vtex_segment=${vtexSegment(region)}`, 'User-Agent': 'Mozilla/5.0' },
+    headers,
     signal: AbortSignal.timeout(ESPERA_MS),
   });
   if (!res.ok) throw new Error(`${store.name}: HTTP ${res.status}`);
@@ -132,11 +132,21 @@ async function enAlgolia(store: Algolia, ean: string): Promise<EnUnaTienda | nul
 }
 
 // Los títulos de Jumbo y Olímpica traen la marca escrita normal; los de Éxito, en mayúsculas.
-const PREFERENCIA = ['jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'exito', 'carulla', 'megatiendas'];
+const PREFERENCIA = [
+  'jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'exito', 'carulla',
+  'megatiendas', 'euro', 'mercacentro', 'mercaldas',
+  'locatel', 'larebaja', 'colsubsidio',
+  'pepeganga', 'homesentry', 'panamericana', 'tugo', 'haceb',
+];
+
+const rango = (id: string) => {
+  const i = PREFERENCIA.indexOf(id);
+  return i === -1 ? PREFERENCIA.length : i;
+};
 
 export function armarProducto(ean: string, halladas: EnUnaTienda[], fallaron: string[], medido: Date): Omit<Producto, 'similares'> | null {
   if (!halladas.length) return null;
-  const enOrden = [...halladas].sort((a, b) => PREFERENCIA.indexOf(a.tienda) - PREFERENCIA.indexOf(b.tienda));
+  const enOrden = [...halladas].sort((a, b) => rango(a.tienda) - rango(b.tienda));
   const conMas = <T>(de: (h: EnUnaTienda) => T[]) => enOrden.reduce((a, b) => (de(b).length > de(a).length ? b : a));
   const conFicha = conMas((h) => h.datos);
   return {
