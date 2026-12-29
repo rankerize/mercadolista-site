@@ -1,0 +1,29 @@
+import { describe, expect, it, vi } from 'vitest';
+
+const consultadas: string[] = [];
+vi.mock('../src/lib/providers', async (original) => {
+  const real = await original<typeof import('../src/lib/providers')>();
+  return {
+    ...real,
+    searchWithAlternates: vi.fn(async (_q: string, _c: unknown, _l: unknown, include: (id: string) => boolean) => {
+      consultadas.push(...real.STORES.filter((s) => include(s.id)).map((s) => s.id));
+      return [];
+    }),
+  };
+});
+
+import { makeItem, searchList } from '../src/lib/shopping';
+import { DEFAULT_CITY } from '../src/lib/cities';
+import { alternatesFor } from '../src/lib/categorySynonyms';
+
+describe('lista de compras', () => {
+  it('consulta únicamente supermercados', async () => {
+    await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], DEFAULT_CITY);
+    expect([...new Set(consultadas)].sort()).toEqual(['carulla', 'd1', 'exito', 'jumbo', 'olimpica']);
+  });
+
+  it('busca «extravirgen» y «extra virgen»', () => {
+    expect(alternatesFor('aceite oliva extravirgen')).toEqual(['aceite oliva extra virgen']);
+    expect(alternatesFor('aceite oliva extra virgen 500 ml')).toEqual(['aceite oliva extravirgen 500 ml']);
+  });
+});

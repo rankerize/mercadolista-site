@@ -1,7 +1,7 @@
 import type { City, Offer, StoreOutcome } from './types';
 import { cop, copExact, relevance, requiredMatchRatio } from './normalize';
 import { dedupe } from './ranking';
-import { searchStores } from './providers';
+import { searchWithAlternates, STORES } from './providers';
 import { measureOffer, quantityText } from './units';
 
 export const FORMAT_BASIS: Record<string, string> = {
@@ -266,6 +266,10 @@ function mergeOutcomes(first: StoreOutcome[], second: StoreOutcome[]): StoreOutc
   return merged;
 }
 
+// La lista es de mercado: las tiendas de tecnología y hogar no se consultan.
+const SUPERMERCADOS = new Set(STORES.filter((s) => s.kind === 'supermercado').map((s) => s.id));
+const esSupermercado = (storeId: string) => SUPERMERCADOS.has(storeId);
+
 export async function searchList(items: ListItem[], city: City): Promise<Record<string, any>> {
   // Concurrency limiter
   const results: StoreOutcome[][] = new Array(items.length);
@@ -276,8 +280,8 @@ export async function searchList(items: ListItem[], city: City): Promise<Record<
       const idx = currentIndex++;
       const item = items[idx];
       const [plain, sized] = await Promise.all([
-        searchStores(itemQuery(item), city),
-        searchStores(itemSizedQuery(item), city),
+        searchWithAlternates(itemQuery(item), city, undefined, esSupermercado),
+        searchWithAlternates(itemSizedQuery(item), city, undefined, esSupermercado),
       ]);
       results[idx] = mergeOutcomes(plain, sized);
     }

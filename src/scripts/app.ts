@@ -247,7 +247,7 @@ const MODES = {
   },
   list: {
     endpoint: '/api/lista',
-    status: 'Buscando {n} productos en Éxito, Jumbo, Carulla, Olímpica, D1, Alkosto, Ktronix, Falabella y Easy para {ciudad}…',
+    status: 'Buscando {n} productos en Éxito, Jumbo, Carulla, Olímpica y D1 para {ciudad}…',
     placeholder: '',
     lead: 'Arma tu lista con nombre, marca, formato y cantidad. Te dice dónde sale más barato cada producto y cuánto cuesta toda la lista.',
     footnote: 'Solo cuenta empaques del tamaño exacto que pides: 1000 gramos trae empaques de 1 kilo, no de 500 gramos ni de 2 kilos. Cada producto suma un solo empaque. Si la tarjeta de la tienda es más barata, usa ese precio. Ciudad: {ciudad}.',
