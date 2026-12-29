@@ -10,6 +10,7 @@ export const SELLOS: Record<string, Sello> = {
   easy: { letra: 'e', fondo: '#d8141c', texto: '#ffffff' },
   alkosto: { letra: 'A', fondo: '#e95e27', texto: '#1a0a03' },
   ktronix: { letra: 'K', fondo: '#003780', texto: '#ffffff' },
+  alkomprar: { letra: 'Ak', fondo: '#f7d500', texto: '#144014' },
   megatiendas: { letra: 'M', fondo: '#0a46b4', texto: '#ffffff' },
   euro: { letra: 'Eu', fondo: '#004b93', texto: '#ffdd00' },
   mercacentro: { letra: 'Mc', fondo: '#d71920', texto: '#ffffff' },
@@ -23,6 +24,14 @@ export const SELLOS: Record<string, Sello> = {
   tugo: { letra: 'T', fondo: '#222222', texto: '#ffffff' },
   haceb: { letra: 'H', fondo: '#006d9e', texto: '#ffffff' },
   pricesmart: { letra: 'PS', fondo: '#00508f', texto: '#ffffff' },
+  homecenter: { letra: 'HC', fondo: '#ffdd00', texto: '#002d72' },
+  farmatodo: { letra: 'Ft', fondo: '#005cb9', texto: '#ffffff' },
+  cruzverde: { letra: 'CV', fondo: '#0c7636', texto: '#ffffff' },
+  makro: { letra: 'Mk', fondo: '#003b71', texto: '#ffd100' },
+  canaveral: { letra: 'Cñ', fondo: '#007f38', texto: '#ffffff' },
+  mercamio: { letra: 'Mm', fondo: '#252b79', texto: '#ffffff' },
+  lavaquita: { letra: 'LV', fondo: '#bf101e', texto: '#ffffff' },
+  elsuper: { letra: 'ES', fondo: '#0d1858', texto: '#fcd116' },
   falabella: { letra: 'f', fondo: '#aad500', texto: '#1f2a00' },
 };
 

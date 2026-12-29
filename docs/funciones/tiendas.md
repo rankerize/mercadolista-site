@@ -1,6 +1,6 @@
 # Páginas de tienda
 
-**Rutas:** `/tiendas`, `/tiendas/{tienda}` (`exito`, `carulla`, `jumbo`, `olimpica`, `d1`, `alkosto`, `ktronix`, `falabella`, `easy`, `pricesmart`, `mercacentro`, `larebaja`, `locatel`, `colsubsidio`, `pepeganga`, `homesentry`, `panamericana`, `tugo`, `haceb`)
+**Rutas:** `/tiendas`, `/tiendas/{tienda}` (`exito`, `carulla`, `jumbo`, `olimpica`, `d1`, `alkosto`, `ktronix`, `alkomprar`, `falabella`, `homecenter`, `easy`, `pricesmart`, `makro`, `mercamio`, `mercacentro`, `farmatodo`, `cruzverde`, `larebaja`, `locatel`, `colsubsidio`, `pepeganga`, `homesentry`, `panamericana`, `tugo`, `haceb`)
 
 ## Qué muestra cada una
 

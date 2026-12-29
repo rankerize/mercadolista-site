@@ -2,7 +2,7 @@
 // Falabella no publica el código, así que no entra. Ver docs/funciones/pagina-de-producto.md
 import { claveEan } from './homePrecios';
 import type { City } from './types';
-import { ALGOLIA, articulosVtex, limpiarNombre, VTEX, vtexEn, type Articulo } from './tiendasHome';
+import { ALGOLIA, algoliaEn, articulosVtex, limpiarNombre, VTEX, vtexEn, type Articulo } from './tiendasHome';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
 import { vtexHeaders } from './providers/vtex';
 
@@ -133,7 +133,7 @@ async function enAlgolia(store: Algolia, ean: string): Promise<EnUnaTienda | nul
 
 // Los títulos de Jumbo y Olímpica traen la marca escrita normal; los de Éxito, en mayúsculas.
 const PREFERENCIA = [
-  'jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'exito', 'carulla',
+  'jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'alkomprar', 'exito', 'carulla',
   'megatiendas', 'euro', 'mercacentro', 'mercaldas',
   'locatel', 'larebaja', 'colsubsidio',
   'pepeganga', 'homesentry', 'panamericana', 'tugo', 'haceb',
@@ -190,7 +190,7 @@ async function buscarSimilares(ean: string, halladas: EnUnaTienda[], city: City)
 async function consultar(ean: string, city: City): Promise<Producto | null> {
   const tiendas = [
     ...vtexEn(city.id).map((s) => ({ s, leer: () => enVtex(s, ean, city) })),
-    ...ALGOLIA.map((s) => ({ s, leer: () => enAlgolia(s, ean) })),
+    ...algoliaEn(city.id).map((s) => ({ s, leer: () => enAlgolia(s, ean) })),
   ];
   const respuestas = await Promise.allSettled(tiendas.map((t) => conTope(t.leer(), ESPERA_MS)));
   const halladas = respuestas.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));

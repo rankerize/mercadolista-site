@@ -314,3 +314,21 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
   - **Inicio protegido (`tiendasHome.ts`):** `VTEX` queda acotado a las 6 VTEX del inicio para no romper las vitrinas ni el compilador diario del home, mientras `vtexEn(cityId)` incluye todas las tiendas de la ciudad.
   - **Páginas de tienda, sellos y sitemap:** sellos de color para todas las nuevas tiendas y páginas `/tiendas/{id}` + sitemap para las 9 nuevas que atienden Bogotá.
 - **Pendiente:** actualizar el proceso de búsquedas del VPS (`npm run build:busquedas`) cuando se publique en `main` para que las páginas guardadas incluyan las tiendas nuevas; revisar permisos por escrito con los comercios.
+
+---
+
+## 2026-12-29 — Ampliación multi-agente de conectores no-VTEX (9 tiendas adicionales)
+
+- **Hecho (orquestación en paralelo de 7 agentes):**
+  - **Alkomprar** (nacional, reutiliza `algolia.ts`, entra también en `/producto/…` vía `algoliaEn`).
+  - **Homecenter / Sodimac** (`src/lib/providers/homecenter.ts`, nacional, API JSON con redirecciones de categoría y Tarjeta CMR).
+  - **Farmatodo** (`src/lib/providers/farmatodo.ts`, nacional, Algolia con precios reales por ciudad en las 12 ciudades + EAN).
+  - **Cruz Verde** (`src/lib/providers/cruzverde.ts`, nacional, OCAPI con 12 zonas de inventario + Club Cruz Verde).
+  - **Makro** (`src/lib/providers/makro.ts`, 10 ciudades con precios por tienda vía Instaleap GraphQL + EAN; sin membresía).
+  - **Supertiendas Cañaveral** (`src/lib/providers/canaveral.ts`, Cali, Instaleap GraphQL + EAN).
+  - **Mercamío** (`src/lib/providers/mercamio.ts`, Cali y Bogotá, API REST Waco + EAN).
+  - **La Vaquita** (`src/lib/providers/lavaquita.ts`, Medellín, Magento 2 GraphQL + EAN).
+  - **El Súper** (`src/lib/providers/elsuper.ts`, Bucaramanga, Typesense + EAN).
+  - Total de tiendas en Colombia: **31 tiendas** (15 supermercados, 5 droguerías, 11 tecnología/hogar/departamentos), con 25 páginas en `/tiendas` (las que atienden Bogotá).
+- **Inicio protegido:** `VTEX` y `ALGOLIA` en `src/lib/tiendasHome.ts` mantienen únicamente las tiendas fijas del home.
+- **Pendiente:** confirmación del usuario para integrar a `main` y subir (`git push`), y actualizar el proceso diario de búsquedas del VPS (`npm run build:busquedas`).

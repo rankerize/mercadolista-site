@@ -12,7 +12,7 @@ La documentación, con un archivo por función y las bitácoras, empieza en [`do
 
 ## Características
 
-- **Que Quieres comprar**: hasta 22 tiendas en Colombia según la ciudad elegida (Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella, Easy, PriceSmart, Megatiendas, Euro Supermercados, Mercacentro, Mercaldas, La Rebaja, Locatel, Droguerías Colsubsidio, Pepe Ganga, Home Sentry, Panamericana, Tugó y Haceb).
+- **Que Quieres comprar**: hasta 31 tiendas en Colombia según la ciudad elegida (Éxito, Carulla, Jumbo, Olímpica, D1, Makro, PriceSmart, Megatiendas, Euro Supermercados, La Vaquita, Supertiendas Cañaveral, Mercamío, Mercacentro, Mercaldas, El Súper, Farmatodo, Cruz Verde, La Rebaja, Locatel, Droguerías Colsubsidio, Alkosto, Ktronix, Alkomprar, Falabella, Homecenter, Easy, Pepe Ganga, Home Sentry, Panamericana, Tugó y Haceb).
 - **Compra x Unidad**: precio por gramo, mililitro o unidad.
 - **Lista de Compras**: cotiza hasta 15 productos, por comercio o producto a producto. Se puede guardar, compartir y comprar en modo checklist.
 - **Compras Internacionales**: Amazon, eBay y AliExpress, con flete publicado y conversión a COP.

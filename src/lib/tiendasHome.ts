@@ -18,12 +18,17 @@ export interface Articulo {
 type Vtex = Extract<StoreDef, { type: 'vtex' }>;
 type Algolia = Extract<StoreDef, { type: 'algolia' }>;
 const TODAS_VTEX = STORES.filter((s): s is Vtex => s.type === 'vtex');
+const TODAS_ALGOLIA = STORES.filter((s): s is Algolia => s.type === 'algolia');
 const EN_HOME = new Set(['exito', 'carulla', 'jumbo', 'olimpica', 'd1', 'easy']);
+const EN_HOME_ALGOLIA = new Set(['alkosto', 'ktronix']);
 /** Las VTEX que entran en el inicio (básicos, vitrinas y destacados). */
 export const VTEX = TODAS_VTEX.filter((s) => EN_HOME.has(s.id));
 /** Todas las VTEX que atienden una ciudad (buscador y página de producto). */
 export const vtexEn = (cityId: string) => TODAS_VTEX.filter((s) => atiende(s, cityId));
-export const ALGOLIA = STORES.filter((s): s is Algolia => s.type === 'algolia');
+/** Las Algolia que entran en el inicio (vitrinas y destacados). */
+export const ALGOLIA = TODAS_ALGOLIA.filter((s) => EN_HOME_ALGOLIA.has(s.id));
+/** Todas las Algolia que atienden una ciudad (página de producto). */
+export const algoliaEn = (cityId: string) => TODAS_ALGOLIA.filter((s) => atiende(s, cityId));
 
 /** Quita medidas repetidas y separadores que las tiendas meten en el título. */
 export function limpiarNombre(nombre: string): string {

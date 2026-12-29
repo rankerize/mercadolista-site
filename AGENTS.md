@@ -17,7 +17,7 @@ Este documento contiene la arquitectura, convenciones y decisiones de diseño cl
 > 3. Si llegó algo nuevo, repite las pruebas y la compilación.
 > 4. Haz el push. Si Git lo rechaza, vuelve al paso 1. Nunca uses `--force` en `main`.
 
-**Mercado Lista** es un comparador de precios en tiempo real para Colombia (22 tiendas locales entre supermercados nacionales y regionales —Éxito, Carulla, Jumbo, Olímpica, D1, PriceSmart, Megatiendas en la Costa, Euro en Medellín, Mercacentro en Ibagué/Bogotá, Mercaldas en Manizales/Pereira—, droguerías —La Rebaja, Locatel, Droguerías Colsubsidio— y tecnología/hogar —Alkosto, Ktronix, Falabella, Easy, Pepe Ganga, Home Sentry, Panamericana, Tugó, Haceb) y tiendas internacionales (Amazon, eBay, AliExpress).
+**Mercado Lista** es un comparador de precios en tiempo real para Colombia (31 tiendas locales entre supermercados nacionales y regionales —Éxito, Carulla, Jumbo, Olímpica, D1, Makro, PriceSmart, Megatiendas, Euro Supermercados, La Vaquita, Supertiendas Cañaveral, Mercamío, Mercacentro, Mercaldas, El Súper—, droguerías —Farmatodo, Cruz Verde, La Rebaja, Locatel, Droguerías Colsubsidio— y tecnología/hogar —Alkosto, Ktronix, Alkomprar, Falabella, Homecenter, Easy, Pepe Ganga, Home Sentry, Panamericana, Tugó, Haceb) y tiendas internacionales (Amazon, eBay, AliExpress).
 
 - **Stack**: Astro 7 (Node 22.23.4 o más nuevo; modo `output: "server"` con `@astrojs/node` standalone), TypeScript y Node.js.
 - **Puerto de desarrollo**: `3001` (configurado en el script `dev` de `package.json`; sin él, `astro.config.mjs` usa 8765) para evitar colisiones con el puerto estándar `4321` de otros proyectos locales.

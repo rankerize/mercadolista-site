@@ -9,6 +9,8 @@ export const STORE_CARD_NAMES: Record<string, string> = {
   alkosto: 'Tarjeta Alkosto',
   ktronix: 'Tarjeta Ktronix',
   falabella: 'Tarjeta CMR',
+  homecenter: 'Tarjeta CMR',
+  cruzverde: 'Club Cruz Verde',
 };
 
 const TEASER_TOKENS: Record<string, string[]> = {

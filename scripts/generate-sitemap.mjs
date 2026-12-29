@@ -34,8 +34,9 @@ addUrl('page', '/terminos', '0.5', 'monthly');
 // Las tiendas de STORES (src/lib/providers/index.ts); tests/tiendas.test.ts avisa si falta una.
 addUrl('page', '/tiendas', '0.8', 'daily');
 for (const id of [
-  'exito', 'carulla', 'jumbo', 'olimpica', 'd1', 'alkosto', 'ktronix', 'falabella', 'easy', 'pricesmart',
+  'exito', 'carulla', 'jumbo', 'olimpica', 'd1', 'alkosto', 'ktronix', 'alkomprar', 'falabella', 'homecenter', 'easy', 'pricesmart',
   'mercacentro', 'larebaja', 'locatel', 'colsubsidio', 'pepeganga', 'homesentry', 'panamericana', 'tugo', 'haceb',
+  'makro', 'mercamio', 'farmatodo', 'cruzverde',
 ]) {
   addUrl('page', `/tiendas/${id}`, '0.8', 'daily');
 }

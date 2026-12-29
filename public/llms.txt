@@ -15,20 +15,25 @@ Cada tienda tiene su página en `https://mercadolista.com/tiendas/{tienda}`, por
 - **Olímpica**: Precios locales y promociones con Tarjeta Olímpica.
 - **D1**: Precios bajos en marcas propias y productos de canasta familiar.
 - **PriceSmart**: Club de compras; requiere membresía. En Bogotá, Medellín, Cali, Barranquilla, Bucaramanga y Pereira.
+- **Makro**: Supermercado mayorista sin membresía con precios por ciudad en 10 ciudades.
 - **Megatiendas**: Supermercado regional de la Costa (Cartagena, Barranquilla y Santa Marta).
-- **Euro Supermercados**: Supermercado regional de Medellín / Antioquia.
+- **Euro Supermercados** y **La Vaquita**: Supermercados regionales de Medellín / Antioquia.
+- **Supertiendas Cañaveral** y **Mercamío**: Supermercados fuertes en Cali (Mercamío también en Bogotá).
 - **Mercacentro**: Supermercado regional en Ibagué y Bogotá.
 - **Mercaldas**: Supermercado regional del Eje Cafetero (Manizales y Pereira).
+- **El Súper**: Supermercado regional en Bucaramanga.
 
 ### Droguerías y Salud
+- **Farmatodo**: Droguería, dermocosmética y cuidado personal con precios por ciudad en 12 ciudades.
+- **Cruz Verde**: Red nacional de droguerías con inventario por ciudad y precios Club Cruz Verde.
 - **La Rebaja**: Red nacional de droguerías, cuidado personal y bebé.
 - **Locatel**: Droguería, bienestar, nutrición y equipos médicos.
 - **Droguerías Colsubsidio**: Medicamentos y cuidado personal en Bogotá y ciudades con cobertura.
 
 ### Tecnología, Departamentos y Hogar
-- **Alkosto**: Ofertas en electrodomésticos, cómputo y tecnología con Tarjeta Alkosto.
-- **Ktronix**: Especialistas en tecnología y telefonía.
+- **Alkosto**, **Ktronix** y **Alkomprar**: Tecnología, telefonía y electrodomésticos a nivel nacional.
 - **Falabella**: Precios normales, ofertas web y precios exclusivos con Tarjeta CMR Falabella.
+- **Homecenter**: Mejoramiento del hogar, herramientas, muebles y electrohogar con Tarjeta CMR.
 - **Easy**: Hogar, construcción y remodelación con Tarjeta Cencosud.
 - **Pepe Ganga**: Juguetería, bebé, hogar y pequeños electrodomésticos.
 - **Home Sentry**: Hogar, cocina, muebles y organización.

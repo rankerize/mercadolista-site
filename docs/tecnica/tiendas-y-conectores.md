@@ -13,8 +13,16 @@ De dónde salen los precios y cómo agregar o arreglar una tienda.
 | La Rebaja, Locatel (nacionales) y Droguerías Colsubsidio (7 ciudades) | VTEX | Sí | Sí |
 | Pepe Ganga (nacional) | VTEX | Sí | Sí |
 | Home Sentry, Panamericana, Tugó, Haceb (nacionales) | VTEX (catálogo único) | No (`regional: false`) | Sí (excepto referencias propias) |
-| Alkosto, Ktronix | Algolia | No | Sí |
+| Alkosto, Ktronix, Alkomprar | Algolia | No | Sí |
 | Falabella | Datos incluidos en su página web | No | No |
+| Homecenter (Sodimac) | API pública JSON (`/s/search/v1/soco`) | Opcional (`priceGroup`) | No |
+| Farmatodo (12 ciudades) | Algolia (`products-colombia`) | Sí, por ciudad | Sí |
+| Cruz Verde (12 ciudades) | OCAPI (`api.cruzverde.com.co`) | Stock por zona | No |
+| Makro (10 ciudades) | Instaleap GraphQL v3 | Sí, por tienda | Sí |
+| Supertiendas Cañaveral (Cali) | Instaleap GraphQL v3 | Solo Cali | Sí |
+| Mercamío (Cali y Bogotá) | API REST Waco | Sí, por sede | Sí |
+| La Vaquita (Medellín) | Magento 2 GraphQL | Solo Medellín | Sí |
+| El Súper (Bucaramanga) | Typesense (`elsuper.com.co`) | Solo Bucaramanga | Sí |
 | PriceSmart (6 ciudades con club) | Bloomreach | Sí, por club | No |
 
 La lista está en `src/lib/providers/index.ts`. Las 12 ciudades, en `src/lib/cities.ts`.
@@ -41,6 +49,13 @@ Para tiendas VTEX de catálogo único sin vendedores por región (`Mercacentro`,
 - **Algolia** (`src/lib/providers/algolia.ts`): lee en la portada de la tienda los datos de su buscador, los recuerda 6 horas y consulta.
 - **Bloomreach** (`src/lib/providers/pricesmart.ts`): consulta el buscador de PriceSmart con los datos públicos que la tienda envía a cada visitante, guardados en `STORES`. Si la tienda los cambia, hay que actualizarlos.
 - **Falabella** (`src/lib/providers/falabella.ts`): extrae los productos del JSON incluido en la página.
+- **Homecenter** (`src/lib/providers/homecenter.ts`): API pública JSON con resolución de redirecciones de categoría y Tarjeta CMR.
+- **Farmatodo** (`src/lib/providers/farmatodo.ts`): índice Algolia `products-colombia` con `fullPriceByCity` / `offerPriceByCity` para las 12 ciudades.
+- **Cruz Verde** (`src/lib/providers/cruzverde.ts`): sesión anónima en `api.cruzverde.com.co` (cacheada 45 min) + inventario por zona y Club Cruz Verde.
+- **Makro** (`src/lib/providers/makro.ts`) y **Cañaveral** (`src/lib/providers/canaveral.ts`): Instaleap GraphQL v3 (`searchProducts`).
+- **Mercamío** (`src/lib/providers/mercamio.ts`): API REST pública Waco filtrada por `office_id`.
+- **La Vaquita** (`src/lib/providers/lavaquita.ts`): Magento 2 `/graphql` en `vaquitaexpress.com.co`.
+- **El Súper** (`src/lib/providers/elsuper.ts`): configuración pública de Typesense en `elsuper.com.co` (cacheada 6 h).
 
 Cada consulta espera máximo 12 segundos. Si una tienda falla, las demás se muestran.
 

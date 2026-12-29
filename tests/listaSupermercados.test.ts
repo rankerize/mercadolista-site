@@ -21,13 +21,25 @@ describe('lista de compras', () => {
     consultadas.length = 0;
     await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], DEFAULT_CITY);
     expect([...new Set(consultadas)].sort()).toEqual([
-      'carulla', 'd1', 'exito', 'jumbo', 'mercacentro', 'olimpica', 'pricesmart',
+      'carulla', 'd1', 'exito', 'jumbo', 'makro', 'mercacentro', 'mercamio', 'olimpica', 'pricesmart',
     ]);
 
     consultadas.length = 0;
     await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], findCity('medellin'));
     expect([...new Set(consultadas)].sort()).toEqual([
-      'carulla', 'd1', 'euro', 'exito', 'jumbo', 'olimpica', 'pricesmart',
+      'carulla', 'd1', 'euro', 'exito', 'jumbo', 'lavaquita', 'makro', 'olimpica', 'pricesmart',
+    ]);
+
+    consultadas.length = 0;
+    await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], findCity('cali'));
+    expect([...new Set(consultadas)].sort()).toEqual([
+      'canaveral', 'carulla', 'd1', 'exito', 'jumbo', 'makro', 'mercamio', 'olimpica', 'pricesmart',
+    ]);
+
+    consultadas.length = 0;
+    await searchList([makeItem('leche', 'TODAS', 'mililitros', 1000)], findCity('bucaramanga'));
+    expect([...new Set(consultadas)].sort()).toEqual([
+      'carulla', 'd1', 'elsuper', 'exito', 'jumbo', 'olimpica', 'pricesmart',
     ]);
 
     consultadas.length = 0;

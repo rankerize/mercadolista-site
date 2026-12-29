@@ -186,6 +186,54 @@ const TEXTOS: Record<string, { intro: string; consejos: [string, string][]; preg
     ],
     pregunta: ['¿Siempre es más barato comprar directo en Haceb?', 'No siempre: en campañas o con descuentos puntuales un almacén minorista puede tener el mismo modelo más barato. Comparar el código de barras te lo confirma al instante.'],
   },
+  alkomprar: {
+    intro: 'Alkomprar es una cadena especializada en celulares, televisores, computadores y electrodomésticos con catálogo nacional del mismo grupo de Alkosto y Ktronix.',
+    consejos: [
+      ['Compara también con Alkosto y Ktronix', 'Aunque comparten grupo y muchas referencias, las promociones y la disponibilidad pueden variar entre los tres sitios.'],
+      ['Verifica la referencia exacta', 'Compara capacidad de almacenamiento, pulgadas y código del modelo antes de comprar.'],
+    ],
+    pregunta: ['¿Alkomprar tiene los mismos precios que Alkosto?', 'En muchos productos sí, pero no siempre coinciden las promociones o el inventario. Mercado Lista te muestra los precios de ambos lado a lado.'],
+  },
+  homecenter: {
+    intro: 'Homecenter (Sodimac) es la tienda líder en mejoramiento del hogar, ferretería, construcción, muebles, jardín y electrohogar en Colombia.',
+    consejos: [
+      ['Revisa si hay precio con Tarjeta CMR', 'Cuando un artículo tiene descuento exclusivo con Tarjeta CMR, Mercado Lista compara con el precio normal y muestra el de tarjeta aparte.'],
+      ['Confirma medidas y despacho', 'En herramientas, muebles y materiales de obra, revisa si el envío o el retiro en tienda conviene más.'],
+    ],
+    pregunta: ['¿Por qué no se dice en qué productos Homecenter es la más barata?', 'Porque su buscador público no expone código de barras EAN para emparejar automáticamente el mismo artículo; busca la referencia exacta para comparar con Easy, Falabella o Alkosto.'],
+  },
+  farmatodo: {
+    intro: 'Farmatodo combina droguería, dermocosmética, cuidado personal, bebé y conveniencia con precios diferenciados por ciudad en Colombia.',
+    consejos: [
+      ['Compara con supermercados y otras droguerías', 'En champú, pañales, protectores solares y medicamentos de venta libre el precio cambia con frecuencia entre Farmatodo, Cruz Verde, La Rebaja y los supermercados.'],
+      ['Elige tu ciudad antes de comparar', 'Farmatodo publica precios y disponibilidad según la ciudad elegida en Mercado Lista.'],
+    ],
+    pregunta: ['¿Farmatodo incluye precios de suscripción Prime en la comparación?', 'No. Mercado Lista usa el precio público disponible para cualquier comprador, sin mezclar precios exclusivos de suscripción.'],
+  },
+  cruzverde: {
+    intro: 'Cruz Verde es una de las principales redes de droguerías de Colombia, con medicamentos, dermocosmética, cuidado personal y bienestar.',
+    consejos: [
+      ['Distingue precio normal y Club Cruz Verde', 'Algunas rebajas exigen estar inscrito en Club Cruz Verde; Mercado Lista compara con el precio público y muestra el precio Club aparte.'],
+      ['Verifica disponibilidad en tu ciudad', 'Consultamos el inventario de la zona correspondiente a la ciudad que elegiste.'],
+    ],
+    pregunta: ['¿Por qué no se dice en qué productos Cruz Verde es la más barata?', 'Porque su catálogo público en línea no expone código de barras EAN; puedes comparar productos equivalentes buscando por marca y presentación.'],
+  },
+  makro: {
+    intro: 'Makro vende mercado, aseo y abarrotes al detal y al por mayor sin necesidad de membresía ni pasaporte, con precios propios por ciudad en Colombia.',
+    consejos: [
+      ['Compara por gramo, litro o unidad', 'Muchas presentaciones son familiares o multipack: mira el precio unitario para confirmar si realmente ahorras.'],
+      ['Revisa promociones por volumen', 'Mercado Lista compara el precio de 1 unidad; en la tienda puedes ver si llevando varias unidades obtienes descuento adicional.'],
+    ],
+    pregunta: ['¿Necesito pasaporte o membresía para comprar en Makro?', 'No. Makro vende a cualquier comprador tanto por unidad como por volumen, sin membresía.'],
+  },
+  mercamio: {
+    intro: 'Mercamío es una cadena de supermercados con fuerte presencia en Cali y sede en Bogotá, enfocada en mercado, frescos, aseo y despensa diaria.',
+    consejos: [
+      ['Compáralo en tu lista de mercado', 'En Bogotá y Cali entra automáticamente en la cotización de supermercados para comparar despensa y lácteos.'],
+      ['Verifica el peso en frutas y verduras', 'En productos vendidos a granel, confirma el precio por kilo frente a otras tiendas.'],
+    ],
+    pregunta: ['¿En qué ciudades compara Mercado Lista a Mercamío?', 'En Cali y Bogotá, consultando directamente el inventario y los precios publicados para cada ciudad.'],
+  },
 };
 
 export interface Ficha {
