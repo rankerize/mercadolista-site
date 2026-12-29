@@ -21,7 +21,10 @@ Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el s
 ## Título, texto y preguntas frecuentes
 
 - Cada página tiene un solo H1, el del encabezado móvil de `PlpView.astro`. En escritorio se oculta a la vista y el título visible es un párrafo de la barra lateral.
-- La guía y las preguntas sobre celulares solo salen en las rutas de `src/lib/paginasCelulares.ts`. Las demás usan el texto general de `src/components/CategorySeoFaq.astro`.
+- Cada departamento tiene su guía y sus preguntas en `src/lib/guiasDepartamentos.ts`; los más variados, como tecnología o electrohogar, tienen una por subcategoría. Son 47 en total. `RUTAS` dice qué guía usa cada categoría y gana la ruta más larga.
+- La guía de celulares solo sale en las rutas de `src/lib/paginasCelulares.ts`.
+- El texto no lleva precios, porcentajes de ahorro ni modelos, porque caducan, y debe valer para todas las subcategorías donde sale.
+- `src/components/CategorySeoFaq.astro` lo muestra, con los datos `FAQPage`.
 
 ## Archivos
 

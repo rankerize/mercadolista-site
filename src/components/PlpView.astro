@@ -23,8 +23,8 @@ interface Props {
   huinchaItems?: HuinchaItem[];
   huinchaKicker?: string;
   huinchaSubtitle?: string;
-  showFaq?: boolean;
-  esCelulares?: boolean;
+  /** Ruta de la categoría sin `/categoria/`; con ella salen la guía y las preguntas. */
+  rutaGuia?: string;
   /** Página de categoría: la consulta usa sus reglas. Una búsqueda libre o una colección, no. */
   esCategoria?: boolean;
   /** Página del catálogo propio: `offers` es la primera de varias y los filtros van al servidor. */
@@ -47,8 +47,7 @@ const {
   huinchaItems = [],
   huinchaKicker = '',
   huinchaSubtitle = '',
-  showFaq = false,
-  esCelulares = false,
+  rutaGuia,
   esCategoria = false,
   catalogo = null,
   updatedAt = null,
@@ -567,10 +566,11 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
       </div>
 
       {/* ── Huincha Inferior (SEO y FAQ con Schema FAQPage) ───────────── */}
-      {showFaq && (
+      {rutaGuia && (
         <CategorySeoFaq
           categoryName={nombre}
-          esCelulares={esCelulares}
+          ruta={rutaGuia}
+          tiendas={storeNames}
         />
       )}
     </main>

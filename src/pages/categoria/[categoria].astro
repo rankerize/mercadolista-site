@@ -16,7 +16,6 @@ import Nav from '../../components/Nav.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
 import CategoryHuincha, { type HuinchaItem } from '../../components/CategoryHuincha.astro';
-import CategorySeoFaq from '../../components/CategorySeoFaq.astro';
 import PlpView from '../../components/PlpView.astro';
 import { paginaCatalogo } from '../../lib/catalogoPlp';
 import AddToListModal from '../../components/AddToListModal.astro';
@@ -168,7 +167,7 @@ const rootDepartments = getRootDepartments();
       huinchaKicker={huinchaNav?.kicker || `CATEGORÍAS DE ${cat.nombre.toUpperCase()} (NIVEL 2)`}
       huinchaSubtitle={huinchaNav?.subtitle || `Navegue entre nuestras categorías oficiales con precios comparados cada día`}
       esCategoria
-      showFaq
+      rutaGuia={collNode?.slugPath || cat.id}
     />
 
     <AddToListModal />
