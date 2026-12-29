@@ -7,6 +7,7 @@ import { TAX } from '../src/lib/taxonomy';
 import { PRODUCTOS, contenidoColeccion, productoDeColeccion } from '../src/lib/guiasColecciones';
 import { seedSlug } from '../src/lib/searchKeys';
 import { SEEDS } from '../src/lib/searchSeeds';
+import { KEYWORD_COLLECTIONS } from '../src/lib/keywordCollections';
 
 describe('guía de celulares en las categorías', () => {
   it.each([
@@ -84,7 +85,7 @@ describe('texto de las colecciones', () => {
     contenidoColeccion({ slug, nombre, ciudad: 'Bogotá', ofertas, fecha })!;
 
   it('cada producto fijo tiene su texto, sin claves de sobra', () => {
-    const fijos = SEEDS.map(seedSlug);
+    const fijos = [...SEEDS.map(seedSlug), ...KEYWORD_COLLECTIONS.map((c) => c.slug)];
     expect(fijos.filter((s) => !productoDeColeccion(s))).toEqual([]);
     expect(Object.keys(PRODUCTOS).filter((s) => !fijos.includes(s))).toEqual([]);
   });

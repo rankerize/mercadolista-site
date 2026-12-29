@@ -383,8 +383,9 @@ describe('Category, Slugs and Search Redirection Routing', () => {
   });
 
   it('generates valid SEO URLs for categories and products', () => {
-    expect(getCategoryUrl('lacteos')).toBe('/categoria/lacteos');
-    expect(getCategoryUrl('aseo')).toBe('/categoria/aseo');
+    expect(getCategoryUrl('lacteos')).toBe('/categoria/alimentos-y-bebidas/lacteos-y-frescos');
+    expect(getCategoryUrl('tecnologia')).toBe('/categoria/tecnologia');
+    expect(getCategoryUrl('aseo')).toBe('/categoria/aseo-y-limpieza');
 
     const sampleProduct = {
       nombre: 'Leche Entera',
@@ -393,7 +394,7 @@ describe('Category, Slugs and Search Redirection Routing', () => {
       cantidadSugerida: 1000,
       icono: '🥛',
     };
-    expect(getProductUrl(sampleProduct)).toBe('/categoria/lacteos/leche-entera');
+    expect(getProductUrl(sampleProduct)).toBe('/collection/leche-entera');
   });
 });
 

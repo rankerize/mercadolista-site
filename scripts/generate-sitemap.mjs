@@ -37,6 +37,10 @@ for (const id of ['exito', 'carulla', 'jumbo', 'olimpica', 'd1', 'alkosto', 'ktr
   addUrl('page', `/tiendas/${id}`, '0.8', 'daily');
 }
 
+// Las categorías unidas con otras redirigen: no van en el sitemap.
+const antiguas = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'data', 'categorias-antiguas.json'), 'utf8'));
+const esAntigua = (url) => Object.hasOwn(antiguas, url.replace(/^\/categoria\//, ''));
+
 // 2. categoria: índice de categorías, árbol TaxCo y taxonomía CSV
 addUrl('categoria', '/categoria', '0.9', 'daily');
 
@@ -58,7 +62,7 @@ if (fs.existsSync(taxCsvPath)) {
     const url = parts[0]?.trim();
     const vol = parts[parts.length - 2]?.trim();
     const indexar = parts[parts.length - 1]?.trim();
-    if (url && indexar === 'Sí') {
+    if (url && indexar === 'Sí' && !esAntigua(url)) {
       const priority = vol === 'Alto' ? '0.9' : (vol === 'Medio' ? '0.8' : '0.7');
       addUrl('categoria', url, priority, 'daily');
     }
@@ -72,7 +76,7 @@ if (fs.existsSync(prodCsvPath)) {
     if (!line.trim()) continue;
     const parts = line.split(',');
     const url = parts[4]?.trim();
-    if (url && url.startsWith('/categoria')) {
+    if (url && url.startsWith('/categoria') && !esAntigua(url)) {
       const isProduct = parts[0]?.trim() === 'PRODUCTO';
       addUrl('categoria', url, isProduct ? '0.9' : '0.8', 'daily');
     }

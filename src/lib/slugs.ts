@@ -1,5 +1,6 @@
 import { CATALOG_ITEMS, CATEGORIES } from './catalog';
 import type { CatalogItem, CategoryInfo } from './catalog';
+import { destinoAntiguo } from './categoriasAntiguas';
 
 export function toSlug(text: string): string {
   return text
@@ -51,10 +52,11 @@ export function findProductMatch(query: string): CatalogItem | undefined {
 }
 
 export function getProductUrl(item: CatalogItem): string {
-  return `/categoria/${item.categoria}/${toSlug(item.nombre)}`;
+  const ruta = `${item.categoria}/${toSlug(item.nombre)}`;
+  return destinoAntiguo(ruta) ?? `/categoria/${ruta}`;
 }
 
 export function getCategoryUrl(categoriaId: string): string {
-  return `/categoria/${categoriaId}`;
+  return destinoAntiguo(categoriaId) ?? `/categoria/${categoriaId}`;
 }
 

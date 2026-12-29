@@ -3,6 +3,7 @@ import '../../styles/styles.css';
 import { CATEGORIES } from '../../lib/catalog';
 import { getTaxNode, getTaxChildren, getBreadcrumb } from '../../lib/taxonomy';
 import { getItemBySlug } from '../../lib/slugs';
+import { destinoAntiguo } from '../../lib/categoriasAntiguas';
 import {
   getCollectionNode,
   getHuinchaNavigation,
@@ -47,6 +48,9 @@ if (segments.length >= 1 && ALIAS_PREFIXES[segments[0]]) {
 if (segments.length < 2) {
   return Astro.redirect('/categoria', 302);
 }
+
+const antigua = destinoAntiguo(segments.join('/'));
+if (antigua) return Astro.redirect(antigua, 301);
 
 const catId   = segments[0];
 const taxPath = segments.join('/');

@@ -2,6 +2,7 @@
 import '../../styles/styles.css';
 import { CATEGORIES, getItemsByCategory } from '../../lib/catalog';
 import { getCategoryBySlug, toSlug } from '../../lib/slugs';
+import { destinoAntiguo } from '../../lib/categoriasAntiguas';
 import { getTaxChildren } from '../../lib/taxonomy';
 import {
   getCollectionNode,
@@ -51,6 +52,9 @@ const ALIASES: Record<string, string> = {
 if (categoria && ALIASES[categoria]) {
   return Astro.redirect(ALIASES[categoria], 301);
 }
+
+const antigua = destinoAntiguo(categoria ?? '');
+if (antigua) return Astro.redirect(antigua, 301);
 
 const collNode = getCollectionNode(categoria!);
 let legacyCat = getCategoryBySlug(categoria!);

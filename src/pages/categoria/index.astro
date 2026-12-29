@@ -1,6 +1,7 @@
 ---
 import '../../styles/styles.css';
 import { CATEGORIES, getItemsByCategory } from '../../lib/catalog';
+import { getCategoryUrl } from '../../lib/slugs';
 import { getRootDepartments } from '../../lib/collectionTaxonomy';
 import Nav from '../../components/Nav.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
@@ -80,7 +81,7 @@ const rootDepartments = getRootDepartments();
             const items = getItemsByCategory(cat.id);
             return (
               <li>
-                <a href={`/categoria/${cat.id}`} class="cat-card cat-card--super">
+                <a href={getCategoryUrl(cat.id)} class="cat-card cat-card--super">
                   <span class="cat-icon">{cat.icono}</span>
                   <div class="cat-info">
                     <strong>{cat.nombre}</strong>

@@ -38,5 +38,25 @@
     "slug": "iphone-18",
     "nombre": "iPhone 18",
     "query": "iphone 18"
+  },
+  {
+    "slug": "yogurt-griego",
+    "nombre": "Yogurt griego",
+    "query": "yogurt griego"
+  },
+  {
+    "slug": "salmon",
+    "nombre": "Salmón",
+    "query": "filete de salmon"
+  },
+  {
+    "slug": "chocolate-corona",
+    "nombre": "Chocolate Corona",
+    "query": "chocolate corona"
+  },
+  {
+    "slug": "queso-parmesano",
+    "nombre": "Queso parmesano",
+    "query": "queso parmesano"
   }
 ]

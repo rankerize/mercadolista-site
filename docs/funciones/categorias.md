@@ -26,6 +26,15 @@ Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el s
 - El texto no lleva precios, porcentajes de ahorro ni modelos, porque caducan, y debe valer para todas las subcategorías donde sale.
 - `src/components/CategorySeoFaq.astro` lo muestra, con los datos `FAQPage`. Las colecciones usan el mismo componente con [su propio texto](busquedas-guardadas.md).
 
+## Categorías antiguas de mercado
+
+`despensa`, `lacteos`, `frutas`, `carnes`, `cafe`, `aseo` y `cuidado` eran de la primera estructura y repetían productos de la nueva. Sus 161 rutas llevan con un 301 a la página que las reemplaza: la colección del producto (`/categoria/frutas/papa` → `/collection/papa`) o, si no hay, su categoría nueva.
+
+- La lista es `src/data/categorias-antiguas.json`. La leen `src/lib/categoriasAntiguas.ts`, los enlaces del buscador (`src/lib/slugs.ts`) y el generador del sitemap, que las deja fuera.
+- Una ruta que no esté en la lista va a donde vaya su sección.
+- El destino nunca es una colección por tamaño, porque puede desaparecer con los precios del día.
+- `src/lib/taxonomy.ts` y `src/lib/catalog.ts` siguen en uso: los necesitan las alertas y el buscador.
+
 ## Páginas 2, 3, 4…
 
 Con el [catálogo](../CATALOGO_PROPIO.md) encendido, cada página de una categoría tiene su dirección: `/categoria/moda?pagina=3`.
@@ -57,4 +66,4 @@ El árbol se genera con `npm run build:taxonomia` a partir de los CSV de `taxono
 - Nombre visible: `NAME_OVERRIDES` en `scripts/build-taxco-tree.mjs`.
 - Término que se busca: `QUERY_OVERRIDES`, en el mismo archivo.
 
-**Pruebas:** `tests/comparador.test.ts`, `tests/catalogoPlp.test.ts`, `tests/reparto.test.ts` y `tests/plpSeo.test.ts`.
+**Pruebas:** `tests/comparador.test.ts`, `tests/catalogoPlp.test.ts`, `tests/reparto.test.ts`, `tests/categoriasAntiguas.test.ts` y `tests/plpSeo.test.ts`.
