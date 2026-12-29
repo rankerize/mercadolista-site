@@ -8,7 +8,7 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 
 | Sección | Qué muestra | Componente |
 |---|---|---|
-| Portada | Buscador con cuatro pestañas, las tiendas que comparamos y un producto con su precio en cada una | `src/components/HomeDuelo.astro` |
+| Portada | Buscador con cuatro pestañas, las tiendas que venden en la ciudad elegida (salen de `STORES`) y un producto con su precio en cada una | `src/components/HomeDuelo.astro` |
 | Mercado básico | 14 básicos (leche, huevos, pan…): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
 | Categorías | Accesos con foto | `src/components/HomeCategorias.astro` |
 | iPhone 18 y por categoría | Celulares, televisores, televisores de 32", portátiles, neveras y lavadoras | `src/components/HomeFichas.astro` |

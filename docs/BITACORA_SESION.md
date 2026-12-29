@@ -312,3 +312,12 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Zonas protegidas:** no se modificó código de producción, Firebase, Supabase, sitemaps ni variables de Hostinger.
 - **Incidencia anotada:** `ERR-033` en `BITACORA_DE_ERRORES.md` (Vitest recoge pruebas de `.claude/worktrees/`).
 - **Pendiente:** siguen abiertos los pendientes técnicos de las entradas anteriores (ERR-013, ERR-015, ERR-029, ERR-030 y actualización del VPS para Megatiendas y PriceSmart).
+
+---
+
+## 2026-12-29 — Tiendas por ciudad en el inicio
+
+- **Hecho:** la fila «En {ciudad} comparamos en», la cantidad de tiendas y el mensaje de búsqueda salen de la ciudad elegida. Antes, en Cartagena faltaba Megatiendas y sobraba PriceSmart.
+- **Permisos:** César confirmó que ya hay permiso de todas las tiendas. Esto cierra los pendientes de permisos de las entradas anteriores.
+- **Pendiente nuestro, en orden:** incluir Megatiendas y PriceSmart en el proceso diario del VPS; crear la página de Megatiendas con precios de Cartagena; copiar las cinco tiendas que faltan al catálogo (mapeo de Falabella, guiones del VPS y medir la base).
+- **Por confirmar:** si el permiso incluye usar los logos oficiales.
