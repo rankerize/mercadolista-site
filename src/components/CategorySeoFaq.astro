@@ -9,15 +9,15 @@ export interface FaqItem {
 
 export interface Props {
   categoryName?: string;
-  isTechCategory?: boolean;
+  esCelulares?: boolean;
   customFaqs?: FaqItem[];
   customTitle?: string;
   customDescription?: string;
 }
 
 const {
-  categoryName = 'Celulares y Teléfonos',
-  isTechCategory = true,
+  categoryName = 'productos',
+  esCelulares = false,
   customFaqs,
   customTitle,
   customDescription,
@@ -67,7 +67,7 @@ const DEFAULT_GENERIC_FAQS: FaqItem[] = [
 
 const faqs = customFaqs && customFaqs.length > 0
   ? customFaqs
-  : (isTechCategory ? DEFAULT_PHONE_FAQS : DEFAULT_GENERIC_FAQS);
+  : (esCelulares ? DEFAULT_PHONE_FAQS : DEFAULT_GENERIC_FAQS);
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -94,13 +94,13 @@ const faqSchema = {
     <div class="seo-body">
       <p>
         {customDescription || (
-          isTechCategory
+          esCelulares
             ? `Comprar celulares y teléfonos en Colombia al mejor precio requiere comparar entre las principales cadenas de retail y tecnología: Falabella, Alkosto, Ktronix, Éxito y Jumbo. Cada tienda maneja alianzas bancarias, descuentos con tarjetas de crédito específicas (como Tarjeta Falabella CMR, Tarjeta Éxito Tuya o Crédito 20 Minutos Alkosto) y promociones de temporada que pueden significar diferencias de hasta un 35% en el mismo modelo.`
             : `Encuentra las mejores ofertas de ${categoryName.toLowerCase()} en Colombia comparando en tiempo real en Éxito, D1, Jumbo, Carulla y Falabella. Ahorra en cada compra comparando el precio por gramo, mililitro o unidad de empaque.`
         )}
       </p>
 
-      {isTechCategory && (
+      {esCelulares && (
         <div class="seo-cards-grid">
           <div class="seo-card">
             <div class="seo-card-icon">⚡</div>
@@ -128,15 +128,17 @@ const faqSchema = {
         </div>
       )}
 
-      <div class="seo-tips-box">
-        <h3>💡 4 Consejos clave antes de comprar tu celular en Colombia:</h3>
-        <ol class="seo-tips-list">
-          <li><strong>Verifica el almacenamiento interno:</strong> Te recomendamos mínimo <strong>128 GB</strong> o preferiblemente <strong>256 GB</strong> para que no te quedes sin espacio con las fotos, videos y actualizaciones del sistema operativo.</li>
-          <li><strong>Elige al menos 6 GB u 8 GB de memoria RAM:</strong> Garantiza que tus aplicaciones de mensajería, redes sociales y juegos funcionen fluidos sin congelamientos ni recargas lentas.</li>
-          <li><strong>Batería y velocidad de carga:</strong> Busca modelos con batería de mínimo <strong>5.000 mAh</strong> y soporte de carga rápida (25W, 33W o 67W) para completar el día sin depender del cargador.</li>
-          <li><strong>Compara el precio en tiempo real en Mercado Lista:</strong> Antes de pagar, consulta nuestra tabla comparativa para asegurarte de cuál tienda tiene la oferta más baja en este instante.</li>
-        </ol>
-      </div>
+      {esCelulares && (
+        <div class="seo-tips-box">
+          <h3>💡 4 Consejos clave antes de comprar tu celular en Colombia:</h3>
+          <ol class="seo-tips-list">
+            <li><strong>Verifica el almacenamiento interno:</strong> Te recomendamos mínimo <strong>128 GB</strong> o preferiblemente <strong>256 GB</strong> para que no te quedes sin espacio con las fotos, videos y actualizaciones del sistema operativo.</li>
+            <li><strong>Elige al menos 6 GB u 8 GB de memoria RAM:</strong> Garantiza que tus aplicaciones de mensajería, redes sociales y juegos funcionen fluidos sin congelamientos ni recargas lentas.</li>
+            <li><strong>Batería y velocidad de carga:</strong> Busca modelos con batería de mínimo <strong>5.000 mAh</strong> y soporte de carga rápida (25W, 33W o 67W) para completar el día sin depender del cargador.</li>
+            <li><strong>Compara el precio en tiempo real en Mercado Lista:</strong> Antes de pagar, consulta nuestra tabla comparativa para asegurarte de cuál tienda tiene la oferta más baja en este instante.</li>
+          </ol>
+        </div>
+      )}
     </div>
   </article>
 

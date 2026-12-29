@@ -76,7 +76,6 @@ const cat = legacyCat || {
 const items = legacyCat ? getItemsByCategory(legacyCat.id) : [];
 const BASE = 'https://mercadolista.com';
 const canonicalUrl = `${BASE}/categoria/${collNode?.slugPath || cat.id}`;
-const isTechCategory = (collNode?.rootSlug || cat.id) === 'tecnologia';
 
 // Huincha dinámica con subcategorías de nivel 2 y movimiento suave
 const huinchaNav = collNode ? getHuinchaNavigation(collNode) : null;
@@ -170,7 +169,6 @@ const rootDepartments = getRootDepartments();
       huinchaSubtitle={huinchaNav?.subtitle || `Navegue entre nuestras categorías oficiales con precios comparados cada día`}
       esCategoria
       showFaq
-      isTechCategory={isTechCategory}
     />
 
     <AddToListModal />

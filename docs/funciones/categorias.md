@@ -18,6 +18,11 @@ En este orden:
 
 Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el sustantivo principal: en «zapatos para tenis», «zapatos». Los sinónimos están en `src/lib/categorySynonyms.ts`.
 
+## Título, texto y preguntas frecuentes
+
+- Cada página tiene un solo H1, el del encabezado móvil de `PlpView.astro`. En escritorio se oculta a la vista y el título visible es un párrafo de la barra lateral.
+- La guía y las preguntas sobre celulares solo salen en las rutas de `src/lib/paginasCelulares.ts`. Las demás usan el texto general de `src/components/CategorySeoFaq.astro`.
+
 ## Archivos
 
 | Parte | Archivo |
@@ -35,4 +40,4 @@ El árbol se genera con `npm run build:taxonomia` a partir de los CSV de `taxono
 - Nombre visible: `NAME_OVERRIDES` en `scripts/build-taxco-tree.mjs`.
 - Término que se busca: `QUERY_OVERRIDES`, en el mismo archivo.
 
-**Pruebas:** `tests/comparador.test.ts`, `tests/catalogoPlp.test.ts` y `tests/reparto.test.ts`.
+**Pruebas:** `tests/comparador.test.ts`, `tests/catalogoPlp.test.ts`, `tests/reparto.test.ts` y `tests/plpSeo.test.ts`.

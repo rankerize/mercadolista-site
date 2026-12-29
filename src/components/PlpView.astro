@@ -23,7 +23,7 @@ interface Props {
   huinchaKicker?: string;
   huinchaSubtitle?: string;
   showFaq?: boolean;
-  isTechCategory?: boolean;
+  esCelulares?: boolean;
   /** Página de categoría: la consulta usa sus reglas. Una búsqueda libre o una colección, no. */
   esCategoria?: boolean;
   /** Página del catálogo propio: `offers` es la primera de varias y los filtros van al servidor. */
@@ -47,7 +47,7 @@ const {
   huinchaKicker = '',
   huinchaSubtitle = '',
   showFaq = false,
-  isTechCategory = false,
+  esCelulares = false,
   esCategoria = false,
   catalogo = null,
   updatedAt = null,
@@ -129,7 +129,8 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         </ol>
       </nav>
 
-      {/* ── Encabezado Móvil Compacto (Estilo Falabella) ──────────────── */}
+      {/* ── Encabezado móvil. Es el único H1: en escritorio queda para lectores de
+             pantalla y buscadores, y el título visible es el de la barra lateral ── */}
       <div class="mobile-cat-header">
         <h1 class="mobile-cat-title">{h1}</h1>
         <span class="mobile-cat-count">+{total} resultados</span>
@@ -213,7 +214,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
               <span class="cat-badge-dot"></span>
               <span>CATÁLOGO ESPECIALIZADO</span>
             </div>
-            <h1 class="cat-sidebar-title">{h1}</h1>
+            <p class="cat-sidebar-title" aria-hidden="true">{h1}</p>
             <p class="cat-sidebar-meta">
               <strong>Resultados (<span id="sidebar-count-number">{total}</span> {catalogo ? 'productos' : 'ofertas'})</strong>
             </p>
@@ -565,7 +566,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
       {showFaq && (
         <CategorySeoFaq
           categoryName={nombre}
-          isTechCategory={isTechCategory}
+          esCelulares={esCelulares}
         />
       )}
     </main>
@@ -1407,8 +1408,19 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
       }
 
       /* ── BOTÓN FILTROS MÓVIL Y CHIPS ── */
-      .mobile-cat-header {
-        display: none;
+      @media (min-width: 901px) {
+        .mobile-cat-header {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+          white-space: nowrap;
+        }
+
+        .mobile-cat-count {
+          display: none;
+        }
       }
 
       .mobile-filter-trigger-bar {
@@ -1509,6 +1521,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         color: #0f172a;
         margin: 0 0 0.4rem;
         line-height: 1.25;
+        letter-spacing: -0.04em;
       }
 
       .cat-sidebar-meta {

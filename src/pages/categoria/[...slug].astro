@@ -11,6 +11,7 @@ import {
 } from '../../lib/collectionTaxonomy';
 import { getResults, logSearch } from '../../lib/searchCache';
 import { paginaCatalogo } from '../../lib/catalogoPlp';
+import { esPaginaDeCelulares } from '../../lib/paginasCelulares';
 import { findCity } from '../../lib/cities';
 import { cop } from '../../lib/normalize';
 import Nav from '../../components/Nav.astro';
@@ -312,7 +313,7 @@ const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre
       huinchaSubtitle={huinchaSubtitle}
       esCategoria
       showFaq
-      isTechCategory={catId === 'tecnologia'}
+      esCelulares={esPaginaDeCelulares(collNode ? collNode.slugPath : taxPath)}
       updatedAt={updatedAt}
       related={related}
     />
