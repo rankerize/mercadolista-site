@@ -22,7 +22,7 @@ La página es `src/pages/index.astro` y su comportamiento está en `src/scripts/
 
 No usa base de datos ni tarea programada. `src/lib/copiaDiaria.ts` hace lo siguiente:
 
-1. El servidor arranca con las copias guardadas en `src/data/home-*.json`.
+1. El servidor arranca con las copias guardadas en `src/data/home-*.json`: cuatro archivos para Bogotá y uno por cada ciudad adicional.
 2. Si la copia tiene **más de 24 horas** y alguien visita el home, consulta las tiendas y la reemplaza en memoria.
 3. Si la consulta falla, conserva la anterior con su fecha y vuelve a intentar a la media hora.
 4. Si pasan **7 días** sin poder renovarla, la sección se oculta.
@@ -51,7 +51,7 @@ Cada tienda se reconoce por su inicial con los colores de su marca (`src/compone
 
 - No se usan los logos: son marcas registradas y falta el permiso por escrito.
 - El nombre de la tienda va siempre al lado; el distintivo solo ayuda a encontrarla.
-- En la portada, tocar una tienda abre sus destacados.
+- En la portada, tocar una tienda abre [su página](tiendas.md).
 - La página de producto usa los mismos: en el botón de comprar, la lista de tiendas y las opciones parecidas.
 - No se muestra historial de precios: el home no lo guarda, y uno de ejemplo engañaría.
 
@@ -61,7 +61,9 @@ Cada tienda se reconoce por su inicial con los colores de su marca (`src/compone
 - En la primera visita la ventana se abre sola, **solo en el inicio**. En las demás páginas no, porque Google penaliza las ventanas que tapan una página al llegar desde sus resultados.
 - Se guarda en `localStorage` como `comparador-ciudad`; se lee y se escribe siempre con `src/scripts/ciudad.ts`, que avisa a la página con el evento `ciudad`.
 - Una ciudad escrita en la dirección (`?ciudad=cali`) manda sobre la guardada.
-- Los precios destacados del inicio son siempre de Bogotá.
+- También se copia en la cookie `ciudad`, para que el servidor arme el inicio con esos precios. Al cambiarla en el inicio la página se recarga, salvo que haya una búsqueda o una lista a medias.
+- **Bogotá, Medellín, Cali y Barranquilla** tienen precios propios en el inicio (`src/lib/ciudadesHome.ts`). En las demás se ven los de Bogotá y un aviso lo dice.
+- Cada ciudad se renueva por separado, y solo si alguien la visita. Alkosto, Ktronix y Falabella se consultan sin ciudad.
 
 ## Portada en celular
 
@@ -77,7 +79,7 @@ Una sola escala para las secciones de productos, definida en `src/pages/index.as
 
 - Si algo necesita destacar, usa un tamaño de la escala; no se inventa otro.
 - El precio más bajo va una vez por tarjeta (en la portada se repite en su fila), y las demás tiendas debajo en gris.
-- Un solo bloque oscuro en toda la página: la canasta.
+- Dos bloques oscuros en toda la página: la canasta y el pie.
 - Fondo `#f3f8f5` (verde muy claro) con tarjetas blancas, igual en el inicio, las categorías, la búsqueda y la página de producto.
 
 ## Cómo cambiarlo
@@ -86,12 +88,14 @@ Una sola escala para las secciones de productos, definida en `src/pages/index.as
 - **Productos comparados:** `src/data/home-productos.json`.
 - **Un básico nuevo:** la lista `REGLAS` de `src/lib/basicosHome.ts`.
 - **Una categoría nueva:** la lista `VITRINAS` de `src/lib/vitrinasHome.ts`.
-- **Renovar las copias iniciales:** `npx vite-node scripts/build-home-precios.ts`.
+- **Renovar las copias iniciales:** `npx vite-node scripts/build-home-precios.ts`, o con el nombre de una ciudad para renovar solo esa.
+- **Una ciudad nueva:** su código en `CIUDADES_HOME` de `src/lib/ciudadesHome.ts` y su archivo `src/data/home-<ciudad>.json`. Antes, comprueba que las tiendas la atienden.
 
-**Pruebas:** `tests/homePrecios.test.ts`, `tests/portalesHome.test.ts` y `tests/vitrinasHome.test.ts`.
+**Pruebas:** `tests/homePrecios.test.ts`, `tests/portalesHome.test.ts`, `tests/ciudadesHome.test.ts` y `tests/vitrinasHome.test.ts`.
 
 ## Límites
 
-- Los precios son siempre de Bogotá, aunque se elija otra ciudad.
+- Ocho de las doce ciudades todavía ven los precios destacados de Bogotá.
+- En Cali, Carulla y Olímpica publican menos productos, así que hay menos comparaciones.
 - Al reiniciar el servidor se vuelve a las copias iniciales hasta la siguiente renovación.
 - Las fotos son de las tiendas o las marcas. Según [el plan del catálogo](../PLAN_CATALOGO_SUPABASE.md), Olímpica prohíbe consultar su sitio con programas, y César informó que ya habló con las tiendas. **Falta guardar esos permisos por escrito**, y que incluyan las fotos.

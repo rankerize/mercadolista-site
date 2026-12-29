@@ -10,6 +10,7 @@ import AddToListModal from '../../components/AddToListModal.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
 import PlpView from '../../components/PlpView.astro';
+import PieSitio from '../../components/PieSitio.astro';
 
 const BASE = 'https://mercadolista.com';
 
@@ -125,18 +126,6 @@ const crumbs = [
 
     <AddToListModal />
 
-    <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios para Colombia</p>
-    </footer>
-    <style>
-      .site-footer {
-        text-align: center;
-        padding: 2.5rem 1rem;
-        color: #94a3b8;
-        font-size: 0.82rem;
-        border-top: 1px solid #f1f5f9;
-        margin-top: 2rem;
-      }
-    </style>
+    <PieSitio />
   </body>
 </html>

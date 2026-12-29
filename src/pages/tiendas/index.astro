@@ -1,6 +1,7 @@
 ---
 import '../../styles/styles.css';
 import Nav from '../../components/Nav.astro';
+import PieSitio from '../../components/PieSitio.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
 import Migas from '../../components/Migas.astro';
@@ -65,10 +66,10 @@ const datos = await resumenTiendas();
         })}
       </ul>
     </main>
-    <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Comparador independiente. Las marcas pertenecen a sus dueños.</p>
-    </footer>
+    <PieSitio />
     <style>
+      /* El mismo fondo claro del resto del sitio. */
+      :global(body) { background: #f3f8f5; }
       h1 { margin: 1rem 0 0.4rem; font-size: 2rem; }
       .tiendas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
       .tiendas-lista a { display: flex; align-items: center; gap: 0.9rem; height: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; color: #0f172a; text-decoration: none; }
@@ -76,7 +77,6 @@ const datos = await resumenTiendas();
       .tiendas-lista span { display: flex; flex-direction: column; gap: 0.1rem; }
       .tiendas-lista strong { font-size: 1.05rem; }
       .tiendas-lista small { color: #526071; font-size: 0.85rem; }
-      .site-footer { margin-top: 2rem; padding: 2.5rem 1rem; border-top: 1px solid #f1f5f9; color: #64748b; font-size: 0.82rem; text-align: center; }
     </style>
   </body>
 </html>

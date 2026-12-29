@@ -3,6 +3,7 @@
 import '../styles/styles.css';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../components/GoogleAdSense.astro';
+import PieSitio from '../components/PieSitio.astro';
 ---
 
 <!doctype html>
@@ -54,7 +55,7 @@ import GoogleAdSense from '../components/GoogleAdSense.astro';
             <strong>Datos facilitados voluntariamente por el usuario:</strong> Si decides iniciar sesión a través de Google Sign-In (Firebase Authentication), recibimos tu nombre público, dirección de correo electrónico y foto de perfil proporcionados por Google. Asimismo, almacenamos en la nube las listas de compras que crees o compartas con otros usuarios (Cloud Firestore).
           </li>
           <li>
-            <strong>Datos almacenados localmente en tu dispositivo:</strong> Si utilizas Mercado Lista sin iniciar sesión, tus listas de compras y preferencias de ciudad se guardan exclusivamente en el almacenamiento local de tu navegador (<code>localStorage</code>) y no son transferidas a nuestros servidores.
+            <strong>Datos almacenados localmente en tu dispositivo:</strong> Si utilizas Mercado Lista sin iniciar sesión, tus listas de compras se guardan exclusivamente en el almacenamiento local de tu navegador (<code>localStorage</code>) y no son transferidas a nuestros servidores. La ciudad que eliges se guarda ahí y en una cookie técnica propia, que solo usamos para mostrarte los precios de esa ciudad.
           </li>
           <li>
             <strong>Datos de navegación y cookies técnicas:</strong> Direcciones IP anonimizadas, tipo de navegador, páginas visitadas y tiempos de permanencia para garantizar el correcto funcionamiento del comparador y prevenir abusos o ataques informáticos.
@@ -135,17 +136,6 @@ import GoogleAdSense from '../components/GoogleAdSense.astro';
       </section>
     </main>
 
-    <footer class="legal-footer">
-      <div class="legal-footer-links">
-        <a href="/">Comparador</a>
-        <span>·</span>
-        <a href="/alertas">Alertas por correo</a>
-        <span>·</span>
-        <a href="/privacidad">Política de Privacidad</a>
-        <span>·</span>
-        <a href="/terminos">Términos y Condiciones</a>
-      </div>
-      <p>© 2026 Mercado Lista · Todos los derechos reservados.</p>
-    </footer>
+    <PieSitio />
   </body>
 </html>

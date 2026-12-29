@@ -3,7 +3,8 @@
 import productos from '../data/home-productos.json';
 import copiaInicial from '../data/home-precios.json';
 import { findCity } from './cities';
-import { copiaDiaria, fechaCorta } from './copiaDiaria';
+import { fechaCorta } from './copiaDiaria';
+import { copiaPorCiudad, type CiudadHome } from './ciudadesHome';
 import { STORES, type StoreDef } from './providers';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
 import { getRegionId, vtexSegment } from './providers/vtex';
@@ -69,19 +70,19 @@ type TiendaVtex = Extract<StoreDef, { type: 'vtex' }>;
 const EN_FILA = 3;
 const filas = new Map<string, Promise<unknown>[]>();
 
-/** Consulta el catálogo de una tienda VTEX en Bogotá: pocas a la vez, y reintenta si la tienda falla. */
-export async function pedirVtex(store: TiendaVtex, filtro: string): Promise<any> {
+/** Consulta el catálogo de una tienda VTEX en una ciudad: pocas a la vez, y reintenta si la tienda falla. */
+export async function pedirVtex(store: TiendaVtex, filtro: string, ciudad: CiudadHome): Promise<any> {
   const carriles = filas.get(store.id) ?? Array.from({ length: EN_FILA }, () => Promise.resolve() as Promise<unknown>);
   filas.set(store.id, carriles);
   const turno = carriles.shift()!;
-  const tarea = turno.then(() => pedirConReintento(store, filtro));
+  const tarea = turno.then(() => pedirConReintento(store, filtro, ciudad));
   carriles.push(tarea.catch(() => {}));
   return tarea;
 }
 
-async function pedirConReintento(store: TiendaVtex, filtro: string): Promise<any> {
-  const region = await getRegionId(store, findCity('bogota'));
-  if (!region) throw new Error(`${store.name} no publica precios para Bogotá`);
+async function pedirConReintento(store: TiendaVtex, filtro: string, ciudad: CiudadHome): Promise<any> {
+  const region = await getRegionId(store, findCity(ciudad));
+  if (!region) throw new Error(`${store.name} no publica precios para ${findCity(ciudad).name}`);
   for (let intento = 0; ; intento++) {
     try {
       const res = await fetch(`${store.api_root}/api/catalog_system/pub/products/search?${filtro}&_from=0&_to=49`, {
@@ -97,12 +98,12 @@ async function pedirConReintento(store: TiendaVtex, filtro: string): Promise<any
   }
 }
 
-/** Precio en Bogotá de cada código de barras en una tienda VTEX. */
-export async function buscarEnVtex(id: string, eans: string[]): Promise<EnTienda> {
+/** Precio en una ciudad de cada código de barras en una tienda VTEX. */
+export async function buscarEnVtex(id: string, eans: string[], ciudad: CiudadHome): Promise<EnTienda> {
   const store = STORES.find((s) => s.id === id);
   if (store?.type !== 'vtex') throw new Error(`${id} no es una tienda VTEX`);
   const filtro = conYSinCero(eans).map((ean) => `fq=alternateIds_Ean:${ean}`).join('&');
-  return [id, store.name, leerTienda(await pedirVtex(store, filtro), store.site, eans)];
+  return [id, store.name, leerTienda(await pedirVtex(store, filtro, ciudad), store.site, eans)];
 }
 
 async function buscarEnAlkosto(eans: string[]): Promise<EnTienda> {
@@ -146,18 +147,18 @@ export function armarCopia(porTienda: EnTienda[], medido: Date): CopiaPrecios {
 }
 
 /** Falla si alguna tienda falla: así una copia nunca mezcla precios de días distintos. */
-export async function consultarPrecios(): Promise<CopiaPrecios> {
-  const porTienda = await Promise.all([...TIENDAS_HOME.map((id) => buscarEnVtex(id, EANS)), buscarEnAlkosto(EANS)]);
+export async function consultarPrecios(ciudad: CiudadHome): Promise<CopiaPrecios> {
+  const porTienda = await Promise.all([...TIENDAS_HOME.map((id) => buscarEnVtex(id, EANS, ciudad)), buscarEnAlkosto(EANS)]);
   const vacia = porTienda.find(([, , hallados]) => hallados.size === 0);
   if (vacia) throw new Error(`${vacia[1]} no devolvió productos`);
   return armarCopia(porTienda, new Date());
 }
 
-const vigente = copiaDiaria('los precios', copiaInicial as CopiaPrecios, consultarPrecios);
+const vigente = copiaPorCiudad('los precios', 'precios', copiaInicial as CopiaPrecios, consultarPrecios);
 
 /** null: no hay precios recientes y el home se muestra sin los módulos de precio. */
-export async function preciosHome(): Promise<{ fecha: string; productos: Map<string, ProductoHome> } | null> {
-  const copia = await vigente();
+export async function preciosHome(ciudad: CiudadHome): Promise<{ fecha: string; productos: Map<string, ProductoHome> } | null> {
+  const copia = await vigente(ciudad);
   return copia && {
     fecha: fechaCorta(copia.medido_en),
     productos: new Map(productos.map((p) => [p.ean, { ...p, imagen: copia.imagenes?.[p.ean] ?? p.imagen, precios: copia.precios[p.ean] ?? [] }])),

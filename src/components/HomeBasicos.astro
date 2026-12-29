@@ -8,8 +8,9 @@ import { pesos, tiendasEn } from '../lib/homePrecios';
 interface Props {
   basicos: Basico[];
   fecha: string;
+  ciudad: string;
 }
-const { basicos, fecha } = Astro.props;
+const { basicos, fecha, ciudad } = Astro.props;
 const VISIBLES = 8;
 const destino = (o: OpcionBasico) => {
   const href = enlaceProducto(o.ean, o.producto);
@@ -19,7 +20,7 @@ const destino = (o: OpcionBasico) => {
 
 <section class="home-seccion basicos" aria-labelledby="basicos-title">
   <h2 id="basicos-title">Leche, huevos y pan: dónde están más baratos</h2>
-  <p class="home-nota">La opción más barata que encontramos en cada tienda, en el mismo tamaño. Puede cambiar la marca. Bogotá, {fecha}.</p>
+  <p class="home-nota">La opción más barata que encontramos en cada tienda, en el mismo tamaño. Puede cambiar la marca. {ciudad}, {fecha}.</p>
   <ul class="basicos-lista">
     {basicos.map((b, i) => {
       const mejor = b.opciones[0];

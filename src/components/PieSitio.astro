@@ -1,0 +1,49 @@
+---
+// Pie de página de todo el sitio. Lo que cada página quiera añadir (una nota, por ejemplo) va en el slot.
+import SelloTienda from './SelloTienda.astro';
+import { TIENDAS } from '../lib/tiendas';
+---
+
+<footer class="pie">
+  <div class="pie-dentro">
+    <nav aria-labelledby="pie-tiendas">
+      <h2 id="pie-tiendas"><a href="/tiendas">Tiendas que comparamos</a></h2>
+      <ul class="pie-tiendas">
+        {TIENDAS.map((t) => (
+          <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={44} />{t.nombre}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="pie-nota"><slot /></div>
+    <ul class="pie-enlaces">
+      <li><a href="/">Comparador</a></li>
+      <li><a href="/categoria">Categorías</a></li>
+      <li><a href="/tiendas">Tiendas</a></li>
+      <li><a href="/alertas">Alertas por correo</a></li>
+      <li><a href="/privacidad">Política de Privacidad</a></li>
+      <li><a href="/terminos">Términos y Condiciones</a></li>
+      <li><a href="mailto:soporte@mercadolista.com">Contacto</a></li>
+    </ul>
+    <p class="pie-legal">© {new Date().getFullYear()} Mercado Lista. Comparador independiente: las marcas pertenecen a cada tienda.</p>
+  </div>
+</footer>
+
+<style>
+  footer.pie { width: 100%; margin: 3.5rem 0 0; padding: 0; background: #0b3d2a; color: #cfe3d8; font-size: 0.95rem; line-height: 1.5; text-align: left; }
+  /* Abajo queda aire para el botón flotante del asistente. */
+  .pie-dentro { width: min(1168px, calc(100% - 2rem)); margin-inline: auto; padding: 2.75rem 0 6rem; }
+  .pie h2 { margin: 0; font-family: inherit; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .pie a { color: #fff; text-decoration: none; }
+  .pie a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .pie a:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; border-radius: 6px; }
+  .pie ul { margin: 0; padding: 0; list-style: none; }
+  .pie .pie-tiendas { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1.1rem 0.4rem; margin-top: 1.3rem; }
+  .pie-tiendas a { display: grid; justify-items: center; gap: 0.5rem; font-size: 0.9rem; }
+  .pie-nota { max-width: 75ch; margin-top: 2rem; }
+  .pie-nota:not(:has(*)) { display: none; }
+  .pie-nota :global(p) { margin: 0; }
+  .pie .pie-enlaces { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+  .pie-enlaces a { display: inline-block; padding: 0.55rem 0; }
+  .pie-legal { margin: 0.8rem 0 0; font-size: 0.85rem; }
+  @media (max-width: 720px) { .pie .pie-tiendas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

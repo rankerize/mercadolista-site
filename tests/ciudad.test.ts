@@ -10,7 +10,7 @@ beforeEach(() => {
     setItem: (k: string, v: string) => datos.set(k, v),
     removeItem: (k: string) => datos.delete(k),
   });
-  vi.stubGlobal('document', { dispatchEvent: (e: CustomEvent<string>) => avisos.push(e.detail) });
+  vi.stubGlobal('document', { cookie: '', dispatchEvent: (e: CustomEvent<string>) => avisos.push(e.detail) });
 });
 
 it('pregunta una sola vez, aunque se cierre sin elegir', () => {
@@ -26,6 +26,11 @@ it('respeta la ciudad que guardaban las categorías', () => {
   guardarCiudad('medellin');
   expect(ciudadGuardada()).toBe('medellin');
   expect(localStorage.getItem('mercadolista_city')).toBeNull();
+});
+
+it('deja la ciudad en una cookie para el servidor', () => {
+  guardarCiudad('cali');
+  expect(document.cookie).toContain('ciudad=cali;');
 });
 
 it('avisa solo cuando la ciudad cambia', () => {

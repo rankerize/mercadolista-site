@@ -1,7 +1,8 @@
 // Lo más destacado de cada tienda: lo más vendido (VTEX), las ofertas (Alkosto y Ktronix)
 // y las colecciones de la portada (Falabella). Lo que tiene código de barras se compara con las demás.
 import copiaInicial from '../data/home-portales.json';
-import { copiaDiaria, vencida } from './copiaDiaria';
+import { copiaPorCiudad, type CiudadHome } from './ciudadesHome';
+import { vencida } from './copiaDiaria';
 import { claveEan, preciosDe, type EnTienda, type PrecioTienda } from './homePrecios';
 import { STORES } from './providers';
 import { parseFalabella } from './providers/falabella';
@@ -117,9 +118,9 @@ async function destacadosFalabella(): Promise<Destacado[]> {
 }
 
 /** Si una tienda falla, conserva lo último que se leyó de ella, con su fecha. */
-export async function consultarPortales(previa: CopiaPortales): Promise<CopiaPortales> {
+export async function consultarPortales(ciudad: CiudadHome, previa: CopiaPortales): Promise<CopiaPortales> {
   const listas = [
-    ...VTEX.map((s) => ({ id: s.id as string, leer: () => listaVtex(s, 'O=OrderByTopSaleDESC') })),
+    ...VTEX.map((s) => ({ id: s.id as string, leer: () => listaVtex(s, 'O=OrderByTopSaleDESC', ciudad) })),
     ...ALGOLIA.map((s) => ({ id: s.id as string, leer: () => listaAlgolia(s, { categoria: 'ofertas' }) })),
   ];
   const [falabella, ...leidas] = await Promise.allSettled([destacadosFalabella(), ...listas.map((l) => l.leer().then((a) => elegir(a)))] as const);
@@ -129,7 +130,7 @@ export async function consultarPortales(previa: CopiaPortales): Promise<CopiaPor
     if (r.status === 'fulfilled' && r.value.length) articulos.set(id, r.value);
     else console.error(`[home] Sin destacados nuevos de ${id}:`, r.status === 'rejected' ? r.reason?.message : 'lista vacía');
   });
-  const porTienda = await preciosEnTiendas([...articulos.values()].flat().map((a) => a.ean));
+  const porTienda = await preciosEnTiendas([...articulos.values()].flat().map((a) => a.ean), ciudad);
 
   const medido_en = new Date().toISOString();
   const portales = ORDEN.flatMap((id): Portal[] => {
@@ -142,5 +143,5 @@ export async function consultarPortales(previa: CopiaPortales): Promise<CopiaPor
   return { medido_en, portales };
 }
 
-const vigente = copiaDiaria('los destacados', copiaInicial as CopiaPortales, consultarPortales);
-export const portalesHome = async () => (await vigente())?.portales.filter((p) => !vencida(p.medido_en)) ?? [];
+const vigente = copiaPorCiudad('los destacados', 'portales', copiaInicial as CopiaPortales, consultarPortales);
+export const portalesHome = async (ciudad: CiudadHome) => (await vigente(ciudad))?.portales.filter((p) => !vencida(p.medido_en)) ?? [];

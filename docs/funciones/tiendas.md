@@ -25,6 +25,11 @@ De los precios guardados cada día de Bogotá ([búsquedas guardadas](busquedas-
 - No se muestran accesorios: se usa el mismo filtro de las colecciones (`isProduct`).
 - Se usa el distintivo de color de cada tienda, no su logo, y se aclara que Mercado Lista es independiente.
 
+## Desde dónde se llega
+
+- El pie de página de todo el sitio (`src/components/PieSitio.astro`), que es uno solo, en verde oscuro. Lo que una página quiera añadir va dentro: `<PieSitio><p>Nota</p></PieSitio>`. No lo tienen `/asistente` ni `/alertas`.
+- La fila «Comparamos en» del inicio y el menú lateral.
+
 ## Dónde está
 
 | Qué | Archivo |

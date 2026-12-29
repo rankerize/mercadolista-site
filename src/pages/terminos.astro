@@ -3,6 +3,7 @@
 import '../styles/styles.css';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../components/GoogleAdSense.astro';
+import PieSitio from '../components/PieSitio.astro';
 ---
 
 <!doctype html>
@@ -90,17 +91,6 @@ import GoogleAdSense from '../components/GoogleAdSense.astro';
       </section>
     </main>
 
-    <footer class="legal-footer">
-      <div class="legal-footer-links">
-        <a href="/">Comparador</a>
-        <span>·</span>
-        <a href="/alertas">Alertas por correo</a>
-        <span>·</span>
-        <a href="/privacidad">Política de Privacidad</a>
-        <span>·</span>
-        <a href="/terminos">Términos y Condiciones</a>
-      </div>
-      <p>© 2026 Mercado Lista · Todos los derechos reservados.</p>
-    </footer>
+    <PieSitio />
   </body>
 </html>

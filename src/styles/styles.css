@@ -2535,32 +2535,9 @@ html { scroll-behavior: smooth; }
   color: var(--pine-deep);
 }
 
-.legal-footer {
-  text-align: center;
-  padding: 2rem 1rem 3rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-}
 
-.legal-footer-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.85rem;
-  margin-bottom: 0.75rem;
-  flex-wrap: wrap;
-}
 
-.legal-footer-links a {
-  color: var(--pine);
-  text-decoration: none;
-  font-weight: 500;
-}
 
-.legal-footer-links a:hover {
-  text-decoration: underline;
-}
 
 /* ─── Banner de Consentimiento de Cookies (Google AdSense CMP) ─────────────── */
 .cookie-banner {

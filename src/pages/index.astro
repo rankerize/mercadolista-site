@@ -1,7 +1,8 @@
 ---
 import '../styles/styles.css';
 import { CATEGORIES } from '../lib/catalog';
-import { CITIES } from '../lib/cities';
+import { CITIES, findCity } from '../lib/cities';
+import { ciudadHome } from '../lib/ciudadesHome';
 import Nav from '../components/Nav.astro';
 import ShareModal from '../components/ShareModal.astro';
 import AddToListModal from '../components/AddToListModal.astro';
@@ -19,9 +20,11 @@ import HomeBasicos from '../components/HomeBasicos.astro';
 import HomeFichas from '../components/HomeFichas.astro';
 import { basicosHome } from '../lib/basicosHome';
 import { fechaCorta } from '../lib/copiaDiaria';
+import { TIENDAS } from '../lib/tiendas';
 import { portalesHome } from '../lib/portalesHome';
 import { vitrinasHome } from '../lib/vitrinasHome';
 import { comparable, preciosHome, TIENDAS_HOME } from '../lib/homePrecios';
+import PieSitio from '../components/PieSitio.astro';
 
 const PORTADA = ['7707284458406', '0840493602639', '7702073030535', '7500435160544'];
 const CANASTA = ['7702511000038', '7702406000150', '7702367001029', '7707284458406', '7701018076430', '7702001163083', '7500435160544', '7509546000350'];
@@ -32,7 +35,14 @@ const VITRINA: [string, string[]][] = [
   ['Cuidado personal y bebé', ['7501007528434', '7500435116886', '7702010631795', '7701021147585']],
 ];
 
-const [datos, portales, vitrinas, basicos] = await Promise.all([preciosHome(), portalesHome(), vitrinasHome(), basicosHome()]);
+// La ciudad llega en una cookie (src/scripts/ciudad.ts). Sin ella, o si no tiene precios propios, Bogotá.
+const elegida = findCity(Astro.cookies.get('ciudad')?.value);
+const conPrecios = ciudadHome(elegida.id);
+const ciudad = findCity(conPrecios).name;
+Astro.response.headers.set('Vary', 'Cookie');
+Astro.response.headers.set('Cache-Control', 'private, no-cache');
+
+const [datos, portales, vitrinas, basicos] = await Promise.all([preciosHome(conPrecios), portalesHome(conPrecios), vitrinasHome(conPrecios), basicosHome(conPrecios)]);
 const fechaVitrinas = vitrinas && fechaCorta(vitrinas.medido_en);
 const elegir = (eans: string[]) => eans.map((ean) => datos?.productos.get(ean)).filter(comparable);
 const portada = elegir(PORTADA);
@@ -75,7 +85,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
       rel="stylesheet"
     />
   </head>
-  <body class="inicio">
+  <body class="inicio" data-ciudad={elegida.id}>
     <Nav />
 
     <main>
@@ -249,30 +259,31 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
         {portales.length > 0 && <a href="#tiendas">Destacados hoy</a>}
       </div>
 
-      {portales.length > 0 && (
         <div class="home-tiendas">
           <p>Comparamos en</p>
           <ul>
-            {portales.map((t) => (
-              <li><a href="#tiendas" data-ir-tienda={t.id}><SelloTienda tienda={t.id} lado={38} />{t.nombre}</a></li>
+            {TIENDAS.map((t) => (
+              <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={38} />{t.nombre}</a></li>
             ))}
           </ul>
         </div>
-      )}
       </div>
-      {datos && portada.length > 0 && <HomeDuelo productos={portada} fecha={datos.fecha} />}
+      {datos && portada.length > 0 && <HomeDuelo productos={portada} fecha={datos.fecha} ciudad={ciudad} />}
       </div>
 
       <p id="status" class="status" role="status"></p>
       <section id="results" class="results" hidden></section>
 
-      {basicos && <HomeBasicos basicos={basicos.basicos} fecha={fechaCorta(basicos.medido_en)} />}
+      {elegida.id !== conPrecios && (
+        <p class="home-aviso">Los precios destacados del inicio son de {ciudad}. Aún no los tenemos para {elegida.name}, pero el buscador sí consulta tu ciudad.</p>
+      )}
+      {basicos && <HomeBasicos basicos={basicos.basicos} fecha={fechaCorta(basicos.medido_en)} ciudad={ciudad} />}
       <HomeCategorias />
       {vitrinas && vitrinas.iphone.length > 0 && (
         <HomeFichas
           id="iphone-18"
           titulo="iPhone 18: cuánto cuesta en cada tienda"
-          nota={`Equipos nuevos vendidos por la propia tienda, en el color más barato. ${fechaVitrinas}.`}
+          nota={`Equipos nuevos vendidos por la propia tienda, en el color más barato. ${ciudad}, ${fechaVitrinas}.`}
           grupos={[{ nombre: 'iPhone 18', fichas: vitrinas.iphone, verTodos: { texto: 'Buscar más iPhone 18', url: '/search/?query=iphone%2018' } }]}
         />
       )}
@@ -280,7 +291,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
         <HomeFichas
           id="por-categoria"
           titulo="Celulares, televisores y más: entra directo al producto"
-          nota={`Toca una tienda para ir directo al producto. Precios de Bogotá, ${fechaVitrinas}.`}
+          nota={`Toca una tienda para ir directo al producto. Precios de ${ciudad}, ${fechaVitrinas}.`}
           grupos={[
             { nombre: 'Celulares', fichas: vitrinas.celulares, verTodos: { texto: 'Ver todos los celulares', url: '/categoria/tecnologia/telefonia/celulares-y-telefonos' } },
             { nombre: 'Televisores', fichas: vitrinas.televisores, verTodos: { texto: 'Ver todos los televisores', url: '/categoria/tecnologia/televisores-y-video' } },
@@ -291,9 +302,9 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
           ].filter((g) => g.fichas.length > 0)}
         />
       )}
-      {datos && canasta.length > 3 && <HomeCanasta productos={canasta} fecha={datos.fecha} />}
-      {portales.length > 0 && <HomePortales portales={portales} />}
-      {datos && vitrina.length > 0 && <HomeVitrina grupos={vitrina} fecha={datos.fecha} />}
+      {datos && canasta.length > 3 && <HomeCanasta productos={canasta} fecha={datos.fecha} ciudad={ciudad} />}
+      {portales.length > 0 && <HomePortales portales={portales} ciudad={ciudad} />}
+      {datos && vitrina.length > 0 && <HomeVitrina grupos={vitrina} fecha={datos.fecha} ciudad={ciudad} />}
 
       <section class="home-dos">
         <div>
@@ -312,24 +323,10 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
       <SeguirModal />
     </main>
 
-    <footer>
-      <p id="footnote">
-        Precios de Bogotá cuando la tienda los publica para esa zona. Pueden cambiar según la sede y las promociones.
+    <PieSitio><p id="footnote">
+        Precios de {ciudad} cuando la tienda los publica para esa zona. Pueden cambiar según la sede y las promociones.
         Confirma el valor antes de pagar.
-      </p>
-      <div class="legal-footer-links" style="margin-top: 1.25rem;">
-        <a href="/">Comparador</a>
-        <span>·</span>
-        <a href="/alertas">Alertas por correo</a>
-        <span>·</span>
-        <a href="/privacidad">Política de Privacidad</a>
-        <span>·</span>
-        <a href="/terminos">Términos y Condiciones</a>
-        <span>·</span>
-        <a href="mailto:soporte@mercadolista.com">Contacto</a>
-      </div>
-      <p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; text-align: center;">© 2026 Mercado Lista · Todos los derechos reservados.</p>
-    </footer>
+      </p></PieSitio>
 
     <AssistantChatWidget />
 
@@ -342,12 +339,17 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
           document.querySelector('.home-buscar .tabs')?.scrollIntoView({ block: 'start' });
         });
       });
-      // Cada tienda de la portada abre sus destacados.
-      document.querySelectorAll<HTMLElement>('[data-ir-tienda]').forEach((el) => {
-        el.addEventListener('click', () => document.querySelector<HTMLElement>(`[data-portal="${el.dataset.irTienda}"]`)?.click());
-      });
     </script>
 
+    <script>
+      import { recargarPorCiudad } from '../scripts/ciudad';
+
+      recargarPorCiudad(() =>
+        !location.search &&
+        !(document.getElementById('query') as HTMLInputElement | null)?.value &&
+        document.getElementById('results')?.hidden !== false &&
+        Boolean(document.getElementById('tab-local')?.classList.contains('is-active')));
+    </script>
     <script>
       // Atajos de la portada en celular.
       document.querySelectorAll<HTMLButtonElement>('[data-modo]').forEach((b) => b.addEventListener('click', () => {
@@ -397,6 +399,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
         background: #e3f3ea;
       }
       .home-titulo em { color: var(--pine); font-style: normal; }
+      .home-aviso { margin: 1.5rem 0 0; padding: 0.8rem 1rem; background: #fff; border: 1px solid var(--line, #dbe4de); border-radius: 12px; font-size: var(--t-base); }
       .home-tiendas { margin-top: 1.5rem; }
       .home-tiendas p { margin: 0 0 0.7rem; color: var(--muted); font-size: var(--t-chica); }
       .home-tiendas ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.8rem 0.2rem; list-style: none; margin: 0; padding: 0; }

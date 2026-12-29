@@ -19,6 +19,7 @@ import AddToListModal from '../../components/AddToListModal.astro';
 import PlpView from '../../components/PlpView.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
+import PieSitio from '../../components/PieSitio.astro';
 
 const { slug } = Astro.params;
 let segments = (slug ?? '').split('/').filter(Boolean);
@@ -330,20 +331,8 @@ const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre
 
     <AddToListModal />
 
-    <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios para Colombia</p>
-    </footer>
+    <PieSitio />
 
     {/* Scripts interactivos para hidratación en tiempo real, filtros laterales, ordenación instantánea y modal de listas */}
-    <style>
-      .site-footer {
-        text-align: center;
-        padding: 2.5rem 1rem;
-        color: #94a3b8;
-        font-size: 0.82rem;
-        border-top: 1px solid #f1f5f9;
-        margin-top: 2rem;
-      }
-    </style>
   </body>
 </html>

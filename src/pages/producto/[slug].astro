@@ -13,6 +13,7 @@ import { pesos, tiendasEn } from '../../lib/homePrecios';
 import { unitPrice } from '../../lib/normalize';
 import { STORES } from '../../lib/providers';
 import { buscarProducto, Ocupado, type Producto } from '../../lib/producto';
+import PieSitio from '../../components/PieSitio.astro';
 
 const BASE = 'https://mercadolista.com';
 const ean = eanDeRuta(Astro.params.slug);
@@ -270,7 +271,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
       </div>
     )}
 
-    <footer class="pdp-pie"><p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios para Colombia</p></footer>
+    <PieSitio />
 
     <AddToListModal />
     <SeguirModal />
@@ -432,7 +433,6 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
       .pdp-vacio-acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
       .pdp-barra { display: none; }
-      .pdp-pie { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; text-align: center; }
 
       @media (max-width: 860px) {
         .pdp-arriba { grid-template-columns: minmax(0, 1fr); }

@@ -7,13 +7,14 @@ import { pesos, tiendasEn, type ProductoHome } from '../lib/homePrecios';
 interface Props {
   grupos: { nombre: string; productos: ProductoHome[] }[];
   fecha: string;
+  ciudad: string;
 }
-const { grupos, fecha } = Astro.props;
+const { grupos, fecha, ciudad } = Astro.props;
 ---
 
 <section class="home-seccion vitrina" aria-labelledby="vitrina-title">
   <h2 id="vitrina-title">Cuánto cambia el precio según la tienda</h2>
-  <p class="home-nota">Cada punto es el precio de una tienda. Bogotá, {fecha}.</p>
+  <p class="home-nota">Cada punto es el precio de una tienda. {ciudad}, {fecha}.</p>
   <div class="vitrina-filtros" role="group" aria-label="Elegir sección">
     {grupos.map((g, i) => (
       <button type="button" data-grupo={g.nombre} aria-pressed={i === 0 ? 'true' : 'false'}>{g.nombre}</button>

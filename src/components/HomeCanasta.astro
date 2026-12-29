@@ -7,8 +7,9 @@ import { totales, type ItemCanasta } from '../lib/canastaHome';
 interface Props {
   productos: ProductoHome[];
   fecha: string;
+  ciudad: string;
 }
-const { productos, fecha } = Astro.props;
+const { productos, fecha, ciudad } = Astro.props;
 const tiendas = TIENDAS_HOME.map((id) => ({
   id,
   nombre: productos[0].precios.find((o) => o.tienda === id)!.nombre,
@@ -48,7 +49,7 @@ const t = totales(items, tiendas);
           {pesos(t.primera.total - t.mezcla)} menos que todo en {t.primera.nombre} y {pesos(t.ultima.total - t.mezcla)} menos que todo en {t.ultima.nombre}.
         </p>
         <button type="button" class="canasta-cta" data-open="tab-list">Hacer mi propia lista</button>
-        <p class="canasta-sub">Precios de Bogotá, {fecha}. No incluyen domicilio.</p>
+        <p class="canasta-sub">Precios de {ciudad}, {fecha}. No incluyen domicilio.</p>
       </div>
     </div>
   </div>
