@@ -9,6 +9,8 @@ export interface VtexStoreConfig {
   site: string;
   api_root: string;
   region_root?: string;
+  /** `false` en tiendas VTEX con catálogo único nacional/sede sin vendedores por región. Por defecto `true`. */
+  regional?: boolean;
 }
 
 const REGION_TTL = 6 * 60 * 60 * 1000;
@@ -165,20 +167,29 @@ export function searchVtex(store: VtexStoreConfig, query: string, city: City, li
   return catalogVtex(store, encodeURIComponent(query), city, limit);
 }
 
+/** Cabeceras HTTP para consultar una tienda VTEX; null si requiere región y no atiende esa ciudad. */
+export async function vtexHeaders(store: VtexStoreConfig, city: City): Promise<Record<string, string> | null> {
+  const headers: Record<string, string> = {
+    'Accept': 'application/json',
+    'User-Agent': USER_AGENT,
+  };
+  if (store.regional === false) return headers;
+  const regionId = await getRegionId(store, city);
+  if (!regionId) return null;
+  headers['Cookie'] = `vtex_segment=${vtexSegment(regionId)}`;
+  return headers;
+}
+
 /** `path`: texto buscado ya codificado, o la dirección de un producto («leche-entera/p»). */
 export async function catalogVtex(store: VtexStoreConfig, path: string, city: City, limit: number): Promise<Offer[]> {
-  const regionId = await getRegionId(store, city);
-  if (!regionId) {
+  const headers = await vtexHeaders(store, city);
+  if (!headers) {
     throw new Error(`no publica precios para ${city.name}`);
   }
 
   const url = `${store.api_root}/api/catalog_system/pub/products/search/${path}?_from=0&_to=${limit - 1}`;
   const res = await fetch(url, {
-    headers: {
-      'Accept': 'application/json',
-      'Cookie': `vtex_segment=${vtexSegment(regionId)}`,
-      'User-Agent': USER_AGENT,
-    },
+    headers,
     signal: AbortSignal.timeout(12000),
   });
 

@@ -11,7 +11,7 @@ import { TIENDAS, resumenTiendas } from '../../lib/tiendas';
 const BASE = 'https://mercadolista.com';
 const canonicalUrl = `${BASE}/tiendas`;
 const titulo = 'Tiendas que comparamos en Colombia · Mercado Lista';
-const meta = `Compara precios de ${TIENDAS.slice(0, -1).map((t) => t.nombre).join(', ')} y ${TIENDAS.at(-1)!.nombre}. Mira en qué es más barata cada tienda.`;
+const meta = `Compara precios de ${TIENDAS.length} tiendas de Colombia: supermercados, droguerías, tecnología y hogar. Mira en qué es más barata cada una.`;
 const datos = await resumenTiendas();
 ---
 

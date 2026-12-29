@@ -3,6 +3,14 @@ import { type VtexStoreConfig, searchVtex } from './vtex';
 import { type AlgoliaStoreConfig, searchAlgolia } from './algolia';
 import { type FalabellaStoreConfig, searchFalabella } from './falabella';
 import { type PricesmartStoreConfig, searchPricesmart } from './pricesmart';
+import { type CanaveralStoreConfig, searchCanaveral } from './canaveral';
+import { type CruzverdeStoreConfig, searchCruzverde } from './cruzverde';
+import { type ElSuperStoreConfig, searchElSuper } from './elsuper';
+import { type FarmatodoStoreConfig, searchFarmatodo } from './farmatodo';
+import { type HomecenterStoreConfig, searchHomecenter } from './homecenter';
+import { type LaVaquitaStoreConfig, searchLaVaquita } from './lavaquita';
+import { type MakroStoreConfig, searchMakro } from './makro';
+import { type MercamioStoreConfig, searchMercamio } from './mercamio';
 import { alternatesFor } from '../categorySynonyms';
 import { FICHAS } from '../fichasTiendas';
 
@@ -14,6 +22,14 @@ export type StoreDef = {
   | ({ type: 'algolia' } & AlgoliaStoreConfig)
   | ({ type: 'falabella' } & FalabellaStoreConfig)
   | ({ type: 'pricesmart' } & PricesmartStoreConfig)
+  | ({ type: 'canaveral' } & CanaveralStoreConfig)
+  | ({ type: 'cruzverde' } & CruzverdeStoreConfig)
+  | ({ type: 'elsuper' } & ElSuperStoreConfig)
+  | ({ type: 'farmatodo' } & FarmatodoStoreConfig)
+  | ({ type: 'homecenter' } & HomecenterStoreConfig)
+  | ({ type: 'lavaquita' } & LaVaquitaStoreConfig)
+  | ({ type: 'makro' } & MakroStoreConfig)
+  | ({ type: 'mercamio' } & MercamioStoreConfig)
 );
 
 export const atiende = (store: { cities?: readonly string[] }, cityId: string): boolean =>
@@ -48,6 +64,22 @@ export async function searchStores(query: string, city: City, limit = 16, includ
         offers = await searchFalabella(store, query, limit);
       } else if (store.type === 'pricesmart') {
         offers = await searchPricesmart(store, query, city, limit);
+      } else if (store.type === 'canaveral') {
+        offers = await searchCanaveral(store, query, city, limit);
+      } else if (store.type === 'cruzverde') {
+        offers = await searchCruzverde(store, query, city, limit);
+      } else if (store.type === 'elsuper') {
+        offers = await searchElSuper(store, query, limit);
+      } else if (store.type === 'farmatodo') {
+        offers = await searchFarmatodo(store, query, city, limit);
+      } else if (store.type === 'homecenter') {
+        offers = await searchHomecenter(store, query, limit, city);
+      } else if (store.type === 'lavaquita') {
+        offers = await searchLaVaquita(store, query, limit);
+      } else if (store.type === 'makro') {
+        offers = await searchMakro(store, query, city, limit);
+      } else if (store.type === 'mercamio') {
+        offers = await searchMercamio(store, query, city, limit);
       }
       return {
         store_id: store.id,

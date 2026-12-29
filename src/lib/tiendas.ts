@@ -14,6 +14,7 @@ import { atiende, searchStores } from './providers';
 import { cacheConfig } from './searchCache';
 import { seedSlug } from './searchKeys';
 import { SEEDS } from './searchSeeds';
+import { toSlug } from './slugs';
 import { isProduct } from './searchSnapshot';
 import type { City, Offer } from './types';
 
@@ -29,6 +30,7 @@ export interface Tienda {
 
 const TIPOS: Record<FichaTienda['clase'], string> = {
   supermercado: 'Supermercado',
+  drogueria: 'Droguería y salud',
   tecnologia: 'Tecnología y hogar',
   hogar: 'Hogar y construcción',
 };
@@ -44,8 +46,10 @@ export const tiendasEn = (ciudad: string): Tienda[] => TIENDAS.filter((t) => ven
 
 export const fichaDe = (id: string): FichaTienda => FICHAS.find((f) => f.id === id)!;
 
-/** Cuántas por fila en celular, sin dejar una sola en la última. */
-export const porFila = (n: number): number => [5, 4, 3].find((c) => n % c !== 1) ?? 5;
+/** Cuántas por fila, sin dejar una sola en la última. */
+export const porFila = (n: number, opciones = [5, 4, 3]): number => opciones.find((c) => n % c !== 1) ?? opciones[0];
+/** Lo mismo en computador: hasta 11 en una sola fila. */
+export const porFilaAncha = (n: number): number => (n <= 11 ? n : porFila(n, [9, 10, 8]));
 
 /** Un producto para el listado de la tienda. */
 export interface ProductoTienda extends OfertaVista {
@@ -166,6 +170,7 @@ export function contenidoTienda(tienda: Tienda, r: ResumenTienda | null, fecha: 
   const { nombre, id } = tienda;
   const texto = fichaDe(id);
   const tarjeta = STORE_CARD_NAMES[id];
+  const conTarjeta = `${tarjeta?.startsWith('Club') ? 'el' : 'la'} ${tarjeta}`;
   const parrafos = [texto.intro];
   const faqs = [{ question: texto.pregunta[0], answer: texto.pregunta[1] }];
 
@@ -181,7 +186,7 @@ export function contenidoTienda(tienda: Tienda, r: ResumenTienda | null, fecha: 
   }
   faqs.push(
     tarjeta
-      ? { question: `¿Necesito la ${tarjeta} para tener estos precios?`, answer: `No para los que se comparan aquí: son los que ${nombre} cobra con cualquier medio de pago. Cuando hay un precio menor con la ${tarjeta}, el buscador lo muestra aparte.` }
+      ? { question: `¿Necesito ${conTarjeta} para tener estos precios?`, answer: `No para los que se comparan aquí: son los que ${nombre} cobra con cualquier medio de pago. Cuando hay un precio menor con ${conTarjeta}, el buscador lo muestra aparte.` }
       : { question: `¿${nombre} tiene un precio especial con tarjeta?`, answer: `En los precios que consultamos, ${nombre} no publica uno aparte. Lo que ves es el precio normal.` },
     { question: `¿Puedo comprar en ${nombre} desde Mercado Lista?`, answer: `No. Mercado Lista es un comparador independiente: te muestra el precio y te lleva al sitio de ${nombre}, donde se hacen la compra, el envío y los reclamos.` },
     PREGUNTA_PRECIOS,
@@ -229,6 +234,7 @@ export function resumenTiendas(): Promise<ResumenTiendas | null> {
 // Lo que se busca en la tienda que no está en lo guardado.
 export const MUESTRA: Record<FichaTienda['clase'], string[]> = {
   supermercado: ['Leche', 'Huevos', 'Arroz', 'Aceite', 'Café', 'Pasta', 'Atún', 'Azúcar', 'Pan tajado', 'Queso', 'Detergente', 'Papel higiénico', 'Shampoo', 'Pañales'],
+  drogueria: ['Shampoo', 'Pañales', 'Protector solar', 'Crema dental', 'Desodorante', 'Jabón de tocador', 'Toallas higiénicas', 'Papel higiénico'],
   tecnologia: ['Celular', 'Televisor 55 pulgadas', 'Portátil', 'Audífonos inalámbricos', 'Nevera', 'Lavadora', 'Smartwatch', 'Freidora de aire'],
   hogar: ['Nevera', 'Lavadora', 'Freidora de aire', 'Licuadora', 'Ventilador', 'Aspiradora', 'Microondas', 'Olla arrocera'],
 };
@@ -236,15 +242,14 @@ interface Muestra { medido_en: string; datos: ResumenTiendas | null }
 
 /** Busca la muestra en la tienda y, si publica códigos de barras, en las de su clase que venden en la misma ciudad. */
 export async function leerMuestra(tienda: Tienda, pausa = 300): Promise<Muestra> {
-  const { clase, sinCodigoDeBarras } = fichaDe(tienda.id);
+  const { clase, sinCodigoDeBarras, muestra = MUESTRA[clase] } = fichaDe(tienda.id);
   const entra = (id: string) => id === tienda.id || (!sinCodigoDeBarras && fichaDe(id).clase === clase);
   const medido_en = new Date().toISOString();
   const filas: FilaGuardada[] = [];
-  for (const nombre of MUESTRA[clase]) {
+  for (const nombre of muestra) {
     const semilla = SEEDS.find((s) => s.name === nombre);
-    if (!semilla) continue;
-    const halladas = await searchStores(semilla.queries[0], tienda.ciudad, 24, entra);
-    filas.push({ slug: seedSlug(semilla), title: nombre, offers: halladas.flatMap((h) => h.offers), refreshed_at: medido_en });
+    const halladas = await searchStores(semilla?.queries[0] ?? nombre, tienda.ciudad, 24, entra);
+    filas.push({ slug: semilla ? seedSlug(semilla) : toSlug(nombre), title: nombre, offers: halladas.flatMap((h) => h.offers), refreshed_at: medido_en });
     // Una tras otra y con pausa: varias a la vez hacen que las tiendas respondan con error 500.
     await new Promise((r) => setTimeout(r, pausa));
   }

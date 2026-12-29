@@ -12,6 +12,6 @@ const grupo = (titulo: string, clases: FichaTienda['clase'][]) =>
 
 export const GET: APIRoute = () =>
   new Response(
-    plantilla.replace('{{tiendas}}', () => [grupo('Supermercados y Consumo Masivo', ['supermercado']), grupo('Tecnología y Hogar', ['tecnologia', 'hogar'])].join('\n\n')),
+    plantilla.replace('{{tiendas}}', () => [grupo('Supermercados y Consumo Masivo', ['supermercado']), grupo('Droguerías y Salud', ['drogueria']), grupo('Tecnología y Hogar', ['tecnologia', 'hogar'])].join('\n\n')),
     { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } },
   );

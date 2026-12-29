@@ -331,3 +331,45 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Estreno:** página de Megatiendas con precios de Cartagena, leídos una vez al día.
 - **Cambios que se ven:** las etiquetas de tienda en las categorías y los puntos de color de los resultados usan ahora los mismos colores del distintivo.
 - **Pendiente:** actualizar el proceso diario del VPS para guardar Megatiendas y PriceSmart.
+
+---
+
+## 2026-12-29 — Ampliación masiva de tiendas VTEX (regionales, droguerías y hogar)
+
+- **Hecho:**
+  - **Megatiendas** ampliada a `cartagena`, `barranquilla` y `santa-marta` (regiones VTEX verificadas en vivo).
+  - **Supermercados regionales VTEX:** Euro Supermercados (`medellin`), Mercacentro (`ibague`, `bogota`) y Mercaldas (`manizales`, `pereira`).
+  - **Droguerías y salud VTEX (`kind: 'drogueria'`):** La Rebaja (nacional), Locatel (nacional) y Droguerías Colsubsidio (7 ciudades verificadas). No entran en búsquedas exclusivas de alimentos/mercado ni en listas de mercado.
+  - **Hogar, departamentos, tecnología y electrodomésticos VTEX:** Pepe Ganga, Home Sentry, Panamericana, Tugó y Haceb (nacionales).
+  - **Conector VTEX (`vtex.ts`, `producto.ts`, `homePrecios.ts`):** soporte `regional: false` mediante `vtexHeaders()` para tiendas VTEX de catálogo único sin vendedores regionales, manteniendo la exigencia de región en las tiendas regionalizadas (`ERR-012`).
+  - **Inicio protegido (`tiendasHome.ts`):** `VTEX` queda acotado a las 6 VTEX del inicio para no romper las vitrinas ni el compilador diario del home, mientras `vtexEn(cityId)` incluye todas las tiendas de la ciudad.
+  - **Páginas de tienda, sellos y sitemap:** sellos de color para todas las nuevas tiendas y páginas `/tiendas/{id}` + sitemap para las 9 nuevas que atienden Bogotá.
+- **Pendiente:** actualizar el proceso de búsquedas del VPS (`npm run build:busquedas`) cuando se publique en `main` para que las páginas guardadas incluyan las tiendas nuevas.
+
+---
+
+## 2026-12-29 — Ampliación multi-agente de conectores no-VTEX (9 tiendas adicionales)
+
+- **Hecho (orquestación en paralelo de 7 agentes):**
+  - **Alkomprar** (nacional, reutiliza `algolia.ts`, entra también en `/producto/…` vía `algoliaEn`).
+  - **Homecenter / Sodimac** (`src/lib/providers/homecenter.ts`, nacional, API JSON con redirecciones de categoría y Tarjeta CMR).
+  - **Farmatodo** (`src/lib/providers/farmatodo.ts`, nacional, Algolia con precios reales por ciudad en las 12 ciudades + EAN).
+  - **Cruz Verde** (`src/lib/providers/cruzverde.ts`, nacional, OCAPI con 12 zonas de inventario + Club Cruz Verde).
+  - **Makro** (`src/lib/providers/makro.ts`, 10 ciudades con precios por tienda vía Instaleap GraphQL + EAN; sin membresía).
+  - **Supertiendas Cañaveral** (`src/lib/providers/canaveral.ts`, Cali, Instaleap GraphQL + EAN).
+  - **Mercamío** (`src/lib/providers/mercamio.ts`, Cali y Bogotá, API REST Waco + EAN).
+  - **La Vaquita** (`src/lib/providers/lavaquita.ts`, Medellín, Magento 2 GraphQL + EAN).
+  - **El Súper** (`src/lib/providers/elsuper.ts`, Bucaramanga, Typesense + EAN).
+  - Total de tiendas en Colombia: **31 tiendas** (15 supermercados, 5 droguerías, 11 tecnología/hogar/departamentos), con 25 páginas en `/tiendas` (las que atienden Bogotá).
+- **Inicio protegido:** `VTEX` y `ALGOLIA` en `src/lib/tiendasHome.ts` mantienen únicamente las tiendas fijas del home.
+- **Pendiente:** actualizar el proceso diario de búsquedas del VPS (`npm run build:busquedas`) tras el despliegue.
+
+---
+
+## 2026-12-29 — Las 20 tiendas nuevas, en la ficha única
+
+- **Hecho:** las 20 tiendas de las dos entradas anteriores pasaron a `src/lib/fichasTiendas.ts`, con texto, color y ciudades. Son 31 y todas tienen página, también las que no venden en Bogotá.
+- **Corregido:** Cañaveral traía 8 productos aunque se pidieran más; el buscador le pasaba la cantidad en el lugar de la ciudad.
+- **Clase nueva:** `drogueria`, con su propia muestra diaria y su grupo en `/llms.txt`.
+- **Comprobado:** cada tienda nueva devolvió entre 75 y 330 productos en su muestra.
+- **Pendiente:** actualizar el proceso diario del VPS para guardar estas tiendas. Decidir si las droguerías entran en búsquedas de aseo, cabello y bebé: hoy solo salen supermercados.

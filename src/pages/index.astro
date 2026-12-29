@@ -20,7 +20,7 @@ import HomeBasicos from '../components/HomeBasicos.astro';
 import HomeFichas from '../components/HomeFichas.astro';
 import { basicosHome } from '../lib/basicosHome';
 import { fechaCorta } from '../lib/copiaDiaria';
-import { porFila, tiendasEn } from '../lib/tiendas';
+import { porFila, porFilaAncha, tiendasEn } from '../lib/tiendas';
 import { SELLOS } from '../lib/sellosTienda';
 import { portalesHome } from '../lib/portalesHome';
 import { vitrinasHome } from '../lib/vitrinasHome';
@@ -263,7 +263,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
 
         <div class="home-tiendas">
           <p>En {elegida.name} comparamos en</p>
-          <ul style={`--n:${tiendasCiudad.length};--movil:${porFila(tiendasCiudad.length)}`}>
+          <ul style={`--n:${porFilaAncha(tiendasCiudad.length)};--movil:${porFila(tiendasCiudad.length)}`}>
             {tiendasCiudad.map((t) => (
               <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={38} />{t.nombre}{t.soloSocios && <small>Solo socios</small>}</a></li>
             ))}

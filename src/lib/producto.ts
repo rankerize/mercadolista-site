@@ -2,9 +2,9 @@
 // Falabella no publica el código, así que no entra. Ver docs/funciones/pagina-de-producto.md
 import { claveEan } from './homePrecios';
 import type { City } from './types';
-import { ALGOLIA, articulosVtex, limpiarNombre, VTEX, vtexEn, type Articulo } from './tiendasHome';
+import { ALGOLIA, algoliaEn, articulosVtex, limpiarNombre, VTEX, vtexEn, type Articulo } from './tiendasHome';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
-import { getRegionId, vtexSegment } from './providers/vtex';
+import { vtexHeaders } from './providers/vtex';
 
 export interface PrecioProducto {
   tienda: string;
@@ -102,11 +102,11 @@ export function leerVtex(payload: unknown, store: Pick<Vtex, 'id' | 'name' | 'si
 }
 
 async function pedir(store: Vtex, filtro: string, city: City): Promise<unknown> {
-  const region = await getRegionId(store, city);
-  // Sin región la tienda responde con precios de otra ciudad.
-  if (!region) return [];
+  const headers = await vtexHeaders(store, city);
+  // Sin región la tienda responde con precios de otra ciudad (salvo las de catálogo único).
+  if (!headers) return [];
   const res = await fetch(`${store.api_root}/api/catalog_system/pub/products/search?${filtro}`, {
-    headers: { Accept: 'application/json', Cookie: `vtex_segment=${vtexSegment(region)}`, 'User-Agent': 'Mozilla/5.0' },
+    headers,
     signal: AbortSignal.timeout(ESPERA_MS),
   });
   if (!res.ok) throw new Error(`${store.name}: HTTP ${res.status}`);
@@ -182,7 +182,7 @@ async function buscarSimilares(ean: string, halladas: EnUnaTienda[], city: City)
 async function consultar(ean: string, city: City): Promise<Producto | null> {
   const tiendas = [
     ...vtexEn(city.id).map((s) => ({ s, leer: () => enVtex(s, ean, city) })),
-    ...ALGOLIA.map((s) => ({ s, leer: () => enAlgolia(s, ean) })),
+    ...algoliaEn(city.id).map((s) => ({ s, leer: () => enAlgolia(s, ean) })),
   ];
   const respuestas = await Promise.allSettled(tiendas.map((t) => conTope(t.leer(), ESPERA_MS)));
   const halladas = respuestas.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));

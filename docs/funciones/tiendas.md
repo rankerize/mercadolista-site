@@ -1,6 +1,6 @@
 # Páginas de tienda
 
-**Rutas:** `/tiendas`, `/tiendas/{tienda}`, `/tiendas/{tienda}/{categoría}` (`exito`, `carulla`, `jumbo`, `olimpica`, `d1`, `alkosto`, `ktronix`, `falabella`, `easy`, `megatiendas`, `pricesmart`). Hay una por cada ficha de `src/lib/fichasTiendas.ts`: para sumar otra, sigue [agregar una tienda](../tecnica/agregar-una-tienda.md).
+**Rutas:** `/tiendas`, `/tiendas/{tienda}`, `/tiendas/{tienda}/{categoría}`. Hay una por cada ficha de `src/lib/fichasTiendas.ts` (31 tiendas): para sumar otra, sigue [agregar una tienda](../tecnica/agregar-una-tienda.md).
 
 ## Qué muestra cada una
 

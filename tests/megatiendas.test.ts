@@ -12,15 +12,19 @@ const ids = async (ciudad: string) => {
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe('Megatiendas, solo en Cartagena', () => {
-  it('se consulta en Cartagena y en ninguna otra ciudad', async () => {
+describe('Megatiendas, en la Costa (Cartagena, Barranquilla y Santa Marta)', () => {
+  it('se consulta en Cartagena, Barranquilla y Santa Marta y no en otras ciudades', async () => {
     expect(await ids('cartagena')).toEqual(['megatiendas']);
+    expect(await ids('barranquilla')).toEqual(['megatiendas']);
+    expect(await ids('santa-marta')).toEqual(['megatiendas']);
     expect(await ids('bogota')).toEqual([]);
-    expect(await ids('santa-marta')).toEqual([]);
+    expect(await ids('medellin')).toEqual([]);
   });
 
-  it('entra en la página de producto solo en Cartagena', () => {
+  it('entra en la página de producto solo en sus ciudades', () => {
     expect(vtexEn('cartagena').map((s) => s.id)).toContain('megatiendas');
+    expect(vtexEn('barranquilla').map((s) => s.id)).toContain('megatiendas');
+    expect(vtexEn('santa-marta').map((s) => s.id)).toContain('megatiendas');
     expect(vtexEn('bogota').map((s) => s.id)).not.toContain('megatiendas');
   });
 
