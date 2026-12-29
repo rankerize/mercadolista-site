@@ -1253,6 +1253,14 @@ button {
 
 .compare-row:first-child, .offer:first-of-type { border-top: 0; }
 
+.store-detail summary { cursor: pointer; list-style: none; }
+.store-detail summary::-webkit-details-marker { display: none; }
+.store-detail-hint { margin-left: 0.5rem; font-size: 0.8rem; font-weight: 600; color: var(--pine); text-decoration: underline; }
+.store-detail[open] .store-detail-hint { opacity: 0.6; }
+.store-detail-items { list-style: none; margin: 0; padding: 0 0 0.6rem 0.75rem; }
+.store-detail-items li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.4rem 0; border-top: 1px dashed var(--line); }
+.store-detail-asked { display: block; font-size: 0.78rem; color: var(--muted); }
+
 .store {
   display: inline-flex;
   align-items: center;
