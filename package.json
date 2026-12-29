@@ -13,13 +13,14 @@
     "build:busquedas": "esbuild scripts/busquedas/actualizar.ts --bundle --platform=node --target=node22 --format=esm --loader:.json=json --outfile=scripts/busquedas/build/actualizar.mjs"
   },
   "dependencies": {
-    "@astrojs/node": "^9.0.0",
-    "astro": "^5.0.0",
+    "@astrojs/node": "^11.2.3",
+    "astro": "^7.5.4",
     "firebase": "^13.0.0",
     "firebase-admin": "^14.7.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.7.0",
     "vitest": "^2.1.8"
   }

@@ -9,6 +9,8 @@ if (existsSync('.env')) process.loadEnvFile('.env');
 export default defineConfig({
   site: 'https://mercadolista.com',
   output: 'server',
+  // Astro 7 quita por defecto los espacios entre etiquetas y pega palabras; `true` los conserva.
+  compressHTML: true,
   adapter: node({
     mode: 'standalone',
   }),
