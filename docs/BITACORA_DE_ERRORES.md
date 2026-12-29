@@ -212,3 +212,25 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Solución Aplicada o Workaround:** El aviso se movió a `public/cookies.js`. Con `main` unido, la etiqueta queda entre los bytes 422 y 767.
 * **Regla Preventiva:** No poner contenido largo antes de `<meta charset>`. `tests/cookies.test.ts` limita el tamaño de los códigos de Google.
 * **Estado:** resuelto.
+
+---
+
+### ERR-018: El servidor local mostraba la galería vieja después de cambiarla
+* **Fecha:** 2026-12-28 (solo en local)
+* **Componente:** Servidor de desarrollo (Astro / Vite)
+* **Síntoma / Mensaje Exacto:** la página traía el HTML nuevo con los estilos y el código anteriores. `TypeError: Cannot read properties of null (reading 'click')`.
+* **Causa Raíz (Root Cause):** hipótesis: una visita entró en el mismo segundo en que se guardó el archivo, y el servidor se quedó con la copia vieja. Se comprobó que los estilos viejos salían del servidor y no del navegador.
+* **Solución Aplicada o Workaround:** reiniciar el servidor del 3001.
+* **Regla Preventiva:** guardar primero y abrir la página después. Si el HTML y los estilos no coinciden, reiniciar el servidor antes de tocar el código.
+* **Estado:** resuelto.
+
+---
+
+### ERR-019: La compilación falla si se manda a una carpeta fuera del proyecto
+* **Fecha:** 2026-12-28 (solo en local)
+* **Componente:** Compilación (`astro build --outDir`)
+* **Síntoma / Mensaje Exacto:** la compilación terminó con código 1 y un error al buscar módulos (`ModuleLoader.resolveSync`).
+* **Causa Raíz (Root Cause):** hipótesis: desde fuera del proyecto, el código generado no encuentra `node_modules`. El mismo código compiló dentro del proyecto.
+* **Solución Aplicada o Workaround:** compilar en `./.prueba-dist` y sacar la carpeta al terminar.
+* **Regla Preventiva:** para probar sin tocar `dist/`, compilar siempre en una carpeta dentro del proyecto.
+* **Estado:** resuelto.

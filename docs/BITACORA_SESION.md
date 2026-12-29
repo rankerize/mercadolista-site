@@ -138,3 +138,44 @@ De ERR-009 a ERR-017 en `BITACORA_DE_ERRORES.md`. ERR-005 a ERR-008 son anterior
 4. **Desarrollo:** actualizar los precios de las recetas con presupuesto, que son del 30 de noviembre.
 5. **César:** decidir qué hacer con la página de Black Friday.
 6. **Sin probar:** inicio de sesión con Google y cotización de una lista completa.
+
+---
+
+## 2026-12-28 (noche) — Página de producto publicada
+
+### Objetivos cumplidos
+
+- Página de producto en `/producto/…`: fotos, precio más bajo, precio en cada tienda, lista, aviso si baja, ciudad, características y opciones parecidas.
+- Galería con las miniaturas debajo y fotos que se arrastran, a pedido de César.
+- Enlaces a la página desde el home, las categorías y la búsqueda.
+- Schema `Product` con la oferta de cada tienda.
+- Comprobado: 212 pruebas, compilación y 11 direcciones en línea.
+
+### Decisiones
+
+- **Indexación:** César decidió dejar abiertos a Google todos los productos con precio, también los de una sola tienda.
+- **Opiniones:** no se copian las de las tiendas. Si se hacen, serán propias, de usuarios con sesión.
+
+### Archivos modificados
+
+Nuevos: `src/pages/producto/[slug].astro`, `src/lib/producto.ts`, `src/lib/enlaceProducto.ts`, `tests/producto.test.ts` y `docs/funciones/pagina-de-producto.md`. También cambiaron las tarjetas del home, `PlpView.astro` y los datos `src/data/home-*.json`.
+
+### Zonas protegidas
+
+No se tocaron cuentas, listas de usuarios, reglas de Firestore, claves, el VPS ni Supabase.
+
+### Estado del repositorio
+
+- Commit `89f0500`, de la rama `feat/pagina-producto`, publicado en `main` con el visto bueno de César.
+- La carpeta principal sigue en `feat/sinonimos-categorias`, con archivos sin commit de otras sesiones. No se tocaron.
+
+### Errores y fricciones
+
+ERR-018 y ERR-019 en `BITACORA_DE_ERRORES.md`. Aciertos: OK-009 y OK-010.
+
+### Pendientes, por prioridad
+
+1. **Desarrollo, cuando César lo pida:** rediseñar las categorías. Una tarjeta por producto, orden por relevancia, fotos reales, y quitar «Despacho express» y las cantidades inventadas.
+2. **SEO:** revisar en Search Console, en unas semanas, cuántos productos se indexan y si las categorías mantienen sus visitas.
+3. **Sin probar:** arrastrar las fotos con el dedo en un teléfono real y pasar el schema por el validador de Google.
+4. Siguen abiertos los pendientes de la entrada anterior.

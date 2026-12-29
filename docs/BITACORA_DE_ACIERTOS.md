@@ -68,6 +68,22 @@ Lo que funcionó y conviene repetir. Cada entrada dice qué se hizo, con qué da
 
 ---
 
+### OK-009: Páginas de producto sin depender del catálogo
+* **Fecha:** 2026-12-28
+* **Qué se hizo:** cada página pregunta a ocho tiendas por el código de barras cuando alguien la abre, y guarda la respuesta 15 minutos.
+* **Resultado:** se publicó con el catálogo propio aún apagado. En línea, el café respondió en 0,5 s ya guardado, y un televisor y una olla en 2 a 2,5 s.
+* **Cuándo repetirlo:** cuando un dato cambie a diario y se pueda pedir por un código exacto.
+
+---
+
+### OK-010: Un tope de consultas aparte para los robots
+* **Fecha:** 2026-12-28
+* **Qué se hizo:** 10 páginas de producto nuevas por minuto para robots y 60 para personas.
+* **Resultado:** un buscador que recorra miles de páginas no gasta el cupo de las personas. Está cubierto por `tests/producto.test.ts`. Falta ver su efecto real en Search Console.
+* **Cuándo repetirlo:** en cualquier página pública que consulte a las tiendas en vivo.
+
+---
+
 ## Plantilla
 
 ```
