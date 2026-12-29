@@ -8,7 +8,6 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 |---|---|---|
 | [Página de inicio](funciones/home.md) | `/` | ✅ Publicada |
 | [Buscador](funciones/buscador.md) | `/`, `/search/` | ✅ Publicado |
-| [Tiendas y pie de página](funciones/tiendas.md) | `/tiendas` | ✅ Publicadas |
 | [Página de producto](funciones/pagina-de-producto.md) | `/producto/…` | ✅ Publicada |
 | [Compra por unidad](funciones/compra-por-unidad.md) | `/` | ✅ Publicada |
 | [Lista de compras](funciones/lista-de-compras.md) | `/` | ✅ Publicada |
@@ -16,6 +15,7 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 | [Compras internacionales](funciones/compras-internacionales.md) | `/` | ✅ Publicada |
 | [Categorías](funciones/categorias.md) | `/categoria` | ✅ Publicadas, con el catálogo propio encendido |
 | [Búsquedas guardadas y colecciones](funciones/busquedas-guardadas.md) | `/collection` | ✅ Activas |
+| [Páginas de tienda](funciones/tiendas.md) | `/tiendas` | ✅ Publicadas |
 | [Alertas de ofertas por correo](funciones/alertas-por-correo.md) | `/alertas` | ✅ Activas |
 | [Avísame si baja](funciones/avisame-si-baja.md) | Botón en productos | ✅ Activo |
 | [Asistente](funciones/asistente.md) | `/asistente` | 🟡 Sin IA en producción |
@@ -26,7 +26,7 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 
 ## Parte técnica
 
-- [Cómo trabajar en el proyecto](../CONTRIBUTING.md): instalar, proponer cambios y cuidados
+- [Cómo trabajar en el proyecto](../CONTRIBUTING.md): instalar, publicar cambios y cuidados
 - [Tiendas y conectores](tecnica/tiendas-y-conectores.md)
 - [Rutas de la API](tecnica/api.md)
 - [Publicación, servidores y variables](tecnica/despliegue-y-variables.md)

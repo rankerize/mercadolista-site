@@ -1,33 +1,41 @@
-# Páginas de tienda y pie de página
+# Páginas de tienda
 
-**Estado:** publicada · **Dónde:** `/tiendas` y `/tiendas/<id>` (por ejemplo, `/tiendas/exito`)
+**Rutas:** `/tiendas`, `/tiendas/{tienda}` (`exito`, `carulla`, `jumbo`, `olimpica`, `d1`, `alkosto`, `ktronix`, `falabella`, `easy`)
 
-## Qué muestra
+## Qué muestra cada una
 
-- `/tiendas`: las nueve tiendas que comparamos.
-- `/tiendas/<id>`:
-  1. Lo más destacado de esa tienda.
-  2. El mercado básico: su opción más barata en cada tamaño.
-  3. El mismo producto en otras tiendas, primero donde tiene el precio más bajo o lo iguala.
+- En cuántos productos esa tienda es la más barata, empata o pierde frente a las demás.
+- Hasta 12 productos donde es la más barata, con el precio de la siguiente tienda.
+- Hasta 12 rebajas, con el precio anterior que anuncia la tienda. D1 no lo publica: ahí sale una selección de su surtido.
+- Enlaces a las colecciones donde tiene tres productos o más, y a las otras tiendas.
+- Texto, consejos y preguntas propias.
 
-Una sección sin datos no aparece. Si no hay ninguna, la página lo dice y lleva `noindex`. Un `<id>` que no existe responde 404.
+## De dónde salen los datos
 
-## Cómo funciona
+De los precios guardados cada día de Bogotá ([búsquedas guardadas](busquedas-guardadas.md)), no del catálogo propio: el catálogo solo copia cuatro tiendas. Abrir estas páginas nunca consulta a las tiendas.
 
-- **No consulta nada nuevo:** usa las mismas copias diarias del [inicio](home.md), con su fecha y su ciudad.
-- La lógica está en `src/lib/paginaTienda.ts`; las páginas, en `src/pages/tiendas/`, `src/components/TiendaPagina.astro` y `src/components/TiendaLista.astro`.
-- Las diez direcciones van en `sitemap-page.xml` (`scripts/generate-sitemap.mjs`).
-- Se usan los distintivos de `sellosTienda.ts`, no los logos oficiales: falta el permiso por escrito.
+- La lectura pesa unos 7 MB. Se hace una vez por hora y en memoria solo queda el resumen.
+- Si la base falla, se muestra lo último que se leyó. Sin nada guardado, la página sale con su texto y sin productos.
 
-## Pie de página
+## Reglas
 
-`src/components/PieSitio.astro` es uno solo para todo el sitio, en verde oscuro, y enlaza cada tienda. Lo que una página quiera añadir va dentro: `<PieSitio><p>Nota</p></PieSitio>`. No lo tienen `/asistente` ni `/alertas`.
+- Se compara solo el mismo código de barras y con el precio para cualquier medio de pago.
+- Falabella no publica el código de barras: su página no dice en qué es más barata.
+- No se muestran diferencias de más del triple ni descuentos de más del 70 %: suelen ser saldos o errores.
+- No se muestran accesorios: se usa el mismo filtro de las colecciones (`isProduct`).
+- Se usa el distintivo de color de cada tienda, no su logo, y se aclara que Mercado Lista es independiente.
 
-## Añadir una tienda
+## Desde dónde se llega
 
-Después de conectarla, inclúyela en `ORDEN` y `VENDE` de `src/lib/paginaTienda.ts`, en `SELLOS` y en el generador del sitemap. `tests/paginaTienda.test.ts` falla si se olvida alguno.
+- El pie de página de todo el sitio (`src/components/PieSitio.astro`), que es uno solo, en verde oscuro. Lo que una página quiera añadir va dentro: `<PieSitio><p>Nota</p></PieSitio>`. No lo tienen `/asistente` ni `/alertas`.
+- La fila «Comparamos en» del inicio y el menú lateral.
 
-## Límites
+## Dónde está
 
-- Fuera de Bogotá, Medellín, Cali y Barranquilla se ven los precios de Bogotá.
-- Falabella no publica código de barras: solo se compara en el iPhone 18, por modelo.
+| Qué | Archivo |
+|---|---|
+| Cálculo y textos | `src/lib/tiendas.ts` |
+| Páginas | `src/pages/tiendas/` |
+| Tarjetas de producto | `src/components/FichasTienda.astro` |
+| Sitemap | `scripts/generate-sitemap.mjs` |
+| Pruebas | `tests/tiendas.test.ts` |

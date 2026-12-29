@@ -1,0 +1,18 @@
+---
+// Miga de pan de las páginas que no usan PlpView.
+interface Props { migas: { nombre: string; ruta?: string }[] }
+const { migas } = Astro.props;
+---
+
+<nav class="migas" aria-label="Navegación de miga de pan">
+  <ol>
+    {migas.map((m) => <li>{m.ruta ? <a href={m.ruta}>{m.nombre}</a> : <span aria-current="page">{m.nombre}</span>}</li>)}
+  </ol>
+</nav>
+
+<style>
+  .migas ol { display: flex; flex-wrap: wrap; margin: 0; padding: 1rem 0 0; list-style: none; font-size: 0.875rem; color: #526071; }
+  .migas li + li::before { content: '›'; margin: 0 0.45rem; }
+  .migas a { color: #0e6a45; text-decoration: none; }
+  .migas a:hover { text-decoration: underline; }
+</style>

@@ -2,6 +2,18 @@
 -- Se puede repetir; va después de esquema.sql y con las tablas ya cargadas o vacías.
 -- En Supabase se llama por HTTPS: POST /rest/v1/rpc/catalogo_plp.
 
+-- Lo que va en sitemap-productos.xml: [código, nombre] de lo que venden dos o más cadenas distintas.
+-- Éxito y Carulla cuentan como una: son del mismo grupo y casi siempre tienen el mismo precio.
+-- El nombre sale de la misma tienda que usa la página de producto (PREFERENCIA en src/lib/producto.ts),
+-- aunque ahí esté agotado: así la dirección coincide con la canónica.
+-- Se calcula al rehacer la vitrina y se guarda en una sola fila: armarla en cada visita leía unos
+-- 230 MB y, en frío, pasaba de los 3 segundos que tiene un visitante.
+create table if not exists catalogo.sitemap (
+  unica boolean primary key default true check (unica),
+  lista jsonb not null,
+  hecho timestamptz not null
+);
+
 -- La vitrina es lo que se puede mostrar, ya unido y en el orden del árbol: una fila por producto,
 -- tienda y ciudad, con la oferta más barata. Se rehace completa después de cada carga y se cambia
 -- de un golpe al final, para que las visitas sigan leyendo la anterior mientras tanto.
@@ -60,6 +72,22 @@ begin
   create index on vitrina_nueva (ciudad, lugar);
   analyze vitrina_nueva;
   analyze categorias;
+  -- El sitemap se calcula antes del cambio, porque desde ahí las visitas esperan.
+  with elegidos as materialized (
+    select ean from (
+      select ean, case tienda_id when 'carulla' then 'exito' else tienda_id end as cadena from vitrina_nueva
+      where ciudad = 'bogota' and ean is not null and tienda_id in (
+        select tienda_id from sincronizaciones where estado = 'completa' group by 1 having max(fin) > now() - interval '3 days')
+    ) v group by ean having min(cadena) <> max(cadena)
+  ), nombres as (
+    select distinct on (e.ean) e.ean, o.nombre_tienda
+    from elegidos e join productos p on p.ean = e.ean join ofertas o on o.producto_id = p.id
+    order by e.ean, array_position(array['jumbo', 'olimpica', 'exito', 'carulla'], o.tienda_id), o.activa desc, o.url
+  )
+  insert into sitemap (lista, hecho)
+  select coalesce(jsonb_agg(jsonb_build_array(ean, nombre_tienda) order by ean), '[]'), now() from nombres
+  on conflict (unica) do update set lista = excluded.lista, hecho = excluded.hecho;
+
   drop table if exists vitrina;
   alter table vitrina_nueva rename to vitrina;
   return filas;
@@ -164,24 +192,10 @@ do $$ begin
   end if;
 end $$;
 
--- Lo que va en sitemap-productos.xml: [código, nombre] de lo que venden dos o más cadenas distintas.
--- Éxito y Carulla cuentan como una: son del mismo grupo y casi siempre tienen el mismo precio.
--- El nombre sale de la misma tienda que usa la página de producto (PREFERENCIA en src/lib/producto.ts),
--- aunque ahí esté agotado: así la dirección coincide con la canónica.
+-- Vacía si la lista tiene más de 3 días: la web sigue entonces con la última que leyó.
 create or replace function public.catalogo_sitemap() returns jsonb language sql stable security definer
-set search_path = catalogo, pg_temp set jit = off set work_mem = '32MB' as $$
-with elegidos as materialized (
-  select ean from (
-    select ean, case tienda_id when 'carulla' then 'exito' else tienda_id end as cadena from vitrina
-    where ciudad = 'bogota' and ean is not null and tienda_id in (
-      select tienda_id from sincronizaciones where estado = 'completa' group by 1 having max(fin) > now() - interval '3 days')
-  ) v group by ean having min(cadena) <> max(cadena)
-), nombres as (
-  select distinct on (e.ean) e.ean, o.nombre_tienda
-  from elegidos e join productos p on p.ean = e.ean join ofertas o on o.producto_id = p.id
-  order by e.ean, array_position(array['jumbo', 'olimpica', 'exito', 'carulla'], o.tienda_id), o.activa desc, o.url
-)
-select coalesce(jsonb_agg(jsonb_build_array(ean, nombre_tienda) order by ean), '[]') from nombres
+set search_path = catalogo, pg_temp as $$
+  select coalesce((select lista from sitemap where hecho > now() - interval '3 days'), '[]')
 $$;
 
 revoke all on function public.catalogo_sitemap from public;

@@ -1,90 +1,169 @@
 ---
+import '../../styles/styles.css';
+import Nav from '../../components/Nav.astro';
+import PieSitio from '../../components/PieSitio.astro';
+import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
+import GoogleAdSense from '../../components/GoogleAdSense.astro';
+import Migas from '../../components/Migas.astro';
 import SelloTienda from '../../components/SelloTienda.astro';
-import TiendaLista from '../../components/TiendaLista.astro';
-import TiendaPagina from '../../components/TiendaPagina.astro';
-import { basicosHome } from '../../lib/basicosHome';
-import { findCity } from '../../lib/cities';
-import { ciudadHome } from '../../lib/ciudadesHome';
-import { fechaCorta } from '../../lib/copiaDiaria';
-import { pesos, preciosHome, tiendasEn } from '../../lib/homePrecios';
-import { basicosDe, comparadosDe, TIENDAS } from '../../lib/paginaTienda';
-import { portalesHome } from '../../lib/portalesHome';
-import { VITRINAS, vitrinasHome } from '../../lib/vitrinasHome';
+import FichasTienda from '../../components/FichasTienda.astro';
+import CategorySeoFaq from '../../components/CategorySeoFaq.astro';
+import { TIENDAS, contenidoTienda, resumenTiendas } from '../../lib/tiendas';
 
-const tienda = TIENDAS.find((t) => t.id === Astro.params.tienda);
-if (!tienda) return new Response('Tienda no encontrada', { status: 404 });
+const BASE = 'https://mercadolista.com';
+const ruta = Astro.params.tienda ?? '';
+const tienda = TIENDAS.find((t) => t.id === ruta);
+if (!tienda) {
+  const parecida = TIENDAS.find((t) => t.id === ruta.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+  if (parecida) return Astro.redirect(`/tiendas/${parecida.id}`, 301);
+  Astro.response.status = 404;
+}
 
-const elegida = findCity(Astro.cookies.get('ciudad')?.value);
-const conPrecios = ciudadHome(elegida.id);
-const ciudad = findCity(conPrecios).name;
-Astro.response.headers.set('Vary', 'Cookie');
-Astro.response.headers.set('Cache-Control', 'private, no-cache');
-
-const [datos, portales, vitrinas, basicos] = await Promise.all([preciosHome(conPrecios), portalesHome(conPrecios), vitrinasHome(conPrecios), basicosHome(conPrecios)]);
-const portal = portales.find((p) => p.id === tienda.id);
-const destacados = (portal?.productos ?? []).map((d) => {
-  const mejor = d.otras?.[0];
-  if (!mejor) return { ...d, nota: d.tarjeta ? `${pesos(d.tarjeta)} con tarjeta CMR` : null };
-  const donde = tiendasEn(d.otras!, mejor.precio);
-  if (mejor.precio === d.precio) return { ...d, gana: true, nota: `Mismo precio en ${donde}` };
-  return mejor.precio < d.precio
-    ? { ...d, nota: `${pesos(d.precio - mejor.precio)} más que en ${donde}` }
-    : { ...d, gana: true, nota: `${pesos(mejor.precio - d.precio)} menos que en ${donde}` };
-});
-const delMercado = basicosDe(tienda.id, basicos?.basicos ?? []);
-const comparados = comparadosDe(tienda.id, [...(datos?.productos.values() ?? []), ...VITRINAS.flatMap((v) => vitrinas?.[v] ?? [])]);
-const vacia = !destacados.length && !delMercado.length && !comparados.length;
-const fechas = [datos && comparados.length ? datos.fecha : null, portal && fechaCorta(portal.medido_en)].filter(Boolean);
+const datos = tienda ? await resumenTiendas() : null;
+const r = (tienda && datos?.tiendas[tienda.id]) || null;
+const fecha = datos?.fecha
+  ? new Date(datos.fecha).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', timeZone: 'America/Bogota' })
+  : null;
+const nombre = tienda?.nombre ?? 'Tienda no encontrada';
+const canonicalUrl = `${BASE}/tiendas/${tienda?.id ?? ''}`;
+const titulo = tienda ? `Precios de ${nombre} en Colombia hoy · Mercado Lista` : `${nombre} · Mercado Lista`;
+// Falabella no publica el código de barras y D1 no anuncia precios anteriores.
+const PROMESA: Record<string, string> = {
+  falabella: 'rebajas de hoy, productos para comparar con otras tiendas y qué revisar antes de comprar.',
+  d1: 'en qué productos sale más barata que otras tiendas, qué vende y cómo comparar sus marcas.',
+};
+const meta = `Precios de ${nombre} en Colombia: ${PROMESA[tienda?.id ?? ''] ?? 'en qué sale más barata que otras tiendas, qué tiene rebajado hoy y qué revisar antes de comprar.'}`;
+const migas = [
+  { name: 'Inicio', item: BASE },
+  { name: 'Tiendas', item: `${BASE}/tiendas` },
+  { name: nombre, item: canonicalUrl },
+];
 ---
 
-<TiendaPagina
-  titulo={`${tienda.nombre}: precios comparados con otras tiendas · Mercado Lista`}
-  descripcion={`Productos destacados de ${tienda.nombre} y en cuáles está más barata que otras tiendas de Colombia. ${tienda.vende}, con precios comparados por producto.`}
-  ruta={`/tiendas/${tienda.id}`}
-  migas={[['Tiendas', '/tiendas'], [tienda.nombre, `/tiendas/${tienda.id}`]]}
-  ciudad={elegida.id}
-  noindex={vacia}
->
-  <header class="t-cabeza">
-    <SelloTienda tienda={tienda.id} lado={72} />
-    <div>
-      <h1>Precios de {tienda.nombre}</h1>
-      <p class="tp-texto">{tienda.vende}. Precios de {ciudad}{fechas[0] && `, ${fechas[0]}`}.{elegida.id !== conPrecios && ` Aún no tenemos los de ${elegida.name}.`}</p>
-    </div>
-    <a class="t-ir" href={tienda.sitio} target="_blank" rel="noopener nofollow">Ir a {tienda.nombre}</a>
-  </header>
+<!doctype html>
+<html lang="es">
+  <head>
+    <GoogleAnalytics />
+    <GoogleAdSense />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    {tienda ? (
+      <>
+        <meta name="description" content={meta} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta name="robots" content="index,follow" />
+        <meta property="og:title" content={titulo} />
+        <meta property="og:description" content={meta} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={`${BASE}/icon-512.png`} />
+        <script is:inline type="application/ld+json" set:html={JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, ...m })),
+        })} />
+      </>
+    ) : <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0e6a45" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <Nav />
+    <main class="cat-page-container tienda">
+      <Migas migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Tiendas', ruta: '/tiendas' }, { nombre }]} />
 
-  {vacia && <p class="tp-texto t-vacia">En este momento no tenemos precios de {tienda.nombre} para {ciudad}. Puedes usar el buscador o elegir otra ciudad en el menú.</p>}
+      <header class="tienda-cabeza">
+        {tienda && <SelloTienda tienda={tienda.id} lado={64} />}
+        <div>
+          <h1>{nombre}</h1>
+          {tienda
+            ? <p>{tienda.tipo}{r && r.productos > 0 && fecha && ` · ${r.productos.toLocaleString('es-CO')} productos revisados en Bogotá el ${fecha}`}</p>
+            : <p><a href="/tiendas">Ver todas las tiendas</a></p>}
+        </div>
+        {tienda && <a class="tienda-sitio" href={tienda.sitio} target="_blank" rel="noopener nofollow">Ir a {nombre}</a>}
+      </header>
 
-  {destacados.length > 0 && (
-    <section>
-      <h2>Lo más destacado en {tienda.nombre}</h2>
-      <TiendaLista productos={destacados} primera />
-    </section>
-  )}
-  {delMercado.length > 0 && (
-    <section>
-      <h2>El mercado básico en {tienda.nombre}</h2>
-      <p class="tp-texto">Su opción más barata en cada tamaño. La marca puede ser distinta a la de las otras tiendas.</p>
-      <TiendaLista productos={delMercado} />
-    </section>
-  )}
-  {comparados.length > 0 && (
-    <section>
-      <h2>El mismo producto en otras tiendas</h2>
-      <p class="tp-texto">Primero, los productos en los que {tienda.nombre} tiene el precio más bajo o lo iguala.</p>
-      <TiendaLista productos={comparados} />
-    </section>
-  )}
+      {r && r.comparables >= 10 && (
+        <dl class="tienda-cifras">
+          <div><dt>Más barata</dt><dd>{r.gana.toLocaleString('es-CO')}</dd></div>
+          <div><dt>Mismo precio</dt><dd>{r.empata.toLocaleString('es-CO')}</dd></div>
+          <div><dt>Otra es más barata</dt><dd>{(r.comparables - r.gana - r.empata).toLocaleString('es-CO')}</dd></div>
+          <p>Productos con el mismo código de barras en {nombre} y en al menos otra tienda.</p>
+        </dl>
+      )}
 
-  <p slot="pie">Mercado Lista no es {tienda.nombre} ni vende sus productos. Los precios pueden cambiar según la sede y las promociones; confirma el valor antes de pagar.</p>
-</TiendaPagina>
+      {r && r.masBarata.length >= 3 && (
+        <section aria-labelledby="mas-barata">
+          <h2 id="mas-barata">Donde {nombre} es la más barata</h2>
+          <FichasTienda fichas={r.masBarata} />
+        </section>
+      )}
 
-<style>
-  .t-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; margin-top: 0.8rem; }
-  .t-cabeza > div { flex: 1 1 16rem; }
-  .t-ir { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.2rem; background: #fff; border: 1px solid #cdd6d0; border-radius: 12px; color: var(--ink); font-weight: 600; text-decoration: none; }
-  .t-ir:hover { border-color: var(--pine); }
-  @media (max-width: 560px) { .t-cabeza { gap: 0.9rem; } .t-cabeza > div { flex-basis: 12rem; } .t-ir { flex: 1 0 100%; justify-content: center; } }
-  .t-vacia { margin-top: 2rem; }
-</style>
+      {r && r.rebajas.length > 0 && (
+        <section aria-labelledby="rebajas">
+          <h2 id="rebajas">Rebajas de {nombre}</h2>
+          <p class="tienda-nota">El precio anterior es el que anuncia la tienda.</p>
+          <FichasTienda fichas={r.rebajas} />
+        </section>
+      )}
+
+      {r && r.seleccion.length > 0 && (
+        <section aria-labelledby="seleccion">
+          <h2 id="seleccion">Productos de {nombre}</h2>
+          <FichasTienda fichas={r.seleccion} />
+        </section>
+      )}
+
+      {r && r.colecciones.length > 0 && (
+        <section aria-labelledby="colecciones">
+          <h2 id="colecciones">Qué comparar en {nombre}</h2>
+          <ul class="tienda-enlaces" role="list">
+            {r.colecciones.map((c) => <li><a href={`/collection/${c.slug}`}>{c.titulo}</a></li>)}
+          </ul>
+        </section>
+      )}
+
+      {tienda && (
+        <section aria-labelledby="otras">
+          <h2 id="otras">Otras tiendas</h2>
+          <ul class="tienda-enlaces" role="list">
+            {TIENDAS.filter((t) => t.id !== tienda.id).map((t) => (
+              <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={22} />{t.nombre}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {tienda && <CategorySeoFaq contenido={contenidoTienda(tienda, r, fecha)} />}
+    </main>
+
+    <PieSitio />
+    <style>
+      /* El mismo fondo claro del resto del sitio. */
+      :global(body) { background: #f3f8f5; }
+      .tienda section { margin-top: 2.5rem; }
+      .tienda h2 { margin: 0 0 1rem; font-size: 1.3rem; color: #0f172a; }
+      .tienda-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1rem 0 1.5rem; }
+      .tienda-cabeza > div { flex: 1 1 220px; }
+      .tienda-cabeza h1 { margin: 0; font-size: 2rem; line-height: 1.15; }
+      .tienda-cabeza p { margin: 0.25rem 0 0; color: #526071; }
+      .tienda-sitio { padding: 0.65rem 1.1rem; border: 1.5px solid #0e6a45; border-radius: 999px; color: #0e6a45; font-weight: 600; text-decoration: none; }
+      .tienda-sitio:hover { background: #0e6a45; color: #fff; }
+      .tienda-cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0; }
+      .tienda-cifras div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 0.9rem; border-radius: 12px; background: #f1f7f4; }
+      .tienda-cifras dt { font-size: 0.85rem; color: #475569; }
+      .tienda-cifras dd { margin: 0; font-size: 1.5rem; font-weight: 700; color: #0e6a45; }
+      .tienda-cifras p, .tienda-nota { margin: 0; font-size: 0.85rem; color: #526071; }
+      .tienda-cifras p { grid-column: 1 / -1; }
+      .tienda-nota { margin: -0.6rem 0 1rem; }
+      .tienda-enlaces { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+      .tienda-enlaces a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.85rem; border: 1px solid #dbe4df; border-radius: 999px; color: #0e6a45; font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+      .tienda-enlaces a:hover { border-color: #0e6a45; }
+    </style>
+  </body>
+</html>

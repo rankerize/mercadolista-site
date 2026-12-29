@@ -1,29 +1,82 @@
 ---
+import '../../styles/styles.css';
+import Nav from '../../components/Nav.astro';
+import PieSitio from '../../components/PieSitio.astro';
+import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
+import GoogleAdSense from '../../components/GoogleAdSense.astro';
+import Migas from '../../components/Migas.astro';
 import SelloTienda from '../../components/SelloTienda.astro';
-import TiendaPagina from '../../components/TiendaPagina.astro';
-import { TIENDAS } from '../../lib/paginaTienda';
+import { TIENDAS, resumenTiendas } from '../../lib/tiendas';
+
+const BASE = 'https://mercadolista.com';
+const canonicalUrl = `${BASE}/tiendas`;
+const titulo = 'Tiendas que comparamos en Colombia · Mercado Lista';
+const meta = `Compara precios de ${TIENDAS.slice(0, -1).map((t) => t.nombre).join(', ')} y ${TIENDAS.at(-1)!.nombre}. Mira en qué es más barata cada tienda.`;
+const datos = await resumenTiendas();
 ---
 
-<TiendaPagina
-  titulo="Tiendas que comparamos en Colombia · Mercado Lista"
-  descripcion="Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella y Easy: mira lo destacado de cada tienda y compara sus precios con las demás."
-  ruta="/tiendas"
-  migas={[['Tiendas', '/tiendas']]}
->
-  <h1>Tiendas que comparamos</h1>
-  <p class="tp-texto">Entra a una tienda para ver sus productos destacados y en cuáles está más barata que las demás.</p>
-  <ul class="tiendas">
-    {TIENDAS.map((t) => (
-      <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={56} /><span><strong>{t.nombre}</strong>{t.vende}</span></a></li>
-    ))}
-  </ul>
-</TiendaPagina>
-
-<style>
-  .tiendas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
-  .tiendas a { display: flex; align-items: center; gap: 1rem; height: 100%; padding: 1.2rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; color: var(--muted); line-height: 1.35; text-decoration: none; }
-  .tiendas a:hover { border-color: var(--pine); }
-  .tiendas strong { display: block; color: var(--ink); font-size: 1.2rem; font-weight: 600; }
-  @media (max-width: 860px) { .tiendas { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .tiendas { grid-template-columns: 1fr; gap: 0.7rem; } }
-</style>
+<!doctype html>
+<html lang="es">
+  <head>
+    <GoogleAnalytics />
+    <GoogleAdSense />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={meta} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={meta} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={`${BASE}/icon-512.png`} />
+    <meta name="theme-color" content="#0e6a45" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: BASE },
+        { '@type': 'ListItem', position: 2, name: 'Tiendas', item: canonicalUrl },
+      ],
+    })} />
+  </head>
+  <body>
+    <Nav />
+    <main class="cat-page-container">
+      <Migas migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Tiendas' }]} />
+      <h1>Tiendas</h1>
+      <p>Elige una tienda para ver sus rebajas de hoy y en qué productos sale más barata que las demás. Los precios son de Bogotá.</p>
+      <ul class="tiendas-lista" role="list">
+        {TIENDAS.map((t) => {
+          const gana = datos?.tiendas[t.id]?.gana ?? 0;
+          return (
+            <li>
+              <a href={`/tiendas/${t.id}`}>
+                <SelloTienda tienda={t.id} lado={48} />
+                <span><strong>{t.nombre}</strong><small>{t.tipo}</small>{gana >= 3 && <small>{`Más barata en ${gana.toLocaleString('es-CO')} productos`}</small>}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </main>
+    <PieSitio />
+    <style>
+      /* El mismo fondo claro del resto del sitio. */
+      :global(body) { background: #f3f8f5; }
+      h1 { margin: 1rem 0 0.4rem; font-size: 2rem; }
+      .tiendas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.9rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+      .tiendas-lista a { display: flex; align-items: center; gap: 0.9rem; height: 100%; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; color: #0f172a; text-decoration: none; }
+      .tiendas-lista a:hover { border-color: #0e6a45; }
+      .tiendas-lista span { display: flex; flex-direction: column; gap: 0.1rem; }
+      .tiendas-lista strong { font-size: 1.05rem; }
+      .tiendas-lista small { color: #526071; font-size: 0.85rem; }
+    </style>
+  </body>
+</html>

@@ -6,6 +6,8 @@ Mercado Lista (https://mercadolista.com) es una plataforma web inteligente dise�
 
 ## Tiendas Monitoreadas en Tiempo Real
 
+Cada tienda tiene su página en `https://mercadolista.com/tiendas/{tienda}`, por ejemplo `/tiendas/falabella`.
+
 ### Supermercados y Consumo Masivo
 - **Éxito**: Catálogo completo de supermercado y promociones con Tarjeta Éxito / Tuya.
 - **Carulla**: Productos frescos, licores y ofertas con Tarjeta Carulla / Mastercard.

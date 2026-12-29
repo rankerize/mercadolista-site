@@ -232,7 +232,7 @@ De ERR-021 a ERR-032 en `BITACORA_DE_ERRORES.md`. Siguen abiertos ERR-013, ERR-0
 ### Pendientes, por prioridad
 
 1. **Desarrollo:** revisar la copia del 30 de diciembre, la primera con el catálogo encendido y Astro 7, y la carga del VPS.
-2. **Desarrollo:** dejar calculado el sitemap de productos cada noche, para que no falle al publicar (ERR-031).
+2. ~~Dejar calculado el sitemap de productos cada noche (ERR-031).~~ Hecho el mismo 29 de diciembre.
 3. **César:** enviar `https://mercadolista.com/sitemap.xml` en Search Console.
 4. **Desarrollo:** arreglar el botón «Ingresar» (ERR-029) y las etiquetas de los filtros (ERR-030).
 5. **César:** cambiar la clave de Resend (ERR-015) y poner `GEMINI_API_KEY` en Hostinger (ERR-013).
@@ -272,4 +272,5 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - Ventana para elegir la ciudad en la primera visita (solo se abre sola en el inicio) y botón de ciudad en el menú. Detalle en `docs/funciones/home.md`.
 - **Error corregido:** el inicio guardaba la ciudad como `comparador-ciudad` y las categorías como `mercadolista_city`, así que no la compartían. Regla: leerla y escribirla solo con `src/scripts/ciudad.ts`.
 - **Precios del inicio por ciudad:** Medellín, Cali y Barranquilla ya tienen los suyos; las otras ocho ven los de Bogotá, con aviso. Carulla no devolvió destacados en Medellín ni en Cali.
-- **Páginas de tienda** (`/tiendas`) y un solo pie de página verde oscuro para todo el sitio. Detalle en `docs/funciones/tiendas.md`.
+- **Un solo pie de página** verde oscuro para todo el sitio, con enlace a la página de cada tienda.
+- **Trabajo repetido:** dos sesiones hicieron `/tiendas` a la vez. Se conservó la que ya estaba publicada, que compara más productos. Regla: hacer `git fetch` y mirar `main` al empezar una función nueva, no solo al publicar.
