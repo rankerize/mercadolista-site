@@ -4,6 +4,7 @@ import CategorySeoFaq from './CategorySeoFaq.astro';
 import SeguirModal from './SeguirModal.astro';
 import { cop } from '../lib/normalize';
 import { enlaceProducto } from '../lib/enlaceProducto';
+import { verdictCard } from '../lib/verdictCard';
 import type { PaginaCatalogo } from '../lib/catalogoPlp';
 
 interface Crumb {
@@ -110,6 +111,9 @@ const fechaPrecios = catalogo?.fecha
 const storeNames = Object.keys(storeCounts).sort();
 const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - brandCounts[a]);
 
+
+const card = verdict ? verdictCard(verdict, offers) : null;
+const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheaper.name, city.id) || card.cheaper.url : null;
 ---
 
     <main class="cat-page-container" id="cat-page-container" data-query={query} data-modo={esCategoria ? 'categoria' : undefined} data-city={city.id} data-initial-count={topOffers.length} data-catalogo={catalogo?.id} data-total={total} data-vivo-pendiente={catalogo && !catalogo.vivoListo ? '1' : undefined}>
@@ -222,11 +226,11 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 
           {/* 2. VEREDICTO COMPACTO SOBRE LOS FILTROS */}
           <div id="sidebar-verdict-slot">
-            {verdict && (
-              <div class="sidebar-verdict-card" aria-label="Menor precio detectado en Colombia">
+            {verdict && card && (
+              <div class="sidebar-verdict-card" aria-label="Oferta destacada">
                 <div class="verdict-pill-header">
                   <span class="verdict-trophy">🏆</span>
-                  <span class="verdict-tag">MENOR PRECIO HOY</span>
+                  <span class="verdict-tag">{card.tag}</span>
                 </div>
 
                 <div class="sidebar-verdict-body">
@@ -236,7 +240,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                     </div>
                   )}
                   <div class="sidebar-verdict-details">
-                    <h2 class="sidebar-verdict-name" title={verdict.name}>{verdict.headline}</h2>
+                    <h2 class="sidebar-verdict-name" title={verdict.name}>{card.title}</h2>
                     <div class="sidebar-verdict-pricing">
                       <strong class="sidebar-verdict-price">{cop(verdict.price)}</strong>
                       <span class="sidebar-verdict-store">en {verdict.store_name}</span>
@@ -246,6 +250,13 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                     )}
                   </div>
                 </div>
+
+                {card.cheaper && (
+                  <p class="sidebar-verdict-cheaper">
+                    Hay otro producto más barato:{' '}
+                    <a href={cheaperHref}>{card.cheaper.name}</a>, {cop(card.cheaper.price)} en {card.cheaper.store_name}.
+                  </p>
+                )}
 
                 <div class="sidebar-verdict-actions">
                   <a href={verdict.url} target="_blank" rel="noopener noreferrer" class="btn-verdict-buy">
@@ -581,6 +592,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
       import { openCatAddModal } from '../scripts/catAddToList';
       import { escapeHtml } from '../lib/normalize';
       import { enlaceProducto } from '../lib/enlaceProducto';
+      import { verdictCard } from '../lib/verdictCard';
 
       // Contenedor principal con metadatos
       const pageContainer = document.getElementById('cat-page-container');
@@ -725,7 +737,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
           return;
         }
 
-        renderVerdict(report.verdict);
+        renderVerdict(report.verdict, rawOffers);
 
         // Conteo para filtros laterales
         const storeCounts: Record<string, number> = {};
@@ -749,14 +761,17 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
       }
 
       // Veredicto ganador
-      function renderVerdict(v: any) {
+      function renderVerdict(v: any, offers: any[] = []) {
         if (verdictSlot) {
           if (v) {
+            const card = verdictCard(v, offers);
+            const cheaper = card.cheaper;
+            const cheaperHref = cheaper ? enlaceProducto(cheaper.ean, cheaper.name, currentCity) || cheaper.url || '' : '';
             verdictSlot.innerHTML = `
-              <div class="sidebar-verdict-card" aria-label="Menor precio detectado en Colombia">
+              <div class="sidebar-verdict-card" aria-label="Oferta destacada">
                 <div class="verdict-pill-header">
                   <span class="verdict-trophy">🏆</span>
-                  <span class="verdict-tag">MENOR PRECIO HOY</span>
+                  <span class="verdict-tag">${escapeHtml(card.tag)}</span>
                 </div>
                 <div class="sidebar-verdict-body">
                   ${v.image ? `
@@ -764,7 +779,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                       <img src="${escapeHtml(v.image)}" alt="${escapeHtml(v.name)}" class="sidebar-verdict-img" width="68" height="68" loading="eager" />
                     </div>` : ''}
                   <div class="sidebar-verdict-details">
-                    <h2 class="sidebar-verdict-name" title="${escapeHtml(v.name)}">${escapeHtml(v.headline || v.name)}</h2>
+                    <h2 class="sidebar-verdict-name" title="${escapeHtml(v.name)}">${escapeHtml(card.title)}</h2>
                     <div class="sidebar-verdict-pricing">
                       <strong class="sidebar-verdict-price">${formatCop(v.price)}</strong>
                       <span class="sidebar-verdict-store">en ${escapeHtml(v.store_name)}</span>
@@ -772,6 +787,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
                     ${v.payment_note ? `<span class="sidebar-verdict-payment">💳 ${escapeHtml(v.payment_note)}</span>` : ''}
                   </div>
                 </div>
+                ${cheaper ? `<p class="sidebar-verdict-cheaper">Hay otro producto más barato: <a href="${escapeHtml(cheaperHref)}">${escapeHtml(cheaper.name)}</a>, ${formatCop(cheaper.price)} en ${escapeHtml(cheaper.store_name)}.</p>` : ''}
                 <div class="sidebar-verdict-actions">
                   <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn-verdict-buy">
                     Ver en ${escapeHtml(v.store_name)} →
@@ -984,7 +1000,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
             Object.fromEntries(page.stores.map((x: any) => [x.nombre, x.cuenta])),
             Object.fromEntries(page.brands.map((x: any) => [x.nombre, x.cuenta])),
           );
-          renderVerdict(page.verdict);
+          renderVerdict(page.verdict, page.offers);
           const conInsignia = currentPage === 1 && sortVal === 'price-asc';
           grid.innerHTML = page.offers.map((o: any, idx: number) => cardHtml(o, o.brand, conInsignia && idx === 0)).join('');
           if (liveLoader) liveLoader.style.display = 'none';
@@ -1636,6 +1652,19 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         font-weight: 600;
         color: #047857;
         margin-top: 0.35rem;
+      }
+
+      .sidebar-verdict-cheaper {
+        margin: 0 0 0.85rem;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        color: #334155;
+      }
+
+      .sidebar-verdict-cheaper a {
+        color: #0e6a45;
+        font-weight: 700;
+        text-decoration: underline;
       }
 
       .sidebar-verdict-actions {

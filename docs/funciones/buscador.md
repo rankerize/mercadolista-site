@@ -22,6 +22,18 @@ El botón «Actualizar precios» salta lo guardado y consulta en vivo (`vivo=1`)
 - Se descartan accesorios («funda para iPhone» no es un iPhone).
 - Hay equivalencias como televisor y TV, en `src/lib/normalize.ts`.
 
+### El recuadro lateral de las PLP
+
+El veredicto compara **un mismo producto** entre tiendas (mismo código de barras), así que en la lista puede haber otros más baratos. `src/lib/verdictCard.ts` decide el rótulo en búsquedas, colecciones y categorías:
+
+| Caso | Rótulo | Además |
+|---|---|---|
+| Nada en la lista cuesta menos | «Menor precio hoy» | |
+| Hay algo más barato y el producto está en varias tiendas | «Mismo producto, mejor precio» | Nombra el producto y enlaza el más barato |
+| Hay algo más barato y el producto es de una sola tienda | «Oferta destacada» | Igual |
+
+El recuadro se dibuja dos veces (en el servidor y en el navegador, al actualizar); las dos usan esa función.
+
 ## Archivos
 
 | Parte | Archivo |
@@ -31,7 +43,7 @@ El botón «Actualizar precios» salta lo guardado y consulta en vivo (`vivo=1`)
 | Sugerencias | `src/lib/suggestions.ts`, `src/scripts/navSuggest.ts` |
 | Precios con tarjeta de la tienda | `src/lib/payments.ts` |
 
-**Pruebas:** `tests/comparador.test.ts` y `tests/searchCache.test.ts`.
+**Pruebas:** `tests/comparador.test.ts`, `tests/searchCache.test.ts` y `tests/verdictCard.test.ts`.
 
 ## Límites
 

@@ -234,3 +234,14 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Solución Aplicada o Workaround:** compilar en `./.prueba-dist` y sacar la carpeta al terminar.
 * **Regla Preventiva:** para probar sin tocar `dist/`, compilar siempre en una carpeta dentro del proyecto.
 * **Estado:** resuelto.
+
+---
+
+### ERR-020: El recuadro decía «Menor precio hoy» con productos más baratos en la lista
+* **Fecha:** 2026-12-28 (en producción)
+* **Componente:** Recuadro lateral de las PLP (`PlpView.astro`)
+* **Síntoma / Mensaje Exacto:** al buscar «arroz 1 kg», «Menor precio hoy: $4.550» y en la lista, arroz de 1 kg desde $3.410.
+* **Causa Raíz (Root Cause):** el veredicto compara el mismo producto entre tiendas y el recuadro lo rotulaba como el menor precio de toda la lista.
+* **Solución Aplicada o Workaround:** `src/lib/verdictCard.ts` elige el rótulo según haya o no algo más barato.
+* **Regla Preventiva:** un rótulo de «menor precio» tiene que comprobarse contra lo que se muestra al lado.
+* **Estado:** corregido en la rama `fix/recuadro-precio`.
