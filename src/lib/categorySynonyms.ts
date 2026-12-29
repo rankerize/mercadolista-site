@@ -28,8 +28,16 @@ const RULES: Record<string, CategoryRule> = {
   },
 };
 
+// Cada tienda lo escribe a su manera y su buscador no los iguala: Jumbo usa «extra virgen».
+function variantesEscritura(query: string): string[] {
+  if (/extra ?virgen/i.test(query)) {
+    return [query.replace(/extra ?virgen/i, /extravirgen/i.test(query) ? 'extra virgen' : 'extravirgen')];
+  }
+  return [];
+}
+
 export function alternatesFor(query: string): string[] {
-  return RULES[normalize(query)]?.alternates ?? [];
+  return [...(RULES[normalize(query)]?.alternates ?? []), ...variantesEscritura(query)];
 }
 
 export function isAccessoryHead(query: string, name: string): boolean {
