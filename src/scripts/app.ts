@@ -29,7 +29,7 @@ import {
   getCategoryUrl,
 } from '../lib/slugs';
 import { escapeHtml } from '../lib/normalize';
-import { findBestCategoryHelp } from '../lib/collectionTaxonomy';
+import { categoriaPorDefecto, findBestCategoryHelp } from '../lib/collectionTaxonomy';
 
 const form = document.querySelector<HTMLFormElement>('#search-form')!;
 const queryInput = document.querySelector<HTMLInputElement>('#query')!;
@@ -1773,17 +1773,17 @@ form.addEventListener('submit', (event) => {
   if (query.length < 2) return;
 
   if (mode === 'local') {
-    // 1. Si coincide con una categoría completa -> ir a /categoria/[categoria]
-    const matchedCat = findCategoryMatch(query);
-    if (matchedCat) {
-      window.location.href = getCategoryUrl(matchedCat.id);
-      return;
-    }
-
-    // 2. Si coincide con un producto del catálogo -> ir a /categoria/[categoria]/[producto]
+    // 1. Si es el nombre exacto de un producto del catálogo -> ir a /categoria/[categoria]/[producto]
     const matchedProd = findProductMatch(query);
     if (matchedProd) {
       window.location.href = getProductUrl(matchedProd);
+      return;
+    }
+
+    // 2. Sin elegir sugerencia, Enter abre la primera categoría sugerida
+    const categoria = categoriaPorDefecto(query);
+    if (categoria) {
+      window.location.href = categoria.url;
       return;
     }
   }

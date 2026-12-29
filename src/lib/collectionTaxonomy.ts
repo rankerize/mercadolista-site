@@ -202,32 +202,65 @@ function stripAccents(str: string): string {
 /**
  * Búsqueda inteligente dentro del árbol de 3,266 colecciones
  */
+// Qué tan bien corresponde el nombre a lo escrito (menor es mejor, null si no está).
+// La ñ cuenta: «pan» es antes «Panadería» que «Pañuelos».
+function matchRank(name: string, q: string): number | null {
+  const conEnie = (t: string) => stripAccents(t.replace(/ñ/gi, '\u0001'));
+  const rank = (n: string, buscado: string): number | null => {
+    const at = ` ${n.replace(/[^a-z0-9\u0001]+/g, ' ')} `;
+    if (n === buscado) return 0;
+    if (at.startsWith(` ${buscado} `)) return 1;
+    if (at.includes(` ${buscado} `)) return 2;
+    if (at.startsWith(` ${buscado}`)) return 3;
+    if (at.includes(` ${buscado}`)) return 4;
+    return n.includes(buscado) ? 5 : null;
+  };
+  const exacto = rank(conEnie(name), conEnie(q));
+  if (exacto !== null) return exacto;
+  // Sin teclear la ñ («panales») también se encuentra, pero después.
+  const sinEnie = rank(stripAccents(name), stripAccents(q));
+  return sinEnie === null ? null : sinEnie + 10;
+}
+
+// El contenido sexual no se sugiere salvo que se pida: «juguetes» no debe ofrecer los del sex shop.
+const PIDE_SEXUAL = /\bsex|erotic|condon|preservativo|anticoncep|vibrador|dildo|afrodisiac|lubricantes? intimo|bondage/;
+const esSexual = (node: CollectionNode) => /(^|\/)sex-shop(\/|$)|erotic/.test(node.slugPath);
+
 export function searchCollections(query: string, limit = 8): CollectionNode[] {
-  const q = stripAccents(query).trim();
+  const q = query.trim();
   if (q.length < 2) return [];
 
-  const results: CollectionNode[] = [];
-  const allNodes = Object.values(data.nodes);
+  const explicito = PIDE_SEXUAL.test(stripAccents(q));
+  return Object.values(data.nodes)
+    .filter((node) => explicito || !esSexual(node))
+    .map((node) => ({ node, rank: matchRank(node.name, q) }))
+    .filter((r): r is { node: CollectionNode; rank: number } => r.rank !== null)
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, limit)
+    .map((r) => r.node);
+}
 
-  // Coincidencias que empiezan por el query
-  for (const node of allNodes) {
-    const norm = stripAccents(node.name);
-    if (norm.startsWith(q)) {
-      results.push(node);
-      if (results.length >= limit) return results;
-    }
+/**
+ * La categoría a la que lleva Enter cuando no se elige ninguna sugerencia.
+ * Solo vale si lo escrito es una palabra principal o el comienzo de una palabra del nombre.
+ */
+export function categoriaPorDefecto(query: string): { name: string; url: string; icono: string; parentName?: string } | null {
+  const q = query.trim().replace(/\s+/g, ' ');
+  if (q.length < 2) return null;
+  const principal = HIGH_PRIORITY_CATEGORY_MAP[stripAccents(q)];
+  if (principal) {
+    const { name, slugPath, icono, parentName } = principal;
+    return { name, url: `/categoria/${slugPath}`, icono, parentName };
   }
-
-  // Coincidencias que contienen el query
-  for (const node of allNodes) {
-    const norm = stripAccents(node.name);
-    if (!results.includes(node) && norm.includes(q)) {
-      results.push(node);
-      if (results.length >= limit) return results;
-    }
-  }
-
-  return results;
+  const [node] = searchCollections(q, 1);
+  const rank = node ? matchRank(node.name, q) : null;
+  if (rank === null || rank % 10 === 5) return null;
+  return {
+    name: node.name,
+    url: `/categoria/${node.slugPath}`,
+    icono: node.icono || '🏷️',
+    parentName: node.breadcrumb.length > 1 ? node.breadcrumb[node.breadcrumb.length - 2] : undefined,
+  };
 }
 
 /**
@@ -405,6 +438,13 @@ export interface CategoryHelp {
 }
 
 const HIGH_PRIORITY_CATEGORY_MAP: Record<string, { name: string; slugPath: string; icono: string; parentName: string; desc: string }> = {
+  panes: {
+    name: 'Pan empacado',
+    slugPath: 'alimentos-y-bebidas/panaderia-y-pasteleria/pan-empacado',
+    icono: '🍞',
+    parentName: 'Panadería y pastelería',
+    desc: 'Compara pan tajado, blanco e integral.',
+  },
   huevos: {
     name: 'Huevos',
     slugPath: 'alimentos-y-bebidas/lacteos-y-frescos/huevos',
@@ -504,10 +544,10 @@ const HIGH_PRIORITY_CATEGORY_MAP: Record<string, { name: string; slugPath: strin
     desc: 'Compara carne molida, lomo, costilla de res y cerdo.',
   },
   pan: {
-    name: 'Panadería',
-    slugPath: 'alimentos-y-bebidas/panaderia-y-pasteleria',
+    name: 'Pan empacado',
+    slugPath: 'alimentos-y-bebidas/panaderia-y-pasteleria/pan-empacado',
     icono: '🍞',
-    parentName: 'Alimentos y Bebidas',
+    parentName: 'Panadería y pastelería',
     desc: 'Compara pan tajado blanco, integral, tostadas y arepas.',
   },
   panaderia: {

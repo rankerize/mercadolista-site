@@ -1,4 +1,4 @@
-import { searchCollections } from './collectionTaxonomy';
+import { categoriaPorDefecto, searchCollections } from './collectionTaxonomy';
 import { KEYWORD_COLLECTIONS } from './keywordCollections';
 import { stripAccents } from './normalize';
 
@@ -55,7 +55,19 @@ export function getSuggestions(rawQuery: string): Suggestion[] {
   }
 
   // 2. Categorías del árbol TaxCo (ej. Celulares y Teléfonos)
+  // La primera es la que se abre al dar Enter sin elegir.
+  const principal = categoriaPorDefecto(query);
+  if (principal) {
+    suggestions.splice(1, 0, {
+      type: 'categoria',
+      label: principal.name,
+      sublabel: principal.parentName ? `en ${principal.parentName}` : 'Categoría',
+      icono: principal.icono,
+      url: principal.url,
+    });
+  }
   for (const node of searchCollections(query, 5)) {
+    if (principal?.url === `/categoria/${node.slugPath}`) continue;
     const parent = node.breadcrumb.length > 1 ? node.breadcrumb[node.breadcrumb.length - 2] : undefined;
     suggestions.push({
       type: 'categoria',

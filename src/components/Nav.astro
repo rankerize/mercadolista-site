@@ -343,7 +343,7 @@ const drawerDepartments = getDrawerDepartments();
 
   // Buscador: en la home dispara el formulario principal; en otras páginas navega a /search?q=
   const navForm = document.getElementById('ml-nav-search') as HTMLFormElement;
-  navForm?.addEventListener('submit', (e) => {
+  navForm?.addEventListener('submit', async (e) => {
     const qInput = document.getElementById('ml-nav-q') as HTMLInputElement | null;
     const q = qInput ? qInput.value.trim() : '';
     if (q.length < 2) {
@@ -363,7 +363,16 @@ const drawerDepartments = getDrawerDepartments();
       }
     } else {
       e.preventDefault();
-      window.location.href = `/search?q=${encodeURIComponent(q)}`;
+      // Sin elegir sugerencia, Enter abre la primera categoría sugerida
+      let destino = `/search?q=${encodeURIComponent(q)}`;
+      try {
+        const res = await fetch(`/api/sugerencias?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(2500) });
+        const data = res.ok ? await res.json() : null;
+        destino = data?.suggestions?.find((s: { type: string }) => s.type === 'categoria')?.url ?? destino;
+      } catch {
+        // Sin sugerencias se busca el texto tal cual
+      }
+      window.location.href = destino;
     }
   });
 </script>

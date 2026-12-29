@@ -10,6 +10,9 @@ interface CategoryRule {
 
 // La clave es la consulta de la taxonomía (node.query), normalizada.
 const RULES: Record<string, CategoryRule> = {
+  // Con solo «pan» las tiendas responden primero con la marca P.A.N.; así llega también el pan.
+  pan: { alternates: ['pan tajado', 'pan blanco'], accessoryHeads: [] },
+  panes: { alternates: ['pan tajado', 'pan blanco'], accessoryHeads: [] },
   // La categoría es un servicio de instalación, pero las tiendas venden los equipos.
   'instalacion de casa inteligente': {
     alternates: ['casa inteligente'],

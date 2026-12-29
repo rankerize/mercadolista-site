@@ -19,6 +19,7 @@ El botón «Actualizar precios» salta lo guardado y consulta en vivo (`vivo=1`)
 
 - Búsquedas de una o dos palabras: el nombre debe tenerlas **todas**.
 - De tres o más: al menos **dos tercios**.
+- Se descarta la marca que se llama como lo buscado («pan» no trae harina P.A.N.) si otras marcas venden productos que empiezan así (`sinMarcaHomonima`).
 - Se descartan accesorios («funda para iPhone» no es un iPhone).
 - Hay equivalencias como televisor y TV, en `src/lib/normalize.ts`.
 
@@ -34,6 +35,12 @@ El veredicto compara **un mismo producto** entre tiendas (mismo código de barra
 
 El recuadro se dibuja dos veces (en el servidor y en el navegador, al actualizar); las dos usan esa función.
 
+Las categorías de contenido sexual (sex shop, eróticos) no se sugieren, salvo que lo escrito las pida («vibrador», «sex shop»).
+
+### Enter sin elegir sugerencia
+
+Se abre la primera categoría sugerida (`categoriaPorDefecto` en `src/lib/collectionTaxonomy.ts`): «pan» lleva a Pan empacado. Si lo escrito no corresponde a ninguna categoría (búsquedas detalladas), se buscan precios como siempre. La opción «Buscar …» de la lista sigue disponible.
+
 ## Archivos
 
 | Parte | Archivo |
@@ -43,7 +50,7 @@ El recuadro se dibuja dos veces (en el servidor y en el navegador, al actualizar
 | Sugerencias | `src/lib/suggestions.ts`, `src/scripts/navSuggest.ts` |
 | Precios con tarjeta de la tienda | `src/lib/payments.ts` |
 
-**Pruebas:** `tests/comparador.test.ts`, `tests/searchCache.test.ts` y `tests/verdictCard.test.ts`.
+**Pruebas:** `tests/comparador.test.ts`, `tests/searchCache.test.ts`, `tests/categoriaPorDefecto.test.ts` y `tests/verdictCard.test.ts`.
 
 ## Límites
 

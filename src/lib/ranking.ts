@@ -197,9 +197,23 @@ function headMatches(query: string, offer: Offer): boolean {
   return singular !== null && tokenMatches(singular, productTokens, productText);
 }
 
+// «PAN» es una marca de harinas y atún, pero quien busca «pan» busca pan. Cuando otras marcas
+// venden productos que se llaman así (dos títulos que empiezan por la palabra), se descarta lo de
+// la marca homónima que no sea ese producto. Sin esos títulos, la palabra es una marca y no se toca.
+export function sinMarcaHomonima(query: string, offers: Offer[]): Offer[] {
+  const content = tokens(query).filter((t) => !CATEGORY_GENERIC.has(t));
+  const head = content[0];
+  if (!head) return offers;
+  const formas = new Set([head, head.replace(/(?<=..[^aeiou])es$|(?<=..[aeiou])s$/, '')]);
+  const esMarca = (o: Offer) => formas.has(normalize(o.brand || '').replace(/[^a-z0-9]/g, ''));
+  const esElProducto = (o: Offer) => formas.has(tokens(o.name)[0] ?? '');
+  if (offers.filter((o) => !esMarca(o) && esElProducto(o)).length < 2) return offers;
+  return offers.filter((o) => !esMarca(o) || esElProducto(o));
+}
+
 export function buildReport(query: string, outcomes: StoreOutcome[], mode: MatchMode = 'search'): Record<string, any> {
   const allOffers = outcomes.flatMap((o) => o.offers);
-  const collected = dedupe(allOffers);
+  const collected = sinMarcaHomonima(query, dedupe(allOffers));
 
   const alternates = alternatesFor(query);
   const threshold = mode === 'category' ? CATEGORY_MATCH_RATIO : requiredMatchRatio(query);
