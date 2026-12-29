@@ -153,7 +153,7 @@ export function getCollectionSeo(node: CollectionNode, baseUrl = 'https://mercad
   const icon = node.icono || '🏷️';
   
   const titleSeo = `Precios de ${node.name} en Colombia hoy · Mercado Lista`;
-  const h1 = `${icon} Precios de ${node.name} en Colombia`;
+  const h1 = `${icon} ${node.name}`;
   
   const parentName = node.breadcrumb.length > 1 ? node.breadcrumb[node.breadcrumb.length - 2] : null;
   const contextStr = parentName ? ` en la sección de ${parentName}` : '';

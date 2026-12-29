@@ -90,7 +90,7 @@ if (!node && !collNode && segments.length === 2) {
       query: legacyItem.nombre,
       titleSeo: `Precio de ${legacyItem.nombre} en Colombia hoy · Mercado Lista`,
       metaDesc: `¿Dónde comprar ${legacyItem.nombre} más barato en Colombia? Compara precios actualizados cada día.`,
-      h1: `${legacyItem.icono} Precio de ${legacyItem.nombre} en Colombia`,
+      h1: `${legacyItem.icono} ${legacyItem.nombre}`,
       childIds: [],
       level: 2,
     };
@@ -298,7 +298,7 @@ const huinchaSubtitle = huinchaNav?.subtitle || (isCelularesCat ? 'Navegue entre
     <Nav />
 
     <PlpView
-      h1={node.h1 || `${node.nombre} en Colombia`}
+      h1={node.h1 || node.nombre}
       nombre={node.nombre}
       query={node.query || ''}
       city={city}

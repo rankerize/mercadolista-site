@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { esPaginaDeCelulares } from '../src/lib/paginasCelulares';
 import { GUIAS, PREGUNTA_PRECIOS, claveGuia } from '../src/lib/guiasDepartamentos';
-import { getAllCollections } from '../src/lib/collectionTaxonomy';
+import { getAllCollections, getCollectionSeo } from '../src/lib/collectionTaxonomy';
+import { TAX } from '../src/lib/taxonomy';
 import { PRODUCTOS, contenidoColeccion, productoDeColeccion } from '../src/lib/guiasColecciones';
 import { seedSlug } from '../src/lib/searchKeys';
 import { SEEDS } from '../src/lib/searchSeeds';
@@ -34,6 +35,16 @@ describe('guía de celulares en las categorías', () => {
 it('la plantilla de las PLP tiene un solo H1', () => {
   const plp = readFileSync('src/components/PlpView.astro', 'utf8');
   expect(plp.match(/<h1[\s>]/g)).toHaveLength(1);
+});
+
+it('los H1 llevan solo el nombre; el precio y el país van en el título para Google', () => {
+  for (const nodo of getAllCollections()) {
+    const seo = getCollectionSeo(nodo);
+    expect(seo.h1.endsWith(` ${nodo.name}`)).toBe(true);
+    expect(seo.h1).not.toMatch(/Precios? de|en Colombia/);
+    expect(seo.titleSeo).toContain('Colombia');
+  }
+  for (const nodo of Object.values(TAX)) expect(nodo.h1).not.toMatch(/Precio|Colombia|hoy/);
 });
 
 describe('guías por departamento', () => {
