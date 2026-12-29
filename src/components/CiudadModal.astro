@@ -1,0 +1,105 @@
+---
+// Ventana para elegir la ciudad. Va en el menú, así que está en todas las páginas.
+// Se abre sola únicamente en el inicio: Google penaliza las ventanas que tapan una página al llegar desde sus resultados.
+import { CITIES } from '../lib/cities';
+---
+
+<dialog id="ciudad-modal" class="ciudad-modal" aria-labelledby="ciudad-titulo">
+  <button type="button" class="ciudad-cerrar" data-cerrar aria-label="Cerrar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <h2 id="ciudad-titulo">¿En qué ciudad haces mercado?</h2>
+  <p>Los precios cambian según la ciudad. La usamos en tus búsquedas, categorías y listas.</p>
+  <div class="ciudad-lista">
+    {CITIES.map((c) => <button type="button" data-ciudad={c.id} aria-pressed="false">{c.name}</button>)}
+  </div>
+  <button type="button" class="ciudad-luego" data-cerrar>Ahora no, usar Bogotá</button>
+</dialog>
+
+<script>
+  import { ciudadGuardada, guardarCiudad, marcarPreguntada, yaSePregunto } from '../scripts/ciudad';
+
+  const modal = document.querySelector<HTMLDialogElement>('#ciudad-modal');
+  const boton = document.querySelector<HTMLButtonElement>('#nav-ciudad');
+  const nombre = document.querySelector<HTMLElement>('#nav-ciudad-nombre');
+  // En categorías y productos manda la ciudad que muestra la página.
+  const selector = document.querySelector<HTMLSelectElement>('#pdp-ciudad, #cat-city-select');
+  const deLaPagina = () => selector?.value;
+
+  if (modal && boton && nombre) {
+    const opciones = [...modal.querySelectorAll<HTMLButtonElement>('[data-ciudad]')];
+    const pintar = () => {
+      const actual = deLaPagina() || ciudadGuardada() || 'bogota';
+      for (const o of opciones) {
+        const es = o.dataset.ciudad === actual;
+        o.setAttribute('aria-pressed', String(es));
+        if (es) nombre.textContent = o.textContent;
+      }
+    };
+    const abrir = () => {
+      pintar();
+      // «Usar Bogotá» solo tiene sentido si aún no hay una ciudad elegida.
+      modal.querySelector<HTMLElement>('.ciudad-luego')!.hidden = Boolean(ciudadGuardada());
+      modal.showModal();
+    };
+
+    pintar();
+    selector?.addEventListener('change', pintar);
+    document.addEventListener('ciudad', () => setTimeout(pintar));
+    boton.addEventListener('click', abrir);
+    modal.addEventListener('close', marcarPreguntada);
+    modal.addEventListener('click', (e) => {
+      const el = e.target as HTMLElement;
+      const ciudad = el.closest<HTMLElement>('[data-ciudad]')?.dataset.ciudad;
+      if (ciudad) {
+        guardarCiudad(ciudad);
+        // Si la página ya mostraba otra ciudad, hay que avisarle aunque la guardada sea la misma.
+        if (deLaPagina() && deLaPagina() !== ciudad) document.dispatchEvent(new CustomEvent('ciudad', { detail: ciudad }));
+        pintar();
+      }
+      if (ciudad || el === modal || el.closest('[data-cerrar]')) modal.close();
+    });
+
+    if (document.body.classList.contains('inicio') && !yaSePregunto()) abrir();
+  }
+
+  // Los productos se abren ya con la ciudad elegida.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>('a[href^="/producto/"]');
+    const ciudad = deLaPagina() || ciudadGuardada();
+    if (!a || !ciudad || ciudad === 'bogota' || a.search.includes('ciudad=')) return;
+    const url = new URL(a.href);
+    url.searchParams.set('ciudad', ciudad);
+    a.href = url.href;
+  }, true);
+</script>
+
+<style>
+  .ciudad-modal {
+    width: min(480px, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 1.75rem;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 22px;
+    background: #fff;
+    color: #17201b;
+    box-shadow: 0 30px 70px -20px rgba(8, 40, 28, 0.5);
+  }
+  .ciudad-modal::backdrop { background: rgba(8, 40, 28, 0.55); }
+  .ciudad-modal h2 { margin: 0; padding-right: 2.5rem; font-family: inherit; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  .ciudad-modal p { margin: 0.5rem 0 1.2rem; color: #59635d; line-height: 1.45; }
+  .ciudad-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .ciudad-modal button { font: inherit; cursor: pointer; }
+  .ciudad-lista button { min-height: 3rem; padding: 0.3rem; background: #fff; border: 1px solid #cdd6d0; border-radius: 12px; color: inherit; font-weight: 500; }
+  .ciudad-lista button:hover { border-color: #0e6a45; background: #f3f8f5; }
+  .ciudad-lista button[aria-pressed='true'] { background: #0e6a45; border-color: #0e6a45; color: #fff; }
+  .ciudad-modal :focus-visible { outline: 3px solid #b64a28; outline-offset: 2px; }
+  .ciudad-modal .ciudad-cerrar { position: absolute; top: 1.1rem; right: 1.1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 0; border-radius: 50%; color: #59635d; }
+  .ciudad-modal .ciudad-cerrar:hover { background: #f3f8f5; }
+  .ciudad-modal .ciudad-luego { display: block; min-height: 2.75rem; margin: 0.8rem auto -0.5rem; background: none; border: 0; color: #59635d; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 480px) {
+    .ciudad-modal { padding: 1.4rem 1.2rem; }
+    .ciudad-lista { grid-template-columns: 1fr 1fr; }
+  }
+</style>

@@ -55,11 +55,19 @@ Cada tienda se reconoce por su inicial con los colores de su marca (`src/compone
 - La página de producto usa los mismos: en el botón de comprar, la lista de tiendas y las opciones parecidas.
 - No se muestra historial de precios: el home no lo guarda, y uno de ejemplo engañaría.
 
+## Ciudad
+
+- El menú de todas las páginas muestra la ciudad y abre una ventana para cambiarla (`CiudadModal.astro`).
+- En la primera visita la ventana se abre sola, **solo en el inicio**. En las demás páginas no, porque Google penaliza las ventanas que tapan una página al llegar desde sus resultados.
+- Se guarda en `localStorage` como `comparador-ciudad`; se lee y se escribe siempre con `src/scripts/ciudad.ts`, que avisa a la página con el evento `ciudad`.
+- Una ciudad escrita en la dirección (`?ciudad=cali`) manda sobre la guardada.
+- Los precios destacados del inicio son siempre de Bogotá.
+
 ## Portada en celular
 
 Hasta 680 px de ancho hay un solo buscador y el ahorro se ve sin bajar:
 
-- La ciudad pasa al menú (es el mismo `#city`, un script lo mueve) y el buscador del menú se oculta; vuelve a salir, flotando, al bajar más allá del principal.
+- La ciudad se elige en el menú y el buscador del menú se oculta; vuelve a salir, flotando, al bajar más allá del principal.
 - Dos pestañas: «Un producto» y «Lista de compras». «Por unidad» e «Internacional» se abren desde los atajos y aparecen como pestaña solo mientras se usan.
 - La tarjeta de comparación muestra los precios de todas las tiendas en una fila.
 

@@ -1,3 +1,4 @@
+import { ciudadGuardada, guardarCiudad } from './ciudad';
 import {
   loginWithGoogle,
   logoutUser,
@@ -203,7 +204,6 @@ function setupRealtimeList(listId: string) {
   });
 }
 
-const CITY_KEY = 'comparador-ciudad';
 const LIST_KEY = 'comparador-lista';
 const LIST_MAX = 15;
 const FORMATS = [
@@ -1758,7 +1758,7 @@ async function saveCurrentList() {
 function applyCity(cityId: string) {
   if (![...citySelect.options].some((option) => option.value === cityId)) return;
   citySelect.value = cityId;
-  localStorage.setItem(CITY_KEY, cityId);
+  guardarCiudad(cityId);
   footnote.textContent = MODES[mode].footnote.replaceAll('{ciudad}', cityName());
 }
 
@@ -1911,13 +1911,18 @@ document.querySelectorAll<HTMLButtonElement>('.tab').forEach((tab) => {
 });
 
 citySelect.addEventListener('change', () => {
-  localStorage.setItem(CITY_KEY, citySelect.value);
+  guardarCiudad(citySelect.value);
   const config = MODES[mode];
   footnote.textContent = config.footnote.replaceAll('{ciudad}', cityName());
 });
 
+document.addEventListener('ciudad', (e) => {
+  const id = (e as CustomEvent<string>).detail;
+  if (citySelect.value !== id) applyCity(id);
+});
+
 async function loadCities() {
-  const saved = localStorage.getItem(CITY_KEY) || 'bogota';
+  const saved = ciudadGuardada() || 'bogota';
   try {
     const response = await fetch('/api/ciudades');
     if (!response.ok) return;
