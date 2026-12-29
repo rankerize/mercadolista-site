@@ -20,6 +20,9 @@ describe('tamaños parecidos en la lista', () => {
     expect(r.items[0].winner.store_id).toBe('exito');
     expect(r.single_store.find((s: any) => s.store_id === 'd1')).toMatchObject({ total: 3150, approx: ['leche entera'] });
     expect(r.items[0].options[0].approx).toBe(true);
+    expect(r.single_store.find((s: any) => s.store_id === 'd1').items).toMatchObject([
+      { item: 'leche entera', name: 'Leche Entera 900 Ml', total: 3150, approx: true },
+    ]);
     expect(r.best_single_store.store_id).toBe('exito');
   });
 

@@ -1034,7 +1034,30 @@ function renderList(report: any) {
     }
     if (store.approx?.length) right.append(el('span', null, `Tamaño parecido en: ${store.approx.join(', ')}`));
     row.append(right);
-    compare.append(row);
+    if (!store.items?.length) {
+      compare.append(row);
+      continue;
+    }
+    // Al tocar la tienda se ve qué se compraría allí y cuánto vale cada cosa.
+    const details = el('details', 'store-detail');
+    const summary = el('summary');
+    row.firstElementChild!.append(el('span', 'store-detail-hint', 'Ver productos'));
+    summary.append(row);
+    const products = el('ul', 'store-detail-items');
+    for (const product of store.items) {
+      const line = el('li');
+      const link = el('a', null, product.name);
+      link.href = product.url;
+      link.target = '_blank';
+      link.rel = 'noreferrer';
+      const what = el('div');
+      what.append(el('span', 'store-detail-asked', product.item), link);
+      if (product.approx) what.append(el('span', 'store-detail-asked', `Tamaño parecido: ${product.pack_quantity_label}`));
+      line.append(what, el('strong', null, money(product.total)));
+      products.append(line);
+    }
+    details.append(summary, products);
+    compare.append(details);
   }
   stores.append(compare);
   results.append(stores);

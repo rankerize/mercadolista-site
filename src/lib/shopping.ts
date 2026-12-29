@@ -154,6 +154,7 @@ export function buildListReport(
   const storeErrors = new Map<string, string>();
   const storeApprox = new Map<string, string[]>();
   const storeHits = new Map<string, number>();
+  const storeItems = new Map<string, Record<string, any>[]>();
   let total = 0.0;
   const missing: string[] = [];
 
@@ -184,6 +185,9 @@ export function buildListReport(
       if (option.approx) storeApprox.set(storeId, [...(storeApprox.get(storeId) ?? []), item.name]);
       if (!storeFound.has(storeId)) storeFound.set(storeId, new Set());
       storeFound.get(storeId)!.add(index);
+      const { name, url, total: price, approx, pack_quantity_label } = option;
+      if (!storeItems.has(storeId)) storeItems.set(storeId, []);
+      storeItems.get(storeId)!.push({ item: item.name, name, url, total: price, approx, pack_quantity_label });
     }
 
     const winner = candidates.length > 0 ? candidates[0] : null;
@@ -218,6 +222,7 @@ export function buildListReport(
       total: found.size > 0 ? Number((storeTotals.get(storeId) || 0).toFixed(2)) : null,
       missing: lacking,
       approx: storeApprox.get(storeId) ?? [],
+      items: storeItems.get(storeId) ?? [],
     });
   }
 

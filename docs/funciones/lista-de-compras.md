@@ -2,6 +2,8 @@
 
 **Ruta:** `/` (pestaña «Lista de compras») · **API:** `POST /api/lista` · **Estado:** publicada
 
+> En «Toda la lista en una sola tienda», al tocar una tienda se ven sus productos y precios.
+
 ## Qué hace
 
 Cotiza de 1 a 15 productos y responde dos preguntas: en qué tienda sale mejor toda la lista y dónde está más barato cada producto.
