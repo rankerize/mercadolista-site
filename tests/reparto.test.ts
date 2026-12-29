@@ -42,6 +42,12 @@ describe('Reparto por título', () => {
     expect(hoja('Pasta Doria Espagueti 250 G', 'alimentos-y-bebidas/despensa')).toBe('pastas');
   });
 
+  it('un visor o un spoiler no es un casco de moto', () => {
+    const motos = 'automotriz/accesorios-para-motos';
+    expect(hoja('Casco Moto KONTROL Trooper Abatible Talla L', motos, 'Cascos')).toBe('cascos-motos');
+    expect(hoja('Visor Casco KONTROL M65 Iridium Azul', motos, 'Cascos')).not.toBe('cascos-motos');
+  });
+
   it('respeta la sección que ya es hoja y descarta las que no existen', () => {
     expect(hoja('Queso mozzarella Colanta x250g', 'alimentos-y-bebidas/lacteos-y-frescos/quesos')).toBe('quesos');
     expect(ubicar('Arroz', 'no/existe')).toBeNull();
@@ -49,7 +55,9 @@ describe('Reparto por título', () => {
 
   it('reconoce garantías y lee CSV con comas y comillas', () => {
     expect(esServicio('Garantía Extendida 24 Meses')).toBe(true);
+    expect(esServicio('6M Ge Tv Plasma Lcd Led 1 Hasta 800.000')).toBe(true);
     expect(esServicio('Nevera Haceb 24 meses de garantía')).toBe(false);
+    expect(esServicio('Estufa de empotrar GE 60 cms')).toBe(false);
     expect(leerCsv('"1","TV 55"" LG, negro",\n2,b,c\n')).toEqual([['1', 'TV 55" LG, negro', ''], ['2', 'b', 'c']]);
   });
 

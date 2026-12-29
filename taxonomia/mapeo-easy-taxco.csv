@@ -1,0 +1,608 @@
+easy_id,easy_ruta,taxco_slugPath,confianza,origen,score
+996,Aseo del Hogar > Ambientadores > Aerosoles,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes/desodorantes-y-aromatizantes,revisado_ok,directo,0.857
+997,Aseo del Hogar > Ambientadores > Automáticos,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes/desodorantes-y-aromatizantes,revisado_ok,directo,0.933
+998,Aseo del Hogar > Ambientadores > Varitas,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes,revisado_ok,heredado,0.792
+1000,Aseo del Hogar > Antihumedad > Eliminadores de Olores,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes,revisado_ok,heredado,
+331,Aseo del Hogar > Cuidado de la Ropa,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa,revisado_ok,heredado,0.800
+706,Aseo del Hogar > Cuidado de la Ropa > Blanqueadores y Quitamanchas,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa,revisado_ok,heredado,0.733
+704,Aseo del Hogar > Cuidado de la Ropa > Detergentes,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa/detergentes,revisado_ok,directo,1.000
+705,Aseo del Hogar > Cuidado de la Ropa > Prelavado,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa,revisado_ok,heredado,
+707,Aseo del Hogar > Cuidado de la Ropa > Suavizantes,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa/suavizantes,revisado_ok,directo,1.000
+703,Aseo del Hogar > Implementos de Aseo > Baldes,aseo-y-limpieza/utensilios-de-aseo/baldes-y-escurridores,revisado_ok,directo,
+708,Aseo del Hogar > Implementos de Aseo > Bolsas de Basura,aseo-y-limpieza/utensilios-de-aseo/bolsa-de-basura,revisado_ok,directo,0.955
+702,Aseo del Hogar > Implementos de Aseo > Canecas y Basureros,aseo-y-limpieza/utensilios-de-aseo,revisado_ok,heredado,0.922
+330,Aseo del Hogar > Implementos de Aseo > Cepillos y Traperos,aseo-y-limpieza/utensilios-de-aseo,revisado_ok,heredado,0.968
+332,Aseo del Hogar > Implementos de Aseo > Escobas y Recogedores,aseo-y-limpieza/utensilios-de-aseo,revisado_ok,heredado,0.714
+329,Aseo del Hogar > Implementos de Aseo > Guantes,aseo-y-limpieza/utensilios-de-aseo/guantes,revisado_ok,directo,0.944
+333,Aseo del Hogar > Limpieza de Superficies > Insecticidas,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes/insecticidas,revisado_ok,directo,0.750
+339,Aseo del Hogar > Limpieza de Superficies > Limpiadores para Muebles,aseo-y-limpieza/limpieza-de-pisos-y-superficies,revisado_ok,heredado,0.714
+337,Aseo del Hogar > Limpieza de Superficies > Limpiavidrios,aseo-y-limpieza/lavalozas-y-limpiadores/limpia-vidrios,revisado_ok,directo,1.000
+338,Aseo del Hogar > Limpieza de Superficies > Multiusos,aseo-y-limpieza/lavalozas-y-limpiadores/limpiador-multiuso,revisado_ok,directo,1.000
+1012,Aseo del Hogar > Limpieza de Superficies > Otros Limpiadores,aseo-y-limpieza/lavalozas-y-limpiadores,revisado_ok,heredado,0.800
+1001,Aseo del Hogar > Limpieza para Baños > Desinfectantes,aseo-y-limpieza/lavalozas-y-limpiadores,revisado_ok,heredado,0.700
+334,Aseo del Hogar > Limpieza para Baños > Jabón Líquido de Manos,belleza-higiene-y-salud/cuidado-personal/jabones,revisado_ok,heredado,
+1002,Aseo del Hogar > Limpieza para Baños > Limpiador de Juntas,aseo-y-limpieza/lavalozas-y-limpiadores/limpiador-bano,revisado_ok,directo,
+1003,Aseo del Hogar > Limpieza para Baños > Pastillas para Inodoro,aseo-y-limpieza/lavalozas-y-limpiadores/limpiador-bano,revisado_ok,directo,0.778
+1005,Aseo del Hogar > Limpieza para Cocina > Desengrasantes,aseo-y-limpieza/lavalozas-y-limpiadores,revisado_ok,heredado,0.882
+1007,Aseo del Hogar > Limpieza para Cocina > Esponjas y Paños,aseo-y-limpieza/utensilios-de-aseo,revisado_ok,heredado,0.813
+1006,Aseo del Hogar > Limpieza para Cocina > Lavalozas Líquidos,aseo-y-limpieza/lavalozas-y-limpiadores/lavalozas-y-lava-vajillas,revisado_ok,directo,1.000
+711,Aseo del Hogar > Limpieza para Cocina > Servilletas y Toallas,aseo-y-limpieza/papeles,revisado_ok,heredado,1.000
+1009,Aseo del Hogar > Limpieza para Pisos > Ceras y Sellantes,aseo-y-limpieza/limpieza-de-pisos-y-superficies,revisado_ok,heredado,0.875
+1010,Aseo del Hogar > Limpieza para Pisos > Limpiadores para Pisos,aseo-y-limpieza/limpieza-de-pisos-y-superficies,revisado_ok,heredado,0.824
+1011,Aseo del Hogar > Limpieza para Pisos > Limpiadores para Pisos Especiales,aseo-y-limpieza/limpieza-de-pisos-y-superficies,revisado_ok,heredado,1.000
+387,Automotor > Accesorios para Carro > Cargadores y Porta Celular,automotriz,revisado_ok,heredado,
+390,Automotor > Accesorios para Carro > Espejos y Plumillas,automotriz,revisado_ok,heredado,1.000
+388,Automotor > Accesorios para Carro > Fundas Cubreasientos y Cubrevolantes,automotriz/accesorios-para-carro,revisado_ok,heredado,0.800
+391,Automotor > Accesorios para Carro > Organizadores,automotriz/accesorios-para-carro,revisado_ok,heredado,
+393,Automotor > Accesorios para Carro > Otros Accesorios,automotriz/accesorios-para-carro,revisado_ok,heredado,0.800
+394,Automotor > Accesorios para Carro > Tapetes,automotriz/accesorios-para-carro,revisado_ok,heredado,0.775
+395,Automotor > Accesorios para Carro > Traba Volantes,automotriz/seguridad-para-carros/traba-volantes-y-traba-ruedas,revisado_ok,directo,0.647
+798,Automotor > Accesorios para Motos > Impermeables para Moto,automotriz/accesorios-para-motos,revisado_ok,heredado,
+794,Automotor > Accesorios para Motos > Otros Accesorios,automotriz/accesorios-para-motos,revisado_ok,heredado,0.800
+383,Automotor > Aceites y Lubricantes > Aceite de Motor,automotriz/liquidos-y-lubricantes/aceites-y-lubricantes-para-autos/aceite-para-motor,revisado_ok,directo,0.925
+1057,Automotor > Aceites y Lubricantes > Aditivos para Gasolina,automotriz/liquidos-y-lubricantes/aditivos,revisado_ok,directo,0.875
+1058,Automotor > Aceites y Lubricantes > Herramientas y Lubricación,automotriz/liquidos-y-lubricantes,revisado_ok,heredado,
+385,Automotor > Aceites y Lubricantes > Lubricantes,automotriz/liquidos-y-lubricantes,revisado_ok,heredado,1.000
+386,Automotor > Aceites y Lubricantes > Refrigerantes y Otros,automotriz/liquidos-y-lubricantes,revisado_ok,heredado,1.000
+381,Automotor > Baterías > Baterías para Carro,automotriz/repuestos-y-autopartes/baterias-para-carro,revisado_ok,directo,0.750
+382,Automotor > Baterías > Baterías para Moto,automotriz/accesorios-para-motos/repuestos-para-motos,revisado_ok,directo,
+1053,Automotor > Baterías > Cables de Iniciar,automotriz/repuestos-y-autopartes/cable-puente-bateria,revisado_ok,directo,
+368,Automotor > Herramienta Automotriz > Compresores,automotriz/herramientas-y-equipos-mecanico,revisado_ok,heredado,
+372,Automotor > Herramienta Automotriz > Correas y Tensores,automotriz/accesorios-para-carro/accesorios-de-exterior-para-autos/amarres-eslingas-y-pulpos,revisado_ok,directo,
+371,Automotor > Herramienta Automotriz > Gatos Hidráulicos,automotriz/herramientas-y-equipos-mecanico/gatos-hidraulicos-y-torres-de-bloqueo-para-carro,revisado_ok,directo,1.000
+373,Automotor > Limpieza > Ambientadores para Carro,automotriz/limpieza-para-carros/ambientadores-y-aromatizantes-para-carro,revisado_ok,directo,0.600
+374,Automotor > Limpieza > Aspiradoras para Carro,electrohogar/aspirado-y-limpieza/aspiradoras/aspiradora-de-carros,revisado_ok,directo,0.600
+375,Automotor > Limpieza > Ceras y Siliconas,automotriz/limpieza-para-carros,revisado_ok,heredado,0.800
+378,Automotor > Limpieza > Paños y Esponjas,automotriz/limpieza-para-carros/panos-y-utensilios,revisado_ok,directo,
+379,Automotor > Limpieza > Shampoo y Limpiadores para Carro,automotriz/limpieza-para-carros,revisado_ok,heredado,0.760
+1056,Automotor > Llantas > Llantas para Camionetas,automotriz/rines-y-llantas/llantas,revisado_ok,directo,0.667
+1054,Automotor > Llantas > Llantas para Carros,automotriz/rines-y-llantas/llantas,revisado_ok,directo,1.000
+797,Automotor > Llantas > Llantas para Motos,automotriz/rines-y-llantas/llantas,revisado_ok,directo,0.667
+1061,Automotor > Motos y Movilidad Eléctrica > Bicicletas Eléctricas,deportes-y-aire-libre/ciclismo/bicicletas/bicicletas-electricas,revisado_ok,directo,0.600
+362,Automotor > Seguridad Vial > Extintores,ferreteria/seguridad/emergencias/extintores,revisado_ok,directo,0.850
+365,Automotor > Seguridad Vial > Kit de Carretera,automotriz/seguridad-para-carros,revisado_ok,heredado,
+957,Baños > Accesorios para Baño > Barras para Baño,cocina-y-bano/bano,revisado_ok,heredado,0.750
+954,Baños > Accesorios para Baño > Organizadores para Baño,muebles-y-organizacion/organizacion/organizacion-de-bano,revisado_ok,heredado,
+955,Baños > Accesorios para Baño > Tapetes para Baño,cocina-y-bano/bano/complementos-de-bano/textil-bano,revisado_ok,heredado,0.917
+956,Baños > Accesorios para Baño > Toallas y Cortinas,cocina-y-bano/bano/complementos-de-bano/textil-bano,revisado_ok,heredado,0.787
+949,Baños > Divisiones y Cabinas > Cabinas de Baño,cocina-y-bano/bano/tinas-e-hidromasajes,revisado_ok,heredado,1.000
+950,Baños > Divisiones y Cabinas > Divisiones de Baño,cocina-y-bano/bano/tinas-e-hidromasajes/divisiones-de-ducha,revisado_ok,directo,
+945,Baños > Duchas > Duchas Eléctricas,cocina-y-bano/bano/calentadores-de-agua/duchas-electricas,revisado_ok,directo,0.933
+946,Baños > Duchas > Duchas Teléfono,cocina-y-bano/griferias/griferia-para-bano/griferia-para-duchas,revisado_ok,heredado,0.800
+947,Baños > Duchas > Regaderas,cocina-y-bano/griferias/griferia-para-bano/griferia-para-duchas,revisado_ok,heredado,0.889
+224,Baños > Griferías para Baño > Accesorios y Repuestos,cocina-y-bano,revisado_ok,heredado,1.000
+226,Baños > Griferías para Baño > Grifería de Ducha,cocina-y-bano/griferias/griferia-para-bano/griferia-para-duchas,revisado_ok,heredado,0.846
+227,Baños > Griferías para Baño > Grifería para Lavamanos,cocina-y-bano/griferias/griferia-para-bano/griferia-para-lavamanos,revisado_ok,directo,0.979
+940,Baños > Lavamanos,cocina-y-bano/bano/lavamanos,revisado_ok,directo,1.000
+943,Baños > Muebles para Baño > Espejos para Baño,cocina-y-bano/bano/complementos-de-bano/accesorios-de-bano/espejos-de-bano,revisado_ok,directo,1.000
+942,Baños > Muebles para Baño > Muebles y Gabinetes para Baño,cocina-y-bano/bano/muebles-de-bano,revisado_ok,heredado,0.816
+35,Baños > Sanitarios e Inodoros,cocina-y-bano/bano/wc-sanitarios,revisado_ok,heredado,
+232,Baños > Sanitarios e Inodoros > Asientos Sanitarios,cocina-y-bano/bano/wc-sanitarios/tapas-y-asientos-para-wc,revisado_ok,directo,1.000
+235,Baños > Sanitarios e Inodoros > Sanitarios,cocina-y-bano/bano/wc-sanitarios,revisado_ok,heredado,0.941
+952,Baños > Tinas e Hidromasaje > Jacuzzis,cocina-y-bano/bano/tinas-e-hidromasajes,revisado_ok,heredado,
+951,Baños > Tinas e Hidromasaje > Tinas,cocina-y-bano/bano/tinas-e-hidromasajes/tinas,revisado_ok,directo,1.000
+830,Celulares > Accesorios Celulares,tecnologia/telefonia/accesorios-celulares,revisado_ok,heredado,1.000
+834,Celulares > Accesorios Celulares > Audífonos,tecnologia/audio/audifonos,revisado_ok,heredado,1.000
+833,Celulares > Accesorios Celulares > Cargadores y Cables,tecnologia,revisado_ok,heredado,0.957
+835,Celulares > Accesorios Celulares > Otros Accesorios de Celulares,tecnologia/telefonia/accesorios-celulares,revisado_ok,heredado,0.750
+832,Celulares > Accesorios Celulares > Power Bank,tecnologia/telefonia/accesorios-celulares,revisado_ok,heredado,1.000
+831,Celulares > Accesorios Celulares > Relojes Inteligentes,tecnologia/smartwatch,revisado_ok,heredado,0.750
+829,Celulares > Celulares,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,0.988
+965,Cocinas > Cocinas Integrales,cocina-y-bano/cocina/muebles-de-cocina/cocinas-integrales,revisado_ok,directo,1.000
+966,Cocinas > Grifería de Cocina > Grifería para Lavaplatos,cocina-y-bano/griferias/griferia-de-cocina-y-lavadero/llave-de-lavaplatos,revisado_ok,directo,
+971,Cocinas > Lavaderos > Lavadero en Granito,cocina-y-bano/cocina/lavaderos,revisado_ok,directo,
+972,Cocinas > Lavaderos > Lavaderos Plásticos,cocina-y-bano/cocina/lavaderos,revisado_ok,directo,
+973,Cocinas > Lavaderos > Mueble Lavadero,cocina-y-bano/cocina/lavaderos,revisado_ok,directo,
+967,Cocinas > Lavaplatos > Lavaplatos de Submontar,cocina-y-bano/cocina/lavaplatos/lavaplatos-bajo-cubierta,revisado_ok,directo,
+238,Cocinas > Lavaplatos > Lavaplatos Empotrados,cocina-y-bano/cocina/lavaplatos/lavaplatos-empotrados,revisado_ok,directo,1.000
+969,Cocinas > Mesones para Cocina > Mesones,cocina-y-bano/cocina/cubiertas-de-cocina,revisado_ok,directo,
+962,Cocinas > Muebles de Cocina > Alacenas,cocina-y-bano/cocina/muebles-de-cocina,revisado_ok,heredado,0.786
+963,Cocinas > Muebles de Cocina > Barras de Cocina,cocina-y-bano/cocina/muebles-de-cocina,revisado_ok,heredado,
+961,Cocinas > Muebles de Cocina > Gabinetes de Cocina,cocina-y-bano/cocina/muebles-de-cocina,revisado_ok,heredado,
+964,Cocinas > Organizadores de Cocina,muebles-y-organizacion/organizacion/organizacion-de-cocina,revisado_ok,heredado,
+16,Construcción,construccion,revisado_ok,heredado,1.000
+453,Construcción > Aditivos y Químicos > Adhesivos,construccion/adhesivos,revisado_ok,heredado,1.000
+452,Construcción > Aditivos y Químicos > Aditivos para Concreto,construccion/materiales-de-construccion/materiales-de-obra-pesada/quimicos-y-aditivos,revisado_ok,directo,1.000
+455,Construcción > Aditivos y Químicos > Membrana Geotextil,construccion/techos-y-aislantes/barrera-impermeabilizante-y-geotextiles,revisado_ok,heredado,1.000
+457,Construcción > Aditivos y Químicos > Selladores,construccion/adhesivos/selladores,revisado_ok,directo,0.750
+1064,Construcción > Aislantes e Impermeabilizantes,construccion/techos-y-aislantes,revisado_ok,heredado,
+399,Construcción > Aislantes e Impermeabilizantes > Aislante Acústico,construccion/techos-y-aislantes/aislantes-termicos-y-acusticos,revisado_ok,heredado,0.692
+1065,Construcción > Aislantes e Impermeabilizantes > Aislante Térmico,construccion/techos-y-aislantes/aislantes-termicos-y-acusticos,revisado_ok,heredado,0.750
+104,Construcción > Aislantes e Impermeabilizantes > Impermeabilizante en Caliente,construccion/techos-y-aislantes,revisado_ok,heredado,
+105,Construcción > Aislantes e Impermeabilizantes > Impermeabilizante en Frio,pinturas/pinturas-especiales-y-por-material/pinturas-impermeabilizantes,revisado_ok,directo,
+410,Construcción > Escaleras y Andamios > Andamios,construccion/maquinarias-y-herramientas-constructor,revisado_ok,heredado,
+411,Construcción > Escaleras y Andamios > Escaleras de Extensión,construccion/maquinarias-y-herramientas-constructor/escaleras,revisado_ok,directo,
+412,Construcción > Escaleras y Andamios > Escaleras Multipropósito,construccion/maquinarias-y-herramientas-constructor/escaleras,revisado_ok,directo,1.000
+1066,Construcción > Escaleras y Andamios > Escaleras Tipo Tijera,construccion/maquinarias-y-herramientas-constructor/escaleras,revisado_ok,directo,0.944
+414,Construcción > Materiales de Construcción > Alambres,construccion/materiales-de-construccion/alambres-mallas-y-cercos/alambres,revisado_ok,directo,1.000
+432,Construcción > Materiales de Construcción > Arenas y Gravas,construccion/materiales-de-construccion/materiales-de-obra-pesada/arenas-y-aridos,revisado_ok,directo,
+435,Construcción > Materiales de Construcción > Cementos y Morteros,construccion/materiales-de-construccion/materiales-de-obra-pesada,revisado_ok,heredado,0.889
+402,Construcción > Materiales de Construcción > Cintas Metálicas,construccion/materiales-de-construccion,revisado_ok,heredado,0.857
+441,Construcción > Materiales de Construcción > Ladrillos,construccion/materiales-de-construccion/ladrillos-bloques-y-adoquines,revisado_ok,heredado,0.750
+417,Construcción > Materiales de Construcción > Mallas Electrosoldadas,construccion/materiales-de-construccion/fierro/malla-electrosoldada-y-acma,revisado_ok,directo,0.767
+407,Construcción > Materiales de Construcción > Placas de Yeso,construccion/materiales-de-construccion/tabiqueria/drywall-y-volcanita,revisado_ok,directo,1.000
+405,Construcción > Materiales de Construcción > Tubos y Perfiles,construccion/materiales-de-construccion/tubos-y-perfiles-metalicos,revisado_ok,heredado,1.000
+413,Construcción > Materiales de Construcción > Varillas de Hierro,construccion/materiales-de-construccion/fierro,revisado_ok,heredado,
+459,Construcción > Tejas y Drywall > Caballetes y Accesorios,construccion/techos-y-aislantes/techumbre,revisado_ok,heredado,1.000
+1067,Construcción > Tejas y Drywall > Cielo Raso,construccion/materiales-de-construccion/tabiqueria/cielo-raso-y-techos-en-pvc,revisado_ok,directo,1.000
+464,Construcción > Tejas y Drywall > Techos de Policarbonato,construccion/techos-y-aislantes/techumbre/policarbonato,revisado_ok,directo,1.000
+1068,Construcción > Tejas y Drywall > Techos en PVC,construccion/materiales-de-construccion/tabiqueria/cielo-raso-y-techos-en-pvc,revisado_ok,directo,1.000
+471,Construcción > Tejas y Drywall > Tejas de Fibrocemento,construccion/techos-y-aislantes/techumbre,revisado_ok,heredado,1.000
+1069,Construcción > Tejas y Drywall > Tejas Termoacústicas,construccion/techos-y-aislantes/techumbre,revisado_ok,heredado,1.000
+11,"Deco, Menaje e Iluminación",decohogar,revisado_ok,heredado,
+788,"Deco, Menaje e Iluminación > Decoración > Canastos Decorativos",muebles-y-organizacion/organizacion/cajas-organizadoras-y-canastos/cajas-y-canastos-decorativos,revisado_ok,directo,
+784,"Deco, Menaje e Iluminación > Decoración > Espejos Decorativos",decohogar/decoracion/decoracion-de-muro/espejos,revisado_ok,directo,
+787,"Deco, Menaje e Iluminación > Decoración > Figuras Decorativas",decohogar/decoracion/adornos/figuras-decorativas-y-otros-adornos,revisado_ok,directo,0.900
+785,"Deco, Menaje e Iluminación > Decoración > Floreros",decohogar/decoracion/adornos/floreros-y-jarrones,revisado_ok,directo,1.000
+783,"Deco, Menaje e Iluminación > Decoración > Relojes y Portarretratos",decohogar/decoracion/decoracion-de-muro,revisado_ok,heredado,0.990
+786,"Deco, Menaje e Iluminación > Decoración > Velas y Portavelas",decohogar/decoracion/adornos/velas-y-aromatizadores,revisado_ok,directo,
+71,"Deco, Menaje e Iluminación > Iluminación > Bombillos LED",decohogar/iluminacion,revisado_ok,heredado,0.979
+1107,"Deco, Menaje e Iluminación > Iluminación > Cintas LED y Accesorios",decohogar/iluminacion/luces-led/tiras-y-cintas-led,revisado_ok,directo,
+72,"Deco, Menaje e Iluminación > Iluminación > Paneles LED, Balas y Spots",decohogar/iluminacion/iluminacion-interior/focos-empotrados-y-paneles-led,revisado_ok,heredado,0.780
+1105,"Deco, Menaje e Iluminación > Iluminación > Reflectores LED",decohogar/iluminacion/iluminacion-exterior,revisado_ok,heredado,0.750
+1106,"Deco, Menaje e Iluminación > Iluminación > Tubos LED",decohogar/iluminacion/iluminacion-interior/ampolletas-y-tubos,revisado_ok,heredado,1.000
+1104,"Deco, Menaje e Iluminación > Lámparas > Apliqués de Pared",decohogar/iluminacion/iluminacion-interior/apliques-focos-y-plafones,revisado_ok,heredado,0.750
+1103,"Deco, Menaje e Iluminación > Lámparas > Lámparas de Escritorio",decohogar/iluminacion/iluminacion-interior/lamparas,revisado_ok,heredado,0.750
+73,"Deco, Menaje e Iluminación > Lámparas > Lámparas de Exterior",decohogar/iluminacion/iluminacion-exterior,revisado_ok,heredado,
+74,"Deco, Menaje e Iluminación > Lámparas > Lámparas de Mesa",decohogar/iluminacion/iluminacion-interior/lamparas,revisado_ok,heredado,0.833
+1102,"Deco, Menaje e Iluminación > Lámparas > Lámparas de Pie",decohogar/iluminacion/iluminacion-interior/lamparas/lamparas-de-pie,revisado_ok,directo,0.880
+75,"Deco, Menaje e Iluminación > Lámparas > Lámparas Techo y Colgantes",decohogar/iluminacion/iluminacion-interior/lamparas,revisado_ok,heredado,0.800
+94,"Deco, Menaje e Iluminación > Mesa y Cocina > Accesorios de Mesa",decohogar/menaje/menaje-comedor/accesorios-de-mesa,revisado_ok,heredado,0.880
+100,"Deco, Menaje e Iluminación > Mesa y Cocina > Delantales",decohogar/menaje/menaje-cocina,revisado_ok,heredado,0.750
+99,"Deco, Menaje e Iluminación > Mesa y Cocina > Manteles e Individuales",decohogar/menaje/menaje-comedor/manteleria,revisado_ok,heredado,
+91,"Deco, Menaje e Iluminación > Mesa y Cocina > Moldes y Recipientes",decohogar/menaje/menaje-cocina,revisado_ok,heredado,
+92,"Deco, Menaje e Iluminación > Mesa y Cocina > Ollas y Sartenes",decohogar/menaje/menaje-cocina,revisado_ok,heredado,1.000
+95,"Deco, Menaje e Iluminación > Mesa y Cocina > Toallas de Cocina",decohogar/menaje/menaje-cocina/limpiones-y-panos-de-cocina,revisado_ok,directo,1.000
+93,"Deco, Menaje e Iluminación > Mesa y Cocina > Utensilios de Cocina",decohogar/menaje/menaje-cocina/utensilios-de-cocina,revisado_ok,heredado,0.909
+96,"Deco, Menaje e Iluminación > Mesa y Cocina > Vajillas y Cubiertos",decohogar/menaje/menaje-comedor,revisado_ok,heredado,0.765
+98,"Deco, Menaje e Iluminación > Mesa y Cocina > Vasos, Copas y Termos",decohogar/menaje,revisado_ok,heredado,0.720
+172,Electricidad > Accesorios de Instalación > Amarres Plasticos,electricidad/complementos-para-electricidad/amarracables,revisado_ok,directo,1.000
+689,Electricidad > Accesorios de Instalación > Cintas Aislantes,electricidad/complementos-para-electricidad/cintas-aisladoras-electricas,revisado_ok,directo,0.833
+168,Electricidad > Accesorios de Instalación > Clavijas,electricidad/enchufes,revisado_ok,heredado,0.875
+679,Electricidad > Accesorios de Instalación > Fusibles,electricidad,revisado_ok,heredado,
+681,Electricidad > Accesorios de Instalación > Terminales y Conectores,electricidad,revisado_ok,heredado,0.850
+1033,Electricidad > Alambres y Cables > Alambres Eléctricos,electricidad/cables-y-alambres-electricos,revisado_ok,directo,1.000
+1034,Electricidad > Alambres y Cables > Cables Dúplex,electricidad/cables-y-alambres-electricos,revisado_ok,directo,
+1032,Electricidad > Alambres y Cables > Cables Eléctricos,electricidad/cables-y-alambres-electricos,revisado_ok,directo,0.731
+673,Electricidad > Breakers Tableros > Breakers,electricidad/automaticos-tableros-y-medidores,revisado_ok,directo,1.000
+1031,Electricidad > Breakers Tableros > Cajas y Tapas Eléctricas,electricidad,revisado_ok,heredado,
+675,Electricidad > Breakers Tableros > Tableros Eléctricos,electricidad,revisado_ok,heredado,0.692
+171,Electricidad > Iluminación > Linternas,ferreteria/seguridad/emergencias/linternas-y-lamparas-portatiles,revisado_ok,directo,
+175,Electricidad > Iluminación > Pilas y Cargadores,electricidad/pilas-y-baterias,revisado_ok,directo,0.778
+682,Electricidad > Interruptores y Tomacorrientes > Dimmers,electricidad,revisado_ok,heredado,1.000
+683,Electricidad > Interruptores y Tomacorrientes > Interruptores,electricidad/interruptores,revisado_ok,directo,0.814
+685,Electricidad > Interruptores y Tomacorrientes > Tomacorrientes,electricidad,revisado_ok,heredado,1.000
+1035,Electricidad > Medición y Puesta a Tierra > Medidores Eléctricos,electricidad,revisado_ok,heredado,
+1036,Electricidad > Medición y Puesta a Tierra > Sistemas de Polo a Tierra,electricidad,revisado_ok,heredado,1.000
+174,Electricidad > Multitomas y Extensiones,electricidad/alargadores-y-extensiones,revisado_ok,directo,
+691,Electricidad > Multitomas y Extensiones > Extensiones,electricidad/alargadores-y-extensiones,revisado_ok,directo,
+692,Electricidad > Multitomas y Extensiones > Multitomas,electricidad/alargadores-y-extensiones,revisado_ok,directo,0.891
+1039,Electricidad > Multitomas y Extensiones > Protectores de Voltaje,electricidad/transformadores-electricos-y-ups/protector-de-voltaje,revisado_ok,directo,1.000
+699,Electricidad > Protección Eléctrica > Protectores para Electrodomésticos,electricidad/transformadores-electricos-y-ups/protector-de-voltaje,revisado_ok,directo,
+700,Electricidad > Protección Eléctrica > Reguladores de Voltaje,electricidad/transformadores-electricos-y-ups,revisado_ok,heredado,0.875
+1038,Electricidad > Timbres y Sensores > Sensores de Movimiento,electricidad/temporizadores-timers-y-sensores,revisado_ok,directo,1.000
+178,Electricidad > Timbres y Sensores > Timbres y Campanillas,ferreteria/seguridad/control-de-acceso,revisado_ok,heredado,1.000
+695,Electricidad > Tubos y Canaletas > Canaletas PVC,electricidad/canalizacion/molduras-y-accesorios,revisado_ok,directo,1.000
+696,Electricidad > Tubos y Canaletas > Tubería Conduit Metálica,electricidad/canalizacion,revisado_ok,directo,1.000
+697,Electricidad > Tubos y Canaletas > Tubería Conduit PVC,electricidad/canalizacion,revisado_ok,directo,1.000
+698,Electricidad > Tubos y Canaletas > Tubos Flexibles,electricidad/canalizacion,revisado_ok,directo,1.000
+245,Electrodomésticos > Calentadores > Calentadores de Agua,cocina-y-bano/bano/calentadores-de-agua,revisado_ok,heredado,0.857
+240,Electrodomésticos > Climatización > Aires Acondicionados,electrohogar/climatizacion/aire-acondicionado,revisado_ok,heredado,1.000
+241,Electrodomésticos > Climatización > Calefactores,electrohogar/climatizacion,revisado_ok,heredado,1.000
+243,Electrodomésticos > Climatización > Extractores de Aire,cocina-y-bano/bano/complementos-de-bano/extractores-y-ventilacion/extractores-de-aire,revisado_ok,directo,1.000
+244,Electrodomésticos > Climatización > Ventiladores,electrohogar/climatizacion/ventiladores,revisado_ok,heredado,1.000
+248,Electrodomésticos > Cocina > Campanas Extractoras,electrohogar/linea-blanca/cocina/campanas-de-cocina,revisado_ok,directo,0.870
+246,Electrodomésticos > Cocina > Estufas a Gas,electrohogar/linea-blanca/cocina/estufas-a-gas,revisado_ok,directo,0.727
+249,Electrodomésticos > Cocina > Estufas de Empotrar,electrohogar/linea-blanca/cocina,revisado_ok,heredado,0.847
+247,Electrodomésticos > Cocina > Hornos Empotrables,electrohogar/linea-blanca/cocina,revisado_ok,heredado,0.786
+882,Electrodomésticos > Cuidado Personal > Máquinas de Afeitar Eléctricas,belleza-higiene-y-salud/tecnologia-para-la-belleza,revisado_ok,heredado,
+879,Electrodomésticos > Cuidado Personal > Planchas para el Cabello,belleza-higiene-y-salud/tecnologia-para-la-belleza,revisado_ok,heredado,1.000
+880,Electrodomésticos > Cuidado Personal > Secadores de Cabello,belleza-higiene-y-salud/tecnologia-para-la-belleza/secadores-de-cabello,revisado_ok,directo,1.000
+253,Electrodomésticos > Lavadoras y Secadoras > Lavadoras,electrohogar/linea-blanca/lavado/lavadoras,revisado_ok,directo,0.974
+255,Electrodomésticos > Lavadoras y Secadoras > Lavadoras Secadoras,electrohogar/linea-blanca/lavado/lavadoras-secadoras,revisado_ok,directo,1.000
+254,Electrodomésticos > Lavadoras y Secadoras > Secadoras,electrohogar/linea-blanca/lavado,revisado_ok,heredado,1.000
+43,Electrodomésticos > Pequeños Electrodomésticos,electrohogar,revisado_ok,heredado,0.400
+256,Electrodomésticos > Pequeños Electrodomésticos > Aspiradoras,electrohogar/aspirado-y-limpieza/aspiradoras,revisado_ok,heredado,0.824
+257,Electrodomésticos > Pequeños Electrodomésticos > Batidoras,electrohogar/electrodomesticos-cocina/batidoras,revisado_ok,heredado,1.000
+258,Electrodomésticos > Pequeños Electrodomésticos > Cafeteras,electrohogar/electrodomesticos-cocina/cafeteras-electricas,revisado_ok,heredado,1.000
+260,Electrodomésticos > Pequeños Electrodomésticos > Exprimidores y Extractores,electrohogar/electrodomesticos-cocina/exprimidores-y-extractores,revisado_ok,directo,1.000
+268,Electrodomésticos > Pequeños Electrodomésticos > Freidoras de Aire,electrohogar/electrodomesticos-cocina/freidoras/freidoras-de-aire,revisado_ok,directo,1.000
+261,Electrodomésticos > Pequeños Electrodomésticos > Licuadoras,electrohogar/electrodomesticos-cocina/licuadoras,revisado_ok,directo,1.000
+266,Electrodomésticos > Pequeños Electrodomésticos > Microondas,electrohogar/electrodomesticos-cocina/microondas,revisado_ok,directo,1.000
+262,Electrodomésticos > Pequeños Electrodomésticos > Ollas Arroceras,electrohogar/electrodomesticos-cocina/ollas-multiuso-y-arroceras,revisado_ok,heredado,1.000
+264,Electrodomésticos > Pequeños Electrodomésticos > Planchas de Ropa,electrohogar/linea-blanca/planchas,revisado_ok,heredado,0.667
+265,Electrodomésticos > Pequeños Electrodomésticos > Procesadores de Alimentos,electrohogar/electrodomesticos-cocina/procesadores-de-alimentos,revisado_ok,directo,1.000
+267,Electrodomésticos > Pequeños Electrodomésticos > Sanducheras y Tostadores,electrohogar/electrodomesticos-cocina,revisado_ok,heredado,1.000
+259,Electrodomésticos > Pequeños Electrodomésticos > Waffleras,electrohogar/electrodomesticos-cocina,revisado_ok,heredado,
+269,Electrodomésticos > Refrigeración > Congeladores,electrohogar/linea-blanca/refrigeracion/congeladores,revisado_ok,directo,1.000
+251,Electrodomésticos > Refrigeración > Dispensadores de Agua,electrohogar/electrodomesticos-cocina/dispensadores-de-agua,revisado_ok,directo,1.000
+271,Electrodomésticos > Refrigeración > Minibares y Cavas,electrohogar/linea-blanca/refrigeracion/minibares,revisado_ok,directo,1.000
+272,Electrodomésticos > Refrigeración > Nevecones,electrohogar/linea-blanca/refrigeracion/neveras/nevecones,revisado_ok,directo,0.966
+273,Electrodomésticos > Refrigeración > Neveras,electrohogar/linea-blanca/refrigeracion/neveras,revisado_ok,heredado,1.000
+20,Ferretería,ferreteria,revisado_ok,heredado,1.000
+585,Ferretería > Cerrajería y Cajas Fuertes > Bisagras,ferreteria/cerraduras-y-herrajes,revisado_ok,heredado,1.000
+563,Ferretería > Cerrajería y Cajas Fuertes > Cajas Fuertes,ferreteria/seguridad/cajas-fuertes,revisado_ok,directo,1.000
+564,Ferretería > Cerrajería y Cajas Fuertes > Candados,ferreteria/seguridad/candados,revisado_ok,directo,0.974
+565,Ferretería > Cerrajería y Cajas Fuertes > Cerraduras para Puertas,ferreteria/cerraduras-y-herrajes/chapas-de-puerta-y-cerraduras,revisado_ok,heredado,0.647
+566,Ferretería > Cerrajería y Cajas Fuertes > Cerrojos y Pasadores,ferreteria/cerraduras-y-herrajes/chapas-de-puerta-y-cerraduras,revisado_ok,heredado,
+1041,Ferretería > Cerrajería y Cajas Fuertes > Topes para Puertas,ferreteria/cerraduras-y-herrajes/quincalleria-para-puertas-y-ventanas/tope-de-puerta,revisado_ok,directo,1.000
+141,Ferretería > Cintas,ferreteria,revisado_ok,heredado,0.650
+568,Ferretería > Cintas > Cintas Antideslizantes,ferreteria/seguridad/seguridad-vial/cinta-antideslizante,revisado_ok,directo,0.789
+569,Ferretería > Cintas > Cintas de Empaque,ferreteria/mudanza/cintas-de-embalaje,revisado_ok,directo,0.769
+570,Ferretería > Cintas > Cintas Doble Faz,ferreteria/tornillos-clavos-y-fijaciones/fijaciones-adhesivas/cintas-doble-contacto,revisado_ok,directo,1.000
+142,Ferretería > Fijaciones y Tornillería,ferreteria/tornillos-clavos-y-fijaciones,revisado_ok,heredado,0.714
+572,Ferretería > Fijaciones y Tornillería > Abrazaderas,gasfiteria/llaves-y-valvulas-de-agua-y-gas/abrazaderas,revisado_ok,directo,0.775
+574,Ferretería > Fijaciones y Tornillería > Arandelas,ferreteria/tornillos-clavos-y-fijaciones/arandelas,revisado_ok,directo,1.000
+573,Ferretería > Fijaciones y Tornillería > Chazos y Anclajes,ferreteria/tornillos-clavos-y-fijaciones,revisado_ok,heredado,1.000
+579,Ferretería > Fijaciones y Tornillería > Clavos y Puntillas,ferreteria/tornillos-clavos-y-fijaciones/clavos,revisado_ok,heredado,0.979
+583,Ferretería > Fijaciones y Tornillería > Pernos y Tuercas,ferreteria/tornillos-clavos-y-fijaciones,revisado_ok,heredado,0.756
+582,Ferretería > Fijaciones y Tornillería > Remaches,ferreteria/tornillos-clavos-y-fijaciones/remaches,revisado_ok,directo,1.000
+1044,Ferretería > Fijaciones y Tornillería > Tornillos para Drywall,ferreteria/tornillos-clavos-y-fijaciones/tornillos,revisado_ok,heredado,0.966
+1042,Ferretería > Fijaciones y Tornillería > Tornillos para Madera,ferreteria/tornillos-clavos-y-fijaciones/tornillos,revisado_ok,heredado,1.000
+1043,Ferretería > Fijaciones y Tornillería > Tornillos para Metal,ferreteria/tornillos-clavos-y-fijaciones/tornillos,revisado_ok,heredado,0.940
+1046,Ferretería > Herrajes > Escuadras y Ángulos,ferreteria,revisado_ok,heredado,
+591,Ferretería > Herrajes > Ganchos y Colgadores,ferreteria,revisado_ok,heredado,0.909
+588,Ferretería > Herrajes > Herrajes para Muebles,ferreteria/cerraduras-y-herrajes,revisado_ok,heredado,1.000
+594,Ferretería > Herrajes > Rodachines y Ruedas,ferreteria/cerraduras-y-herrajes,revisado_ok,heredado,1.000
+146,Ferretería > Herrajes > Sogas y Cadenas,ferreteria/seguridad/cadenas-cuerdas-y-accesorios,revisado_ok,heredado,1.000
+596,Ferretería > Herrajes > Soportes para Repisas,ferreteria/cerraduras-y-herrajes,revisado_ok,heredado,1.000
+597,Ferretería > Seguridad Industrial > Arneses y Equipo de Altura,ferreteria/ropa-y-proteccion/elementos-de-proteccion-personal/proteccion-de-altura,revisado_ok,directo,1.000
+598,Ferretería > Seguridad Industrial > Botas de Seguridad,ferreteria/ropa-y-proteccion/zapatos-de-seguridad,revisado_ok,directo,1.000
+1047,Ferretería > Seguridad Industrial > Botiquines y Primeros Auxilios,belleza-higiene-y-salud/cuidado-personal/primeros-auxilios/botiquin-de-primeros-auxilios,revisado_ok,directo,0.850
+600,Ferretería > Seguridad Industrial > Cascos y Caretas,ferreteria/ropa-y-proteccion/elementos-de-proteccion-personal,revisado_ok,heredado,1.000
+601,Ferretería > Seguridad Industrial > Chalecos Reflectivos,ferreteria/ropa-y-proteccion/ropa-de-trabajo/chalecos-y-casacas-de-seguridad,revisado_ok,directo,1.000
+603,Ferretería > Seguridad Industrial > Gafas y Visores,ferreteria/ropa-y-proteccion/elementos-de-proteccion-personal/proteccion-de-ojos,revisado_ok,directo,1.000
+604,Ferretería > Seguridad Industrial > Guantes de Seguridad,ferreteria/ropa-y-proteccion/elementos-de-proteccion-personal/proteccion-de-manos,revisado_ok,directo,0.941
+606,Ferretería > Seguridad Industrial > Protectores Auditivos,ferreteria/ropa-y-proteccion/elementos-de-proteccion-personal/proteccion-auditiva,revisado_ok,directo,
+609,Ferretería > Seguridad Industrial > Ropa de Trabajo,ferreteria/ropa-y-proteccion,revisado_ok,heredado,1.000
+607,Ferretería > Seguridad Industrial > Tapabocas y Respiradores,ferreteria/ropa-y-proteccion/elementos-de-proteccion-personal,revisado_ok,heredado,1.000
+1045,Ferretería > Señalizaciones > Cintas de Demarcación,ferreteria/seguridad/seguridad-vial/cintas-senalizadoras,revisado_ok,directo,1.000
+611,Ferretería > Señalizaciones > Conos y Barreras,ferreteria/seguridad/seguridad-vial,revisado_ok,heredado,
+612,Ferretería > Señalizaciones > Señales de Seguridad,ferreteria/seguridad,revisado_ok,heredado,1.000
+817,Hacks and Racks > Clóset > Accesorios Organización de Clóset,muebles-y-organizacion/organizacion/organizacion-de-dormitorio,revisado_ok,heredado,
+816,Hacks and Racks > Clóset > Colgadores y Perchas,muebles-y-organizacion/organizacion/organizacion-de-dormitorio,revisado_ok,heredado,
+801,"Hacks and Racks > Componentes y Estructuras > Barras, Rieles y Escuadras",muebles-y-organizacion,revisado_ok,heredado,
+805,Hacks and Racks > Componentes y Estructuras > Complementos para Estructuras,muebles-y-organizacion,revisado_ok,heredado,
+806,Hacks and Racks > Componentes y Estructuras > Kits para Estructuras,muebles-y-organizacion,revisado_ok,heredado,1.000
+802,Hacks and Racks > Componentes y Estructuras > Repisas y Canastos,muebles-y-organizacion,revisado_ok,heredado,
+803,Hacks and Racks > Componentes y Estructuras > Sistema Retráctil,muebles-y-organizacion,revisado_ok,heredado,
+804,Hacks and Racks > Componentes y Estructuras > Terminaciones,muebles-y-organizacion,revisado_ok,heredado,
+807,Hacks and Racks > Infantil,muebles-y-organizacion/organizacion,revisado_ok,heredado,
+808,Hacks and Racks > Infantil > Colgadores y Perchas,muebles-y-organizacion/organizacion,revisado_ok,heredado,
+814,Hacks and Racks > Lavanderia y Limpieza > Accesorios,aseo-y-limpieza,revisado_ok,heredado,0.775
+812,Hacks and Racks > Lavanderia y Limpieza > Canastos,aseo-y-limpieza,revisado_ok,heredado,
+824,Hacks and Racks > Lavanderia y Limpieza > Carros Organizadores,muebles-y-organizacion/organizacion/carrito-organizador,revisado_ok,directo,0.820
+813,Hacks and Racks > Lavanderia y Limpieza > Limpieza,aseo-y-limpieza,revisado_ok,heredado,
+811,Hacks and Racks > Lavanderia y Limpieza > Tendederos,aseo-y-limpieza,revisado_ok,heredado,0.820
+827,Hacks and Racks > Modulares y Canastos > Canastos,muebles-y-organizacion,revisado_ok,heredado,
+826,Hacks and Racks > Modulares y Canastos > Modulares,muebles-y-organizacion,revisado_ok,heredado,
+823,Hacks and Racks > Organizadores > Accesorios Organizadores,muebles-y-organizacion/organizacion,revisado_ok,heredado,
+819,Hacks and Racks > Organizadores > Cestos y Cajas,muebles-y-organizacion/organizacion,revisado_ok,heredado,
+822,Hacks and Racks > Organizadores > Organizadores de Clóset,muebles-y-organizacion/organizacion,revisado_ok,heredado,0.820
+821,Hacks and Racks > Organizadores > Organizadores de Escritorio,muebles-y-organizacion/organizacion/organizacion-de-oficina,revisado_ok,heredado,
+820,Hacks and Racks > Organizadores > Zapateras,muebles-y-organizacion/organizacion/organizacion-de-dormitorio/organizador-de-zapatos,revisado_ok,directo,
+17,Herramientas,herramientas-y-maquinas,revisado_ok,heredado,1.000
+109,Herramientas > Cajas de Herramientas y Organizadores,herramientas-y-maquinas/organizadores-de-herramientas,revisado_ok,heredado,0.667
+473,Herramientas > Cajas de Herramientas y Organizadores > Bancos de Trabajo,herramientas-y-maquinas/equipamiento-de-taller,revisado_ok,directo,
+474,Herramientas > Cajas de Herramientas y Organizadores > Cajas de Herramientas,herramientas-y-maquinas/organizadores-de-herramientas/cajas-y-maletas-de-herramientas,revisado_ok,directo,0.750
+475,Herramientas > Cajas de Herramientas y Organizadores > Carro de Herramientas,herramientas-y-maquinas/organizadores-de-herramientas/carros-para-herramientas,revisado_ok,directo,0.925
+476,Herramientas > Cajas de Herramientas y Organizadores > Maletas,herramientas-y-maquinas/organizadores-de-herramientas,revisado_ok,heredado,
+1022,Herramientas > Herramientas de Medición > Calibradores,herramientas-y-maquinas/herramientas-de-medicion-y-trazado,revisado_ok,heredado,1.000
+1023,Herramientas > Herramientas de Medición > Flexómetro,herramientas-y-maquinas/herramientas-de-medicion-y-trazado/huinchas-de-medir,revisado_ok,directo,0.800
+1024,Herramientas > Herramientas de Medición > Medidor Láser,herramientas-y-maquinas/herramientas-de-medicion-y-trazado,revisado_ok,heredado,
+1021,Herramientas > Herramientas de Medición > Multímetros,electricidad/herramientas-para-el-electricista/tester-multitester-y-multimetro,revisado_ok,directo,
+1025,Herramientas > Herramientas de Medición > Nivel Láser,herramientas-y-maquinas/herramientas-de-medicion-y-trazado,revisado_ok,heredado,
+112,Herramientas > Herramientas de Medición > Niveles y Escuadras,herramientas-y-maquinas/herramientas-de-medicion-y-trazado,revisado_ok,heredado,0.714
+1015,Herramientas > Herramientas Eléctricas e Inalámbricas,herramientas-y-maquinas/herramientas-electricas-e-inalambricas,revisado_ok,heredado,1.000
+1040,Herramientas > Herramientas Eléctricas e Inalámbricas > Baterías y Cargadores,herramientas-y-maquinas/accesorios-de-herramientas-electricas/baterias-inalambricas,revisado_ok,directo,0.750
+1017,Herramientas > Herramientas Eléctricas e Inalámbricas > Destornilladores Eléctricos,herramientas-y-maquinas/herramientas-electricas-e-inalambricas/atornilladores,revisado_ok,heredado,
+479,Herramientas > Herramientas Eléctricas e Inalámbricas > Pistolas para Pintar,pinturas/herramientas-y-complementos-pintor/pistolas-para-pintar,revisado_ok,directo,0.880
+498,Herramientas > Herramientas Eléctricas e Inalámbricas > Polichadoras,herramientas-y-maquinas/herramientas-electricas-e-inalambricas,revisado_ok,heredado,1.000
+120,Herramientas > Herramientas Eléctricas e Inalámbricas > Pulidoras,herramientas-y-maquinas/herramientas-electricas-e-inalambricas,revisado_ok,heredado,1.000
+121,Herramientas > Herramientas Eléctricas e Inalámbricas > Rotomartillos,herramientas-y-maquinas/herramientas-electricas-e-inalambricas,revisado_ok,heredado,0.750
+496,Herramientas > Herramientas Eléctricas e Inalámbricas > Sierras Eléctricas,herramientas-y-maquinas/herramientas-electricas-e-inalambricas/sierras,revisado_ok,heredado,1.000
+123,Herramientas > Herramientas Eléctricas e Inalámbricas > Taladros y Accesorios,herramientas-y-maquinas,revisado_ok,heredado,0.747
+113,Herramientas > Herramientas Manuales,herramientas-y-maquinas/herramientas-manuales/otras-herramientas-manuales,revisado_ok,directo,0.875
+480,Herramientas > Herramientas Manuales > Alicates y Pinzas,herramientas-y-maquinas/herramientas-manuales,revisado_ok,heredado,0.860
+481,Herramientas > Herramientas Manuales > Destornilladores,herramientas-y-maquinas/herramientas-manuales,revisado_ok,heredado,1.000
+1018,Herramientas > Herramientas Manuales > Grapadoras y Engrapadoras,herramientas-y-maquinas/herramientas-manuales/engrapadoras-y-grapas,revisado_ok,directo,
+483,Herramientas > Herramientas Manuales > Kit de Herramientas,herramientas-y-maquinas/herramientas-manuales,revisado_ok,heredado,0.714
+485,Herramientas > Herramientas Manuales > Llaves y Juego de Copas,herramientas-y-maquinas/herramientas-manuales,revisado_ok,heredado,
+484,Herramientas > Herramientas Manuales > Martillos y Mazos,herramientas-y-maquinas/herramientas-manuales,revisado_ok,heredado,1.000
+1020,Herramientas > Herramientas Manuales > Pistolas de Calafateo,herramientas-y-maquinas/herramientas-manuales/pistola-calafatera,revisado_ok,directo,
+486,Herramientas > Herramientas Manuales > Prensas y Cortadores,herramientas-y-maquinas/herramientas-manuales,revisado_ok,heredado,0.769
+1019,Herramientas > Herramientas Manuales > Sierras y Serruchos,herramientas-y-maquinas/herramientas-manuales,revisado_ok,heredado,0.700
+488,Herramientas > Herramientas para Construcción > Cargue y Levante,construccion/maquinarias-y-herramientas-constructor,revisado_ok,heredado,
+1029,Herramientas > Herramientas para Construcción > Carretillas,construccion/maquinarias-y-herramientas-constructor/carretillas,revisado_ok,directo,1.000
+490,Herramientas > Herramientas para Construcción > Mezcladoras,construccion/maquinarias-y-herramientas-constructor/mezcladoras-y-trompos,revisado_ok,directo,0.650
+491,Herramientas > Herramientas para Construcción > Picos y Palas,jardin-y-terraza/herramientas-de-jardin,revisado_ok,heredado,1.000
+492,Herramientas > Herramientas para Madera > Discos Sierra y Cuchillos,herramientas-y-maquinas/accesorios-de-herramientas-electricas,revisado_ok,heredado,1.000
+493,Herramientas > Herramientas para Madera > Lijadoras,herramientas-y-maquinas/herramientas-electricas-e-inalambricas/lijadoras,revisado_ok,heredado,0.769
+117,Herramientas > Herramientas para Madera > Lijas y Abrasivos,herramientas-y-maquinas,revisado_ok,heredado,0.865
+494,Herramientas > Herramientas para Madera > Ruteadoras,herramientas-y-maquinas/herramientas-electricas-e-inalambricas,revisado_ok,heredado,0.800
+495,Herramientas > Herramientas para Madera > Sierra Caladora,herramientas-y-maquinas/herramientas-electricas-e-inalambricas/sierras/sierra-caladora,revisado_ok,directo,0.833
+1027,Herramientas > Maquinaria Especializada > Aspiradoras Industriales,electrohogar/aspirado-y-limpieza/aspiradoras/aspiradoras-industriales,revisado_ok,directo,0.820
+1028,Herramientas > Maquinaria Especializada > Bombas y Motobombas,gasfiteria/bombas-de-agua-y-motobombas,revisado_ok,heredado,0.617
+111,Herramientas > Maquinaria Especializada > Compresores,herramientas-y-maquinas/maquinarias-y-complementos/compresores-de-aire-y-complementos,revisado_ok,directo,1.000
+1026,Herramientas > Maquinaria Especializada > Generadores de Energía,herramientas-y-maquinas/maquinarias-y-complementos/generadores-electricos-y-complementos,revisado_ok,heredado,
+478,Herramientas > Maquinaria Especializada > Herramientas Neumáticas,herramientas-y-maquinas/maquinarias-y-complementos/herramientas-neumaticas,revisado_ok,directo,0.700
+497,Herramientas > Maquinaria Especializada > Hidrolavadoras,automotriz/limpieza-para-carros/hidrolavado-y-accesorios,revisado_ok,heredado,0.800
+122,Herramientas > Maquinaria Especializada > Soldadoras,herramientas-y-maquinas/maquinarias-y-complementos/soldadoras-y-complementos,revisado_ok,heredado,0.714
+9,Jardín y Aire Libre,jardin-y-terraza,revisado_ok,heredado,
+217,Jardín y Aire Libre > Asadores y Parrillas > Accesorios para Asado,jardin-y-terraza/asadores-y-accesorios,revisado_ok,heredado,0.727
+218,Jardín y Aire Libre > Asadores y Parrillas > Asadores a Carbón,jardin-y-terraza/asadores-y-accesorios/asadores-de-carbon,revisado_ok,directo,0.880
+219,Jardín y Aire Libre > Asadores y Parrillas > Asadores a Gas,jardin-y-terraza/asadores-y-accesorios/asador-a-gas,revisado_ok,directo,0.880
+1091,Jardín y Aire Libre > Asadores y Parrillas > Barril Asador,jardin-y-terraza/asadores-y-accesorios,revisado_ok,heredado,1.000
+209,Jardín y Aire Libre > Camping > Accesorios para Camping,deportes-y-aire-libre/camping/accesorios-camping,revisado_ok,directo,0.750
+211,Jardín y Aire Libre > Camping > Carpas de Camping,deportes-y-aire-libre/camping/carpas,revisado_ok,directo,1.000
+212,Jardín y Aire Libre > Camping > Colchones Inflables,deportes-y-aire-libre/camping,revisado_ok,heredado,0.875
+213,Jardín y Aire Libre > Camping > Mochilas y Loncheras,deportes-y-aire-libre/camping,revisado_ok,heredado,
+215,Jardín y Aire Libre > Camping > Neveras Portátiles y Termos,deportes-y-aire-libre/camping,revisado_ok,heredado,1.000
+214,Jardín y Aire Libre > Camping > Sillas y Mesas para Camping,deportes-y-aire-libre/camping,revisado_ok,heredado,1.000
+210,Jardín y Aire Libre > Camping > Sleeping Bag y Bolsas de Dormir,deportes-y-aire-libre/camping/sleeping-bags-y-sacos-de-dormir,revisado_ok,directo,0.645
+300,Jardín y Aire Libre > Decoración Jardín > Figuras Decorativas,jardin-y-terraza/jardin/decoracion-de-exterior,revisado_ok,heredado,1.000
+297,Jardín y Aire Libre > Decoración Jardín > Mallas y Cercas,jardin-y-terraza/jardin/cercos-y-enrejados,revisado_ok,heredado,1.000
+302,Jardín y Aire Libre > Decoración Jardín > Materas y Macetas,jardin-y-terraza/jardin/maceteros-y-accesorios,revisado_ok,heredado,0.984
+298,Jardín y Aire Libre > Decoración Jardín > Piedras y Arenas Decorativas,jardin-y-terraza/jardin/decoracion-de-exterior/piedras-para-jardin,revisado_ok,directo,1.000
+216,Jardín y Aire Libre > Deportes y Recreación > Bicicletas,deportes-y-aire-libre/ciclismo/bicicletas,revisado_ok,heredado,0.429
+1092,Jardín y Aire Libre > Deportes y Recreación > Elementos Deportivos,deportes-y-aire-libre,revisado_ok,heredado,
+1093,Jardín y Aire Libre > Deportes y Recreación > Juegos de Mesa,ninos-y-jugueteria/juegos-de-mesa,revisado_corregido,heredado,0.833
+62,Jardín y Aire Libre > Herramientas y Maquinaria,jardin-y-terraza,revisado_ok,heredado,1.000
+305,Jardín y Aire Libre > Herramientas y Maquinaria > Cortacésped y Podadoras,jardin-y-terraza/maquinaria-de-jardin,revisado_ok,heredado,0.800
+306,Jardín y Aire Libre > Herramientas y Maquinaria > Guadañas,jardin-y-terraza/maquinaria-de-jardin/guadanas-y-desbrozadoras,revisado_ok,directo,
+309,"Jardín y Aire Libre > Herramientas y Maquinaria > Hachas, Machetes y Tijeras",jardin-y-terraza/herramientas-de-jardin,revisado_ok,heredado,0.900
+310,Jardín y Aire Libre > Herramientas y Maquinaria > Herramientas de Jardín,jardin-y-terraza/herramientas-de-jardin,revisado_ok,heredado,0.769
+307,Jardín y Aire Libre > Herramientas y Maquinaria > Motosierras,jardin-y-terraza/maquinaria-de-jardin/motosierras,revisado_ok,directo,0.429
+308,Jardín y Aire Libre > Herramientas y Maquinaria > Sopladoras,jardin-y-terraza/maquinaria-de-jardin/accesorios-para-maquinaria-de-jardin/sopladores,revisado_ok,directo,
+32,Jardín y Aire Libre > Piscinas,jardin-y-terraza/piscinas-spa-e-inflables,revisado_ok,heredado,
+220,Jardín y Aire Libre > Piscinas > Accesorios para Piscina,jardin-y-terraza/piscinas-spa-e-inflables/bombas-y-equipos-de-piscinas/accesorios-de-piscina,revisado_ok,directo,0.880
+222,Jardín y Aire Libre > Piscinas > Cuidado de Piscinas,jardin-y-terraza/piscinas-spa-e-inflables/mantencion-de-piscinas,revisado_ok,heredado,
+1090,Jardín y Aire Libre > Piscinas > Flotadores e Inflables,jardin-y-terraza/piscinas-spa-e-inflables/inflables-y-juegos-para-piscina,revisado_ok,heredado,0.864
+223,Jardín y Aire Libre > Piscinas > Piscinas Estructurales,jardin-y-terraza/piscinas-spa-e-inflables/piscinas-estructurales,revisado_ok,directo,0.800
+221,Jardín y Aire Libre > Piscinas > Piscinas Inflables,jardin-y-terraza/piscinas-spa-e-inflables/piscinas-inflables,revisado_ok,directo,0.889
+67,"Jardín y Aire Libre > Plantas, Semillas y Fertilizantes",jardin-y-terraza/jardin,revisado_ok,heredado,
+322,"Jardín y Aire Libre > Plantas, Semillas y Fertilizantes > Fertilizantes y Abonos",jardin-y-terraza/jardin/tierras-semillas-y-fertilizantes,revisado_ok,heredado,1.000
+312,"Jardín y Aire Libre > Plantas, Semillas y Fertilizantes > Plaguicidas y Fungicidas",jardin-y-terraza/jardin/control-de-plaga,revisado_ok,heredado,0.700
+314,"Jardín y Aire Libre > Plantas, Semillas y Fertilizantes > Plantas Artificiales",decohogar/decoracion/adornos/flores-y-plantas-artificiales,revisado_ok,directo,0.706
+315,"Jardín y Aire Libre > Plantas, Semillas y Fertilizantes > Plantas Naturales",jardin-y-terraza/jardin/plantas,revisado_ok,heredado,
+320,"Jardín y Aire Libre > Plantas, Semillas y Fertilizantes > Semillas",jardin-y-terraza/jardin/tierras-semillas-y-fertilizantes/semillas-y-bulbos,revisado_ok,directo,1.000
+321,"Jardín y Aire Libre > Plantas, Semillas y Fertilizantes > Tierra y Sustratos",jardin-y-terraza/jardin/tierras-semillas-y-fertilizantes,revisado_ok,heredado,0.737
+317,Jardín y Aire Libre > Sistema de Riego > Accesorios para Riego,jardin-y-terraza/jardin/riego-de-jardin/accesorios-de-riego-manual,revisado_ok,heredado,0.804
+318,Jardín y Aire Libre > Sistema de Riego > Mangueras,jardin-y-terraza/jardin/riego-de-jardin/mangueras,revisado_ok,directo,0.857
+319,Jardín y Aire Libre > Sistema de Riego > Pulverizadores,jardin-y-terraza/jardin/riego-de-jardin/pulverizadores-y-regaderas/pulverizadores,revisado_ok,directo,1.000
+728,Maderas > Accesorios para Tableros > Tapacanto,construccion/maderas-y-tableros/tapacantos,revisado_ok,directo,0.925
+729,Maderas > Accesorios para Tableros > Tapacanto Rigido,construccion/maderas-y-tableros/tapacantos,revisado_ok,directo,
+1094,Maderas > Maderas para Construcción > Listones,construccion/maderas-y-tableros,revisado_corregido,heredado,
+731,Maderas > Maderas para Construcción > Madera Inmunizada,construccion/maderas-y-tableros,revisado_corregido,heredado,
+1095,Maderas > Maderas para Construcción > Pino Seco,construccion/maderas-y-tableros,revisado_corregido,heredado,
+732,Maderas > Tableros > Aglomerado Crudo,construccion/maderas-y-tableros,revisado_ok,heredado,
+734,Maderas > Tableros > MDF,construccion/maderas-y-tableros/mdf-y-hardboard-cholguan,revisado_ok,directo,
+735,Maderas > Tableros > MDF Ranurado,construccion/maderas-y-tableros/mdf-y-hardboard-cholguan,revisado_ok,directo,
+737,Maderas > Tableros > OSB,construccion/maderas-y-tableros,revisado_ok,heredado,1.000
+736,Maderas > Tableros > Tableros Melamínicos,construccion/maderas-y-tableros/melaminas,revisado_ok,directo,
+738,Maderas > Tableros > Triplex,construccion/maderas-y-tableros/terciado,revisado_ok,heredado,1.000
+1076,Mascotas > Accesorios para Gatos > Gimnasios y Rascadores,mascotas/gatos/gimnasios-y-rascadores-para-gatos,revisado_ok,directo,0.767
+353,Mascotas > Accesorios para Gatos > Juguetes,mascotas/gatos,revisado_ok,heredado,0.750
+1080,Mascotas > Accesorios para Perros > Arneses y Correas,mascotas/perros/arnes-collares-y-correas-para-perros,revisado_ok,heredado,1.000
+358,Mascotas > Accesorios para Perros > Guacales y Jaulas,mascotas/perros/casas-camas-y-transporte-para-perros,revisado_ok,heredado,0.750
+359,Mascotas > Accesorios para Perros > Juguetes,mascotas/perros/juguetes-para-perros,revisado_ok,directo,1.000
+1081,Mascotas > Accesorios para Perros > Ropa para Perros,mascotas/perros,revisado_ok,heredado,1.000
+1084,Mascotas > Camas y Casas para Perros > Camas,mascotas/perros,revisado_ok,heredado,1.000
+1085,Mascotas > Camas y Casas para Perros > Casas,mascotas/perros/casas-camas-y-transporte-para-perros/casas-para-perros,revisado_ok,directo,0.650
+350,Mascotas > Comida para Gatos > Alimento Húmedo,mascotas/gatos/comida-y-snacks-gatos,revisado_ok,heredado,1.000
+351,Mascotas > Comida para Gatos > Alimento Seco,mascotas/gatos/comida-y-snacks-gatos/alimento-seco-para-gatos,revisado_ok,directo,0.818
+1086,Mascotas > Comida para Gatos > Snacks,mascotas/gatos/comida-y-snacks-gatos,revisado_ok,heredado,1.000
+354,Mascotas > Comida para Perros > Alimento Húmedo,mascotas/perros/comida-y-snacks-perros/alimento-humedo-para-perros,revisado_ok,directo,0.871
+355,Mascotas > Comida para Perros > Alimento Seco,mascotas/perros/comida-y-snacks-perros/alimento-seco-para-perros,revisado_ok,directo,0.927
+357,Mascotas > Comida para Perros > Snacks,mascotas/perros/comida-y-snacks-perros,revisado_ok,heredado,0.786
+352,Mascotas > Cuidado para Gatos > Arenas y Areneros,mascotas/gatos/higiene-y-cuidados-para-gatos/arena-para-gatos,revisado_ok,directo,0.769
+1089,Mascotas > Cuidado para Gatos > Limpieza,mascotas/gatos,revisado_ok,heredado,
+1087,Mascotas > Cuidado para Perros > Bebederos y Comederos,mascotas/perros,revisado_ok,heredado,0.941
+356,Mascotas > Cuidado para Perros > Limpieza,mascotas/perros,revisado_ok,heredado,0.720
+958,Mascotas > Suplementos y Medicamentos,mascotas,revisado_ok,heredado,
+181,Muebles > Comedor > Juegos de Comedor,muebles-y-organizacion/muebles/muebles-de-comedor/juegos-de-comedor,revisado_ok,directo,0.600
+183,Muebles > Comedor > Mesas de Comedor,muebles-y-organizacion/muebles/muebles-de-comedor/mesas-de-comedor,revisado_ok,directo,0.600
+182,Muebles > Comedor > Muebles Auxiliares,muebles-y-organizacion/muebles,revisado_ok,heredado,0.929
+1051,Muebles > Comedor > Sillas de Comedor,muebles-y-organizacion/muebles/muebles-de-comedor/sillas-de-comedor,revisado_ok,directo,0.600
+184,Muebles > Comedor > Sillas Plegables,muebles-y-organizacion/muebles,revisado_ok,heredado,0.750
+1049,Muebles > Habitación > Camas Infantiles,dormitorio/habitacion-para-ninos/camas-infantiles,revisado_ok,directo,0.925
+740,Muebles > Habitación > Camas y Basecamas,dormitorio,revisado_ok,heredado,
+185,Muebles > Habitación > Clósets y Armarios,dormitorio/muebles-de-dormitorio/closet,revisado_ok,heredado,0.854
+741,Muebles > Habitación > Colchones,dormitorio/colchones,revisado_ok,heredado,1.000
+1050,Muebles > Habitación > Cómodas y Tocadores,dormitorio/muebles-de-dormitorio/comodas-y-cajoneras,revisado_ok,directo,0.733
+186,Muebles > Habitación > Mesas de Noche,dormitorio/muebles-de-dormitorio/mesas-de-noche,revisado_ok,directo,0.727
+189,Muebles > Oficina > Bibliotecas,muebles-y-organizacion/muebles,revisado_ok,heredado,0.955
+190,Muebles > Oficina > Escritorios,muebles-y-organizacion/muebles/oficina-y-escritorio/escritorios,revisado_ok,heredado,0.932
+191,Muebles > Oficina > Sillas de Oficina,muebles-y-organizacion/muebles/oficina-y-escritorio/sillas-de-escritorio-y-oficina,revisado_ok,directo,1.000
+192,Muebles > Sala > Butacos,muebles-y-organizacion/muebles,revisado_ok,heredado,1.000
+193,Muebles > Sala > Mesas de Centro,muebles-y-organizacion/muebles/living-sala-de-estar/mesas-centro-auxiliares-y-arrimos/mesas-de-centro-y-auxiliares,revisado_ok,directo,0.800
+199,Muebles > Sala > Muebles para TV,muebles-y-organizacion/muebles/living-sala-de-estar/muebles-de-tv-y-racks,revisado_ok,heredado,0.933
+194,Muebles > Sala > Puffs,muebles-y-organizacion/muebles/living-sala-de-estar/puffs-y-banquetas/puffs,revisado_ok,directo,0.400
+200,Muebles > Sala > Sillones Reclinables,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones,revisado_ok,heredado,
+197,Muebles > Sala > Sofás,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones/sofas,revisado_ok,directo,0.600
+196,Muebles > Sala > Sofás Cama,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones/sofas-cama-y-futones,revisado_ok,directo,0.667
+204,Muebles > Terraza y Exterior > Hamacas,jardin-y-terraza/terrazas/muebles-de-terraza/hamacas-y-asoleadoras,revisado_ok,directo,0.775
+203,Muebles > Terraza y Exterior > Juegos de Comedor Exterior,jardin-y-terraza/terrazas/muebles-de-terraza,revisado_ok,heredado,1.000
+207,Muebles > Terraza y Exterior > Juegos de Sala Exterior,jardin-y-terraza/terrazas/muebles-de-terraza,revisado_ok,heredado,1.000
+205,Muebles > Terraza y Exterior > Mesas de Exterior,jardin-y-terraza/terrazas/muebles-de-terraza/mesas-de-terraza,revisado_ok,directo,1.000
+208,Muebles > Terraza y Exterior > Pérgolas y Toldos,jardin-y-terraza/terrazas,revisado_ok,heredado,
+202,Muebles > Terraza y Exterior > Sillas Playeras,jardin-y-terraza/terrazas/muebles-de-terraza,revisado_ok,heredado,0.762
+206,Muebles > Terraza y Exterior > Sombrillas y Parasoles,jardin-y-terraza/terrazas/quitasoles-y-bases,revisado_ok,directo,
+920,Mundo Bebés > Accesorios Alimentación > Platos y Utensilios,mundo-bebe/lactancia-y-alimentacion,revisado_ok,heredado,
+898,Mundo Bebés > Cuarto del Bebé > Almohadas,dormitorio/ropa-de-cama/accesorios-ropa-de-cama/almohadas,revisado_ok,directo,1.000
+885,Mundo Bebés > Ropa Bebés > Accesorios,mundo-bebe,revisado_ok,heredado,1.000
+7,Navidad,decohogar/decoracion/navidad,revisado_ok,heredado,0.500
+50,Navidad > Árboles,decohogar/decoracion/navidad,revisado_ok,heredado,0.667
+51,Navidad > Decoración,decohogar/decoracion/navidad/decoracion-navidena,revisado_ok,heredado,1.000
+52,Navidad > Esferas,decohogar/decoracion/navidad/decoracion-navidena,revisado_ok,heredado,0.875
+53,Navidad > Luces,decohogar/decoracion/navidad,revisado_ok,heredado,1.000
+54,Navidad > Mesa,decohogar/decoracion/navidad,revisado_ok,heredado,
+55,Navidad > Pesebres,decohogar/decoracion/navidad/decoracion-navidena/pesebres,revisado_ok,directo,0.500
+991,Organizadores > Cajas > Bolsas de Almacenamiento,muebles-y-organizacion/organizacion,revisado_ok,heredado,
+989,Organizadores > Cajas > Cajas Plásticas Organizadoras,muebles-y-organizacion/organizacion/cajas-organizadoras-y-canastos,revisado_ok,heredado,0.794
+990,Organizadores > Cajas > Cajoneras,muebles-y-organizacion/organizacion/cajas-organizadoras-y-canastos,revisado_ok,heredado,0.833
+992,Organizadores > Cajas > Canastas,muebles-y-organizacion/organizacion,revisado_ok,heredado,0.778
+713,Organizadores > Clóset y Guardarropa > Ganchos y Colgadores,muebles-y-organizacion/organizacion,revisado_ok,heredado,
+347,Organizadores > Clóset y Guardarropa > Organizadores de Escritorio,muebles-y-organizacion/organizacion/organizacion-de-oficina,revisado_ok,heredado,
+345,Organizadores > Clóset y Guardarropa > Organizadores de Ropa,muebles-y-organizacion/organizacion/organizacion-de-dormitorio,revisado_ok,heredado,
+712,Organizadores > Clóset y Guardarropa > Percheros,muebles-y-organizacion/organizacion/perchas-percheros-y-ganchos,revisado_ok,directo,
+343,Organizadores > Clóset y Guardarropa > Repisas y Estantería,muebles-y-organizacion,revisado_ok,heredado,
+714,Organizadores > Clóset y Guardarropa > Zapateros,muebles-y-organizacion,revisado_ok,heredado,1.000
+323,Organizadores > Lavandería > Cestos de Ropa,aseo-y-limpieza/lavado-y-planchado/canastos-para-la-ropa,revisado_ok,directo,
+324,Organizadores > Lavandería > Forros y Bolsas para Lavado,aseo-y-limpieza/lavado-y-planchado/accesorios-de-lavanderia,revisado_ok,directo,1.000
+325,Organizadores > Lavandería > Mesas de Planchar,aseo-y-limpieza/lavado-y-planchado/tablas-de-planchar,revisado_ok,directo,
+326,Organizadores > Lavandería > Tendederos,aseo-y-limpieza/lavado-y-planchado/tendederos,revisado_ok,directo,0.400
+993,Organizadores > Mudanzas > Cajas de Cartón,ferreteria/mudanza,revisado_ok,heredado,
+994,Organizadores > Mudanzas > Cartón Corrugado,ferreteria/mudanza,revisado_ok,heredado,
+995,Organizadores > Mudanzas > Plástico para Embalaje,ferreteria/mudanza,revisado_ok,heredado,0.857
+18,Pinturas,pinturas,revisado_ok,heredado,1.000
+516,Pinturas > Adhesivos y Sellantes > Adhesivos Epóxicos,construccion/adhesivos/adhesivos-epoxicos,revisado_ok,directo,0.900
+513,Pinturas > Adhesivos y Sellantes > Cintas de Enmascarar,pinturas/herramientas-y-complementos-pintor/cintas-de-enmascarar,revisado_ok,directo,1.000
+515,Pinturas > Adhesivos y Sellantes > Pegantes,construccion/adhesivos,revisado_ok,heredado,
+517,Pinturas > Adhesivos y Sellantes > Siliconas y Selladores,construccion/adhesivos,revisado_ok,heredado,0.786
+520,Pinturas > Aerosoles > Pinturas en Aerosol,pinturas/pintura-en-spray,revisado_ok,directo,1.000
+505,Pinturas > Barniz para Madera > Barniz Exterior,pinturas/protectores-de-madera/barnices,revisado_ok,directo,1.000
+506,Pinturas > Barniz para Madera > Barniz Interior,pinturas/protectores-de-madera/barnices,revisado_ok,directo,1.000
+510,Pinturas > Barniz para Madera > Lacas y Selladores,pinturas/protectores-de-madera/laca-y-selladores-para-madera,revisado_ok,directo,0.707
+523,Pinturas > Diluyentes y Disolventes > Thinner y Varsol,pinturas/diluyentes-solventes-y-limpiadores,revisado_ok,directo,
+524,Pinturas > Diluyentes y Disolventes > Xilol y Otros,pinturas/diluyentes-solventes-y-limpiadores,revisado_ok,directo,1.000
+531,Pinturas > Estucos y Masillas > Estucos,pinturas/preparacion-y-reparacion-superficies,revisado_ok,heredado,1.000
+530,Pinturas > Estucos y Masillas > Masillas,pinturas/preparacion-y-reparacion-superficies,revisado_ok,heredado,0.857
+536,Pinturas > Herramientas para Pintar > Brochas,pinturas/herramientas-y-complementos-pintor/brochas,revisado_ok,directo,0.957
+542,Pinturas > Herramientas para Pintar > Espátulas y Llanas,pinturas/herramientas-y-complementos-pintor,revisado_ok,heredado,0.837
+539,Pinturas > Herramientas para Pintar > Kits y Bandejas,pinturas/herramientas-y-complementos-pintor,revisado_ok,heredado,1.000
+541,Pinturas > Herramientas para Pintar > Rodillos,pinturas/herramientas-y-complementos-pintor/rodillos,revisado_ok,directo,0.841
+988,Pinturas > Papel Mural > Papel de Colgadura,decohogar/decoracion/decoracion-de-muro/papel-mural,revisado_ok,directo,0.714
+547,Pinturas > Pinturas Especializadas > Pinturas de Tráfico,pinturas/pinturas-especiales-y-por-material/pintura-de-trafico,revisado_ok,directo,0.800
+544,Pinturas > Pinturas Especializadas > Pinturas Epóxica e Industrial,pinturas/pinturas-especiales-y-por-material,revisado_ok,heredado,1.000
+549,Pinturas > Pinturas para Exteriores > Pinturas Impermeabilizante,pinturas/pinturas-especiales-y-por-material/pinturas-impermeabilizantes,revisado_ok,directo,1.000
+548,Pinturas > Pinturas para Exteriores > Pinturas para Fachadas,pinturas/pinturas-para-exterior,revisado_ok,heredado,1.000
+987,Pinturas > Pinturas para Exteriores > Pinturas para Techos,pinturas,revisado_ok,heredado,1.000
+135,Pinturas > Pinturas para Interior,pinturas/pintura-para-interior,revisado_ok,heredado,1.000
+554,Pinturas > Pinturas para Interior > Pinturas Antihumedad,pinturas,revisado_ok,heredado,0.650
+550,Pinturas > Pinturas para Interior > Pinturas Baños y Cocinas,pinturas/pintura-para-interior,revisado_ok,heredado,0.767
+555,Pinturas > Pinturas para Interior > Pinturas Vinílicas,pinturas/pintura-para-interior,revisado_ok,heredado,1.000
+551,Pinturas > Pinturas para Interior > Tintes y Colorantes,pinturas,revisado_ok,heredado,1.000
+528,Pinturas > Pinturas y Esmaltes para Metal > Anticorrosivos,pinturas/pinturas-especiales-y-por-material/anticorrosivas,revisado_ok,directo,0.828
+529,Pinturas > Pinturas y Esmaltes para Metal > Esmalte 3 en 1,pinturas/pinturas-especiales-y-por-material,revisado_ok,heredado,0.844
+526,Pinturas > Pinturas y Esmaltes para Metal > Esmalte Exterior,pinturas/pinturas-especiales-y-por-material/pinturas-esmalte,revisado_ok,heredado,
+527,Pinturas > Pinturas y Esmaltes para Metal > Esmalte Interior,pinturas,revisado_ok,heredado,0.903
+22,Pisos y Paredes,construccion/pisos-y-revestimientos,revisado_ok,heredado,
+978,Pisos y Paredes > Cerámicos,construccion/pisos-y-revestimientos/ceramicas,revisado_ok,heredado,0.750
+974,Pisos y Paredes > Decorativos y Mosaicos > Decorados,construccion/pisos-y-revestimientos/mosaicos-y-decorados,revisado_ok,heredado,
+1013,Pisos y Paredes > Decorativos y Mosaicos > Láminas PVC,construccion/pisos-y-revestimientos/revestimiento-de-pared,revisado_ok,directo,
+975,Pisos y Paredes > Decorativos y Mosaicos > Mosaicos y Mallas,construccion/pisos-y-revestimientos/mosaicos-y-decorados,revisado_ok,heredado,
+976,Pisos y Paredes > Decorativos y Mosaicos > Wall Panel,construccion/pisos-y-revestimientos/revestimiento-de-pared,revisado_ok,directo,
+979,Pisos y Paredes > Fachadas,construccion/pisos-y-revestimientos,revisado_ok,heredado,
+982,Pisos y Paredes > Gramas y Pisos Sintéticos,jardin-y-terraza/jardin/pasto-sintetico,revisado_ok,directo,1.000
+159,Pisos y Paredes > Herramientas para Instalación de Pisos,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,revisado_ok,directo,0.617
+671,Pisos y Paredes > Herramientas para Instalación de Pisos > Aislantes,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,revisado_ok,directo,1.000
+669,Pisos y Paredes > Herramientas para Instalación de Pisos > Niveladores,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,revisado_ok,directo,0.875
+670,Pisos y Paredes > Herramientas para Instalación de Pisos > Perfiles y Guardaescobas,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,revisado_ok,directo,0.941
+1014,Pisos y Paredes > Herramientas para Instalación de Pisos > Wing,construccion/pisos-y-revestimientos/complementos-para-instalacion-de-pisos,revisado_ok,directo,1.000
+986,Pisos y Paredes > Pegantes para Pisos > Boquillas,construccion/pisos-y-revestimientos/fragues,revisado_ok,directo,1.000
+984,Pisos y Paredes > Pegantes para Pisos > Pegantes Cerámicos,construccion/adhesivos/adhesivos-para-pisos,revisado_ok,directo,1.000
+985,Pisos y Paredes > Pegantes para Pisos > Pegantes Porcelánicos,construccion/adhesivos/adhesivos-para-pisos,revisado_ok,directo,
+164,Pisos y Paredes > Pisos Laminados,construccion/pisos-y-revestimientos/piso-laminado,revisado_ok,directo,0.824
+165,Pisos y Paredes > Pisos Vinílicos,construccion/pisos-y-revestimientos/pisos-vinilicos,revisado_ok,directo,0.833
+977,Pisos y Paredes > Porcelanatos,construccion/pisos-y-revestimientos/porcelanatos,revisado_ok,directo,0.900
+151,Plomería > Accesorios de Plomería > Destapacañerías,gasfiteria/destapes-y-drenajes,revisado_ok,heredado,
+623,Plomería > Accesorios de Plomería > Limpiador PVC,construccion/adhesivos/adhesivos-para-pvc,revisado_ok,directo,1.000
+624,Plomería > Accesorios de Plomería > Soldadura,construccion/adhesivos/adhesivos-para-pvc,revisado_ok,directo,1.000
+625,Plomería > Bombas de Agua > Accesorios para Bombas,gasfiteria/bombas-de-agua-y-motobombas/accesorios-de-bombas,revisado_ok,directo,1.000
+626,Plomería > Bombas de Agua > Bombas Centrífugas,gasfiteria/bombas-de-agua-y-motobombas,revisado_ok,heredado,
+629,Plomería > Bombas de Agua > Bombas de Alta Presión,gasfiteria/bombas-de-agua-y-motobombas,revisado_ok,heredado,
+630,Plomería > Bombas de Agua > Bombas Periféricas,gasfiteria/bombas-de-agua-y-motobombas/bombas-perifericas,revisado_ok,directo,0.925
+631,Plomería > Bombas de Agua > Bombas Sumergibles,gasfiteria/bombas-de-agua-y-motobombas/bombas-de-inmersion,revisado_ok,directo,
+636,Plomería > Canales y Bajantes > Accesorios para Canales,construccion/techos-y-aislantes/techumbre/canaletas-y-accesorios,revisado_ok,directo,1.000
+634,Plomería > Canales y Bajantes > Canales y Bajantes PVC,construccion/techos-y-aislantes/techumbre/canaletas-y-accesorios,revisado_ok,directo,
+619,Plomería > Conexiones y Accesorios > Accesorios de Cobre,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,
+621,Plomería > Conexiones y Accesorios > Accesorios Galvanizados,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
+616,Plomería > Conexiones y Accesorios > Conectores para Gas,gasfiteria,revisado_ok,heredado,0.909
+622,Plomería > Conexiones y Accesorios > Conexiones CPVC,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
+618,Plomería > Conexiones y Accesorios > Conexiones PVC,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
+617,Plomería > Conexiones y Accesorios > Reguladores de Gas,gasfiteria/llaves-y-valvulas-de-agua-y-gas/regulador-de-gas,revisado_ok,directo,0.750
+667,Plomería > Drenaje y Desagüe > Accesorios de Drenaje,gasfiteria,revisado_ok,heredado,1.000
+666,Plomería > Drenaje y Desagüe > Rejillas de Desagüe,gasfiteria/articulos-de-alcantarillado/rejillas-de-drenaje,revisado_ok,directo,1.000
+635,Plomería > Drenaje y Desagüe > Rejillas de Ventilación,gasfiteria,revisado_ok,heredado,1.000
+665,Plomería > Drenaje y Desagüe > Sifones,gasfiteria,revisado_ok,heredado,1.000
+637,Plomería > Filtros de Agua > Repuestos y Accesorios para Filtros,gasfiteria/filtros-y-purificadores-de-agua,revisado_ok,heredado,1.000
+641,Plomería > Repuestos Plomería > Repuestos Ducha,cocina-y-bano,revisado_ok,heredado,1.000
+640,Plomería > Repuestos Plomería > Repuestos Grifería Baño,cocina-y-bano/griferias,revisado_ok,heredado,0.981
+644,Plomería > Repuestos Plomería > Repuestos Grifería Cocina,cocina-y-bano/griferias,revisado_ok,heredado,0.857
+648,Plomería > Tanques y Pozos > Accesorios para Tanques,gasfiteria/fosas-y-estanques,revisado_ok,heredado,
+649,Plomería > Tanques y Pozos > Sistemas Sépticos,gasfiteria/fosas-y-estanques,revisado_ok,heredado,
+650,Plomería > Tanques y Pozos > Tanques de Almacenamiento,gasfiteria/fosas-y-estanques,revisado_ok,heredado,1.000
+651,Plomería > Tanques y Pozos > Tratamiento para Tanques,gasfiteria/fosas-y-estanques,revisado_ok,heredado,
+652,Plomería > Tuberías > Tuberías CPVC,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,
+620,Plomería > Tuberías > Tuberías de Cobre,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,
+663,Plomería > Tuberías > Tuberías PE-AL-PE,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,
+653,Plomería > Tuberías > Tuberías PVC,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,0.906
+157,Plomería > Válvulas y Llaves de Paso,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,
+1112,Plomería > Válvulas y Llaves de Paso > Llaves de Paso,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,0.933
+1113,Plomería > Válvulas y Llaves de Paso > Válvulas Check,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,
+1110,Plomería > Válvulas y Llaves de Paso > Válvulas de Agua,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,0.862
+1111,Plomería > Válvulas y Llaves de Paso > Válvulas para Gas,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,1.000
+718,Puertas y Ventanas > Perfiles y Molduras > Bocel,construccion/pisos-y-revestimientos/molduras-para-pisos-y-techos,revisado_ok,heredado,1.000
+719,Puertas y Ventanas > Perfiles y Molduras > Esquineros,construccion/pisos-y-revestimientos/molduras-para-pisos-y-techos,revisado_ok,heredado,1.000
+561,Puertas y Ventanas > Perfiles y Molduras > Molduras,construccion/pisos-y-revestimientos/molduras-para-pisos-y-techos,revisado_ok,heredado,
+559,Puertas y Ventanas > Puertas > Accesorios para Puertas,ferreteria/cerraduras-y-herrajes/quincalleria-para-puertas-y-ventanas/accesorios-para-puertas,revisado_ok,directo,1.000
+722,Puertas y Ventanas > Puertas > Marcos de Puertas,construccion/puertas/marcos-de-puertas,revisado_ok,directo,1.000
+556,Puertas y Ventanas > Puertas > Puertas de Interior,construccion/puertas/puertas-de-interior,revisado_ok,directo,1.000
+1097,Puertas y Ventanas > Puertas > Puertas en Melamina,construccion/puertas/puertas-de-interior,revisado_ok,directo,1.000
+557,Puertas y Ventanas > Puertas > Puertas Plegables,construccion/puertas/puertas-closet-y-otras-puertas,revisado_ok,directo,1.000
+560,Puertas y Ventanas > Ventanas > Accesorios para Vidrios,ferreteria/cerraduras-y-herrajes/quincalleria-para-puertas-y-ventanas,revisado_ok,heredado,
+1098,Puertas y Ventanas > Ventanas > Ventanas en Aluminio,construccion/ventanas/ventanas-de-aluminio,revisado_ok,directo,1.000
+14,Servicios,servicios-e-intangibles/servicios,revisado_ok,heredado,1.000
+87,Servicios > Armados,servicios-e-intangibles/servicios/armado-e-instalacion,revisado_ok,heredado,0.650
+88,Servicios > Instalaciones,servicios-e-intangibles/servicios/armado-e-instalacion,revisado_ok,heredado,0.650
+90,Servicios > Visitas,servicios-e-intangibles/servicios,revisado_ok,heredado,
+8,Tecnología,tecnologia,revisado_ok,heredado,0.750
+851,Tecnología > Accesorios para Computador,tecnologia/computadores,revisado_ok,heredado,1.000
+853,Tecnología > Accesorios para Computador > Bases Refrigerantes,tecnologia/computadores,revisado_ok,heredado,1.000
+854,Tecnología > Accesorios para Computador > Cables,tecnologia,revisado_ok,heredado,0.947
+861,Tecnología > Accesorios para Computador > Cámaras Web,tecnologia/computadoras/accesorios-de-computacion-y-perifericos/webcams,revisado_ok,directo,
+855,Tecnología > Accesorios para Computador > Casa Inteligente,tecnologia/smart-home,revisado_ok,heredado,
+856,Tecnología > Accesorios para Computador > Morrales y Fundas PC,tecnologia/computadores,revisado_ok,heredado,0.800
+857,Tecnología > Accesorios para Computador > Mouse,tecnologia/computadoras/accesorios-de-computacion-y-perifericos/mouse,revisado_ok,directo,0.933
+858,Tecnología > Accesorios para Computador > Otros Accesorios de Computador,tecnologia/computadores,revisado_ok,heredado,0.900
+862,Tecnología > Accesorios para Computador > Routers Y Amplificadores,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,
+859,Tecnología > Accesorios para Computador > Speakers PC y Diademas,tecnologia/audio,revisado_ok,heredado,
+860,Tecnología > Accesorios para Computador > Teclados,tecnologia/computadores,revisado_ok,heredado,1.000
+845,Tecnología > Consolas y Videojuegos > Accesorios Videojuegos,tecnologia/zona-gamer,revisado_ok,heredado,0.750
+843,Tecnología > Consolas y Videojuegos > Consolas,tecnologia/zona-gamer/gaming,revisado_ok,heredado,
+844,Tecnología > Consolas y Videojuegos > Videojuegos,tecnologia/zona-gamer/gaming,revisado_ok,heredado,1.000
+849,Tecnología > Impresión > Impresoras y Multifuncionales,tecnologia/computadores/impresoras-y-tintas/impresoras/impresoras-multifuncionales,revisado_ok,directo,1.000
+850,Tecnología > Impresión > Tintas y Cartuchos,tecnologia/computadoras/impresoras-y-tintas/suministros-de-impresion,revisado_ok,heredado,
+837,Tecnología > Informatica > Computadores de Escritorio y All in One,tecnologia/computadores,revisado_ok,heredado,1.000
+836,Tecnología > Informatica > Computadores Portátiles,tecnologia/computadores/computadores-portatiles,revisado_ok,directo,1.000
+841,Tecnología > Informatica > Licencias de Software,tecnologia/computadores/software,revisado_ok,directo,0.600
+839,Tecnología > Informatica > Proyectores,tecnologia/televisores-y-video/proyector-de-video,revisado_ok,heredado,
+840,Tecnología > Informatica > Tablets,tecnologia/computadores/tablets,revisado_ok,directo,1.000
+874,Televisores y Audio > Accesorios TV > Antenas TDT,tecnologia/televisores-y-video,revisado_ok,heredado,0.750
+869,Televisores y Audio > Accesorios TV > Convertidores de TV,tecnologia/televisores-y-video,revisado_ok,heredado,
+870,Televisores y Audio > Accesorios TV > Decodificadores,tecnologia/televisores-y-video,revisado_ok,heredado,
+868,Televisores y Audio > Accesorios TV > Soportes de TV,tecnologia/televisores-y-video/accesorios-tv/soportes-para-tv,revisado_ok,directo,1.000
+846,Televisores y Audio > Audio > Audífonos,tecnologia/audio/audifonos,revisado_ok,heredado,0.970
+871,Televisores y Audio > Audio > Barras de Sonido,tecnologia/audio/barras-de-sonido,revisado_ok,heredado,0.818
+873,Televisores y Audio > Audio > Minicomponentes,tecnologia/audio,revisado_ok,heredado,
+875,Televisores y Audio > Audio > Parlantes,tecnologia/audio/parlantes-bluetooth,revisado_ok,directo,0.867
+877,Televisores y Audio > Audio > Torres de Sonido,tecnologia/audio,revisado_ok,heredado,1.000
+864,Televisores y Audio > Televisión,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,0.985
+867,Televisores y Audio > Televisión > Televisores,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,0.800
+274,Textil > Cortinas y Persianas > Accesorios para Cortinas,decohogar/decoracion/cortinas-y-blackout,revisado_ok,heredado,0.986
+279,Textil > Cortinas y Persianas > Cortinas Blackout,decohogar/decoracion/cortinas-y-blackout,revisado_ok,heredado,1.000
+276,Textil > Cortinas y Persianas > Cortinas de Tela,decohogar/decoracion/cortinas-y-blackout,revisado_ok,heredado,1.000
+277,Textil > Cortinas y Persianas > Cortinas Infantiles,decohogar/decoracion/cortinas-y-blackout,revisado_ok,heredado,
+280,Textil > Cortinas y Persianas > Persianas Aluminio y PVC,decohogar/decoracion/cortinas-y-blackout,revisado_ok,heredado,1.000
+287,Textil > Ropa de Cama > Almohadas,dormitorio/ropa-de-cama/accesorios-ropa-de-cama/almohadas,revisado_ok,directo,1.000
+288,Textil > Ropa de Cama > Cobijas y Mantas,dormitorio/ropa-de-cama/cobijasfrazadas-y-mantas,revisado_ok,heredado,1.000
+289,Textil > Ropa de Cama > Cojines,decohogar/decoracion/cojines,revisado_ok,directo,1.000
+290,Textil > Ropa de Cama > Edredones y Cubrecamas,dormitorio/ropa-de-cama,revisado_ok,heredado,1.000
+1052,Textil > Ropa de Cama > Fundas,dormitorio/ropa-de-cama,revisado_ok,heredado,
+293,Textil > Ropa de Cama > Protectores de Colchón,dormitorio/ropa-de-cama/protector-de-colchon,revisado_ok,directo,1.000
+291,Textil > Ropa de Cama > Sábanas,dormitorio/ropa-de-cama,revisado_ok,heredado,0.889
+780,Textil > Tapetes y Alfombras > Tapetes de Cocina,decohogar/decoracion/alfombras-y-tapetes,revisado_ok,heredado,1.000
+781,Textil > Tapetes y Alfombras > Tapetes de Entrada,decohogar/decoracion/alfombras-y-tapetes,revisado_ok,heredado,1.000
+778,Textil > Tapetes y Alfombras > Tapetes para Habitación,decohogar/decoracion/alfombras-y-tapetes,revisado_ok,heredado,1.000
+777,Textil > Tapetes y Alfombras > Tapetes para Sala,decohogar/decoracion/alfombras-y-tapetes,revisado_ok,heredado,1.000

@@ -6,7 +6,9 @@ import { searchWithAlternates } from './providers';
 import { buildReport } from './ranking';
 import { cop, tokens, unitPrice } from './normalize';
 
-// Tiendas copiadas completas: de estas no hace falta buscar en vivo.
+// Tiendas que el VPS copia cada noche: de estas no hace falta buscar en vivo. Es solo el punto de
+// partida: cada respuesta dice cuáles están al día (`al_dia`). Agregar aquí las demás cuando el VPS
+// las copie (scripts/catalogo/vps/copiar.sh). De Éxito, Carulla y Falabella se copia solo lo que venden ellas.
 export const TIENDAS_COPIADAS = new Set(['exito', 'carulla', 'jumbo', 'olimpica']);
 // Con menos ofertas copiadas gana la búsqueda: «Música y pasatiempos» tenía 3, todas de licuadoras,
 // y reemplazaban 48 productos. Se cuentan antes de filtrar, así que no cambia al usar los filtros.

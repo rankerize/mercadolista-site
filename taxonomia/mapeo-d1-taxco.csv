@@ -1,0 +1,127 @@
+d1_id,d1_ruta,taxco_slugPath,confianza,origen,score
+3,Bebidas,alimentos-y-bebidas/bebidas-y-licores,revisado_ok,heredado,0.500
+105,Bebidas > Aguas,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos/agua,revisado_ok,directo,0.667
+106,Bebidas > Bebidas vegetales,alimentos-y-bebidas/lacteos-y-frescos/bebidas-lacteas-y-bebidas-vegetales,revisado_ok,directo,0.667
+107,Bebidas > Gaseosas,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos,revisado_ok,heredado,1.000
+43,"Bebidas > Infusiones, té",alimentos-y-bebidas/desayunos/te,revisado_ok,directo,
+108,Bebidas > Isotónica y energizantes,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos,revisado_ok,heredado,
+44,Bebidas > Jugos refrescos y néctares,alimentos-y-bebidas/bebidas-y-licores/bebidas-aguas-y-jugos,revisado_ok,heredado,
+8,Carnes Frías y delikatessen,alimentos-y-bebidas/lacteos-y-frescos,revisado_ok,heredado,
+72,Carnes Frías y delikatessen > Chorizos,alimentos-y-bebidas/lacteos-y-frescos/fiambres,revisado_ok,directo,
+70,Carnes Frías y delikatessen > Jamones,alimentos-y-bebidas/lacteos-y-frescos/jamon,revisado_ok,directo,0.775
+73,Carnes Frías y delikatessen > Otros embutidos,alimentos-y-bebidas/lacteos-y-frescos/fiambres,revisado_ok,directo,1.000
+71,Carnes Frías y delikatessen > Salchichas,alimentos-y-bebidas/lacteos-y-frescos/fiambres,revisado_ok,directo,0.800
+12,Cuidado personal y belleza,belleza-higiene-y-salud/cuidado-personal,revisado_ok,heredado,0.767
+88,Cuidado personal y belleza > Afeitado,belleza-higiene-y-salud/cuidado-personal/afeitado,revisado_ok,heredado,0.600
+99,Cuidado personal y belleza > Botiquín OTC,belleza-higiene-y-salud/salud,revisado_ok,heredado,1.000
+87,Cuidado personal y belleza > Cosmética y maquillaje,belleza-higiene-y-salud/maquillaje,revisado_ok,heredado,0.500
+89,Cuidado personal y belleza > Cuidado capilar,belleza-higiene-y-salud/cuidado-capilar,revisado_ok,heredado,0.750
+90,Cuidado personal y belleza > Cuidado corporal,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-del-cuerpo,revisado_ok,heredado,
+86,Cuidado personal y belleza > Cuidado facial,belleza-higiene-y-salud/cuidado-de-la-piel/cuidado-facial,revisado_ok,heredado,0.750
+91,Cuidado personal y belleza > Cuidado oral,belleza-higiene-y-salud/cuidado-personal/cuidado-bucal,revisado_ok,heredado,0.600
+92,Cuidado personal y belleza > Cuidado solar,belleza-higiene-y-salud/cuidado-de-la-piel,revisado_ok,heredado,
+93,Cuidado personal y belleza > Desodorantes,belleza-higiene-y-salud/cuidado-personal/desodorantes,revisado_ok,directo,0.600
+94,Cuidado personal y belleza > Fragancias,belleza-higiene-y-salud/perfumes,revisado_ok,heredado,
+95,Cuidado personal y belleza > Jabonería,belleza-higiene-y-salud/cuidado-personal/jabones,revisado_ok,heredado,
+96,Cuidado personal y belleza > Papel higiénico y pañuelos,aseo-y-limpieza/papeles,revisado_ok,heredado,0.617
+97,Cuidado personal y belleza > Protección femenina,belleza-higiene-y-salud/cuidado-personal/cuidado-femenino,revisado_ok,heredado,0.667
+1,Despensa,alimentos-y-bebidas/despensa,revisado_ok,heredado,1.000
+24,Despensa > Arepas,alimentos-y-bebidas/panaderia-y-pasteleria/masas-y-tortillas,revisado_ok,directo,
+29,Despensa > Cafés y chocolates,alimentos-y-bebidas/desayunos,revisado_ok,heredado,
+16,Despensa > Caldos sopas y bases,alimentos-y-bebidas/despensa/sopas-cremas-y-bases,revisado_ok,heredado,0.767
+25,Despensa > Cereales,alimentos-y-bebidas/desayunos/cereales,revisado_ok,directo,0.667
+30,Despensa > Comidas listas,alimentos-y-bebidas/despensa,revisado_ok,heredado,1.000
+110,Despensa > Comidas listas > Comida lista,alimentos-y-bebidas/despensa/comidas-instantaneas,revisado_ok,heredado,
+109,Despensa > Comidas listas > Congelados,alimentos-y-bebidas/congelados,revisado_ok,heredado,0.800
+17,Despensa > Condimentos,alimentos-y-bebidas/despensa/vinagres-aderezos-y-condimentos,revisado_ok,heredado,0.650
+27,Despensa > Dulcería,alimentos-y-bebidas/dulces-y-snacks,revisado_ok,heredado,1.000
+18,Despensa > Enlatados y envasados,alimentos-y-bebidas/despensa/enlatados,revisado_corregido,heredado,1.000
+20,Despensa > Granos azucar y panela,alimentos-y-bebidas,revisado_ok,heredado,1.000
+21,Despensa > Harinas y pre-mezclas,alimentos-y-bebidas/despensa,revisado_ok,heredado,0.692
+22,Despensa > Margarinas y aceites,alimentos-y-bebidas,revisado_ok,heredado,
+116,Despensa > Margarinas y aceites > Aguacate,alimentos-y-bebidas/despensa/aceites,revisado_ok,directo,
+113,Despensa > Margarinas y aceites > Canola,alimentos-y-bebidas/despensa/aceites,revisado_ok,directo,
+117,Despensa > Margarinas y aceites > Coco,alimentos-y-bebidas/despensa/aceites,revisado_ok,directo,
+114,Despensa > Margarinas y aceites > Girasol,alimentos-y-bebidas/despensa/aceites,revisado_ok,directo,
+112,Despensa > Margarinas y aceites > Oliva,alimentos-y-bebidas/despensa/aceites,revisado_ok,directo,
+115,Despensa > Margarinas y aceites > Vegetal,alimentos-y-bebidas/despensa/aceites,revisado_ok,directo,
+26,Despensa > Pasabocas y snacks,alimentos-y-bebidas/dulces-y-snacks,revisado_ok,heredado,
+111,Despensa > Pasabocas y snacks > Snacks,alimentos-y-bebidas/dulces-y-snacks,revisado_ok,heredado,1.000
+19,Despensa > Pasta,alimentos-y-bebidas/despensa/pastas-y-salsas/pastas,revisado_ok,directo,1.000
+119,Despensa > Pasta > Corta,alimentos-y-bebidas/despensa/pastas-y-salsas/pastas,revisado_ok,directo,
+120,Despensa > Pasta > Larga,alimentos-y-bebidas/despensa/pastas-y-salsas/pastas,revisado_ok,directo,
+118,Despensa > Pasta > Otras,alimentos-y-bebidas/despensa/pastas-y-salsas/pastas,revisado_ok,directo,
+23,Despensa > Salsas y aderezos,alimentos-y-bebidas/despensa,revisado_ok,heredado,
+141,Donaciones > Kits,,sin,,
+14,Extraordinario de Temporada,,sin,,
+102,Extraordinario de Temporada > Halloween,,sin,,
+101,Extraordinario de Temporada > Navidad,decohogar/decoracion/navidad,revisado_ok,heredado,0.500
+103,Extraordinario de Temporada > San valentín,,sin,,
+9,Frutas y verduras,alimentos-y-bebidas/frutas-y-verduras,revisado_ok,heredado,1.000
+74,Frutas y verduras > Frutas,alimentos-y-bebidas/frutas-y-verduras/frutas,revisado_ok,directo,1.000
+133,Frutas y verduras > Frutas > Congelado,alimentos-y-bebidas/congelados/frutas-congeladas,revisado_ok,directo,0.800
+130,Frutas y verduras > Frutas > Fresco,alimentos-y-bebidas/frutas-y-verduras/frutas,revisado_ok,directo,
+76,Frutas y verduras > Hortalizas,alimentos-y-bebidas/frutas-y-verduras/verduras,revisado_ok,directo,0.750
+131,Frutas y verduras > Hortalizas > Fresco,alimentos-y-bebidas/frutas-y-verduras/verduras,revisado_ok,directo,
+75,Frutas y verduras > Verduras,alimentos-y-bebidas/frutas-y-verduras/verduras,revisado_ok,directo,0.667
+132,Frutas y verduras > Verduras > Fresco,alimentos-y-bebidas/frutas-y-verduras/verduras,revisado_ok,directo,
+6,Hogar,,revisado_ok,,0.650
+52,Hogar > Aseo y limpieza,aseo-y-limpieza,revisado_ok,heredado,1.000
+54,Hogar > Aseo y limpieza > Accesorios limpieza,aseo-y-limpieza/utensilios-de-aseo,revisado_ok,heredado,
+55,Hogar > Aseo y limpieza > Cuidado de la ropa,aseo-y-limpieza/lavado-y-planchado/detergentes-y-cuidado-para-la-ropa,revisado_ok,heredado,0.667
+56,Hogar > Aseo y limpieza > Cuidado de superficies y cocina,aseo-y-limpieza,revisado_ok,heredado,
+57,Hogar > Aseo y limpieza > Cuidado del aire,aseo-y-limpieza/lavalozas-y-limpiadores/ambientadores-y-desinfectantes,revisado_ok,heredado,
+58,Hogar > Aseo y limpieza > Organización aseo y lavandería,aseo-y-limpieza,revisado_ok,heredado,
+53,Hogar > Aseo y limpieza > Otros hogar,,sin,,
+59,Hogar > Aseo y limpieza > Pilas bombillos y desechables,,sin,,
+62,Hogar > Cocina y mesa,decohogar/menaje,revisado_ok,heredado,
+61,Hogar > Decohogar,decohogar,revisado_ok,heredado,1.000
+10,Infantil,,revisado_ok,,0.650
+77,Infantil > Alimentación,mundo-bebe/lactancia-y-alimentacion/alimento-de-bebe,revisado_ok,heredado,
+78,Infantil > Cuidado del bebé,mundo-bebe/higiene-y-salud,revisado_ok,heredado,
+80,Infantil > Juguetería,ninos-y-jugueteria/juguetes,revisado_ok,heredado,
+121,Infantil > Pañales > Etapa 3,mundo-bebe/higiene-y-salud/panales,revisado_ok,directo,
+2,Lacteos y huevos,alimentos-y-bebidas/lacteos-y-frescos,revisado_ok,heredado,0.650
+38,Lacteos y huevos > Comidas preparadas,alimentos-y-bebidas/comidas-preparadas,revisado_ok,directo,0.500
+37,Lacteos y huevos > Helados y postres,alimentos-y-bebidas,revisado_ok,heredado,
+36,Lacteos y huevos > Huevos,alimentos-y-bebidas/lacteos-y-frescos/huevos,revisado_ok,directo,0.667
+31,Lacteos y huevos > Leches,alimentos-y-bebidas/lacteos-y-frescos/leches-liquidas,revisado_ok,directo,
+137,Lacteos y huevos > Leches > Deslactosada,alimentos-y-bebidas/lacteos-y-frescos/leches-liquidas,revisado_ok,directo,
+136,Lacteos y huevos > Leches > Entera,alimentos-y-bebidas/lacteos-y-frescos/leches-liquidas,revisado_ok,directo,
+139,Lacteos y huevos > Leches > Especializada,alimentos-y-bebidas/lacteos-y-frescos,revisado_ok,heredado,
+138,Lacteos y huevos > Leches > Polvo,alimentos-y-bebidas/lacteos-y-frescos/leche-en-polvo,revisado_ok,heredado,0.775
+32,Lacteos y huevos > Mantequillas,alimentos-y-bebidas/lacteos-y-frescos/mantequillas-y-mantecas,revisado_ok,directo,
+33,Lacteos y huevos > Otros derivados,alimentos-y-bebidas/lacteos-y-frescos,revisado_ok,heredado,1.000
+34,Lacteos y huevos > Quesos,alimentos-y-bebidas/lacteos-y-frescos/quesos,revisado_ok,directo,0.600
+42,Lacteos y huevos > Quesos > Esparcibles,alimentos-y-bebidas/lacteos-y-frescos/quesos,revisado_ok,directo,
+39,Lacteos y huevos > Quesos > Queso delikatessen,alimentos-y-bebidas/lacteos-y-frescos/quesos,revisado_ok,directo,
+41,Lacteos y huevos > Quesos > Queso en bloque,alimentos-y-bebidas/lacteos-y-frescos/quesos,revisado_ok,directo,
+40,Lacteos y huevos > Quesos > Queso tajado,alimentos-y-bebidas/lacteos-y-frescos/quesos,revisado_ok,directo,
+35,Lacteos y huevos > Yogures,alimentos-y-bebidas/lacteos-y-frescos/yogurt-y-postres,revisado_ok,directo,1.000
+7,"Licor,  vinos y más",alimentos-y-bebidas/bebidas-y-licores,revisado_ok,heredado,1.000
+68,"Licor,  vinos y más > Cervezas",alimentos-y-bebidas/bebidas-y-licores/cervezas,revisado_ok,heredado,1.000
+69,"Licor,  vinos y más > Cigarrillos",,revisado_ok,,1.000
+67,"Licor,  vinos y más > Licores",alimentos-y-bebidas/bebidas-y-licores,revisado_ok,heredado,1.000
+66,"Licor,  vinos y más > Vinos",alimentos-y-bebidas/bebidas-y-licores/vinos,revisado_ok,heredado,1.000
+129,"Licor,  vinos y más > Vinos > Vino blanco",alimentos-y-bebidas/bebidas-y-licores/vinos/vino-blanco,revisado_ok,directo,1.000
+128,"Licor,  vinos y más > Vinos > Vino tinto",alimentos-y-bebidas/bebidas-y-licores/vinos/vino-tinto,revisado_ok,directo,1.000
+85,Mascotas > Accesorios mascotas,mascotas,revisado_ok,heredado,0.650
+82,Mascotas > Alimentación gatos,mascotas/gatos,revisado_ok,heredado,0.650
+83,Mascotas > Alimentación perros,mascotas/perros,revisado_ok,heredado,0.650
+84,Mascotas > Aseo de mascota,mascotas,revisado_ok,heredado,0.650
+13,Moda,moda,revisado_ok,heredado,1.000
+5,Panadería y repostería,alimentos-y-bebidas,revisado_ok,heredado,
+50,Panadería y repostería > Galletería,alimentos-y-bebidas/dulces-y-snacks/galletas,revisado_ok,directo,1.000
+49,Panadería y repostería > Panadería,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,heredado,1.000
+123,Panadería y repostería > Panadería > Blanco,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,heredado,
+124,Panadería y repostería > Panadería > Brioche,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,heredado,
+125,Panadería y repostería > Panadería > Frutal,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,heredado,
+122,Panadería y repostería > Panadería > Integral,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,heredado,
+126,Panadería y repostería > Panadería > Mantequilla,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,heredado,
+127,Panadería y repostería > Panadería > Multigranos,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,heredado,
+51,Panadería y repostería > Reposteria,alimentos-y-bebidas/panaderia-y-pasteleria,revisado_ok,heredado,0.850
+4,Pollo carne y pescado,alimentos-y-bebidas/carnes,revisado_ok,heredado,
+46,Pollo carne y pescado > Carne de cerdo,alimentos-y-bebidas/carnes/cerdo,revisado_ok,directo,
+45,Pollo carne y pescado > Carne de res,alimentos-y-bebidas/carnes/res,revisado_ok,directo,
+47,Pollo carne y pescado > Pescado y mariscos,alimentos-y-bebidas/congelados/pescado-y-mariscos,revisado_ok,heredado,1.000
+48,Pollo carne y pescado > Pollo,alimentos-y-bebidas/carnes/pollo,revisado_ok,directo,1.000

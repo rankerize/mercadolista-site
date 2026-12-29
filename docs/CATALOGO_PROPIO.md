@@ -50,8 +50,10 @@ Un proceso aparte, fuera de la web (`scripts/catalogo/`), que:
      `_from`/`_to`. VTEX no pasa de `_from=2500`, así que la tienda se divide por rangos
      de precio hasta que cada uno quepa. El encabezado `resources` da
      el total, así que sabemos si la copia está completa.
-   - Algolia (Alkosto, Ktronix): API de navegación del índice, paginada.
-   - Falabella: pendiente. Hoy solo hay búsqueda en HTML; hay que investigar su API.
+   - Algolia (Alkosto, Ktronix): la llave pública no deja navegar el índice y cada consulta da
+     1.000 resultados como máximo, así que también se divide por rangos de precio.
+   - Falabella: no tiene API pública. Se recorren sus páginas de categoría, que traen los
+     productos en `__NEXT_DATA__`, con el filtro de vendedor.
 2. **Normaliza y une.** Si el producto tiene un EAN válido, se une por EAN. Las tiendas
    también ponen códigos internos en ese campo, por eso se exige el dígito de control. Sin
    EAN válido, cada oferta queda como producto aparte; unir por nombre y tamaño está
@@ -207,7 +209,40 @@ node scripts/catalogo/repartir.mjs <carpeta>            # deja categorias-taxco.
 - Carulla: 44.152 productos propios de 970.227 (`filtro`, igual que Éxito). Copia completa.
 - Carulla y Olímpica respondieron 500 en la primera página de un rango grande y la copia se
   detenía; ahora el rango se divide y sigue.
-- Faltan D1, Easy, Alkosto, Ktronix y Falabella.
+
+### Resultados: D1, Easy, Alkosto, Ktronix y Falabella (Bogotá, 2026-12-27)
+
+```bash
+node scripts/catalogo/sync-vtex.mjs <d1|easy> <carpeta>
+node scripts/catalogo/sync-algolia.mjs <alkosto|ktronix> <carpeta>
+node scripts/catalogo/sync-falabella.mjs falabella <carpeta>
+node scripts/catalogo/cargar-local.mjs <carpeta> <contenedor>   # la tienda, sin categorías
+node scripts/catalogo/mapear.mjs <carpeta> <contenedor>         # propone taxonomia/mapeo-<tienda>-taxco.csv
+node scripts/catalogo/repartir.mjs <carpeta>                    # después de revisar el mapeo
+node scripts/catalogo/cargar-local.mjs <carpeta> <contenedor>   # ahora con categorías
+```
+
+Los conectores y los mapeos de D1 (126 categorías), Easy (607), Alkosto (271) y Ktronix (161) están
+revisados. **Estas cinco tiendas todavía no se copian en el VPS**, así que la web las busca en vivo.
+Falta, en este orden:
+
+1. Leer los términos de uso de las cinco.
+2. Crear `taxonomia/mapeo-falabella-taxco.csv`: sin él, `repartir.mjs` falla con Falabella.
+3. Que `vps/copiar.sh` use el guion de cada tienda (hoy solo `sync-vtex.mjs`) y `vps/empaquetar.sh`
+   incluya `sync-algolia.mjs` y `sync-falabella.mjs`.
+4. Medir cuánto crece la base, instalar el paquete y agregar las tiendas a `TIENDAS_COPIADAS`.
+
+- **Easy** tiene 18.288 fichas sin precio. No caben en una consulta y no sirven para comparar, así
+  que se copia solo lo que tiene precio (`soloConPrecio`).
+- **Alkosto y Ktronix** son del mismo grupo: todo lo que copiamos de Ktronix también está en
+  Alkosto. **Easy y Jumbo** también lo son: comparten 7.872 productos y 6.424 cuestan lo mismo.
+- **Falabella** no publica códigos de barras. Sus productos salen en las categorías, pero como
+  tarjeta aparte, sin compararse con el mismo producto de otra tienda. Se copia solo lo que vende
+  Falabella, igual que en Éxito y Carulla. TaxCo salió de su árbol, así que sus categorías se
+  ubican nombre por nombre.
+- `mapear.mjs` propone la sección de cada categoría y se revisa a mano. No pisa lo revisado.
+- Jumbo publica garantías como «6M Ge Tv Plasma Lcd Led 1 Hasta 800.000»: salían de primeras en
+  Televisores. `esServicio` ya las reconoce.
 
 ### Páginas de categoría desde el catálogo (en producción desde el 2026-12-29)
 

@@ -3,7 +3,9 @@
 // menos productos es mejor que una con productos equivocados.
 
 const STOP = new Set('de la el y en para los las del con a o por sin al un una e su otros otras otro otra mas tipo led'.split(' '));
+// Sin prototipo: «constructor» en un título devolvía la función interna de JavaScript.
 const VARIANTES = {
+  __proto__: null,
   champu: 'shampoo', smarphone: 'smartphone',
   dama: 'mujer', caballero: 'hombre', masculino: 'hombre', femenino: 'mujer',
   dog: 'perro', cachorro: 'perro', cachorros: 'perro', canino: 'perro',
@@ -18,6 +20,7 @@ const ALIAS = {
 // Títulos que nombran la hoja pero son otra cosa: la pasta de tomate es una salsa.
 const EXCLUYE = {
   'alimentos-y-bebidas/despensa/pastas-y-salsas/pastas': /^pasta\b.*\b(tomate|ajo|curry)\b/i,
+  'automotriz/accesorios-para-motos/cascos-motos': /^(visor|visera|spoiler|pinlock|cachetera|mecanismo|tornillos|bolso|maleta|candado)\b/i,
 };
 // «Otros accesorios» coincide con cualquier cosa.
 const GENERICA = /^(otros|otras|mas)\b|accesorios$/i;

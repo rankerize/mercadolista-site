@@ -1,9 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { findCity } from '../src/lib/cities';
-import { ean13, ofertasVivas } from '../src/lib/catalogoPlp';
+import { TIENDAS_COPIADAS, ean13, ofertasVivas } from '../src/lib/catalogoPlp';
 import { consultaLimpia, getCollectionNode } from '../src/lib/collectionTaxonomy';
 import { buildReport } from '../src/lib/ranking';
 import { nombraProducto } from '../src/lib/normalize';
+// @ts-expect-error: script de Node sin tipos
+import { TIENDAS } from '../scripts/catalogo/tiendas.mjs';
 import type { Offer, StoreOutcome } from '../src/lib/types';
 
 vi.mock('../src/lib/providers', () => ({ searchWithAlternates: vi.fn(async () => []) }));
@@ -40,6 +43,13 @@ describe('Página de categoría desde el catálogo', () => {
     expect(ean13('07702511000014')).toBe('7702511000014');
     expect(ean13('ABC')).toBeNull();
     expect(ean13(null)).toBeNull();
+  });
+
+  it('toda tienda que se deja de buscar en vivo tiene quien la copie', () => {
+    expect(Object.keys(TIENDAS)).toEqual(expect.arrayContaining([...TIENDAS_COPIADAS]));
+    // Lo que se da por copiado es lo que el VPS copia cada noche.
+    const guion = readFileSync('scripts/catalogo/vps/copiar.sh', 'utf8');
+    expect(guion.match(/^TIENDAS=\((.*)\)$/m)![1].split(' ').sort()).toEqual([...TIENDAS_COPIADAS].sort());
   });
 
   it('en vivo solo acepta lo que coincide y descarta garantías', () => {
