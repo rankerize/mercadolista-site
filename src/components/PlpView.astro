@@ -1365,6 +1365,9 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
 </script>
 
 <style is:global>
+      /* El mismo fondo claro y los mismos grises del inicio. */
+      html:root { --paper: #f3f8f5; --card: #fff; --line: #e6ebe7; --ink: #17201b; --muted: #59635d; }
+      html body { background: var(--paper); }
       /* Global: las tarjetas que pinta el cliente (innerHTML) no reciben el scope de Astro */
       .related-searches {
         display: flex;

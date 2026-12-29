@@ -239,3 +239,30 @@ De ERR-021 a ERR-032 en `BITACORA_DE_ERRORES.md`. Siguen abiertos ERR-013, ERR-0
 6. **César:** guardar por escrito los permisos de las tiendas, sobre todo el de Olímpica.
 7. **Desarrollo, cuando César lo pida:** avisar por correo si falla la copia, bajar el tiempo de las categorías y sumar las cinco tiendas que faltan, después de leer sus términos.
 8. **SEO:** en unas semanas, ver en Search Console cuántas páginas nuevas leyó Google y si conviene mover el tope de 50.
+
+---
+
+## 2026-12-29 (tarde) — Rediseño del inicio, distintivos de tienda y fondo claro
+
+### Objetivos cumplidos
+
+- **Distintivos de tienda:** inicial con los colores de cada marca (`src/lib/sellosTienda.ts`), en el inicio y en la página de producto. No son los logos oficiales: falta el permiso por escrito.
+- **Inicio más limpio:** una escala de letra de cinco tamaños, menos negritas, el precio más bajo una sola vez por tarjeta y un solo bloque oscuro.
+- **Inicio en celular**, según la propuesta de César: un solo buscador, ciudad en el menú, dos pestañas, atajos y el ahorro visible sin bajar.
+- **Fondo `#f3f8f5`** en el inicio, las categorías, la búsqueda y la página de producto.
+- **Tarjeta completa clicable** en categorías y búsqueda (`f27e07b`, publicada antes).
+- **Regla nueva de César:** siempre `git pull` antes de `git push`. Está en `AGENTS.md`.
+
+### Verificación
+
+254 pruebas y compilación correctas. Revisado en tamaño de computador y de celular. No se probó en un teléfono real ni con una sesión de Google abierta (solo se simuló el menú).
+
+### Zonas protegidas
+
+No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las variables de Hostinger.
+
+### Decisiones y pendientes
+
+1. **César:** decidir si el inicio renueva precios cada 6 horas. Hoy son 24, y puede mostrar un precio distinto al de la página de producto, que consulta en el momento.
+2. **Desarrollo, cuando César lo pida:** rediseñar las tarjetas de categorías (un producto por tarjeta, orden por relevancia, quitar «Despacho express»).
+3. Siguen abiertos los pendientes de la entrada anterior.

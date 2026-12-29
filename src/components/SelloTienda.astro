@@ -1,0 +1,31 @@
+---
+// Inicial de la tienda con sus colores. Va junto al nombre, por eso los lectores de pantalla lo saltan.
+import { estiloSello, selloDe } from '../lib/sellosTienda';
+
+interface Props {
+  tienda: string;
+  /** Lado en píxeles. */
+  lado?: number;
+}
+const { tienda, lado = 24 } = Astro.props;
+---
+
+<i class="sello" data-sello={tienda} aria-hidden="true" style={`--lado:${lado}px;${estiloSello(tienda)}`}>{selloDe(tienda).letra}</i>
+
+<style>
+  .sello {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--lado);
+    height: var(--lado);
+    border-radius: 28%;
+    box-shadow: 0 1px 3px rgba(29, 26, 22, 0.25);
+    font-size: calc(var(--lado) * 0.56);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-decoration: none;
+  }
+</style>

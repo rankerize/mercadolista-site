@@ -9,6 +9,7 @@ import SeguirModal from '../components/SeguirModal.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../components/GoogleAdSense.astro';
 import AssistantChatWidget from '../components/AssistantChatWidget.astro';
+import SelloTienda from '../components/SelloTienda.astro';
 import HomeDuelo from '../components/HomeDuelo.astro';
 import HomeCategorias from '../components/HomeCategorias.astro';
 import HomeCanasta from '../components/HomeCanasta.astro';
@@ -74,14 +75,14 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class="inicio">
     <Nav />
 
     <main>
       <div class:list={['home-top', { 'home-top--duelo': portada.length > 0 }]}>
       <div class="home-buscar">
-      <h1 class="home-titulo">El mismo producto no cuesta lo mismo en todas partes</h1>
-      <p class="lead" id="lead">Escribe qué necesitas y te mostramos en qué tienda está más barato hoy.</p>
+      <h1 class="home-titulo">El mismo producto <em>no cuesta lo mismo</em> <span class="titulo-resto">en todas partes</span></h1>
+      <p class="lead" id="lead">Compara el precio de hoy en nueve tiendas.</p>
 
       <div class="tabs" role="tablist">
         <button type="button" id="tab-local" class="tab is-active" data-mode="local" role="tab" aria-selected="true">Un producto</button>
@@ -133,7 +134,7 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
                   aria-label="Buscar producto para comparar precios"
                 />
                 <button type="button" id="search-camera-btn" class="search-camera-btn" title="Buscar por foto o código de barras" aria-label="Buscar por foto o código de barras">
-                  📷
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>
                 </button>
                 <div id="query-autocomplete" class="autocomplete-dropdown" style="top: 100%; left: 0; margin-top: 4px;"></div>
               </div>
@@ -240,7 +241,37 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
 
         <div class="examples" id="examples" style="display: none !important;" hidden></div>
       </form>
+      <!-- En celular la ciudad va en el menú. Se mueve aquí mismo, antes de pintar, para que nada salte. -->
+      <script is:inline>
+        (() => {
+          const ciudad = document.getElementById('city-row');
+          const barra = ciudad.parentElement;
+          const acciones = document.querySelector('.ml-nav__actions');
+          const celular = matchMedia('(max-width: 680px)');
+          const ubicar = () => (celular.matches ? acciones : barra).prepend(ciudad);
+          ubicar();
+          celular.addEventListener('change', ubicar);
+        })();
+      </script>
 
+      <div class="home-atajos">
+        <span>Popular:</span>
+        {['Leche', 'Arroz', 'Café', 'Huevos'].map((q) => <a href={`/search/?query=${encodeURIComponent(q.toLowerCase())}`} data-popular>{q}</a>)}
+        <button type="button" data-modo="unit">Por unidad</button>
+        <button type="button" data-modo="intl">Internacional</button>
+        {portales.length > 0 && <a href="#tiendas">Destacados hoy</a>}
+      </div>
+
+      {portales.length > 0 && (
+        <div class="home-tiendas">
+          <p>Comparamos en</p>
+          <ul>
+            {portales.map((t) => (
+              <li><a href="#tiendas" data-ir-tienda={t.id}><SelloTienda tienda={t.id} lado={38} />{t.nombre}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
       </div>
       {datos && portada.length > 0 && <HomeDuelo productos={portada} fecha={datos.fecha} />}
       </div>
@@ -253,7 +284,6 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
       {vitrinas && vitrinas.iphone.length > 0 && (
         <HomeFichas
           id="iphone-18"
-          destacada
           titulo="iPhone 18: cuánto cuesta en cada tienda"
           nota={`Equipos nuevos vendidos por la propia tienda, en el color más barato. ${fechaVitrinas}.`}
           grupos={[{ nombre: 'iPhone 18', fichas: vitrinas.iphone, verTodos: { texto: 'Buscar más iPhone 18', url: '/search/?query=iphone%2018' } }]}
@@ -325,23 +355,145 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
           document.querySelector('.home-buscar .tabs')?.scrollIntoView({ block: 'start' });
         });
       });
+      // Cada tienda de la portada abre sus destacados.
+      document.querySelectorAll<HTMLElement>('[data-ir-tienda]').forEach((el) => {
+        el.addEventListener('click', () => document.querySelector<HTMLElement>(`[data-portal="${el.dataset.irTienda}"]`)?.click());
+      });
     </script>
 
+    <script>
+      // Atajos de la portada en celular.
+      document.querySelectorAll<HTMLButtonElement>('[data-modo]').forEach((b) => b.addEventListener('click', () => {
+        document.getElementById(`tab-${b.dataset.modo}`)?.click();
+        document.getElementById('query')?.focus();
+      }));
+      document.querySelectorAll<HTMLAnchorElement>('[data-popular]').forEach((a) => a.addEventListener('click', () => {
+        const url = new URL(a.href);
+        url.searchParams.set('ciudad', document.querySelector<HTMLSelectElement>('#city')?.value || 'bogota');
+        a.href = url.href;
+      }));
+      const formulario = document.getElementById('search-form');
+      if (formulario) {
+        new IntersectionObserver(([e]) => {
+          document.body.classList.toggle('sin-buscador', !e.isIntersecting && e.boundingClientRect.top < 0);
+        }).observe(formulario);
+      }
+    </script>
     <style>
-      .home-top { margin-top: clamp(1.25rem, 3vw, 2.75rem); }
+      /* Una sola escala: cinco tamaños y tres pesos (400, 500 y 600) para todo el inicio. */
+      :global(:root) {
+        --t-chica: 0.8125rem;
+        --t-base: 0.9375rem;
+        --t-precio: 1.375rem;
+        --t-titulo: 1.75rem;
+        --t-portada: 2.875rem;
+        --raya: #e6ebe7;
+        --paper: #f3f8f5;
+        --card: #fff;
+        --line: #e6ebe7;
+        --muted: #59635d;
+        --ink: #17201b;
+        --relieve: 0 1px 2px rgba(23, 32, 27, 0.07), 0 8px 20px -10px rgba(23, 32, 27, 0.14);
+      }
+      :global(body) { background: var(--paper); }
+      /* Mismo ancho que el menú, para que los bordes coincidan. */
+      main { width: min(1168px, calc(100% - 2rem)); }
+      @media (max-width: 720px) { :global(:root) { --t-precio: 1.25rem; --t-titulo: 1.5rem; --t-portada: 2.125rem; } }
+      :global(.home-nota) { max-width: 70ch; margin: 0.4rem 0 0; color: var(--muted); font-size: var(--t-base); }
+      /* Fondo de lado a lado sin salir del ancho de la página. */
+      .home-top { position: relative; padding-block: clamp(1.5rem, 3.5vw, 3.2rem); }
+      .home-top::before {
+        content: '';
+        position: absolute;
+        inset: 0 calc(50% - 50vw);
+        z-index: -1;
+        background: #e3f3ea;
+      }
+      .home-titulo em { color: var(--pine); font-style: normal; }
+      .home-tiendas { margin-top: 1.5rem; }
+      .home-tiendas p { margin: 0 0 0.7rem; color: var(--muted); font-size: var(--t-chica); }
+      .home-tiendas ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 0.8rem 0.2rem; list-style: none; margin: 0; padding: 0; }
+      .home-tiendas a {
+        display: grid;
+        justify-items: center;
+        gap: 0.35rem;
+        color: inherit;
+        font-size: var(--t-chica);
+        text-decoration: none;
+      }
+      .home-tiendas a :global(.sello) { transition: transform 0.18s; }
+      .home-tiendas a:hover :global(.sello) { transform: translateY(-4px); }
+      @media (max-width: 560px) { .home-tiendas ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      .home-top:not(:has(#tab-local.is-active)) .home-tiendas { display: none; }
+      .results:not([hidden]) { margin-bottom: 2rem; }
+      #status:empty { min-height: 0; margin: 0; }
+      :global(#tiendas), :global(.home-seccion) { scroll-margin-top: 5.5rem; }
       .home-buscar { min-width: 0; }
       .home-titulo {
         margin: 0 0 0.9rem;
-        font-size: clamp(2.1rem, 4.4vw, 3.3rem);
-        font-weight: 640;
-        letter-spacing: -0.02em;
+        font-family: inherit;
+        font-size: var(--t-portada);
+        font-weight: 600;
+        letter-spacing: -0.03em;
         line-height: 1.08;
         text-wrap: balance;
       }
       .home-buscar .tabs { justify-content: flex-start; scroll-margin-top: 7rem; }
-      .home-buscar .tab { padding-inline: 0.9rem; }
+      .home-buscar .lead { font-size: 1.0625rem; }
+      /* Pestañas en una sola pieza y buscador en una sola caja. */
+      .home-buscar .tabs { display: inline-flex; gap: 2px; padding: 4px; background: #cfe5d9; border-radius: 99px; }
+      .home-buscar .tab { min-height: 2.5rem; padding: 0.4rem 1rem; background: none; border: 0; color: #35463d; font-size: var(--t-base); font-weight: 500; }
+      .home-buscar .tab.is-active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(23, 32, 27, 0.18); }
+      .home-top:has(#tab-local.is-active) .search { padding: 0; background: none; border: 0; box-shadow: none; }
+      .home-buscar :global(.city-picker__label), .home-buscar :global(.search-product__label) { display: none; }
+      .home-buscar :global(.search-product__inner) { padding-block: 0.6rem; }
+      .home-buscar :global(.city-picker__select-wrap select), .home-buscar :global(.search-btn-submit) { font-weight: 500; }
+      @media (max-width: 560px) {
+        .home-buscar .tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
+        .home-buscar .tab { border-radius: 14px; }
+      }
       .home-buscar :global(.search-btn-submit) { min-height: 46px; }
-      @media (max-width: 980px) { .home-top :global(.duelo) { margin-top: 1.25rem; } }
+      @media (max-width: 980px) { .home-top :global(.duelo) { margin-top: 2rem; } }
+      .home-atajos { display: none; }
+
+      /* Celular: un solo buscador, dos pestañas y el ahorro a la vista sin bajar. */
+      @media (max-width: 380px) { :global(.inicio .ml-nav__brand img) { display: none; } }
+      @media (max-width: 680px) {
+        .home-top { display: flex; flex-direction: column; padding-block: 1.1rem 1.5rem; }
+        .home-buscar { display: contents; }
+        .home-top :global(.duelo) { order: 1; margin-top: 1rem; }
+        .home-tiendas { order: 2; }
+        .titulo-resto { display: none; }
+        .home-titulo { margin-bottom: 0.4rem; font-size: 1.75rem; }
+        .home-buscar .lead { margin: 0 0 0.9rem; font-size: var(--t-base); line-height: 1.4; }
+        .home-buscar .tabs { display: flex; margin: 0 0 0.6rem; border-radius: 14px; }
+        .home-buscar .tab { flex: 1; min-height: 2.75rem; padding-inline: 0.4rem; border-radius: 11px; }
+        .home-buscar .tab.is-active { background: var(--pine); color: #fff; }
+        /* Estas dos se abren desde los atajos y aparecen aquí solo cuando están en uso. */
+        #tab-unit:not(.is-active), #tab-intl:not(.is-active) { display: none; }
+        .home-buscar .search { margin: 0; }
+        .home-buscar :global(.search-bar-unified:has(#single-search[hidden])) { display: none; }
+        .home-top:has(#tab-local.is-active) .home-atajos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 0.8rem; font-size: var(--t-chica); }
+        .home-atajos span { color: var(--muted); }
+        .home-atajos a, .home-atajos button { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 0.75rem; background: #fff; border: 1px solid #cfe0d6; border-radius: 99px; color: var(--ink); font: inherit; text-decoration: none; cursor: pointer; }
+
+        :global(.inicio .ml-nav__inner) { flex-wrap: nowrap; gap: 0.45rem; padding-block: 0.5rem; }
+        :global(.inicio .ml-nav__actions) { gap: 0.15rem; }
+        :global(.inicio .ml-nav__action-btn) { padding-inline: 0.35rem; }
+        :global(.inicio .ml-nav__logout) { display: none; }
+        :global(.inicio .ml-nav .city-picker) { width: auto; min-width: 0; min-height: 0; padding: 0; background: none; border: 0; }
+        :global(.inicio .ml-nav .city-picker__label) { display: none; }
+        :global(.inicio .ml-nav .city-picker__select-wrap) { width: 5.4rem; height: 2.1rem; margin: 0; padding: 0 0.5rem; background: #fff; border: 1px solid #d5ddd8; border-radius: 10px; }
+        :global(.inicio .ml-nav .city-picker select) { width: 100%; height: 100%; padding: 0 0.9rem 0 0 !important; font: inherit; font-size: 0.8125rem !important; font-weight: 500 !important; }
+        :global(.inicio .ml-nav .city-picker__arrow) { right: 0.5rem; }
+        :global(.inicio .ml-nav__brand) { flex: 0 1 auto; min-width: 0; gap: 0.3rem; font-size: 0.9rem; }
+        :global(.inicio .ml-nav__menu-btn) { padding: 0.32rem 0.45rem; }
+        :global(.inicio .ml-nav__login-btn) { padding-inline: 0.5rem; }
+        .tabs:has(#tab-unit.is-active) .tab, .tabs:has(#tab-intl.is-active) .tab { font-size: var(--t-chica); }
+        /* El buscador del menú solo sale al dejar atrás el principal; flota para no mover la página. */
+        :global(.inicio .ml-nav .ml-nav__search) { position: absolute; top: calc(100% + 0.5rem); left: 0.75rem; right: 0.75rem; width: auto; margin: 0; background: #fff; box-shadow: 0 6px 18px rgba(23, 32, 27, 0.18); visibility: hidden; opacity: 0; transition: opacity 0.15s; }
+        :global(.inicio.sin-buscador .ml-nav .ml-nav__search) { visibility: visible; opacity: 1; }
+      }
 
       /* Portada en dos columnas solo al buscar un producto: la lista y los filtros necesitan todo el ancho. */
       @media (min-width: 981px) {
@@ -360,15 +512,14 @@ const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(ean
       :global(.home-seccion > h2),
       .home-dos h2 {
         margin: 0;
-        font-family: Fraunces, Georgia, serif;
-        font-size: clamp(1.6rem, 3vw, 2.2rem);
-        font-weight: 640;
+        font-family: inherit;
+        font-size: var(--t-titulo);
+        font-weight: 600;
         letter-spacing: -0.02em;
         line-height: 1.1;
       }
       .home-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; margin: clamp(2.5rem, 5vw, 4rem) 0 2rem; }
-      .home-dos > div { padding: clamp(1.3rem, 3vw, 2rem); background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
-      .home-dos h2 { font-size: 1.5rem; }
+      .home-dos > div { padding: clamp(1.3rem, 3vw, 2rem); background: #fff; border-radius: 22px; box-shadow: var(--relieve); }
       .home-dos p { margin: 0.5rem 0 1.1rem; color: var(--muted); }
       .home-boton {
         display: inline-block;

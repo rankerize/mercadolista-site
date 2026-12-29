@@ -8,7 +8,7 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 
 | Sección | Qué muestra | Componente |
 |---|---|---|
-| Portada | Buscador con cuatro pestañas y un producto con su precio en cada tienda | `src/components/HomeDuelo.astro` |
+| Portada | Buscador con cuatro pestañas, las tiendas que comparamos y un producto con su precio en cada una | `src/components/HomeDuelo.astro` |
 | Mercado básico | 14 básicos (leche, huevos, pan…): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
 | Categorías | Accesos con foto | `src/components/HomeCategorias.astro` |
 | iPhone 18 y por categoría | Celulares, televisores, televisores de 32", portátiles, neveras y lavadoras | `src/components/HomeFichas.astro` |
@@ -45,8 +45,36 @@ Las cuatro renovaciones van **una tras otra**. Todas a la vez hacían que las ti
 - Quedan fuera licores, bolsas, domicilios y combos.
 - «Destacado» es la oferta en Alkosto y Ktronix, la colección de portada en Falabella y lo más vendido en las demás.
 
+## Distintivos de tienda
+
+Cada tienda se reconoce por su inicial con los colores de su marca (`src/components/SelloTienda.astro`). Los colores están en `src/lib/sellosTienda.ts` y salieron del ícono de cada sitio.
+
+- No se usan los logos: son marcas registradas y falta el permiso por escrito.
+- El nombre de la tienda va siempre al lado; el distintivo solo ayuda a encontrarla.
+- En la portada, tocar una tienda abre sus destacados.
+- La página de producto usa los mismos: en el botón de comprar, la lista de tiendas y las opciones parecidas.
+- No se muestra historial de precios: el home no lo guarda, y uno de ejemplo engañaría.
+
+## Portada en celular
+
+Hasta 680 px de ancho hay un solo buscador y el ahorro se ve sin bajar:
+
+- La ciudad pasa al menú (es el mismo `#city`, un script lo mueve) y el buscador del menú se oculta; vuelve a salir, flotando, al bajar más allá del principal.
+- Dos pestañas: «Un producto» y «Lista de compras». «Por unidad» e «Internacional» se abren desde los atajos y aparecen como pestaña solo mientras se usan.
+- La tarjeta de comparación muestra los precios de todas las tiendas en una fila.
+
+## Letra y espacio
+
+Una sola escala para las secciones de productos, definida en `src/pages/index.astro`: `--t-chica` (13 px), `--t-base` (15), `--t-precio` (22), `--t-titulo` (28) y `--t-portada` (46). En celular bajan las tres últimas. Pesos: 400, 500 y 600.
+
+- Si algo necesita destacar, usa un tamaño de la escala; no se inventa otro.
+- El precio más bajo va una vez por tarjeta (en la portada se repite en su fila), y las demás tiendas debajo en gris.
+- Un solo bloque oscuro en toda la página: la canasta.
+- Fondo `#f3f8f5` (verde muy claro) con tarjetas blancas, igual en el inicio, las categorías, la búsqueda y la página de producto.
+
 ## Cómo cambiarlo
 
+- **Una tienda nueva:** su letra y sus colores en `src/lib/sellosTienda.ts`.
 - **Productos comparados:** `src/data/home-productos.json`.
 - **Un básico nuevo:** la lista `REGLAS` de `src/lib/basicosHome.ts`.
 - **Una categoría nueva:** la lista `VITRINAS` de `src/lib/vitrinasHome.ts`.

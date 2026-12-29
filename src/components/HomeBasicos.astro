@@ -1,5 +1,6 @@
 ---
 // Franja del mercado básico: la opción más barata de cada tienda en el mismo tamaño.
+import SelloTienda from './SelloTienda.astro';
 import type { Basico, OpcionBasico } from '../lib/basicosHome';
 import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos, tiendasEn } from '../lib/homePrecios';
@@ -9,6 +10,7 @@ interface Props {
   fecha: string;
 }
 const { basicos, fecha } = Astro.props;
+const VISIBLES = 8;
 const destino = (o: OpcionBasico) => {
   const href = enlaceProducto(o.ean, o.producto);
   return href ? { href } : { href: o.url, target: '_blank', rel: 'noopener nofollow' };
@@ -17,63 +19,69 @@ const destino = (o: OpcionBasico) => {
 
 <section class="home-seccion basicos" aria-labelledby="basicos-title">
   <h2 id="basicos-title">Leche, huevos y pan: dónde están más baratos</h2>
-  <p class="basicos-nota">La opción más barata que encontramos en cada tienda, en el mismo tamaño. Puede cambiar la marca. Bogotá, {fecha}.</p>
+  <p class="home-nota">La opción más barata que encontramos en cada tienda, en el mismo tamaño. Puede cambiar la marca. Bogotá, {fecha}.</p>
   <ul class="basicos-lista">
     {basicos.map((b, i) => {
       const mejor = b.opciones[0];
       const otras = b.opciones.filter((o) => o.precio > mejor.precio);
-      const ahorro = b.opciones.at(-1)!.precio - mejor.precio;
       return (
-        <li>
+        <li hidden={i >= VISIBLES}>
           <a class="basicos-mejor" {...destino(mejor)}>
             <span class="basicos-foto"><img src={mejor.imagen} alt="" width="200" height="150" loading={i < 4 ? 'eager' : 'lazy'} /></span>
             <span class="basicos-nombre">{b.nombre} <span>{b.medida}</span></span>
-            <span class="basicos-precio">{pesos(mejor.precio)}</span>
-            <span class="basicos-tienda">en {tiendasEn(b.opciones, mejor.precio)}</span>
             <span class="basicos-producto">{mejor.producto}</span>
+            <span class="basicos-precio">{pesos(mejor.precio)}</span>
+            <span class="basicos-tienda">{b.opciones.filter((o) => o.precio === mejor.precio).map((o) => <SelloTienda tienda={o.tienda} lado={26} />)} {tiendasEn(b.opciones, mejor.precio)}</span>
           </a>
           <ul>
             {otras.map((o) => (
               <li>
-                <a href={o.url} title={o.producto} target="_blank" rel="noopener nofollow"><span>{o.nombre}</span><span>{pesos(o.precio)}</span></a>
+                <a href={o.url} title={o.producto} target="_blank" rel="noopener nofollow"><span class="con-sello"><SelloTienda tienda={o.tienda} lado={22} />{o.nombre}</span><span>{pesos(o.precio)}</span></a>
               </li>
             ))}
           </ul>
-          {ahorro > 0 && <p class="basicos-ahorro">Hasta {pesos(ahorro)} de diferencia</p>}
           <a class="basicos-mas" href={`/search/?query=${encodeURIComponent(b.buscar)}`}>Ver más marcas</a>
         </li>
       );
     })}
   </ul>
+  {basicos.length > VISIBLES && <button type="button" class="basicos-todos">Ver los {basicos.length} básicos</button>}
 </section>
 
+<script>
+  document.querySelector<HTMLElement>('.basicos-todos')?.addEventListener('click', (e) => {
+    document.querySelectorAll<HTMLElement>('.basicos-lista > li').forEach((li) => { li.hidden = false; });
+    (e.currentTarget as HTMLElement).hidden = true;
+  });
+</script>
+
 <style>
-  /* Fondo de lado a lado sin salir del ancho de la página. */
-  .basicos { padding-block: clamp(2rem, 4vw, 3.2rem); background: var(--pine-deep); color: #fff; box-shadow: 0 0 0 100vmax var(--pine-deep); clip-path: inset(0 -100vmax); }
   .basicos ul { list-style: none; margin: 0; padding: 0; }
-  .basicos-nota { max-width: 70ch; margin: 0.6rem 0 0; color: #cfe3d6; }
-  .basicos .basicos-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
-  .basicos-lista > li { display: flex; flex-direction: column; padding: 0.9rem; background: var(--card); border-radius: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .basicos-mejor { display: flex; flex: 1; flex-direction: column; color: inherit; text-decoration: none; }
-  .basicos-foto { display: block; margin-bottom: 0.8rem; padding: 0.7rem; background: #fff; border-radius: 12px; }
-  .basicos-foto img { display: block; width: 100%; height: 140px; object-fit: contain; transition: transform 0.2s; }
-  .basicos-mejor:hover img { transform: scale(1.05); }
-  .basicos-nombre { font-size: 1.1rem; font-weight: 600; line-height: 1.25; }
-  .basicos-nombre span { color: var(--muted); font-weight: 500; white-space: nowrap; }
-  .basicos-precio { margin-top: 0.4rem; color: var(--pine); font-size: 2.1rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
-  .basicos-tienda { color: var(--pine); font-weight: 600; }
-  .basicos-producto { margin: 0.35rem 0 0.7rem; color: var(--muted); font-size: 0.88rem; line-height: 1.3; }
-  .basicos li li a { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; min-height: 2.3rem; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
-  .basicos li li a:hover span:first-child { text-decoration: underline; }
-  .basicos-ahorro { margin: 0.5rem 0 0; padding: 0.4rem 0.6rem; background: #fbe6dc; border-radius: 8px; color: #8f3417; font-size: 0.92rem; font-weight: 600; text-align: center; }
-  .basicos-mas { margin-top: 0.3rem; padding: 0.6rem 0 0.2rem; color: var(--pine); font-weight: 600; text-align: center; text-underline-offset: 3px; }
+  .basicos .basicos-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .basicos-lista > li { display: flex; flex-direction: column; padding: 1.1rem; background: #fff; border-radius: 16px; box-shadow: var(--relieve); font-variant-numeric: tabular-nums; }
+  .basicos-mejor { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+  .basicos-foto { display: block; margin-bottom: 1rem; }
+  .basicos-foto img { display: block; width: 100%; height: 130px; object-fit: contain; transition: transform 0.2s; }
+  .basicos-mejor:hover img { transform: scale(1.04); }
+  .basicos-nombre { font-size: var(--t-base); font-weight: 500; line-height: 1.35; }
+  .basicos-nombre span { color: var(--muted); font-weight: 400; white-space: nowrap; }
+  .basicos-producto { overflow: hidden; margin-top: 0.1rem; color: var(--muted); font-size: var(--t-chica); line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+  .basicos-precio { margin-top: 0.7rem; font-size: var(--t-precio); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .basicos-tienda { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.5rem 0 0.9rem; color: var(--pine); font-size: var(--t-base); font-weight: 500; }
+  .con-sello { display: flex; align-items: center; gap: 0.5rem; }
+  .basicos li li a { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; min-height: 2.4rem; border-top: 1px solid var(--raya); color: var(--muted); font-size: var(--t-base); text-decoration: none; }
+  .basicos li li a:hover { color: var(--ink); }
+  .basicos-mas { margin-top: auto; padding: 0.7rem 0 0; border-top: 1px solid var(--raya); color: var(--pine); font-size: var(--t-chica); font-weight: 500; text-decoration: none; }
+  .basicos-mas:hover { text-decoration: underline; }
+  .basicos-todos { display: block; min-height: 2.75rem; margin: 1.5rem auto 0; padding: 0.5rem 1.4rem; background: #fff; border: 1px solid #cdd6d0; border-radius: 99px; color: inherit; font: inherit; font-size: var(--t-base); font-weight: 500; cursor: pointer; }
+  .basicos-todos:hover { border-color: var(--pine); color: var(--pine); }
   @media (max-width: 1000px) { .basicos .basicos-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 720px) {
-    .basicos .basicos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
-    .basicos-lista > li { padding: 0.7rem; }
-    .basicos-foto img { height: 104px; }
-    .basicos-precio { font-size: 1.7rem; }
-    .basicos li li a { min-height: 2.75rem; font-size: 0.92rem; }
+    .basicos .basicos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .basicos-lista > li { padding: 0.8rem; }
+    .basicos-foto img { height: 100px; }
+    .basicos li li a { min-height: 2.75rem; font-size: var(--t-chica); }
+    .con-sello { gap: 0.35rem; }
   }
   @media (prefers-reduced-motion: reduce) { .basicos-foto img { transition: none; } }
 </style>

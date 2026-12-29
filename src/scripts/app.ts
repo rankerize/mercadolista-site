@@ -223,7 +223,7 @@ const MODES = {
     endpoint: '/api/buscar',
     status: 'Buscando en Éxito, Jumbo, Carulla, Olímpica, D1, Alkosto, Ktronix, Falabella y Easy para {ciudad}…',
     placeholder: 'Ej. leche entera colanta, arroz roa, televisor 55',
-    lead: 'Escribe qué necesitas y te mostramos en qué tienda está más barato hoy.',
+    lead: 'Compara el precio de hoy en nueve tiendas.',
     footnote: 'Precios de {ciudad} cuando la tienda los publica para esa zona. Pueden cambiar según la sede y las promociones. Confirma el valor antes de pagar.',
     examples: [
       ['leche entera colanta', 'Leche Colanta'],

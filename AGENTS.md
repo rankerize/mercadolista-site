@@ -10,6 +10,12 @@ Este documento contiene la arquitectura, convenciones y decisiones de diseño cl
 > Hay múltiples agentes de IA trabajando en paralelo en este repositorio.
 > **NUNCA ejecutes `git push` automáticamente**.
 > Antes de subir cambios a `main` o a cualquier rama remota, **SIEMPRE solicita confirmación explícita al usuario**, detallando qué cambios están listos para enviarse.
+>
+> **Siempre `git pull` antes de `git push`**, porque varias personas y agentes suben a `main`:
+> 1. Guarda tus cambios en un commit y ejecuta `git pull origin main`.
+> 2. Si hay conflictos, resuélvelos sin descartar el trabajo de otros; si no es claro cuál versión va, pregunta.
+> 3. Si llegó algo nuevo, repite las pruebas y la compilación.
+> 4. Haz el push. Si Git lo rechaza, vuelve al paso 1. Nunca uses `--force` en `main`.
 
 **Mercado Lista** es un comparador de precios en tiempo real para Colombia (tiendas locales como Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella, Easy) y tiendas internacionales (Amazon, eBay, AliExpress).
 

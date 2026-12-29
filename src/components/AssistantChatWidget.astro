@@ -436,6 +436,10 @@ const isAssistantPage = pathname === '/asistente';
   }
 
   @media (max-width: 600px) {
+    /* En celular tapa el contenido: queda solo el botón. */
+    .assistant-widget-teaser {
+      display: none;
+    }
     .assistant-trigger-text {
       display: none;
     }

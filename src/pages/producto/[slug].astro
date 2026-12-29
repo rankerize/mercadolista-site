@@ -6,10 +6,12 @@ import GoogleAdSense from '../../components/GoogleAdSense.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import Nav from '../../components/Nav.astro';
 import SeguirModal from '../../components/SeguirModal.astro';
+import SelloTienda from '../../components/SelloTienda.astro';
 import { CITIES, findCity } from '../../lib/cities';
 import { eanDeRuta, enlaceProducto } from '../../lib/enlaceProducto';
 import { pesos, tiendasEn } from '../../lib/homePrecios';
 import { unitPrice } from '../../lib/normalize';
+import { STORES } from '../../lib/providers';
 import { buscarProducto, Ocupado, type Producto } from '../../lib/producto';
 
 const BASE = 'https://mercadolista.com';
@@ -49,6 +51,8 @@ const empatadas = mejor
 const medida = p?.mercado && mejor ? unitPrice(p.nombre, mejor.precio) : null;
 const hora = p && new Date(p.medido_en).toLocaleString('es-CO', { timeZone: 'America/Bogota', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' });
 const lista = (n: string[]) => (n.length < 2 ? (n[0] ?? '') : `${n.slice(0, -1).join(', ')} y ${n.at(-1)}`);
+
+const idSimilares = STORES.find((s) => s.name === p?.similares?.tienda)?.id;
 
 const titulo = p ? `${p.nombre}: precio en ${precios.length > 1 ? `${precios.length} tiendas` : 'Colombia'} · Mercado Lista` : 'Producto no disponible · Mercado Lista';
 const descripcion = p && mejor
@@ -171,7 +175,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
                   </p>
                   {ahorro > 0 && <p class="pdp-ahorro">Te ahorras {pesos(ahorro)} frente a {caro!.nombre}</p>}
 
-                  <a class="pdp-boton pdp-comprar" href={mejor.url} target="_blank" rel="noopener nofollow">Comprar en {mejor.nombre}</a>
+                  <a class="pdp-boton pdp-comprar" href={mejor.url} target="_blank" rel="noopener nofollow"><SelloTienda tienda={mejor.tienda} lado={30} />Comprar en {mejor.nombre}</a>
                   <div class="pdp-extras">
                     <button type="button" class="pdp-boton pdp-boton--claro" id="pdp-lista" data-name={p.nombre} data-store={mejor.nombre} data-price={mejor.precio} data-image={p.imagenes[0] ?? ''}>
                       Agregar a mi lista
@@ -199,8 +203,11 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
                   <li>
                     <a class:list={{ gana: o.precio === mejor!.precio && comparables.includes(o) }} href={o.url} target="_blank" rel="noopener nofollow">
                       <span class="pdp-tienda">
-                        {o.nombre}
-                        {o.vendedor && <small>Lo vende {o.vendedor}</small>}
+                        <SelloTienda tienda={o.tienda} lado={36} />
+                        <span>
+                          {o.nombre}
+                          {o.vendedor && <small>Lo vende {o.vendedor}</small>}
+                        </span>
                       </span>
                       <span class="pdp-monto">
                         {pesos(o.precio)}
@@ -243,7 +250,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
                         <img src={a.imagen} alt="" width="200" height="160" loading="lazy" />
                         <span>{a.nombre}</span>
                         <strong>{pesos(a.precio)}</strong>
-                        <small>en {p.similares!.tienda}</small>
+                        <small>{idSimilares && <SelloTienda tienda={idSimilares} lado={22} />}{p.similares!.tienda}</small>
                       </a>
                     </li>
                   );
@@ -257,6 +264,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
 
     {mejor && (
       <div class="pdp-barra">
+        <SelloTienda tienda={mejor.tienda} lado={38} />
         <p><strong>{pesos(mejor.precio)}</strong><span>en {mejor.nombre}</span></p>
         <a class="pdp-boton" href={mejor.url} target="_blank" rel="noopener nofollow">Comprar</a>
       </div>
@@ -354,7 +362,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
       .pdp-foto.agarrada { cursor: grabbing; scroll-snap-type: none; user-select: none; }
       .pdp-foto > div { display: grid; flex: 0 0 100%; place-items: center; min-width: 0; padding: clamp(1rem, 3vw, 2.2rem); scroll-snap-align: start; scroll-snap-stop: always; }
       .pdp-foto img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-      .pdp-flecha { position: absolute; top: 50%; left: 0.8rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: -1.375rem; padding: 0 0 0.25rem; background: var(--card); border: 1px solid #cfc3ae; border-radius: 50%; color: var(--ink); font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+      .pdp-flecha { position: absolute; top: 50%; left: 0.8rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: -1.375rem; padding: 0 0 0.25rem; background: var(--card); border: 1px solid #cdd6d0; border-radius: 50%; color: var(--ink); font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
       .pdp-flecha--sig { right: 0.8rem; left: auto; }
       .pdp-flecha:hover { border-color: var(--pine); color: var(--pine); }
       .pdp-flecha:disabled { visibility: hidden; }
@@ -373,22 +381,22 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
 
       .pdp-boton { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: 0.6rem 1.3rem; background: var(--pine); border: 1px solid var(--pine); border-radius: 12px; color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
       .pdp-boton:hover { background: var(--pine-deep); }
-      .pdp-boton--claro { background: var(--card); border-color: #cfc3ae; color: var(--ink); }
+      .pdp-boton--claro { background: var(--card); border-color: #cdd6d0; color: var(--ink); }
       .pdp-boton--claro:hover { background: #fff; border-color: var(--pine); }
       .pdp :focus-visible, .pdp-barra :focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
-      .pdp-comprar { width: 100%; min-height: 3.5rem; margin-top: 1.2rem; font-size: 1.1rem; }
+      .pdp-comprar { width: 100%; gap: 0.65rem; min-height: 3.5rem; margin-top: 1.2rem; font-size: 1.1rem; }
       .pdp-extras { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.6rem; }
 
       .pdp-tiendas-titulo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; }
       .pdp-tiendas-titulo h2 { font-family: inherit; font-size: 1.2rem; font-weight: 600; }
-      .pdp-tiendas-titulo select { min-height: 2.75rem; padding: 0.3rem 0.7rem; background: var(--card); border: 1px solid #cfc3ae; border-radius: 10px; color: inherit; font: inherit; }
+      .pdp-tiendas-titulo select { min-height: 2.75rem; padding: 0.3rem 0.7rem; background: var(--card); border: 1px solid #cdd6d0; border-radius: 10px; color: inherit; font: inherit; }
       .pdp .pdp-tiendas { margin-top: 0.7rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
       .pdp-tiendas li + li { border-top: 1px solid var(--line); }
       .pdp-tiendas a { display: grid; grid-template-columns: minmax(0, 1fr) auto 7rem; gap: 1rem; align-items: center; min-height: 3.9rem; padding: 0.6rem 1rem; color: inherit; text-decoration: none; }
       .pdp-tiendas a:hover { background: #fff; }
       .pdp-tiendas a.gana { background: var(--stamp); }
       .pdp-tiendas small { display: block; color: var(--muted); font-size: 0.85rem; font-weight: 400; }
-      .pdp-tienda { font-weight: 600; }
+      .pdp-tienda { display: flex; align-items: center; gap: 0.8rem; font-weight: 600; }
       .pdp-monto { font-size: 1.15rem; font-weight: 600; text-align: right; }
       .gana .pdp-monto { color: var(--pine); }
       .pdp-ir { color: var(--pine); font-weight: 600; text-align: right; text-decoration: underline; text-underline-offset: 3px; }
@@ -407,7 +415,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
       .pdp-parecidos img { width: 100%; height: 160px; object-fit: contain; mix-blend-mode: multiply; }
       .pdp-parecidos span { display: -webkit-box; margin: 0.8rem 0 auto; overflow: hidden; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
       .pdp-parecidos strong { margin-top: 0.6rem; font-size: 1.35rem; font-weight: 600; }
-      .pdp-parecidos small { color: var(--muted); font-size: 0.9rem; }
+      .pdp-parecidos small { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.3rem; color: var(--muted); font-size: 0.9rem; }
 
       .pdp-vacio { max-width: 36rem; padding: clamp(3rem, 10vw, 7rem) 0; }
       .pdp-vacio h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
@@ -430,8 +438,8 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
         .pdp-ir { font-size: 0; text-decoration: none; }
         .pdp-ir::after { content: '›'; font-size: 1.6rem; line-height: 1; }
         /* Comprar siempre a mano, como en la app de una tienda. */
-        .pdp-barra { position: sticky; bottom: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
-        .pdp-barra p { display: grid; margin: 0; line-height: 1.2; }
+        .pdp-barra { position: sticky; bottom: 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+        .pdp-barra p { display: grid; margin: 0 auto 0 0; line-height: 1.2; }
         .pdp-barra strong { color: var(--pine); font-size: 1.3rem; font-weight: 600; }
         .pdp-barra span { color: var(--muted); font-size: 0.9rem; }
         .pdp-barra .pdp-boton { flex: 0 1 11rem; }
@@ -439,8 +447,11 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
       @media (max-width: 400px) { .pdp-extras .pdp-boton { padding-inline: 0.6rem; font-size: 0.95rem; } }
     </style>
     <style is:global>
+      /* El mismo fondo claro y los mismos grises del inicio. */
+      html:root { --paper: #f3f8f5; --card: #fff; --line: #e6ebe7; --ink: #17201b; --muted: #59635d; }
+      html body { background: var(--paper); }
       /* .btn-seguir es un enlace en las tarjetas; aquí es un botón más. */
-      .pdp-extras .btn-seguir { padding: 0.6rem 1.3rem; border: 1px solid #cfc3ae; background: var(--card); color: var(--ink); font-size: inherit; text-align: center; text-decoration: none; }
+      .pdp-extras .btn-seguir { padding: 0.6rem 1.3rem; border: 1px solid #cdd6d0; background: var(--card); color: var(--ink); font-size: inherit; text-align: center; text-decoration: none; }
     </style>
   </body>
 </html>
