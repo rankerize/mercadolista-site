@@ -300,3 +300,15 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Corregido de paso:** el precio por kilo o litro de «6x200 ml» no multiplicaba el número de empaques, en cualquier tienda.
 - **Cambia la decisión anterior:** se había dejado fuera porque sus términos prohíben recopilar información. Se conectó y publicó a pedido, con esa advertencia; falta su permiso por escrito.
 - **Pendiente:** actualizar el proceso de búsquedas del VPS; mientras no se haga, lo guardado no la incluye. No está en el catálogo propio (no publica código de barras).
+
+---
+
+## 2026-12-29 — Sincronización de `main` y publicación de documentación SEO
+
+- **Hecho:**
+  - Se limpiaron worktrees huérfanos (`git worktree prune`), se pasó la carpeta principal a `main` y se sincronizó con `origin/main` (incorporando `b148a25` unión de categorías antiguas, `2a7277b` Megatiendas en Cartagena y `f627635` PriceSmart).
+  - Se publicaron en `main` (`a5c628c`) los documentos que seguían sin subir desde `feat/sinonimos-categorias`: `docs/README.md`, `docs/funciones/seo-medicion-y-legal.md`, `docs/seo/SEO.md`, `docs/seo/urls-seo.xlsx`, `docs/seo/union-categorias.xlsx` y `docs/diseno/home-propuesta.html`. Se dejó fuera `.claude/launch.json`.
+- **Verificación:** 30 archivos / 312 pruebas del repo aprobadas (`npx vitest run --exclude ".claude/**"`) y `npm run build` completado sin errores.
+- **Zonas protegidas:** no se modificó código de producción, Firebase, Supabase, sitemaps ni variables de Hostinger.
+- **Incidencia anotada:** `ERR-033` en `BITACORA_DE_ERRORES.md` (Vitest recoge pruebas de `.claude/worktrees/`).
+- **Pendiente:** siguen abiertos los pendientes técnicos de las entradas anteriores (ERR-013, ERR-015, ERR-029, ERR-030 y actualización del VPS para Megatiendas y PriceSmart).

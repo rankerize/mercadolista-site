@@ -28,6 +28,7 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 
 - [Plan y estado del SEO](seo/SEO.md): sitemaps, indexación, reglas y orden de trabajo.
 - [Todas las URL](seo/urls-seo.xlsx): título, meta, textos, FAQ y pendientes de cada página.
+- [Unión de categorías antiguas](seo/union-categorias.xlsx): destino 301 e historial de las 156 rutas unidas.
 
 ## Parte técnica
 
