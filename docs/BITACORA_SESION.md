@@ -372,4 +372,5 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Corregido:** Cañaveral traía 8 productos aunque se pidieran más; el buscador le pasaba la cantidad en el lugar de la ciudad.
 - **Clase nueva:** `drogueria`, con su propia muestra diaria y su grupo en `/llms.txt`.
 - **Comprobado:** cada tienda nueva devolvió entre 75 y 330 productos en su muestra.
-- **Pendiente:** actualizar el proceso diario del VPS para guardar estas tiendas. Decidir si las droguerías entran en búsquedas de aseo, cabello y bebé: hoy solo salen supermercados.
+- **Pendiente:** actualizar el proceso diario del VPS para guardar estas tiendas. Hasta entonces, las búsquedas ya guardadas de Bogotá («leche», «pañales») no las muestran.
+- **Decisión de César:** las droguerías entran en aseo, cabello y bebé, y no en alimentos (`src/lib/mercado.ts`).
