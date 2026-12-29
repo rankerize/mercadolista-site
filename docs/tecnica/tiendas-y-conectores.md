@@ -9,8 +9,15 @@ De dónde salen los precios y cómo agregar o arreglar una tienda.
 | Éxito, Carulla, Jumbo, Olímpica, D1, Easy | VTEX | Sí | Sí |
 | Alkosto, Ktronix | Algolia | No | Sí |
 | Falabella | Datos incluidos en su página web | No | No |
+| Megatiendas (solo Cartagena) | VTEX | Sí | Sí |
 
 La lista está en `src/lib/providers/index.ts`. Las 12 ciudades, en `src/lib/cities.ts`.
+
+## Tiendas de una sola ciudad
+
+Con `cities: ['cartagena']` la tienda solo se consulta en esas ciudades: buscador, por unidad, lista, categorías y página de producto. No entra en el inicio ni en `/tiendas`, que son iguales para todo el país o usan precios de Bogotá.
+
+Megatiendas también publica precios para otras ciudades (Santa Marta, entre ellas). Para sumarlas basta añadir su id a `cities`.
 
 ## Cómo consulta cada conector
 

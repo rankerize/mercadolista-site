@@ -5,8 +5,8 @@ vi.mock('../src/lib/providers', async (original) => {
   const real = await original<typeof import('../src/lib/providers')>();
   return {
     ...real,
-    searchWithAlternates: vi.fn(async (_q: string, _c: unknown, _l: unknown, include: (id: string) => boolean) => {
-      consultadas.push(...real.STORES.filter((s) => include(s.id)).map((s) => s.id));
+    searchWithAlternates: vi.fn(async (_q: string, c: { id: string }, _l: unknown, include: (id: string) => boolean) => {
+      consultadas.push(...real.STORES.filter((s) => real.atiende(s, c.id) && include(s.id)).map((s) => s.id));
       return [];
     }),
   };

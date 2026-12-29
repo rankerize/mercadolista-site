@@ -4,10 +4,17 @@ import { type AlgoliaStoreConfig, searchAlgolia } from './algolia';
 import { type FalabellaStoreConfig, searchFalabella } from './falabella';
 import { alternatesFor } from '../categorySynonyms';
 
-export type StoreDef =
+export type StoreDef = {
+  /** Ids de `cities.ts` donde se consulta. Sin lista, la tienda es nacional. */
+  cities?: readonly string[];
+} & (
   | ({ type: 'vtex' } & VtexStoreConfig)
   | ({ type: 'algolia' } & AlgoliaStoreConfig)
-  | ({ type: 'falabella' } & FalabellaStoreConfig);
+  | ({ type: 'falabella' } & FalabellaStoreConfig)
+);
+
+export const atiende = (store: { cities?: readonly string[] }, cityId: string): boolean =>
+  !store.cities || store.cities.includes(cityId);
 
 export const STORES: readonly StoreDef[] = [
   { type: 'vtex', id: 'exito', name: 'Éxito', kind: 'supermercado', site: 'https://www.exito.com', api_root: 'https://exitocol.vtexcommercestable.com.br', region_root: 'https://exitocol.vtexcommercestable.com.br' },
@@ -19,6 +26,7 @@ export const STORES: readonly StoreDef[] = [
   { type: 'algolia', id: 'ktronix', name: 'Ktronix', kind: 'tecnologia', site: 'https://www.ktronix.com', home_url: 'https://www.ktronix.com/' },
   { type: 'falabella', id: 'falabella', name: 'Falabella', kind: 'tecnologia', site: 'https://www.falabella.com.co' },
   { type: 'vtex', id: 'easy', name: 'Easy', kind: 'hogar', site: 'https://www.easy.com.co', api_root: 'https://www.easy.com.co' },
+  { type: 'vtex', id: 'megatiendas', name: 'Megatiendas', kind: 'supermercado', site: 'https://www.megatiendas.co', api_root: 'https://www.megatiendas.co', cities: ['cartagena'] },
 ] as const;
 
 export function storeCatalog(): { id: string; name: string; kind: string }[] {
@@ -34,7 +42,7 @@ function shortError(storeName: string, error: unknown): string {
 }
 
 export async function searchStores(query: string, city: City, limit = 16, include: (storeId: string) => boolean = () => true): Promise<StoreOutcome[]> {
-  const tasks = STORES.filter((store) => include(store.id)).map(async (store): Promise<StoreOutcome> => {
+  const tasks = STORES.filter((store) => atiende(store, city.id) && include(store.id)).map(async (store): Promise<StoreOutcome> => {
     try {
       let offers: Offer[] = [];
       if (store.type === 'vtex') {

@@ -282,3 +282,12 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Verificación:** 279 pruebas, compilación correcta y el mismo reparto de categorías que antes en las cuatro tiendas copiadas. En línea, Televisores muestra ofertas de ocho tiendas. No se ejecutaron las copias de las cinco nuevas ni se tocó el VPS.
 - **Pendiente, en orden:** leer los términos de las cinco tiendas, crear el mapeo de Falabella, adaptar los guiones del VPS y medir la base antes de instalar.
 - **Sin publicar:** la rama `feat/sinonimos-categorias` tiene el plan de SEO (`docs/seo/SEO.md` y su Excel) y cambios de recetas y asistente. Choca con `main` en `docs/PLAN_CATALOGO_SUPABASE.md`.
+
+---
+
+## 2026-12-29 — Megatiendas en Cartagena
+
+- **Hecho:** Megatiendas (VTEX) se consulta solo con la ciudad Cartagena: buscador, por unidad, lista, categorías y página de producto.
+- **No incluido:** inicio, pie de página y `/tiendas` siguen con las nueve tiendas.
+- **Pendiente:** actualizar el proceso de búsquedas del VPS para que lo guardado de Cartagena la incluya; guardar por escrito el permiso de la tienda.
+- **Revisadas y no conectadas:** PriceSmart (sus términos prohíben recopilar información), Makro (sin acceso autorizado a sus precios) e Ísimo (sin tienda en línea).

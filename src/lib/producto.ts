@@ -2,7 +2,7 @@
 // Falabella no publica el código, así que no entra. Ver docs/funciones/pagina-de-producto.md
 import { claveEan } from './homePrecios';
 import type { City } from './types';
-import { ALGOLIA, articulosVtex, limpiarNombre, VTEX, type Articulo } from './tiendasHome';
+import { ALGOLIA, articulosVtex, limpiarNombre, VTEX, vtexEn, type Articulo } from './tiendasHome';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
 import { getRegionId, vtexSegment } from './providers/vtex';
 
@@ -132,7 +132,7 @@ async function enAlgolia(store: Algolia, ean: string): Promise<EnUnaTienda | nul
 }
 
 // Los títulos de Jumbo y Olímpica traen la marca escrita normal; los de Éxito, en mayúsculas.
-const PREFERENCIA = ['jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'exito', 'carulla'];
+const PREFERENCIA = ['jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'exito', 'carulla', 'megatiendas'];
 
 export function armarProducto(ean: string, halladas: EnUnaTienda[], fallaron: string[], medido: Date): Omit<Producto, 'similares'> | null {
   if (!halladas.length) return null;
@@ -170,7 +170,7 @@ const conTope = <T>(tarea: Promise<T>, ms: number): Promise<T> => {
 /** Lo más vendido de la misma sección, en una de las tiendas que tienen el producto. */
 async function buscarSimilares(ean: string, halladas: EnUnaTienda[], city: City): Promise<Producto['similares']> {
   const de = halladas.find((h) => h.categoria && h.precio !== null) ?? halladas.find((h) => h.categoria);
-  const store = VTEX.find((s) => s.id === de?.tienda);
+  const store = vtexEn(city.id).find((s) => s.id === de?.tienda);
   if (!de || !store) return null;
   const lista = articulosVtex(await pedir(store, `fq=C:${de.categoria}&fq=sellerId:1&O=OrderByTopSaleDESC&_from=0&_to=15`, city), store.site);
   const productos = lista.filter((a) => claveEan(a.ean) !== ean).slice(0, 8);
@@ -179,7 +179,7 @@ async function buscarSimilares(ean: string, halladas: EnUnaTienda[], city: City)
 
 async function consultar(ean: string, city: City): Promise<Producto | null> {
   const tiendas = [
-    ...VTEX.map((s) => ({ s, leer: () => enVtex(s, ean, city) })),
+    ...vtexEn(city.id).map((s) => ({ s, leer: () => enVtex(s, ean, city) })),
     ...ALGOLIA.map((s) => ({ s, leer: () => enAlgolia(s, ean) })),
   ];
   const respuestas = await Promise.allSettled(tiendas.map((t) => conTope(t.leer(), ESPERA_MS)));

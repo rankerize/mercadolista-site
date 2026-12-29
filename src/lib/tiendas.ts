@@ -26,7 +26,8 @@ const TIPOS: Record<string, string> = {
   hogar: 'Hogar y construcción',
 };
 
-export const TIENDAS: Tienda[] = STORES.map((s) => ({
+// Las páginas de tienda usan los precios guardados de Bogotá: las de una sola ciudad no tienen.
+export const TIENDAS: Tienda[] = STORES.filter((s) => !s.cities).map((s) => ({
   id: s.id, nombre: s.name, tipo: s.id === 'ktronix' ? 'Tecnología' : TIPOS[s.kind], sitio: s.site,
 }));
 

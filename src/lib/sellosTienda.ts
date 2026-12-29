@@ -10,6 +10,7 @@ export const SELLOS: Record<string, Sello> = {
   easy: { letra: 'e', fondo: '#d8141c', texto: '#ffffff' },
   alkosto: { letra: 'A', fondo: '#e95e27', texto: '#1a0a03' },
   ktronix: { letra: 'K', fondo: '#003780', texto: '#ffffff' },
+  megatiendas: { letra: 'M', fondo: '#0a46b4', texto: '#ffffff' },
   falabella: { letra: 'f', fondo: '#aad500', texto: '#1f2a00' },
 };
 

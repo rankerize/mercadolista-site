@@ -2,7 +2,7 @@
 // Solo entra lo que vende la propia tienda, no los vendedores externos.
 import type { CiudadHome } from './ciudadesHome';
 import { buscarEnVtex, claveEan, pedirVtex, type EnTienda } from './homePrecios';
-import { STORES, type StoreDef } from './providers';
+import { atiende, STORES, type StoreDef } from './providers';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
 
 export interface Articulo {
@@ -17,7 +17,11 @@ export interface Articulo {
 
 type Vtex = Extract<StoreDef, { type: 'vtex' }>;
 type Algolia = Extract<StoreDef, { type: 'algolia' }>;
-export const VTEX = STORES.filter((s): s is Vtex => s.type === 'vtex');
+const TODAS_VTEX = STORES.filter((s): s is Vtex => s.type === 'vtex');
+/** Las nacionales: las que entran en el inicio. */
+export const VTEX = TODAS_VTEX.filter((s) => !s.cities);
+/** Las nacionales más las propias de una ciudad. */
+export const vtexEn = (cityId: string) => TODAS_VTEX.filter((s) => atiende(s, cityId));
 export const ALGOLIA = STORES.filter((s): s is Algolia => s.type === 'algolia');
 
 /** Quita medidas repetidas y separadores que las tiendas meten en el título. */

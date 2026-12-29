@@ -56,6 +56,6 @@ describe('páginas de tienda', () => {
       expect(contenido.faqs.length).toBeGreaterThanOrEqual(4);
       return contenido.parrafos[0];
     });
-    expect(new Set(intros).size).toBe(STORES.length);
+    expect(new Set(intros).size).toBe(TIENDAS.length);
   });
 });

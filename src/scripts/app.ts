@@ -283,6 +283,7 @@ const STORE_COLOR: Record<string, string> = {
   falabella: '#6fbf4a',
   easy: '#f18a00',
   d1: '#e10600',
+  megatiendas: '#0a46b4',
 };
 
 function money(value: number): string {
