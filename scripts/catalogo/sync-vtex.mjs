@@ -176,9 +176,9 @@ let blocked = null;
 let storeTotal = null;
 try {
   await setRegion();
-  storeTotal = (await get(searchPath('ft=', 0))).total;
+  storeTotal = (await get(searchPath(STORE.soloConPrecio ? `fq=P:[1%20TO%20${MAX_PRICE}]` : 'ft=', 0))).total;
   console.log(`Total que informa la tienda: ${storeTotal}`);
-  await crawl(0, MAX_PRICE);
+  await crawl(STORE.soloConPrecio ? 1 : 0, MAX_PRICE);
   // La tienda a veces responde 500 en una página y minutos después la entrega bien.
   for (const path of failedPages) {
     try {

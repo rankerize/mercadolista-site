@@ -5,8 +5,11 @@ import { searchWithAlternates } from './providers';
 import { buildReport } from './ranking';
 import { cop, normalize, tokens, unitPrice } from './normalize';
 
-// Tiendas copiadas completas: de estas no hace falta buscar en vivo.
-export const TIENDAS_COPIADAS = new Set(['exito', 'carulla', 'jumbo', 'olimpica']);
+// Tiendas copiadas completas: de estas no hace falta buscar en vivo. De Éxito, Carulla y Falabella
+// solo se copia lo que venden ellas, así que sus vendedores externos no salen en las categorías.
+export const TIENDAS_COPIADAS = new Set([
+  'exito', 'carulla', 'jumbo', 'olimpica', 'd1', 'easy', 'alkosto', 'ktronix', 'falabella',
+]);
 // Solo hay precios copiados de Bogotá.
 const CIUDADES = new Set(['bogota']);
 

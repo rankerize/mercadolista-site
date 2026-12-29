@@ -107,8 +107,10 @@ Un proceso aparte, fuera de la web (`scripts/catalogo/`), que:
      `_from`/`_to`. VTEX no pasa de `_from=2500`, así que la tienda se divide por rangos
      de precio hasta que cada uno quepa. El encabezado `resources` da
      el total, así que sabemos si la copia está completa.
-   - Algolia (Alkosto, Ktronix): API de navegación del índice, paginada.
-   - Falabella: pendiente. Hoy solo hay búsqueda en HTML; hay que investigar su API.
+   - Algolia (Alkosto, Ktronix): la llave pública no deja navegar el índice y cada consulta da
+     1.000 resultados como máximo, así que también se divide por rangos de precio.
+   - Falabella: no tiene API pública. Se recorren sus páginas de categoría, que traen los
+     productos en `__NEXT_DATA__`, con el filtro de vendedor.
 2. **Normaliza y une.** Si el producto tiene un EAN válido, se une por EAN. Las tiendas
    también ponen códigos internos en ese campo, por eso se exige el dígito de control. Sin
    EAN válido, cada oferta queda como producto aparte; unir por nombre y tamaño está
@@ -264,7 +266,32 @@ node scripts/catalogo/repartir.mjs <carpeta>            # deja categorias-taxco.
 - Carulla: 44.152 productos propios de 970.227 (`filtro`, igual que Éxito). Copia completa.
 - Carulla y Olímpica respondieron 500 en la primera página de un rango grande y la copia se
   detenía; ahora el rango se divide y sigue.
-- Faltan D1, Easy, Alkosto, Ktronix y Falabella.
+
+### Resultados: D1, Easy, Alkosto, Ktronix y Falabella (Bogotá, 2026-12-27)
+
+```bash
+node scripts/catalogo/sync-vtex.mjs <d1|easy> <carpeta>
+node scripts/catalogo/sync-algolia.mjs <alkosto|ktronix> <carpeta>
+node scripts/catalogo/sync-falabella.mjs falabella <carpeta>
+node scripts/catalogo/cargar-local.mjs <carpeta> <contenedor>   # la tienda, sin categorías
+node scripts/catalogo/mapear.mjs <carpeta> <contenedor>         # propone taxonomia/mapeo-<tienda>-taxco.csv
+node scripts/catalogo/repartir.mjs <carpeta>                    # después de revisar el mapeo
+node scripts/catalogo/cargar-local.mjs <carpeta> <contenedor>   # ahora con categorías
+```
+
+@@TABLA@@
+
+- **Easy** tiene 18.288 fichas sin precio. No caben en una consulta y no sirven para comparar, así
+  que se copia solo lo que tiene precio (`soloConPrecio`).
+- **Alkosto y Ktronix** son del mismo grupo: todo lo que copiamos de Ktronix también está en
+  Alkosto. **Easy y Jumbo** también lo son: comparten 7.872 productos y 6.424 cuestan lo mismo.
+- **Falabella** no publica códigos de barras. Sus productos salen en las categorías, pero como
+  tarjeta aparte, sin compararse con el mismo producto de otra tienda. Se copia solo lo que vende
+  Falabella, igual que en Éxito y Carulla. TaxCo salió de su árbol, así que sus categorías se
+  ubican nombre por nombre.
+- `mapear.mjs` propone la sección de cada categoría y se revisa a mano. No pisa lo revisado.
+- Jumbo publica garantías como «6M Ge Tv Plasma Lcd Led 1 Hasta 800.000»: salían de primeras en
+  Televisores. `esServicio` ya las reconoce.
 
 ### Páginas de categoría desde el catálogo (solo en local, 2026-12-27)
 
@@ -281,8 +308,9 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
   ciudad no es Bogotá, la página busca en vivo como antes.
 - Una tarjeta por producto, con la tienda más barata y el precio de las demás. Filtros, orden y
   páginas se resuelven en la base (`/api/categoria`): 0,1 s en una hoja y 0,3 s en Moda (25.169).
-- D1, Easy, Alkosto, Ktronix y Falabella se buscan en vivo (10 min en memoria) y se unen por
-  código de barras. Si tardan más de 1,5 s la página sale sin ellas y el navegador las suma.
+- Las nueve tiendas están copiadas (`TIENDAS_COPIADAS`), así que en Bogotá la página ya no busca
+  en vivo. Si se saca una de esa lista, se vuelve a buscar en vivo (10 min en memoria) y se une
+  por código de barras.
 - El árbol antepone la sección a 684 términos de búsqueda («semillas arroz»), y ninguna tienda
   titula así. `consultaViva` la quita en este camino; la búsqueda en vivo de siempre la conserva.
 - Pendiente para publicar: pasar tablas, datos y `plp.sql` a Supabase, y programar las copias.

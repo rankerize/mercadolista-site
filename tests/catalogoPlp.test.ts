@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { findCity } from '../src/lib/cities';
-import { consultaViva, ean13, ofertasVivas, paginaCatalogo } from '../src/lib/catalogoPlp';
+import { TIENDAS_COPIADAS, consultaViva, ean13, ofertasVivas, paginaCatalogo } from '../src/lib/catalogoPlp';
+// @ts-expect-error: script de Node sin tipos
+import { TIENDAS } from '../scripts/catalogo/tiendas.mjs';
 import type { Offer, StoreOutcome } from '../src/lib/types';
 
 vi.mock('../src/lib/providers', () => ({ searchWithAlternates: vi.fn(async () => []) }));
@@ -30,6 +32,10 @@ describe('Página de categoría desde el catálogo', () => {
     expect(ean13('07702511000014')).toBe('7702511000014');
     expect(ean13('ABC')).toBeNull();
     expect(ean13(null)).toBeNull();
+  });
+
+  it('toda tienda que se deja de buscar en vivo tiene quien la copie', () => {
+    expect([...TIENDAS_COPIADAS].sort()).toEqual(Object.keys(TIENDAS).sort());
   });
 
   it('en vivo solo acepta lo que coincide y descarta garantías', () => {

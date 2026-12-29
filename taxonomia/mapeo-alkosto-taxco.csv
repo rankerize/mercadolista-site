@@ -1,0 +1,272 @@
+alkosto_id,alkosto_ruta,taxco_slugPath,confianza,origen,score
+Accesorios Automotores > Accesorios Carro > Cubre Autos,Accesorios Automotores > Accesorios Carro > Cubre Autos,automotriz/accesorios-para-carro,revisado_ok,heredado,
+Accesorios Automotores > Accesorios Carro > Cubretimones,Accesorios Automotores > Accesorios Carro > Cubretimones,automotriz/accesorios-para-carro,revisado_ok,heredado,
+Accesorios Automotores > Accesorios Carro > Herramienta Automotríz,Accesorios Automotores > Accesorios Carro > Herramienta Automotríz,automotriz/herramientas-y-equipos-mecanico,revisado_ok,heredado,0.650
+Accesorios Automotores > Accesorios Carro > Limpieza Automotríz,Accesorios Automotores > Accesorios Carro > Limpieza Automotríz,automotriz/limpieza-para-carros,revisado_ok,heredado,0.707
+Accesorios Automotores > Accesorios Carro > Mantenimiento del Motor,Accesorios Automotores > Accesorios Carro > Mantenimiento del Motor,automotriz/liquidos-y-lubricantes,revisado_ok,heredado,0.857
+"Accesorios Automotores > Accesorios Carro > Tapetes, Maletines y Forros","Accesorios Automotores > Accesorios Carro > Tapetes, Maletines y Forros",automotriz/accesorios-para-carro,revisado_ok,heredado,
+Accesorios Automotores > Accesorios Moto > Botas,Accesorios Automotores > Accesorios Moto > Botas,automotriz/accesorios-para-motos/botas-motos,revisado_ok,directo,0.775
+Accesorios Automotores > Accesorios Moto > Cascos,Accesorios Automotores > Accesorios Moto > Cascos,automotriz/accesorios-para-motos,revisado_corregido,heredado,0.929
+Accesorios Automotores > Accesorios Moto > Chaquetas,Accesorios Automotores > Accesorios Moto > Chaquetas,automotriz/accesorios-para-motos/ropa-para-motociclistas,revisado_ok,directo,0.775
+Accesorios Automotores > Accesorios Moto > Guantes,Accesorios Automotores > Accesorios Moto > Guantes,automotriz/accesorios-para-motos/guantes-motos,revisado_ok,directo,1.000
+Accesorios Automotores > Accesorios Moto > Maletas y Maleteros Moto,Accesorios Automotores > Accesorios Moto > Maletas y Maleteros Moto,automotriz/accesorios-para-motos/otros-accesorios-motos,revisado_ok,directo,
+Accesorios Automotores > Accesorios Moto > Productos de Protección,Accesorios Automotores > Accesorios Moto > Productos de Protección,automotriz/accesorios-para-motos/equipamiento-motos,revisado_ok,directo,
+Accesorios Automotores > Accesorios Moto > Ropa Casual,Accesorios Automotores > Accesorios Moto > Ropa Casual,automotriz/accesorios-para-motos/ropa-para-motociclistas,revisado_ok,directo,
+Accesorios Automotores > Accesorios para Vehículos Eléctricos,Accesorios Automotores > Accesorios para Vehículos Eléctricos,automotriz,revisado_ok,heredado,
+Accesorios Automotores > Baterías de Carro,Accesorios Automotores > Baterías de Carro,automotriz/repuestos-y-autopartes/baterias-para-carro,revisado_ok,directo,0.400
+Accesorios de Electrónica > Accesorios Audio,Accesorios de Electrónica > Accesorios Audio,tecnologia/audio/accesorios-audio,revisado_ok,heredado,0.900
+Accesorios de Electrónica > Accesorios Audio > Bases Parlantes,Accesorios de Electrónica > Accesorios Audio > Bases Parlantes,tecnologia/audio/accesorios-audio,revisado_ok,heredado,
+"Accesorios de Electrónica > Accesorios Audio > Cover, Estuches y Maletines Audio","Accesorios de Electrónica > Accesorios Audio > Cover, Estuches y Maletines Audio",tecnologia/audio/accesorios-audio,revisado_ok,heredado,
+Accesorios de Electrónica > Accesorios Audio > Micrófonos,Accesorios de Electrónica > Accesorios Audio > Micrófonos,tecnologia/audio,revisado_ok,heredado,0.769
+Accesorios de Electrónica > Accesorios Cámaras,Accesorios de Electrónica > Accesorios Cámaras,tecnologia/fotografia/accesorios-de-fotografia,revisado_ok,heredado,1.000
+"Accesorios de Electrónica > Accesorios Celulares y Tabletas > Carcasas, Estuches Y Protectores","Accesorios de Electrónica > Accesorios Celulares y Tabletas > Carcasas, Estuches Y Protectores",tecnologia,revisado_ok,heredado,
+Accesorios de Electrónica > Accesorios Celulares y Tabletas > Otros Accesorios Celular-Tablet,Accesorios de Electrónica > Accesorios Celulares y Tabletas > Otros Accesorios Celular-Tablet,tecnologia/telefonia/accesorios-celulares,revisado_ok,heredado,0.900
+Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Audifonos y Parlantes Gamers,Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Audifonos y Parlantes Gamers,tecnologia/zona-gamer/computacion-gamer,revisado_ok,heredado,1.000
+Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Controles PC Gaming,Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Controles PC Gaming,tecnologia/zona-gamer/computacion-gamer,revisado_ok,heredado,
+Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Micrófonos Gamers,Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Micrófonos Gamers,tecnologia/zona-gamer/computacion-gamer,revisado_ok,heredado,0.820
+Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Morrales y Maletines Gamers,Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Morrales y Maletines Gamers,tecnologia/computadores,revisado_ok,heredado,1.000
+Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Mouse y Pad Mouse Gamers,Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Mouse y Pad Mouse Gamers,tecnologia/zona-gamer/computacion-gamer,revisado_ok,heredado,0.750
+Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Teclados Gamers,Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Teclados Gamers,tecnologia/zona-gamer/computacion-gamer,revisado_ok,heredado,0.820
+Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Timones y Palancas Gamers,Accesorios de Electrónica > Accesorios Computadores > Accesorios Gaming > Timones y Palancas Gamers,tecnologia/zona-gamer/computacion-gamer,revisado_ok,heredado,
+Accesorios de Electrónica > Accesorios Computadores > Discos Duros,Accesorios de Electrónica > Accesorios Computadores > Discos Duros,tecnologia/computadores/almacenamiento,revisado_ok,heredado,0.880
+"Accesorios de Electrónica > Accesorios Computadores > Maletines, Morrales y Fundas","Accesorios de Electrónica > Accesorios Computadores > Maletines, Morrales y Fundas",tecnologia/computadores,revisado_ok,heredado,
+"Accesorios de Electrónica > Accesorios Computadores > Periféricos > Apuntadores, Presentadores","Accesorios de Electrónica > Accesorios Computadores > Periféricos > Apuntadores, Presentadores",,sin,,
+Accesorios de Electrónica > Accesorios Computadores > Periféricos > Combos de Periféricos,Accesorios de Electrónica > Accesorios Computadores > Periféricos > Combos de Periféricos,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,0.750
+Accesorios de Electrónica > Accesorios Computadores > Periféricos > HUB,Accesorios de Electrónica > Accesorios Computadores > Periféricos > HUB,,sin,,
+Accesorios de Electrónica > Accesorios Computadores > Periféricos > Mouse,Accesorios de Electrónica > Accesorios Computadores > Periféricos > Mouse,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,0.707
+Accesorios de Electrónica > Accesorios Computadores > Periféricos > Parlantes Computadores,Accesorios de Electrónica > Accesorios Computadores > Periféricos > Parlantes Computadores,tecnologia/audio,revisado_ok,heredado,1.000
+Accesorios de Electrónica > Accesorios Computadores > Periféricos > Soportes y Bases Para Computador,Accesorios de Electrónica > Accesorios Computadores > Periféricos > Soportes y Bases Para Computador,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,1.000
+Accesorios de Electrónica > Accesorios Computadores > Periféricos > Teclados,Accesorios de Electrónica > Accesorios Computadores > Periféricos > Teclados,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,0.750
+Accesorios de Electrónica > Accesorios Computadores > Periféricos > Webcam,Accesorios de Electrónica > Accesorios Computadores > Periféricos > Webcam,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,0.880
+Accesorios de Electrónica > Accesorios Para Deporte y Salud,Accesorios de Electrónica > Accesorios Para Deporte y Salud,tecnologia,revisado_ok,heredado,0.617
+Accesorios de Electrónica > Accesorios Tv y Video > Antenas,Accesorios de Electrónica > Accesorios Tv y Video > Antenas,tecnologia/televisores-y-video/accesorios-tv,revisado_ok,heredado,1.000
+Accesorios de Electrónica > Accesorios Tv y Video > Bases y Soportes Tv,Accesorios de Electrónica > Accesorios Tv y Video > Bases y Soportes Tv,tecnologia/televisores-y-video/accesorios-tv/soportes-para-tv,revisado_ok,directo,1.000
+Accesorios de Electrónica > Baterías Externas PowerBank,Accesorios de Electrónica > Baterías Externas PowerBank,tecnologia/telefonia/accesorios-celulares,revisado_ok,heredado,0.800
+"Accesorios de Electrónica > Cables, Cargadores, Adaptadores","Accesorios de Electrónica > Cables, Cargadores, Adaptadores",tecnologia,revisado_ok,heredado,0.944
+Accesorios de Electrónica > Pilas Recargables,Accesorios de Electrónica > Pilas Recargables,electricidad/pilas-y-baterias,revisado_ok,directo,1.000
+"Accesorios de Electrónica > Reguladores Voltaje, UPS, Multitomas","Accesorios de Electrónica > Reguladores Voltaje, UPS, Multitomas",electricidad,revisado_ok,heredado,
+Accesorios de Electrónica > USB y Tarjetas de Memoria,Accesorios de Electrónica > USB y Tarjetas de Memoria,tecnologia/computadores/almacenamiento,revisado_ok,heredado,
+Audio > Audífonos,Audio > Audífonos,tecnologia/audio/audifonos,revisado_ok,heredado,0.983
+Audio > Audio Para el Hogar > Amplificadores,Audio > Audio Para el Hogar > Amplificadores,tecnologia/audio/hi-fi/amplificadores,revisado_ok,directo,0.500
+Audio > Audio Para el Hogar > Barras de Sonido,Audio > Audio Para el Hogar > Barras de Sonido,tecnologia/audio/barras-de-sonido,revisado_ok,heredado,0.864
+Audio > Audio Para el Hogar > Equipos de Sonido,Audio > Audio Para el Hogar > Equipos de Sonido,tecnologia/audio/equipos-de-sonido-y-karaokes,revisado_ok,heredado,1.000
+Audio > Audio Para el Hogar > Parlantes y Subwoofer,Audio > Audio Para el Hogar > Parlantes y Subwoofer,tecnologia/audio,revisado_ok,heredado,0.889
+Audio > Car Audio,Audio > Car Audio,automotriz/audio-y-video-para-carros,revisado_ok,heredado,
+"Audio > Radios, Reproductores y Grabadoras","Audio > Radios, Reproductores y Grabadoras",tecnologia/audio,revisado_ok,heredado,
+Cámaras > Cámaras de Acción,Cámaras > Cámaras de Acción,tecnologia/fotografia/camaras-deportivas,revisado_ok,heredado,1.000
+Cámaras > Cámaras Fotográficas,Cámaras > Cámaras Fotográficas,tecnologia/fotografia,revisado_ok,heredado,0.767
+Cámaras > Drones,Cámaras > Drones,tecnologia/fotografia/drones-y-accesorios/drones,revisado_ok,directo,0.850
+Casa Inteligente - Domótica > Cámaras Seguridad,Casa Inteligente - Domótica > Cámaras Seguridad,tecnologia/smart-home/camaras-de-seguridad-y-vigilancia,revisado_ok,heredado,0.750
+Casa Inteligente - Domótica > Cerraduras Inteligentes,Casa Inteligente - Domótica > Cerraduras Inteligentes,ferreteria/cerraduras-y-herrajes/chapas-de-puerta-y-cerraduras,revisado_ok,heredado,1.000
+Casa Inteligente - Domótica > Iluminación y Electricidad > Bombillos Inteligentes,Casa Inteligente - Domótica > Iluminación y Electricidad > Bombillos Inteligentes,tecnologia/smart-home/iluminacion-inteligente,revisado_ok,directo,0.429
+Casa Inteligente - Domótica > Iluminación y Electricidad > Switches Inteligentes,Casa Inteligente - Domótica > Iluminación y Electricidad > Switches Inteligentes,tecnologia/smart-home/interruptores-inteligentes,revisado_ok,directo,
+Casa Inteligente - Domótica > Iluminación y Electricidad > Tomacorrientes Inteligentes,Casa Inteligente - Domótica > Iluminación y Electricidad > Tomacorrientes Inteligentes,tecnologia/smart-home,revisado_ok,heredado,
+Casa Inteligente - Domótica > Otros Dispositivos Inteligentes,Casa Inteligente - Domótica > Otros Dispositivos Inteligentes,tecnologia/smart-home,revisado_ok,heredado,
+Casa Inteligente - Domótica > Redes Y WiFi > Extensores Señal,Casa Inteligente - Domótica > Redes Y WiFi > Extensores Señal,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,
+Casa Inteligente - Domótica > Redes Y WiFi > Routers,Casa Inteligente - Domótica > Redes Y WiFi > Routers,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,0.750
+Casa Inteligente - Domótica > Redes Y WiFi > Switches de Red,Casa Inteligente - Domótica > Redes Y WiFi > Switches de Red,tecnologia/computadoras/accesorios-de-computacion-y-perifericos,revisado_ok,heredado,
+Casa Inteligente - Domótica > Sensores,Casa Inteligente - Domótica > Sensores,tecnologia/smart-home,revisado_ok,heredado,1.000
+Celulares > SIM Cards,Celulares > SIM Cards,tecnologia/telefonia/accesorios-celulares/sim-card,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares Honor,Celulares > Smartphones > Celulares Honor,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares Huawei,Celulares > Smartphones > Celulares Huawei,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,
+Celulares > Smartphones > Celulares Infinix,Celulares > Smartphones > Celulares Infinix,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares iPhone,Celulares > Smartphones > Celulares iPhone,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares Kalley,Celulares > Smartphones > Celulares Kalley,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,
+Celulares > Smartphones > Celulares Motorola,Celulares > Smartphones > Celulares Motorola,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares Nubia,Celulares > Smartphones > Celulares Nubia,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,
+Celulares > Smartphones > Celulares OPPO,Celulares > Smartphones > Celulares OPPO,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares Poco,Celulares > Smartphones > Celulares Poco,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,
+Celulares > Smartphones > Celulares REALME,Celulares > Smartphones > Celulares REALME,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares Samsung,Celulares > Smartphones > Celulares Samsung,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares TCL,Celulares > Smartphones > Celulares TCL,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,
+Celulares > Smartphones > Celulares TECNO,Celulares > Smartphones > Celulares TECNO,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares Vivo,Celulares > Smartphones > Celulares Vivo,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Celulares > Smartphones > Celulares Xiaomi,Celulares > Smartphones > Celulares Xiaomi,tecnologia/telefonia/celulares-y-telefonos/smartphones,revisado_ok,directo,1.000
+Colchones > Doble,Colchones > Doble,dormitorio/colchones/colchon-doble,revisado_ok,directo,0.650
+Colchones > King,Colchones > King,dormitorio/colchones/colchon-king,revisado_ok,directo,1.000
+Colchones > Queen,Colchones > Queen,dormitorio/colchones/colchon-queen,revisado_ok,directo,0.650
+Colchones > Semidoble,Colchones > Semidoble,dormitorio/colchones/colchon-semidoble,revisado_ok,directo,0.650
+Colchones > Sencillo,Colchones > Sencillo,dormitorio/colchones/colchones-sencillos,revisado_ok,directo,1.000
+Computadores y Tablet > Computadores Escritorio y All in One,Computadores y Tablet > Computadores Escritorio y All in One,tecnologia/computadores,revisado_ok,heredado,1.000
+Computadores y Tablet > Computadores Portátiles > Portátiles Gaming,Computadores y Tablet > Computadores Portátiles > Portátiles Gaming,tecnologia/computadores/computadores-portatiles,revisado_ok,directo,1.000
+Computadores y Tablet > Computadores Portátiles > Portátiles Laptops y Convertibles 2 en 1,Computadores y Tablet > Computadores Portátiles > Portátiles Laptops y Convertibles 2 en 1,tecnologia/computadores/computadores-portatiles,revisado_ok,directo,1.000
+Computadores y Tablet > Impresión > Impresoras y Multifuncionales,Computadores y Tablet > Impresión > Impresoras y Multifuncionales,tecnologia/computadores/impresoras-y-tintas,revisado_ok,heredado,1.000
+Computadores y Tablet > Impresión > Resmas Papel,Computadores y Tablet > Impresión > Resmas Papel,libros-papeleria-y-celebraciones/articulos-de-escritorio-y-papeleria/papeles,revisado_ok,heredado,
+"Computadores y Tablet > Impresión > Tintas, Tóner y Cartuchos","Computadores y Tablet > Impresión > Tintas, Tóner y Cartuchos",tecnologia/computadoras/impresoras-y-tintas/suministros-de-impresion,revisado_ok,heredado,0.925
+Computadores y Tablet > Monitores,Computadores y Tablet > Monitores,tecnologia/computadores/monitores-para-pc,revisado_ok,directo,1.000
+Computadores y Tablet > Proyectores y Videobeam,Computadores y Tablet > Proyectores y Videobeam,tecnologia/televisores-y-video/proyector-de-video,revisado_ok,heredado,
+Computadores y Tablet > Tabletas y iPads,Computadores y Tablet > Tabletas y iPads,tecnologia/computadores/tablets,revisado_ok,directo,1.000
+Consumo > Anchetas,Consumo > Anchetas,alimentos-y-bebidas,revisado_ok,heredado,
+Consumo > Bebé,Consumo > Bebé,mundo-bebe,revisado_ok,heredado,
+Consumo > Mascotas,Consumo > Mascotas,mascotas,revisado_ok,heredado,1.000
+Deportes > Ejercicio y Fitness > Accesorios Deportivos,Deportes > Ejercicio y Fitness > Accesorios Deportivos,deportes-y-aire-libre,revisado_ok,heredado,0.947
+Deportes > Ejercicio y Fitness > Bancos y Plataformas Deportivas,Deportes > Ejercicio y Fitness > Bancos y Plataformas Deportivas,deportes-y-aire-libre/fitness-y-gimnasio-en-casa,revisado_ok,heredado,
+Deportes > Ejercicio y Fitness > Bicicletas Spinning y Estáticas,Deportes > Ejercicio y Fitness > Bicicletas Spinning y Estáticas,deportes-y-aire-libre/fitness-y-gimnasio-en-casa/multigimnasio/bicicleta-spinning,revisado_ok,directo,1.000
+Deportes > Ejercicio y Fitness > Caminadoras y Trotadoras,Deportes > Ejercicio y Fitness > Caminadoras y Trotadoras,deportes-y-aire-libre/fitness-y-gimnasio-en-casa/multigimnasio/trotadoras-y-caminadoras,revisado_ok,directo,1.000
+Deportes > Ejercicio y Fitness > Elípticas,Deportes > Ejercicio y Fitness > Elípticas,deportes-y-aire-libre/fitness-y-gimnasio-en-casa/multigimnasio/elipticas,revisado_ok,directo,0.429
+Deportes > Ejercicio y Fitness > Multigimnasios,Deportes > Ejercicio y Fitness > Multigimnasios,deportes-y-aire-libre/fitness-y-gimnasio-en-casa/multigimnasio,revisado_ok,heredado,0.925
+Deportes > Ejercicio y Recreación Aire Libre,Deportes > Ejercicio y Recreación Aire Libre,deportes-y-aire-libre,revisado_ok,heredado,
+Deportes > Movilidad > Accesorios Para Movilidad,Deportes > Movilidad > Accesorios Para Movilidad,deportes-y-aire-libre,revisado_ok,heredado,
+Deportes > Movilidad > Bicicletas Eléctricas,Deportes > Movilidad > Bicicletas Eléctricas,deportes-y-aire-libre/ciclismo/bicicletas/bicicletas-electricas,revisado_ok,directo,0.750
+Deportes > Movilidad > Patinetas Eléctricas,Deportes > Movilidad > Patinetas Eléctricas,deportes-y-aire-libre/electromovilidad/patinetas-electricas,revisado_ok,directo,0.925
+Electrodomésticos > Accesorios y Repuestos,Electrodomésticos > Accesorios y Repuestos,electrohogar,revisado_ok,heredado,0.900
+Electrodomésticos > Climatización > Aires Acondicionados,Electrodomésticos > Climatización > Aires Acondicionados,electrohogar/climatizacion/aire-acondicionado,revisado_ok,heredado,1.000
+Electrodomésticos > Climatización > Calentadores,Electrodomésticos > Climatización > Calentadores,cocina-y-bano/bano/calentadores-de-agua,revisado_ok,heredado,0.905
+Electrodomésticos > Climatización > Duchas Eléctricas,Electrodomésticos > Climatización > Duchas Eléctricas,cocina-y-bano/bano/calentadores-de-agua/duchas-electricas,revisado_ok,directo,1.000
+Electrodomésticos > Climatización > Ventiladores y Calefactores,Electrodomésticos > Climatización > Ventiladores y Calefactores,electrohogar/climatizacion,revisado_ok,heredado,0.762
+Electrodomésticos > Cocina > Estufas de Piso y Mesa,Electrodomésticos > Cocina > Estufas de Piso y Mesa,electrohogar/linea-blanca/cocina,revisado_ok,heredado,0.744
+Electrodomésticos > Cocina > Línea de Empotre > Campanas Extractoras,Electrodomésticos > Cocina > Línea de Empotre > Campanas Extractoras,electrohogar/linea-blanca/cocina/campanas-de-cocina,revisado_ok,directo,0.792
+Electrodomésticos > Cocina > Línea de Empotre > Estufas de empotrar,Electrodomésticos > Cocina > Línea de Empotre > Estufas de empotrar,electrohogar/linea-blanca/cocina,revisado_ok,heredado,0.792
+Electrodomésticos > Cocina > Línea de Empotre > Hornos de Empotrar,Electrodomésticos > Cocina > Línea de Empotre > Hornos de Empotrar,electrohogar/linea-blanca/cocina,revisado_ok,heredado,1.000
+Electrodomésticos > Cocina > Línea de Empotre > Lavavajillas,Electrodomésticos > Cocina > Línea de Empotre > Lavavajillas,electrohogar/linea-blanca/lavado/lavavajillas,revisado_ok,directo,1.000
+Electrodomésticos > Lavado > Lavadora-Secadora y Torres,Electrodomésticos > Lavado > Lavadora-Secadora y Torres,electrohogar/linea-blanca/lavado/lavadoras-secadoras,revisado_ok,directo,1.000
+Electrodomésticos > Lavado > Lavadoras,Electrodomésticos > Lavado > Lavadoras,electrohogar/linea-blanca/lavado/lavadoras,revisado_ok,directo,1.000
+Electrodomésticos > Lavado > Secadoras,Electrodomésticos > Lavado > Secadoras,electrohogar/linea-blanca/lavado,revisado_ok,heredado,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Aspiradoras,Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Aspiradoras,electrohogar/aspirado-y-limpieza/aspiradoras,revisado_ok,heredado,0.906
+Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Combos del Hogar,Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Combos del Hogar,electrohogar,revisado_ok,heredado,
+Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Hidrolavadoras,Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Hidrolavadoras,automotriz/limpieza-para-carros/hidrolavado-y-accesorios/hidrolavadoras,revisado_ok,directo,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Maquinas Coser,Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Maquinas Coser,musica-y-pasatiempos/tejido-bordado-y-costura/maquinas-de-coser,revisado_ok,heredado,0.800
+Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Planchas Ropa,Electrodomésticos > Pequeños Electrodomésticos > Cuidado del Hogar > Planchas Ropa,electrohogar/linea-blanca/planchas,revisado_ok,heredado,0.962
+Electrodomésticos > Pequeños Electrodomésticos > Cuidado Personal > Afeitadoras y Depiladoras,Electrodomésticos > Pequeños Electrodomésticos > Cuidado Personal > Afeitadoras y Depiladoras,belleza-higiene-y-salud/tecnologia-para-la-belleza,revisado_ok,heredado,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Cuidado Personal > Combos de Cuidado Personal,Electrodomésticos > Pequeños Electrodomésticos > Cuidado Personal > Combos de Cuidado Personal,belleza-higiene-y-salud/tecnologia-para-la-belleza,revisado_ok,directo,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Cuidado Personal > Otros Productos de Salud y Bienestar,Electrodomésticos > Pequeños Electrodomésticos > Cuidado Personal > Otros Productos de Salud y Bienestar,belleza-higiene-y-salud,revisado_ok,directo,1.000
+"Electrodomésticos > Pequeños Electrodomésticos > Cuidado Personal > Planchas, Secadores de Cabello y Cepillos de Aire","Electrodomésticos > Pequeños Electrodomésticos > Cuidado Personal > Planchas, Secadores de Cabello y Cepillos de Aire",belleza-higiene-y-salud/tecnologia-para-la-belleza,revisado_ok,heredado,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Batidoras,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Batidoras,electrohogar/electrodomesticos-cocina/batidoras,revisado_ok,heredado,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Cafeteras Expresso y de Goteo,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Cafeteras Expresso y de Goteo,electrohogar/electrodomesticos-cocina/cafeteras-electricas,revisado_ok,heredado,0.949
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Combos de Preparación de Alimentos,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Combos de Preparación de Alimentos,electrohogar/electrodomesticos-cocina,revisado_ok,heredado,
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Exprimidores y Extractores Jugos,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Exprimidores y Extractores Jugos,electrohogar/electrodomesticos-cocina/exprimidores-y-extractores,revisado_ok,directo,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Freidoras de Aire,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Freidoras de Aire,electrohogar/electrodomesticos-cocina/freidoras,revisado_ok,heredado,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Hornos Tostadores,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Hornos Tostadores,electrohogar/electrodomesticos-cocina,revisado_ok,heredado,0.800
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Licuadoras,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Licuadoras,electrohogar/electrodomesticos-cocina/licuadoras,revisado_ok,directo,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Microondas,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Microondas,electrohogar/electrodomesticos-cocina/microondas,revisado_ok,directo,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Ollas Arroceras,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Ollas Arroceras,electrohogar/electrodomesticos-cocina/ollas-multiuso-y-arroceras,revisado_ok,heredado,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Ollas Multifuncionales,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Ollas Multifuncionales,electrohogar/electrodomesticos-cocina/ollas-multiuso-y-arroceras/ollas-multifuncionales,revisado_ok,directo,1.000
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Otros Productos de Preparación,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Otros Productos de Preparación,electrohogar/electrodomesticos-cocina,revisado_ok,heredado,0.889
+Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Sandwicheras y Wafleras,Electrodomésticos > Pequeños Electrodomésticos > Preparación de Alimentos > Sandwicheras y Wafleras,electrohogar/electrodomesticos-cocina,revisado_ok,heredado,1.000
+Electrodomésticos > Refrigeración > Congeladores,Electrodomésticos > Refrigeración > Congeladores,electrohogar/linea-blanca/refrigeracion/congeladores,revisado_ok,directo,1.000
+Electrodomésticos > Refrigeración > Dispensadores Agua,Electrodomésticos > Refrigeración > Dispensadores Agua,electrohogar/electrodomesticos-cocina/dispensadores-de-agua,revisado_ok,directo,1.000
+Electrodomésticos > Refrigeración > Máquinas Fabricadoras Hielo,Electrodomésticos > Refrigeración > Máquinas Fabricadoras Hielo,electrohogar/linea-blanca/refrigeracion,revisado_ok,heredado,
+Electrodomésticos > Refrigeración > Nevecones,Electrodomésticos > Refrigeración > Nevecones,electrohogar/linea-blanca/refrigeracion/neveras/nevecones,revisado_ok,directo,1.000
+Electrodomésticos > Refrigeración > Neveras,Electrodomésticos > Refrigeración > Neveras,electrohogar/linea-blanca/refrigeracion/neveras,revisado_ok,heredado,0.980
+"Electrodomésticos > Refrigeración > Vineras, Minibares y Mini Neveras","Electrodomésticos > Refrigeración > Vineras, Minibares y Mini Neveras",electrohogar/linea-blanca/refrigeracion,revisado_ok,heredado,1.000
+Electrodomésticos > Teléfonos Fijos,Electrodomésticos > Teléfonos Fijos,tecnologia/telefonia/telefonia-fija,revisado_ok,directo,
+Hogar > Decoración > Cojines,Hogar > Decoración > Cojines,decohogar/decoracion/cojines,revisado_ok,directo,1.000
+Hogar > Decoración > Espejos,Hogar > Decoración > Espejos,decohogar/decoracion/decoracion-de-muro/espejos,revisado_ok,directo,1.000
+"Hogar > Decoración > Flores, Floreros y Macetas","Hogar > Decoración > Flores, Floreros y Macetas",decohogar/decoracion,revisado_ok,heredado,
+Hogar > Decoración > Otros Decoración,Hogar > Decoración > Otros Decoración,decohogar/decoracion,revisado_ok,heredado,1.000
+Hogar > Decoración > Tapetes,Hogar > Decoración > Tapetes,decohogar/decoracion/alfombras-y-tapetes,revisado_ok,heredado,0.500
+Hogar > Organización y Aseo > Cajas Organizadoras,Hogar > Organización y Aseo > Cajas Organizadoras,muebles-y-organizacion/organizacion/cajas-organizadoras-y-canastos,revisado_ok,heredado,0.667
+Hogar > Organización y Aseo > Canecas y Papeleras,Hogar > Organización y Aseo > Canecas y Papeleras,aseo-y-limpieza/utensilios-de-aseo,revisado_ok,heredado,0.800
+Hogar > Organización y Aseo > Lavado y Planchado > Forros de Lavadora,Hogar > Organización y Aseo > Lavado y Planchado > Forros de Lavadora,aseo-y-limpieza/lavado-y-planchado/accesorios-de-lavanderia,revisado_ok,directo,
+Hogar > Organización y Aseo > Maletas Viaje,Hogar > Organización y Aseo > Maletas Viaje,maleteria-y-viajes/maletas-de-viaje,revisado_ok,heredado,0.900
+Hogar > Organización y Aseo > Mesas de Planchar y Tendederos,Hogar > Organización y Aseo > Mesas de Planchar y Tendederos,aseo-y-limpieza/lavado-y-planchado,revisado_ok,heredado,
+Hogar > Organización y Aseo > Otros Accesorios de Organización,Hogar > Organización y Aseo > Otros Accesorios de Organización,muebles-y-organizacion/organizacion,revisado_ok,heredado,
+Juguetes > Bloques de armar,Juguetes > Bloques de armar,ninos-y-jugueteria/juguetes,revisado_ok,heredado,1.000
+Juguetes > Figuras de Acción,Juguetes > Figuras de Acción,ninos-y-jugueteria/juguetes/figuras-de-accion-y-coleccionables,revisado_ok,heredado,0.731
+Juguetes > Juegos de Mesa y Rompecabezas,Juguetes > Juegos de Mesa y Rompecabezas,ninos-y-jugueteria/juguetes,revisado_ok,heredado,0.717
+Juguetes > Juegos de Rol > Juegos de Belleza,Juguetes > Juegos de Rol > Juegos de Belleza,ninos-y-jugueteria/juguetes/munecas-y-accesorios,revisado_ok,heredado,1.000
+Juguetes > Juegos de Rol > Juguetes de Profesiones,Juguetes > Juegos de Rol > Juguetes de Profesiones,ninos-y-jugueteria/juguetes,revisado_ok,heredado,0.833
+Juguetes > Juegos de Rol > Juguetes Musicales,Juguetes > Juegos de Rol > Juguetes Musicales,ninos-y-jugueteria/juguetes,revisado_ok,heredado,
+Juguetes > Juegos y Deportes de Exterior > Deportivos,Juguetes > Juegos y Deportes de Exterior > Deportivos,ninos-y-jugueteria,revisado_ok,heredado,
+Juguetes > Juegos y Deportes de Exterior > Drones y Juguetes Voladores,Juguetes > Juegos y Deportes de Exterior > Drones y Juguetes Voladores,ninos-y-jugueteria/juguetes,revisado_ok,heredado,
+Juguetes > Juegos y Deportes de Exterior > Montables y Triciclos,Juguetes > Juegos y Deportes de Exterior > Montables y Triciclos,ninos-y-jugueteria,revisado_ok,heredado,1.000
+"Juguetes > Juegos y Deportes de Exterior > Patines, Patinetas y Scooter","Juguetes > Juegos y Deportes de Exterior > Patines, Patinetas y Scooter",deportes-y-aire-libre/patinetas-skate-y-patines,revisado_ok,heredado,0.778
+Juguetes > Juegos y Deportes de Exterior > Playa y Piscina,Juguetes > Juegos y Deportes de Exterior > Playa y Piscina,jardin-y-terraza/piscinas-spa-e-inflables,revisado_ok,heredado,1.000
+Juguetes > Juguetes Bebés > Aprendizaje y Desarrollo,Juguetes > Juguetes Bebés > Aprendizaje y Desarrollo,ninos-y-jugueteria/juguetes,revisado_ok,heredado,0.925
+Juguetes > Juguetes Bebés > Gimnasios y Caminadores,Juguetes > Juguetes Bebés > Gimnasios y Caminadores,mundo-bebe/andadores-y-entretenimiento-bebe,revisado_ok,heredado,
+Juguetes > Juguetes Bebés > Musicales para Bebés,Juguetes > Juguetes Bebés > Musicales para Bebés,ninos-y-jugueteria/juguetes/juguetes-para-bebes,revisado_ok,heredado,1.000
+Juguetes > Lanzadores y Pistolas Nerf,Juguetes > Lanzadores y Pistolas Nerf,ninos-y-jugueteria/juguetes/lanzadores-de-juguetes,revisado_ok,heredado,0.778
+Juguetes > Muñecas y sus Accesorios,Juguetes > Muñecas y sus Accesorios,ninos-y-jugueteria/juguetes/munecas-y-accesorios,revisado_ok,heredado,0.767
+Juguetes > Peluches,Juguetes > Peluches,ninos-y-jugueteria/juguetes/peluches,revisado_ok,heredado,0.917
+Juguetes > Pistas y Carros > Carros a Control Remoto,Juguetes > Pistas y Carros > Carros a Control Remoto,ninos-y-jugueteria/juguetes,revisado_ok,heredado,1.000
+Juguetes > Pistas y Carros > Carros de Juguete,Juguetes > Pistas y Carros > Carros de Juguete,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete/carros-de-juguete,revisado_ok,directo,0.857
+Juguetes > Pistas y Carros > Pistas,Juguetes > Pistas y Carros > Pistas,ninos-y-jugueteria/juguetes/carros-y-pistas-de-juguete/pistas-de-carros,revisado_ok,directo,0.750
+Juguetes > Plastilina y Manualidades,Juguetes > Plastilina y Manualidades,ninos-y-jugueteria/juguetes,revisado_ok,heredado,0.929
+Llantas > Llantas Automóvil,Llantas > Llantas Automóvil,automotriz/rines-y-llantas/llantas,revisado_ok,directo,1.000
+Llantas > Llantas Camión,Llantas > Llantas Camión,automotriz/rines-y-llantas/llantas,revisado_ok,directo,
+Llantas > Llantas Camioneta,Llantas > Llantas Camioneta,automotriz/rines-y-llantas/llantas,revisado_ok,directo,
+Llantas > Llantas Moto,Llantas > Llantas Moto,automotriz/rines-y-llantas/llantas,revisado_ok,directo,0.500
+Llantas > Llantas Utilitarias,Llantas > Llantas Utilitarias,automotriz/rines-y-llantas/llantas,revisado_ok,directo,
+Mesa y cocina > Artículos Cocina > Accesorios de Cocina,Mesa y cocina > Artículos Cocina > Accesorios de Cocina,decohogar/menaje/menaje-cocina,revisado_ok,heredado,0.850
+Mesa y cocina > Artículos Cocina > Baterías - Juegos de ollas,Mesa y cocina > Artículos Cocina > Baterías - Juegos de ollas,decohogar/menaje/menaje-cocina/juego-y-bateria-de-cocina,revisado_ok,directo,1.000
+Mesa y cocina > Artículos Cocina > Cafeteras y Teteras,Mesa y cocina > Artículos Cocina > Cafeteras y Teteras,decohogar/menaje,revisado_ok,heredado,
+Mesa y cocina > Artículos Cocina > Chocolateras y Jarros,Mesa y cocina > Artículos Cocina > Chocolateras y Jarros,decohogar/menaje/menaje-cocina,revisado_ok,heredado,1.000
+"Mesa y cocina > Artículos Cocina > Coladores, Ralladores, Tablas","Mesa y cocina > Artículos Cocina > Coladores, Ralladores, Tablas",decohogar/menaje/menaje-cocina,revisado_ok,heredado,
+Mesa y cocina > Artículos Cocina > Cuchillos,Mesa y cocina > Artículos Cocina > Cuchillos,decohogar/menaje/menaje-cocina,revisado_ok,heredado,0.933
+Mesa y cocina > Artículos Cocina > Escurridor de Platos,Mesa y cocina > Artículos Cocina > Escurridor de Platos,muebles-y-organizacion/organizacion/organizacion-de-cocina,revisado_ok,heredado,0.750
+"Mesa y cocina > Artículos Cocina > Limpiones, Cogeollas y delantales","Mesa y cocina > Artículos Cocina > Limpiones, Cogeollas y delantales",decohogar/menaje/menaje-cocina,revisado_ok,heredado,
+Mesa y cocina > Artículos Cocina > Ollas A Presión,Mesa y cocina > Artículos Cocina > Ollas A Presión,decohogar/menaje/menaje-cocina/ollas/ollas-a-presion,revisado_ok,directo,1.000
+Mesa y cocina > Artículos Cocina > Ollas y Calderos,Mesa y cocina > Artículos Cocina > Ollas y Calderos,decohogar/menaje/menaje-cocina,revisado_ok,heredado,1.000
+Mesa y cocina > Artículos Cocina > Recipientes de Nevera y Despensa,Mesa y cocina > Artículos Cocina > Recipientes de Nevera y Despensa,decohogar/menaje/menaje-cocina,revisado_ok,heredado,0.750
+"Mesa y cocina > Artículos Cocina > Refractarias, Moldes y Bowls","Mesa y cocina > Artículos Cocina > Refractarias, Moldes y Bowls",decohogar/menaje/menaje-cocina,revisado_ok,heredado,
+"Mesa y cocina > Artículos Cocina > Sartenes, Cacerolas y Wok","Mesa y cocina > Artículos Cocina > Sartenes, Cacerolas y Wok",decohogar/menaje/menaje-cocina,revisado_ok,heredado,1.000
+Mesa y cocina > Artículos Cocina > Utensilios y Gadgets,Mesa y cocina > Artículos Cocina > Utensilios y Gadgets,decohogar/menaje/menaje-cocina,revisado_ok,heredado,0.833
+Mesa y cocina > Mesa > Cubiertos,Mesa y cocina > Mesa > Cubiertos,decohogar/menaje/menaje-comedor/cubiertos,revisado_ok,heredado,0.400
+Mesa y cocina > Mesa > Jarras y Dispensadores de Bebidas,Mesa y cocina > Mesa > Jarras y Dispensadores de Bebidas,decohogar/menaje/menaje-comedor,revisado_ok,heredado,0.833
+Mesa y cocina > Mesa > Juegos de Vajilla y Pieza Suelta,Mesa y cocina > Mesa > Juegos de Vajilla y Pieza Suelta,decohogar/menaje/menaje-comedor/vajillas,revisado_ok,directo,1.000
+"Mesa y cocina > Mesa > Termos, Botellas y Botilitos","Mesa y cocina > Mesa > Termos, Botellas y Botilitos",decohogar/menaje,revisado_ok,heredado,
+Mesa y cocina > Mesa > Vasos y Copas,Mesa y cocina > Mesa > Vasos y Copas,decohogar/menaje/menaje-comedor/vasos-y-copas,revisado_ok,heredado,0.941
+Muebles > Armarios,Muebles > Armarios,dormitorio/muebles-de-dormitorio,revisado_ok,heredado,
+Muebles > Bibliotecas,Muebles > Bibliotecas,muebles-y-organizacion/muebles,revisado_ok,heredado,
+Muebles > Cajoneras y Cómodas,Muebles > Cajoneras y Cómodas,dormitorio/muebles-de-dormitorio/comodas-y-cajoneras,revisado_ok,directo,1.000
+Muebles > Camas y Bases Camas,Muebles > Camas y Bases Camas,dormitorio,revisado_ok,heredado,0.500
+Muebles > Centros de Entretenimiento-Mesas TV,Muebles > Centros de Entretenimiento-Mesas TV,muebles-y-organizacion/muebles/living-sala-de-estar,revisado_ok,heredado,
+Muebles > Escritorios y Centros de Computo,Muebles > Escritorios y Centros de Computo,muebles-y-organizacion/muebles/oficina-y-escritorio,revisado_ok,heredado,
+Muebles > Exterior,Muebles > Exterior,jardin-y-terraza/terrazas/muebles-de-terraza,revisado_ok,heredado,
+Muebles > Exterior > Muebles Para Exterior,Muebles > Exterior > Muebles Para Exterior,jardin-y-terraza/terrazas/muebles-de-terraza,revisado_ok,heredado,
+Muebles > Mesas > Comedores,Muebles > Mesas > Comedores,muebles-y-organizacion/muebles/muebles-de-comedor/mesas-de-comedor,revisado_ok,directo,0.650
+Muebles > Mesas > Mesas Auxiliares Y de Centro,Muebles > Mesas > Mesas Auxiliares Y de Centro,muebles-y-organizacion/muebles/living-sala-de-estar,revisado_ok,heredado,0.571
+Muebles > Mesas > Mesas de Noche,Muebles > Mesas > Mesas de Noche,dormitorio/muebles-de-dormitorio/mesas-de-noche,revisado_ok,directo,0.500
+Muebles > Mesas > Mesas Plásticas,Muebles > Mesas > Mesas Plásticas,jardin-y-terraza/terrazas/muebles-de-terraza,revisado_ok,heredado,
+Muebles > Muebles de cocina,Muebles > Muebles de cocina,cocina-y-bano/cocina/muebles-de-cocina,revisado_ok,heredado,0.500
+Muebles > Repisas,Muebles > Repisas,muebles-y-organizacion/muebles/living-sala-de-estar/muebles-organizadores/repisas,revisado_ok,heredado,0.500
+Muebles > Sillas > Sillas de Bar,Muebles > Sillas > Sillas de Bar,muebles-y-organizacion/muebles/muebles-de-comedor/bar/pisos-y-sillas-de-bar,revisado_ok,directo,0.500
+Muebles > Sillas > Sillas de Diseño y Comedor,Muebles > Sillas > Sillas de Diseño y Comedor,muebles-y-organizacion/muebles/muebles-de-comedor/sillas-de-comedor,revisado_ok,directo,0.692
+Muebles > Sillas > Sillas de Oficina,Muebles > Sillas > Sillas de Oficina,muebles-y-organizacion/muebles/oficina-y-escritorio/sillas-de-escritorio-y-oficina,revisado_ok,directo,0.767
+Muebles > Sillas > Sillas Gamer,Muebles > Sillas > Sillas Gamer,muebles-y-organizacion/muebles/oficina-y-escritorio/sillas-gamer,revisado_ok,directo,0.600
+Muebles > Sillas > Sillas Plásticas,Muebles > Sillas > Sillas Plásticas,jardin-y-terraza/terrazas/muebles-de-terraza,revisado_ok,heredado,0.714
+Muebles > Sofás Y Sillones > Esquineros,Muebles > Sofás Y Sillones > Esquineros,muebles-y-organizacion/muebles/living-sala-de-estar,revisado_ok,heredado,
+Muebles > Sofás Y Sillones > Poltronas y Sillones,Muebles > Sofás Y Sillones > Poltronas y Sillones,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones,revisado_ok,heredado,0.650
+Muebles > Sofás Y Sillones > Puff,Muebles > Sofás Y Sillones > Puff,muebles-y-organizacion/muebles/living-sala-de-estar/puffs-y-banquetas/puffs,revisado_ok,directo,0.850
+Muebles > Sofás Y Sillones > Sofá Camas,Muebles > Sofás Y Sillones > Sofá Camas,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones/sofas-cama-y-futones,revisado_ok,directo,0.429
+Muebles > Sofás Y Sillones > Sofás,Muebles > Sofás Y Sillones > Sofás,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones/sofas,revisado_ok,directo,1.000
+Muebles > Sofás Y Sillones > Sofás Reclinables,Muebles > Sofás Y Sillones > Sofás Reclinables,muebles-y-organizacion/muebles/living-sala-de-estar/sofas-y-sillones,revisado_ok,heredado,
+Navidad > Árboles de Navidad,Navidad > Árboles de Navidad,decohogar/decoracion/navidad/decoracion-navidena/arboles-de-navidad,revisado_ok,directo,0.500
+Pines > Licencias Software,Pines > Licencias Software,tecnologia/computadores/software,revisado_ok,directo,0.400
+Relojes y Anillos inteligentes > Anillos Inteligentes,Relojes y Anillos inteligentes > Anillos Inteligentes,tecnologia/smartwatch/anillo-inteligente,revisado_ok,directo,0.900
+Relojes y Anillos inteligentes > Bandas de Actividad,Relojes y Anillos inteligentes > Bandas de Actividad,tecnologia/smartwatch,revisado_ok,heredado,1.000
+Relojes y Anillos inteligentes > Relojes Inteligentes,Relojes y Anillos inteligentes > Relojes Inteligentes,tecnologia/smartwatch,revisado_ok,heredado,0.848
+Ropa Hogar > Baño > Accesorios De Baño,Ropa Hogar > Baño > Accesorios De Baño,cocina-y-bano/bano/complementos-de-bano/accesorios-de-bano,revisado_ok,heredado,0.600
+Ropa Hogar > Baño > Cortinas De Baño,Ropa Hogar > Baño > Cortinas De Baño,cocina-y-bano/bano/complementos-de-bano/textil-bano/cortinas-de-bano,revisado_ok,directo,0.800
+Ropa Hogar > Baño > Tapetes De Baño,Ropa Hogar > Baño > Tapetes De Baño,cocina-y-bano/bano/complementos-de-bano/textil-bano/tapetes-para-bano,revisado_ok,directo,0.800
+Ropa Hogar > Baño > Toallas y Batas,Ropa Hogar > Baño > Toallas y Batas,cocina-y-bano/bano/complementos-de-bano/textil-bano,revisado_ok,heredado,0.667
+Ropa Hogar > Habitación > Almohadas,Ropa Hogar > Habitación > Almohadas,dormitorio/ropa-de-cama/accesorios-ropa-de-cama/almohadas,revisado_ok,directo,0.600
+Ropa Hogar > Habitación > Cobijas y Mantas,Ropa Hogar > Habitación > Cobijas y Mantas,dormitorio/ropa-de-cama/cobijasfrazadas-y-mantas,revisado_ok,heredado,0.667
+Ropa Hogar > Habitación > Cortinas y Velos,Ropa Hogar > Habitación > Cortinas y Velos,decohogar/decoracion/cortinas-y-blackout,revisado_ok,heredado,
+Ropa Hogar > Habitación > Cubrecamas y Cubrelechos,Ropa Hogar > Habitación > Cubrecamas y Cubrelechos,dormitorio/ropa-de-cama/plumon-edredones-y-cubrelechos,revisado_ok,heredado,
+Ropa Hogar > Habitación > Duvets,Ropa Hogar > Habitación > Duvets,dormitorio/ropa-de-cama,revisado_ok,heredado,
+Ropa Hogar > Habitación > Edredón y comforters,Ropa Hogar > Habitación > Edredón y comforters,dormitorio/ropa-de-cama/plumon-edredones-y-cubrelechos,revisado_ok,heredado,
+Ropa Hogar > Habitación > Juegos de Sabanas,Ropa Hogar > Habitación > Juegos de Sabanas,dormitorio/ropa-de-cama/sabanas,revisado_ok,heredado,
+Ropa Hogar > Habitación > Plumones,Ropa Hogar > Habitación > Plumones,dormitorio/ropa-de-cama,revisado_ok,heredado,
+Ropa Hogar > Habitación > Protectores de Colchón y Almohada,Ropa Hogar > Habitación > Protectores de Colchón y Almohada,dormitorio/ropa-de-cama,revisado_ok,heredado,0.714
+Servicios > Seguros,Servicios > Seguros,,revisado_ok,,
+TV > Reproductores de Contenido Digital,TV > Reproductores de Contenido Digital,tecnologia/televisores-y-video,revisado_ok,heredado,1.000
+TV > Smart TV > Televisores Challenger,TV > Smart TV > Televisores Challenger,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,0.786
+TV > Smart TV > Televisores Hyundai,TV > Smart TV > Televisores Hyundai,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,1.000
+TV > Smart TV > Televisores Kalley,TV > Smart TV > Televisores Kalley,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,1.000
+TV > Smart TV > Televisores LG,TV > Smart TV > Televisores LG,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,1.000
+TV > Smart TV > Televisores Panasonic,TV > Smart TV > Televisores Panasonic,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,1.000
+TV > Smart TV > Televisores Samsung,TV > Smart TV > Televisores Samsung,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,1.000
+TV > Smart TV > Televisores TCL,TV > Smart TV > Televisores TCL,tecnologia/televisores-y-video/smart-tv,revisado_ok,directo,0.786
+Vestuario-Ropa > Buzos y Hoodies,Vestuario-Ropa > Buzos y Hoodies,moda,revisado_ok,heredado,0.692
+Vestuario-Ropa > Camisetas,Vestuario-Ropa > Camisetas,moda,revisado_ok,heredado,0.400
+Videojuegos > Accesorios Videojuegos > Accesorios Nintendo,Videojuegos > Accesorios Videojuegos > Accesorios Nintendo,tecnologia/zona-gamer/gaming/nintendo,revisado_ok,heredado,1.000
+Videojuegos > Accesorios Videojuegos > Accesorios para Otras Plataformas,Videojuegos > Accesorios Videojuegos > Accesorios para Otras Plataformas,tecnologia/zona-gamer,revisado_ok,heredado,0.750
+Videojuegos > Accesorios Videojuegos > Accesorios PlayStation,Videojuegos > Accesorios Videojuegos > Accesorios PlayStation,tecnologia/zona-gamer/gaming/playstation,revisado_ok,heredado,1.000
+Videojuegos > Accesorios Videojuegos > Accesorios Xbox,Videojuegos > Accesorios Videojuegos > Accesorios Xbox,tecnologia/zona-gamer/gaming/xbox/accesorios-xbox,revisado_ok,directo,0.900
+Videojuegos > Consolas > Consolas Nintendo,Videojuegos > Consolas > Consolas Nintendo,tecnologia/zona-gamer/gaming/nintendo/consolas-nintendo,revisado_ok,directo,0.900
+Videojuegos > Consolas > Consolas Otras Plataformas,Videojuegos > Consolas > Consolas Otras Plataformas,tecnologia/zona-gamer/gaming,revisado_ok,heredado,
+Videojuegos > Consolas > Consolas PlayStation,Videojuegos > Consolas > Consolas PlayStation,tecnologia/zona-gamer/gaming/playstation/consolas-playstation,revisado_ok,directo,0.900
+Videojuegos > Juegos > Juegos Nintendo,Videojuegos > Juegos > Juegos Nintendo,tecnologia/zona-gamer/gaming/nintendo,revisado_ok,heredado,1.000
+Videojuegos > Juegos > Juegos PlayStation,Videojuegos > Juegos > Juegos PlayStation,tecnologia/zona-gamer/gaming/playstation,revisado_ok,heredado,1.000
+Videojuegos > Juegos > Juegos Xbox,Videojuegos > Juegos > Juegos Xbox,tecnologia/zona-gamer/gaming/xbox/juegos-xbox,revisado_ok,directo,0.900

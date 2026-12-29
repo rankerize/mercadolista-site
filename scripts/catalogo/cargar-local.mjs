@@ -1,11 +1,11 @@
-// Carga en la base LOCAL de prueba lo que dejó sync-vtex.mjs y, si existe, repartir.mjs.
+// Carga en la base LOCAL de prueba lo que dejó un sync-*.mjs y, si existe, repartir.mjs.
 // Uso: node scripts/catalogo/cargar-local.mjs <carpeta> [contenedor]
 //
 // Se puede repetir sin duplicar. Todo va en una transacción: si algo falla, no queda nada a medias.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { TIENDAS_VTEX } from './tiendas.mjs';
+import { TIENDAS } from './tiendas.mjs';
 
 const [dir, container = 'catalogo-fase0'] = process.argv.slice(2);
 if (!dir) {
@@ -83,7 +83,7 @@ update carga set ean = pg_temp.gtin(ean);
 analyze carga;
 
 insert into tiendas (id, nombre, motor, sitio)
-values (${store}, ${text(TIENDAS_VTEX[summary.tienda].nombre)}, 'vtex', ${text(TIENDAS_VTEX[summary.tienda].sitio)})
+values (${[summary.tienda, TIENDAS[summary.tienda].nombre, TIENDAS[summary.tienda].motor, TIENDAS[summary.tienda].sitio].map(text).join(', ')})
 on conflict (id) do nothing;
 
 -- Con EAN: el producto se comparte entre tiendas.
