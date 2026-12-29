@@ -300,6 +300,7 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Corregido de paso:** el precio por kilo o litro de «6x200 ml» no multiplicaba el número de empaques, en cualquier tienda.
 - **Cambia la decisión anterior:** se había dejado fuera porque sus términos prohíben recopilar información. Se conectó y publicó a pedido, con esa advertencia; falta su permiso por escrito.
 - **Pendiente:** actualizar el proceso de búsquedas del VPS; mientras no se haga, lo guardado no la incluye. No está en el catálogo propio (no publica código de barras).
+- **Después:** PriceSmart entró también al catálogo propio (5.ª tienda copiada) y se actualizaron en el VPS las búsquedas guardadas y la copia diaria.
 
 ---
 
