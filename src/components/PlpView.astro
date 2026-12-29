@@ -1,6 +1,7 @@
 ---
 import CategoryHuincha, { type HuinchaItem } from './CategoryHuincha.astro';
 import CategorySeoFaq from './CategorySeoFaq.astro';
+import { contenidoCategoria, type ContenidoSeo } from '../lib/guiasDepartamentos';
 import SeguirModal from './SeguirModal.astro';
 import { cop } from '../lib/normalize';
 import { enlaceProducto } from '../lib/enlaceProducto';
@@ -26,6 +27,8 @@ interface Props {
   huinchaSubtitle?: string;
   /** Ruta de la categoría sin `/categoria/`; con ella salen la guía y las preguntas. */
   rutaGuia?: string;
+  /** Texto ya armado, para las colecciones. */
+  contenidoSeo?: ContenidoSeo | null;
   /** Página de categoría: la consulta usa sus reglas. Una búsqueda libre o una colección, no. */
   esCategoria?: boolean;
   /** Página del catálogo propio: `offers` es la primera de varias y los filtros van al servidor. */
@@ -49,6 +52,7 @@ const {
   huinchaKicker = '',
   huinchaSubtitle = '',
   rutaGuia,
+  contenidoSeo = null,
   esCategoria = false,
   catalogo = null,
   updatedAt = null,
@@ -109,6 +113,7 @@ const fechaPrecios = catalogo?.fecha
   : null;
 
 const storeNames = Object.keys(storeCounts).sort();
+const textoSeo = contenidoSeo ?? (rutaGuia ? contenidoCategoria(rutaGuia, nombre, storeNames) : null);
 const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - brandCounts[a]);
 
 
@@ -577,13 +582,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       </div>
 
       {/* ── Huincha Inferior (SEO y FAQ con Schema FAQPage) ───────────── */}
-      {rutaGuia && (
-        <CategorySeoFaq
-          categoryName={nombre}
-          ruta={rutaGuia}
-          tiendas={storeNames}
-        />
-      )}
+      {textoSeo && <CategorySeoFaq contenido={textoSeo} />}
     </main>
 
     <SeguirModal />

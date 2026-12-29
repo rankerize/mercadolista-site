@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { esPaginaDeCelulares } from '../src/lib/paginasCelulares';
 import { GUIAS, PREGUNTA_PRECIOS, claveGuia } from '../src/lib/guiasDepartamentos';
 import { getAllCollections } from '../src/lib/collectionTaxonomy';
+import { PRODUCTOS, contenidoColeccion, productoDeColeccion } from '../src/lib/guiasColecciones';
+import { seedSlug } from '../src/lib/searchKeys';
+import { SEEDS } from '../src/lib/searchSeeds';
 
 describe('guía de celulares en las categorías', () => {
   it.each([
@@ -60,5 +63,54 @@ describe('guías por departamento', () => {
 
   it('no promete tiempo real ni escribe precios', () => {
     expect(JSON.stringify([GUIAS, PREGUNTA_PRECIOS])).not.toMatch(/tiempo real|\$|más barato de Colombia/i);
+  });
+});
+
+describe('texto de las colecciones', () => {
+  const fecha = new Date('2026-12-28T09:06:00Z');
+  const oferta = (name: string, price: number, store_name: string) => ({ name, price, store_name });
+  const armar = (slug: string, nombre: string, ofertas: ReturnType<typeof oferta>[]) =>
+    contenidoColeccion({ slug, nombre, ciudad: 'Bogotá', ofertas, fecha })!;
+
+  it('cada producto fijo tiene su texto, sin claves de sobra', () => {
+    const fijos = SEEDS.map(seedSlug);
+    expect(fijos.filter((s) => !productoDeColeccion(s))).toEqual([]);
+    expect(Object.keys(PRODUCTOS).filter((s) => !fijos.includes(s))).toEqual([]);
+  });
+
+  it('un tamaño usa el texto de su producto y una búsqueda parecida no', () => {
+    expect(productoDeColeccion('leche-1-litro-x6')).toBe(PRODUCTOS.leche);
+    expect(productoDeColeccion('aceite-motor')).toBeNull();
+  });
+
+  it('dice la oferta más barata, la ciudad y el día, sin contar otros productos', () => {
+    const { faqs, parrafos } = armar('shampoo', 'Shampoo', [
+      oferta('Shampoo B 400 ml', 20_000, 'Éxito'), oferta('Shampoo A 400 ml', 15_000, 'Jumbo'),
+      oferta('Shampoo Alfombra 800 cc', 4_490, 'Jumbo'), oferta('Cepillo con shampoo', 3_000, 'D1'),
+    ]);
+    expect(faqs[0].answer).toMatch(/^Shampoo A 400 ml, a \$15\.000 en Jumbo\. Precios de Bogotá del 28 de diciembre\./);
+    expect(faqs[1].answer).toContain('Jumbo, $15.000; Éxito, $20.000');
+    expect(parrafos[1]).toContain('hay 2 ofertas');
+  });
+
+  it('no da precios donde lo más barato es un accesorio o se vende por unidad y por kilo', () => {
+    for (const [slug, nombre] of [['celular', 'Celular'], ['nevera', 'Nevera'], ['iphone-15', 'iPhone 15'], ['tomate', 'Tomate']]) {
+      const { faqs, parrafos } = armar(slug, nombre, [oferta(`${nombre} estuche`, 9_900, 'Éxito'), oferta(`${nombre} 1 kg`, 900, 'Jumbo')]);
+      expect([slug, faqs.length]).toEqual([slug, 4]);
+      expect(JSON.stringify([faqs, parrafos])).not.toMatch(/\$\d/);
+    }
+  });
+
+  it('compara por kilo solo productos sueltos de tamaños distintos y con un dato creíble', () => {
+    const arroz = [oferta('Arroz A 500 g', 2500, 'D1'), oferta('Arroz B 1 kg', 4000, 'Éxito'), oferta('Arroz C 5 kg', 21000, 'Jumbo'), oferta('Arroz D 1 kg', 4500, 'Carulla')];
+    const segunda = (slug: string, lista = arroz) => armar(slug, 'Arroz', lista).faqs[1];
+    expect(segunda('arroz').answer).toContain('Arroz B 1 kg: cuesta $4.000 en Éxito, unos $4.000 por kilo');
+    expect(segunda('arroz', [...arroz, oferta('Arroz P x5 und 1000 g', 4100, 'D1')]).answer).toContain('Arroz B 1 kg');
+    expect(segunda('arroz', [...arroz, oferta('Arroz E 50 kg', 4000, 'Olímpica')]).question).toContain('en cada tienda');
+    expect(segunda('arroz-1-kg').question).toContain('en cada tienda');
+  });
+
+  it('una búsqueda sin texto propio no muestra nada', () => {
+    expect(armar('aceite-motor', 'Aceite motor', [oferta('Aceite 5W-30', 40000, 'Éxito')])).toBeNull();
   });
 });

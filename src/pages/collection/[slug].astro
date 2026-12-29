@@ -3,6 +3,7 @@ import '../../styles/styles.css';
 import { getResults, findCached, logSearch, FRESH_HOURS } from '../../lib/searchCache';
 import { searchKey, slugToQuery } from '../../lib/searchKeys';
 import { findCity } from '../../lib/cities';
+import { contenidoColeccion } from '../../lib/guiasColecciones';
 import { getKeywordCollection } from '../../lib/keywordCollections';
 import Nav from '../../components/Nav.astro';
 import AddToListModal from '../../components/AddToListModal.astro';
@@ -107,6 +108,13 @@ const crumbs = [
         verdict={verdict}
         updatedAt={updatedAt}
         related={related}
+        contenidoSeo={contenidoColeccion({
+          slug,
+          nombre,
+          ciudad: city.name,
+          ofertas: offers,
+          fecha: updatedAt ? new Date(updatedAt) : new Date(),
+        })}
       />
     ) : (
       <main class="cat-page-container">

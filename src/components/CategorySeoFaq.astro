@@ -1,24 +1,17 @@
 ---
 // src/components/CategorySeoFaq.astro
-// Texto de compra y preguntas frecuentes al final de una categoría, con FAQPage.
-// El contenido vive en src/lib/guiasDepartamentos.ts.
-import { GUIAS, PREGUNTA_PRECIOS, claveGuia, enumerar } from '../lib/guiasDepartamentos';
+// Texto de compra y preguntas frecuentes al final de una categoría o colección, con FAQPage.
+// El contenido vive en src/lib/guiasDepartamentos.ts y src/lib/guiasColecciones.ts.
+import type { ContenidoSeo } from '../lib/guiasDepartamentos';
 
 export interface Props {
-  categoryName: string;
-  /** Ruta de la categoría sin `/categoria/`. */
-  ruta: string;
-  /** Tiendas con ofertas en esta página. */
-  tiendas?: string[];
+  contenido: ContenidoSeo;
 }
 
-const { categoryName, ruta, tiendas = [] } = Astro.props;
+const { titulo, tema, parrafos, consejos, faqs } = Astro.props.contenido;
 
-const clave = claveGuia(ruta);
-const guia = clave ? GUIAS[clave] : null;
-const faqs = guia ? [...guia.faqs, PREGUNTA_PRECIOS] : [];
-
-const faqSchema = {
+// Las respuestas pueden llevar nombres de producto de las tiendas: sin «<» no cierran el script.
+const faqSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faqs.map((faq) => ({
@@ -26,56 +19,53 @@ const faqSchema = {
     name: faq.question,
     acceptedAnswer: { '@type': 'Answer', text: faq.answer },
   })),
-};
+}).replace(/</g, '\\u003c');
 ---
 
-{guia && (
-  <section class="seo-faq-section" aria-label="Guía de compra y preguntas frecuentes">
-    <article class="seo-editorial">
-      <div class="seo-header">
-        <span class="seo-kicker">GUÍA DE COMPRA · MERCADO LISTA</span>
-        <h2 class="seo-title">{categoryName}: cómo comparar antes de comprar</h2>
-      </div>
+<section class="seo-faq-section" aria-label="Guía de compra y preguntas frecuentes">
+  <article class="seo-editorial">
+    <div class="seo-header">
+      <span class="seo-kicker">GUÍA DE COMPRA · MERCADO LISTA</span>
+      <h2 class="seo-title">{titulo}</h2>
+    </div>
 
-      <div class="seo-body">
-        <p>{guia.intro}</p>
-        {tiendas.length > 0 && (
-          <p>{`En esta página hay ofertas de ${categoryName} en ${enumerar(tiendas)}.`}</p>
-        )}
+    <div class="seo-body">
+      {parrafos.map((texto) => <p>{texto}</p>)}
 
+      {consejos.length > 0 && (
         <div class="seo-tips-box">
           <h3>Qué revisar antes de pagar</h3>
           <ul class="seo-tips-list">
-            {guia.consejos.map((c) => <li><strong>{c.titulo}:</strong>{` ${c.texto}`}</li>)}
+            {consejos.map((c) => <li><strong>{c.titulo}:</strong>{` ${c.texto}`}</li>)}
           </ul>
         </div>
-      </div>
-    </article>
+      )}
+    </div>
+  </article>
 
-    <section class="faq-container" aria-label="Preguntas frecuentes">
-      <div class="faq-header">
-        <span class="faq-badge">RESOLVEMOS TUS DUDAS</span>
-        <h2 class="faq-title">Preguntas frecuentes sobre {guia.tema}</h2>
-      </div>
+  <section class="faq-container" aria-label="Preguntas frecuentes">
+    <div class="faq-header">
+      <span class="faq-badge">RESOLVEMOS TUS DUDAS</span>
+      <h2 class="faq-title">{`Preguntas frecuentes sobre ${tema}`}</h2>
+    </div>
 
-      <div class="faq-accordion">
-        {faqs.map((faq, idx) => (
-          <details class="faq-item" open={idx === 0}>
-            <summary class="faq-question">
-              <span>{faq.question}</span>
-              <span class="faq-toggle-icon" aria-hidden="true">+</span>
-            </summary>
-            <div class="faq-answer">
-              <p>{faq.answer}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-    </section>
-
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <div class="faq-accordion">
+      {faqs.map((faq, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary class="faq-question">
+            <span>{faq.question}</span>
+            <span class="faq-toggle-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>{faq.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
   </section>
-)}
+
+  <script type="application/ld+json" set:html={faqSchema} />
+</section>
 
 <style>
   .seo-faq-section {

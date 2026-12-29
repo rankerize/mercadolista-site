@@ -24,7 +24,7 @@ Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el s
 - Cada departamento tiene su guía y sus preguntas en `src/lib/guiasDepartamentos.ts`; los más variados, como tecnología o electrohogar, tienen una por subcategoría. Son 47 en total. `RUTAS` dice qué guía usa cada categoría y gana la ruta más larga.
 - La guía de celulares solo sale en las rutas de `src/lib/paginasCelulares.ts`.
 - El texto no lleva precios, porcentajes de ahorro ni modelos, porque caducan, y debe valer para todas las subcategorías donde sale.
-- `src/components/CategorySeoFaq.astro` lo muestra, con los datos `FAQPage`.
+- `src/components/CategorySeoFaq.astro` lo muestra, con los datos `FAQPage`. Las colecciones usan el mismo componente con [su propio texto](busquedas-guardadas.md).
 
 ## Archivos
 

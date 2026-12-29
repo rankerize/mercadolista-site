@@ -21,6 +21,14 @@ La guía completa, con comandos del servidor y consultas SQL, es `docs/BUSQUEDAS
 
 Además hay colecciones fijas, del iPhone 11 al 18, en `src/data/keyword-collections.json`.
 
+## Texto y preguntas frecuentes
+
+- `src/lib/guiasColecciones.ts` tiene una introducción y una pregunta por producto. Los tamaños usan las de su producto: `leche-1-litro` usa las de `leche`. Los consejos salen de [la guía del departamento](categorias.md).
+- En el mercado se añaden el número de ofertas, la de menor precio y el precio más bajo por tienda, siempre con ciudad y día. Se calculan con las ofertas de la página.
+- El precio por kilo o litro solo sale en la página del producto sin tamaño y con unidades sueltas: en los paquetes, unas tiendas anuncian el peso total y otras el de cada unidad.
+- No se dan precios en tecnología y electrodomésticos, donde lo más barato suele ser un accesorio, ni en frutas y verduras, que mezclan precio por unidad y por kilo.
+- Si se añade un producto a `searchSeeds.ts`, hay que escribir su texto; un test lo exige. Una búsqueda nueva sin texto escrito no muestra esta sección.
+
 ## Archivos
 
 | Parte | Archivo |
@@ -31,9 +39,10 @@ Además hay colecciones fijas, del iPhone 11 al 18, en `src/data/keyword-collect
 | Productos fijos de cada día | `src/lib/searchSeeds.ts` |
 | Proceso del VPS | `scripts/busquedas/actualizar.ts`, `scripts/busquedas/actualizar.sh` |
 | Páginas | `src/pages/collection/[slug].astro` |
+| Texto y preguntas | `src/lib/guiasColecciones.ts` |
 
 ## Ten en cuenta
 
 **Publicar la web no actualiza el VPS.** Si cambian las reglas de búsqueda, hay que recompilar el proceso y copiarlo.
 
-**Pruebas:** `tests/searchCache.test.ts` y `tests/presentation.test.ts`.
+**Pruebas:** `tests/searchCache.test.ts`, `tests/presentation.test.ts` y `tests/plpSeo.test.ts`.

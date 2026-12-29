@@ -18,6 +18,15 @@ export interface Guia {
   faqs: Pregunta[];
 }
 
+/** Lo que muestra CategorySeoFaq, sea una categoría o una colección. */
+export interface ContenidoSeo {
+  titulo: string;
+  tema: string;
+  parrafos: string[];
+  consejos: { titulo: string; texto: string }[];
+  faqs: Pregunta[];
+}
+
 const guia = (
   tema: string,
   intro: string,
@@ -698,7 +707,7 @@ export const GUIAS = {
   ),
 } satisfies Record<string, Guia>;
 
-type ClaveGuia = keyof typeof GUIAS;
+export type ClaveGuia = keyof typeof GUIAS;
 
 // Gana la ruta más larga: «tecnologia/audio» antes que «tecnologia».
 const RUTAS: Record<string, ClaveGuia> = {
@@ -790,4 +799,18 @@ export function claveGuia(ruta: string): ClaveGuia | null {
 /** «Éxito, Jumbo y Easy» */
 export function enumerar(nombres: string[]): string {
   return new Intl.ListFormat('es', { type: 'conjunction' }).format(nombres);
+}
+
+/** Texto de una categoría. `tiendas`: las que tienen ofertas en la página. */
+export function contenidoCategoria(ruta: string, nombre: string, tiendas: string[]): ContenidoSeo | null {
+  const clave = claveGuia(ruta);
+  if (!clave) return null;
+  const { tema, intro, consejos, faqs } = GUIAS[clave];
+  return {
+    titulo: `${nombre}: cómo comparar antes de comprar`,
+    tema,
+    parrafos: tiendas.length > 0 ? [intro, `En esta página hay ofertas de ${nombre} en ${enumerar(tiendas)}.`] : [intro],
+    consejos,
+    faqs: [...faqs, PREGUNTA_PRECIOS],
+  };
 }
