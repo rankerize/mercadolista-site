@@ -1,10 +1,11 @@
 // Páginas /tiendas y /tiendas/{tienda}: qué se encuentra en cada tienda y dónde sale más barata.
 // Los precios salen de lo guardado cada día (search_pages) en Bogotá. De la tienda que no está allí se lee
-// una muestra una vez al día (`muestraDe`); las demás no se consultan al abrir estas páginas.
-import { eanValido, enlaceProducto } from './enlaceProducto';
+// una muestra una vez al día (`leerMuestra`); las demás no se consultan al abrir estas páginas.
+import type { OfertaVista } from './catalogoPlp';
+import { eanValido } from './enlaceProducto';
 import type { ContenidoSeo } from './guiasDepartamentos';
 import { PREGUNTA_PRECIOS } from './guiasDepartamentos';
-import { cop } from './normalize';
+import { cop, unitPrice } from './normalize';
 import { STORE_CARD_NAMES } from './payments';
 import { findCity } from './cities';
 import { copiaDiaria } from './copiaDiaria';
@@ -46,18 +47,12 @@ export const fichaDe = (id: string): FichaTienda => FICHAS.find((f) => f.id === 
 /** Cuántas por fila en celular, sin dejar una sola en la última. */
 export const porFila = (n: number): number => [5, 4, 3].find((c) => n % c !== 1) ?? 5;
 
-export interface Ficha {
-  nombre: string;
-  imagen: string | null;
-  precio: number;
-  /** Precio anterior que anuncia la tienda. */
-  antes: number | null;
-  descuento: number;
-  /** Página de producto, o la tienda si no hay código de barras. */
-  enlace: string;
-  externo: boolean;
-  /** La siguiente tienda más barata con el mismo código de barras. */
-  otra?: { nombre: string; precio: number };
+/** Un producto para el listado de la tienda. */
+export interface ProductoTienda extends OfertaVista {
+  /** Cuánto se ahorra frente a la siguiente tienda más barata, de 0 a 1. 0 si aquí no es la más barata. */
+  ahorro: number;
+  /** Búsquedas guardadas donde aparece: «leche», «leche-entera». */
+  temas: string[];
 }
 
 export interface ResumenTienda {
@@ -66,10 +61,9 @@ export interface ResumenTienda {
   comparables: number;
   gana: number;
   empata: number;
-  masBarata: Ficha[];
-  rebajas: Ficha[];
-  /** Sin rebajas anunciadas se muestra una selección del surtido. */
-  seleccion: Ficha[];
+  /** Donde más se ahorra, para citarlo como ejemplo. */
+  mejor: ProductoTienda | null;
+  lista: ProductoTienda[];
   colecciones: { slug: string; titulo: string; cuenta: number }[];
 }
 
@@ -85,38 +79,19 @@ export interface FilaGuardada {
   refreshed_at: string;
 }
 
-const POR_SECCION = 12;
 /** Más del triple suele ser un saldo o un error de la tienda, igual que en las categorías. */
 const DIFERENCIA_MAX = 3;
-/** Por encima, el «antes» no es creíble. */
-const DESCUENTO_MAX = 70;
+/** Un «antes» que rebaja más del 70 % no es creíble. */
+const ANTES_MIN = 0.3;
 const semillas = new Map(SEEDS.map((s) => [seedSlug(s), s]));
 
-interface Producto { oferta: Offer; coleccion: string }
-
 const claveDe = (o: Offer) => eanValido(o.ean) ?? o.url;
-const descuentoDe = (o: Offer) =>
-  o.list_price && o.list_price > o.price ? Math.round((100 * (o.list_price - o.price)) / o.list_price) : 0;
 
-/** Los mejores, sin que una sola colección llene la sección: primero uno de cada una. */
-function variados(lista: Producto[]): Offer[] {
-  const vueltas = new Map<string, number>();
-  return lista
-    .map((p, orden) => {
-      const vuelta = vueltas.get(p.coleccion) ?? 0;
-      vueltas.set(p.coleccion, vuelta + 1);
-      return { oferta: p.oferta, vuelta, orden };
-    })
-    .sort((a, b) => a.vuelta - b.vuelta || a.orden - b.orden)
-    .slice(0, POR_SECCION)
-    .map((p) => p.oferta);
-}
-
-/** `ciudad` va en los enlaces a producto cuando no es Bogotá: allí puede no venderse. */
-export function resumirTiendas(filas: FilaGuardada[], ciudad?: string): ResumenTiendas {
+export function resumirTiendas(filas: FilaGuardada[]): ResumenTiendas {
   // Una oferta por tienda y producto: el mismo artículo sale en «Leche» y en «Leche entera».
-  const porTienda = new Map<string, Map<string, Producto>>();
+  const porTienda = new Map<string, Map<string, Offer>>();
   const porEan = new Map<string, Map<string, Offer>>();
+  const temas = new Map<string, string[]>();
   const colecciones = new Map<string, ResumenTienda['colecciones']>();
 
   for (const fila of filas) {
@@ -126,13 +101,13 @@ export function resumirTiendas(filas: FilaGuardada[], ciudad?: string): ResumenT
       // Sin esto, lo más rebajado de «Celular» son estuches.
       if (!(oferta.price > 0) || (semilla && !isProduct(semilla, oferta))) continue;
       cuenta.set(oferta.store_id, (cuenta.get(oferta.store_id) ?? 0) + 1);
-      const productos = porTienda.get(oferta.store_id) ?? new Map<string, Producto>();
+      const productos = porTienda.get(oferta.store_id) ?? new Map<string, Offer>();
       porTienda.set(oferta.store_id, productos);
       const clave = claveDe(oferta);
+      const lugar = `${oferta.store_id} ${clave}`;
+      temas.set(lugar, [...(temas.get(lugar) ?? []), fila.slug]);
       const previo = productos.get(clave);
-      if (!previo || oferta.price < previo.oferta.price) {
-        productos.set(clave, { oferta, coleccion: previo?.coleccion ?? fila.slug });
-      }
+      if (!previo || oferta.price < previo.price) productos.set(clave, oferta);
       const ean = eanValido(oferta.ean);
       if (!ean) continue;
       const tiendas = porEan.get(ean) ?? new Map<string, Offer>();
@@ -149,52 +124,34 @@ export function resumirTiendas(filas: FilaGuardada[], ciudad?: string): ResumenT
 
   const tiendas: Record<string, ResumenTienda> = {};
   for (const { id } of TIENDAS) {
-    const productos = [...(porTienda.get(id)?.values() ?? [])];
     let comparables = 0;
     let empata = 0;
     let gana = 0;
-    const ganados: (Producto & { rival: Offer; ahorro: number })[] = [];
-    for (const p of productos) {
-      const ean = eanValido(p.oferta.ean);
-      const rivales = ean ? [...porEan.get(ean)!.values()].filter((o) => o.store_id !== id) : [];
-      if (rivales.length === 0) continue;
-      comparables++;
-      const rival = rivales.reduce((a, b) => (b.price < a.price ? b : a));
-      if (p.oferta.price === rival.price) empata++;
-      if (p.oferta.price >= rival.price) continue;
-      gana++;
-      if (rival.price <= p.oferta.price * DIFERENCIA_MAX) {
-        ganados.push({ ...p, rival, ahorro: 1 - p.oferta.price / rival.price });
-      }
-    }
-    ganados.sort((a, b) => b.ahorro - a.ahorro);
-    const rivalDe = new Map(ganados.map((g) => [g.oferta, g.rival]));
-
-    const ficha = (o: Offer): Ficha => {
-      const producto = enlaceProducto(o.ean, o.name, ciudad);
-      const rival = rivalDe.get(o);
-      const descuento = descuentoDe(o);
-      const creible = descuento > 0 && descuento <= DESCUENTO_MAX;
-      return {
-        nombre: o.name, imagen: o.image, precio: o.price,
-        antes: creible ? o.list_price : null, descuento: creible ? descuento : 0,
-        enlace: producto ?? o.url, externo: !producto,
-        otra: rival && { nombre: rival.store_name, precio: rival.price },
+    let mejor: ProductoTienda | null = null;
+    const lista = [...(porTienda.get(id)?.values() ?? [])].map((o): ProductoTienda => {
+      const ean = eanValido(o.ean);
+      const rivales = ean ? [...porEan.get(ean)!.values()].filter((r) => r.store_id !== id).sort((a, b) => a.price - b.price) : [];
+      const medida = unitPrice(o.name, o.price);
+      const producto: ProductoTienda = {
+        store_id: o.store_id, store_name: o.store_name, name: o.name, brand: o.brand?.trim() || 'Otras marcas',
+        price: o.price, list_price: o.list_price && o.list_price > o.price && o.price >= o.list_price * ANTES_MIN ? o.list_price : null,
+        url: o.url, image: o.image, ean: o.ean, unit_price: medida?.amount ?? null, unit_label: medida?.per ?? null,
+        others: rivales.map((r) => ({ store_name: r.store_name, price: r.price, url: r.url })), ahorro: 0, temas: temas.get(`${id} ${claveDe(o)}`)!,
       };
-    };
-
-    const masBarata = variados(ganados);
-    const mostrados = new Set(masBarata);
-    const rebajados = productos
-      .filter((p) => !mostrados.has(p.oferta) && descuentoDe(p.oferta) >= 5 && descuentoDe(p.oferta) <= DESCUENTO_MAX)
-      .sort((a, b) => descuentoDe(b.oferta) - descuentoDe(a.oferta));
-    const rebajas = variados(rebajados);
+      if (rivales.length === 0) return producto;
+      comparables++;
+      const rival = rivales[0].price;
+      if (o.price === rival) empata++;
+      if (o.price < rival) {
+        gana++;
+        if (rival <= o.price * DIFERENCIA_MAX) producto.ahorro = 1 - o.price / rival;
+        if (producto.ahorro > (mejor?.ahorro ?? 0)) mejor = producto;
+      }
+      return producto;
+    });
 
     tiendas[id] = {
-      productos: productos.length, comparables, gana, empata,
-      masBarata: masBarata.map(ficha),
-      rebajas: rebajas.map((o) => ({ ...ficha(o), otra: undefined })),
-      seleccion: rebajas.length > 0 ? [] : variados(productos.filter((p) => !mostrados.has(p.oferta))).map(ficha),
+      productos: lista.length, comparables, gana, empata, mejor, lista,
       colecciones: (colecciones.get(id) ?? []).sort((a, b) => a.titulo.localeCompare(b.titulo, 'es')),
     };
   }
@@ -214,13 +171,12 @@ export function contenidoTienda(tienda: Tienda, r: ResumenTienda | null, fecha: 
 
   if (r && fecha && r.comparables >= 10) {
     const pierde = r.comparables - r.gana - r.empata;
-    const mejor = r.masBarata[0];
     faqs.unshift({
       question: `¿${nombre} es más barata que las otras tiendas?`,
       answer:
         `Depende del producto. El ${fecha}, en ${tienda.ciudad.name}, comparamos ${num(r.comparables)} productos de ${nombre} con el mismo código de barras en otra tienda: ` +
         `tuvo el precio más bajo en ${num(r.gana)}, empató en ${num(r.empata)} y otra tienda fue más barata en ${num(pierde)}.` +
-        (mejor?.otra ? ` Por ejemplo, ${mejor.nombre} costaba ${cop(mejor.precio)} en ${nombre} y ${cop(mejor.otra.precio)} en ${mejor.otra.nombre}.` : ''),
+        (r.mejor ? ` Por ejemplo, ${r.mejor.name} costaba ${cop(r.mejor.price)} en ${nombre} y ${cop(r.mejor.others[0].price)} en ${r.mejor.others[0].store_name}.` : ''),
     });
   }
   faqs.push(
@@ -237,7 +193,7 @@ export function contenidoTienda(tienda: Tienda, r: ResumenTienda | null, fecha: 
   };
 }
 
-// La respuesta pesa unos 7 MB: se pide una vez por hora y solo se conserva el resumen.
+// La respuesta pesa unos 7 MB: se pide una vez por hora y solo se conserva lo que se muestra.
 const HORA = 3_600_000;
 let memoria: { vence: number; datos: Promise<ResumenTiendas | null> } | null = null;
 let ultimo: ResumenTiendas | null = null;
@@ -292,7 +248,7 @@ export async function leerMuestra(tienda: Tienda, pausa = 300): Promise<Muestra>
     // Una tras otra y con pausa: varias a la vez hacen que las tiendas respondan con error 500.
     await new Promise((r) => setTimeout(r, pausa));
   }
-  const datos = resumirTiendas(filas, tienda.ciudad.id);
+  const datos = resumirTiendas(filas);
   if (!datos.tiendas[tienda.id].productos) throw new Error('la tienda no devolvió productos');
   return { medido_en, datos };
 }

@@ -19,7 +19,8 @@ describe('resumirTiendas', () => {
     expect(tiendas.jumbo).toMatchObject({ comparables: 1, gana: 0, empata: 0 });
     const solo = resumirTiendas([fila('leche', [oferta('exito', 4000, { ean: EAN }), oferta('jumbo', 5000, { ean: EAN })])]);
     expect(solo.tiendas.exito).toMatchObject({ gana: 1 });
-    expect(solo.tiendas.exito.masBarata[0].otra).toEqual({ nombre: 'Jumbo', precio: 5000 });
+    expect(solo.tiendas.exito.mejor?.others[0]).toMatchObject({ store_name: 'Jumbo', price: 5000 });
+    expect(solo.tiendas.exito.mejor?.ahorro).toBeCloseTo(0.2);
   });
 
   it('no repite un producto que sale en dos búsquedas', () => {
@@ -31,7 +32,8 @@ describe('resumirTiendas', () => {
     const interno = resumirTiendas([fila('leche', [oferta('exito', 1, { ean: '2000000000015' }), oferta('jumbo', 2, { ean: '2000000000015' })])]);
     expect(interno.tiendas.exito.comparables).toBe(0);
     const saldo = resumirTiendas([fila('leche', [oferta('exito', 1000, { ean: EAN }), oferta('jumbo', 9000, { ean: EAN })])]);
-    expect(saldo.tiendas.exito.masBarata).toEqual([]);
+    expect(saldo.tiendas.exito.mejor).toBeNull();
+    expect(saldo.tiendas.exito.lista[0].ahorro).toBe(0);
   });
 
   it('deja fuera los accesorios y los descuentos que no son creíbles', () => {
@@ -40,7 +42,6 @@ describe('resumirTiendas', () => {
       oferta('falabella', 900_000, { name: 'Celular Marca X 128 GB', list_price: 1_000_000 }),
       oferta('falabella', 100_000, { name: 'Celular Marca Y 64 GB', list_price: 1_000_000 }),
     ])]);
-    expect(tiendas.falabella.rebajas.map((f) => f.nombre)).toEqual(['Celular Marca X 128 GB']);
-    expect(tiendas.falabella.rebajas[0]).toMatchObject({ externo: true, descuento: 10, antes: 1_000_000 });
+    expect(tiendas.falabella.lista.map((p) => [p.name, p.list_price])).toEqual([['Celular Marca X 128 GB', 1_000_000], ['Celular Marca Y 64 GB', null]]);
   });
 });
