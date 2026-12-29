@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: pruebas-${{ github.ref }}
+  # En main se prueba cada cambio, aunque llegue otro enseguida: así se sabe cuál falló.
+  group: pruebas-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
