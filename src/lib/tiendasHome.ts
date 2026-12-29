@@ -1,5 +1,6 @@
 // Lectura de tiendas para el home: listas de productos y precio por código de barras.
 // Solo entra lo que vende la propia tienda, no los vendedores externos.
+import type { CiudadHome } from './ciudadesHome';
 import { buscarEnVtex, claveEan, pedirVtex, type EnTienda } from './homePrecios';
 import { STORES, type StoreDef } from './providers';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
@@ -53,8 +54,8 @@ export function articulosVtex(payload: unknown, site: string): Articulo[] {
 }
 
 /** `filtro` son parámetros del buscador VTEX, por ejemplo `ft=televisor`. */
-export async function listaVtex(store: Vtex, filtro: string): Promise<Articulo[]> {
-  return articulosVtex(await pedirVtex(store, `${filtro}&fq=sellerId:1`), store.site);
+export async function listaVtex(store: Vtex, filtro: string, ciudad: CiudadHome): Promise<Articulo[]> {
+  return articulosVtex(await pedirVtex(store, `${filtro}&fq=sellerId:1`, ciudad), store.site);
 }
 
 /** Por categoría de la tienda o, si no se conoce su código, por texto. */
@@ -69,7 +70,7 @@ export async function listaAlgolia(store: Algolia, por: { categoria: string } | 
 }
 
 /** Precio de cada código en todas las tiendas que lo publican. Falla si alguna falla: no se afirma «más barato» a medias. */
-export async function preciosEnTiendas(eans: string[]): Promise<EnTienda[]> {
+export async function preciosEnTiendas(eans: string[], ciudad: CiudadHome): Promise<EnTienda[]> {
   const unicos = [...new Map(eans.map((e) => [claveEan(e), e])).values()];
   const lotes = Array.from({ length: Math.ceil(unicos.length / 25) }, (_, i) => unicos.slice(i * 25, i * 25 + 25));
   const unir = async (id: string, nombre: string, leer: (lote: string[]) => Promise<EnTienda>): Promise<EnTienda> => {
@@ -77,7 +78,7 @@ export async function preciosEnTiendas(eans: string[]): Promise<EnTienda[]> {
     return [id, nombre, new Map(partes.flatMap(([, , m]) => [...m].map(([ean, h]) => [claveEan(ean), h] as const)))];
   };
   return Promise.all([
-    ...VTEX.map((s) => unir(s.id, s.name, (lote) => buscarEnVtex(s.id, lote))),
+    ...VTEX.map((s) => unir(s.id, s.name, (lote) => buscarEnVtex(s.id, lote, ciudad))),
     ...ALGOLIA.map((s) => unir(s.id, s.name, (lote) => buscarEnAlgolia(s, lote))),
   ]);
 }

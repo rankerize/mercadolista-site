@@ -6,6 +6,7 @@ import CategoryBanner from '../../components/CategoryBanner.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
 import AssistantChatWidget from '../../components/AssistantChatWidget.astro';
+import PieSitio from '../../components/PieSitio.astro';
 
 const BASE = 'https://mercadolista.com';
 const CANONICAL = `${BASE}/page/black-friday`;
@@ -506,14 +507,7 @@ const breadcrumbSchema = {
     </main>
 
     <!-- Footer -->
-    <footer class="site-footer">
-      <div class="bf-container">
-        <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios independiente en tiempo real para Colombia.</p>
-        <p class="footer-meta">
-          Black Friday Colombia 2026: Del 27 de noviembre al 4 de diciembre de 2026. Precios consultados de fuentes públicas oficiales.
-        </p>
-      </div>
-    </footer>
+    <PieSitio><p>Black Friday Colombia 2026: Del 27 de noviembre al 4 de diciembre de 2026. Precios consultados de fuentes públicas oficiales.</p></PieSitio>
 
     <AssistantChatWidget />
 
@@ -1048,20 +1042,6 @@ const breadcrumbSchema = {
       }
 
       /* ── Footer ── */
-      .site-footer {
-        background: #0f172a;
-        color: #94a3b8;
-        padding: 2.5rem 0;
-        text-align: center;
-        font-size: 0.88rem;
-      }
-      .site-footer p {
-        margin: 0 0 0.4rem;
-      }
-      .footer-meta {
-        font-size: 0.78rem;
-        color: #64748b;
-      }
 
       /* ── Responsive ── */
       @media (max-width: 768px) {

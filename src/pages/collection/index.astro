@@ -5,6 +5,7 @@ import { listIndexable } from '../../lib/searchCache';
 import Nav from '../../components/Nav.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
+import PieSitio from '../../components/PieSitio.astro';
 
 const BASE = 'https://mercadolista.com';
 const canonicalUrl = `${BASE}/collection/`;
@@ -75,9 +76,7 @@ const saved = (await listIndexable()).filter((page) => !fixed.has(page.slug));
       )}
     </main>
 
-    <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Comparador de precios en tiempo real para Colombia</p>
-    </footer>
+    <PieSitio />
     <style>
       .collection-index-list {
         display: grid;
@@ -104,14 +103,6 @@ const saved = (await listIndexable()).filter((page) => !fixed.has(page.slug));
         font-weight: 600;
       }
 
-      .site-footer {
-        text-align: center;
-        padding: 2.5rem 1rem;
-        color: #94a3b8;
-        font-size: 0.82rem;
-        border-top: 1px solid #f1f5f9;
-        margin-top: 2rem;
-      }
     </style>
   </body>
 </html>

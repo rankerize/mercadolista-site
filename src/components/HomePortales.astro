@@ -8,8 +8,9 @@ import type { Destacado, Portal } from '../lib/portalesHome';
 
 interface Props {
   portales: Portal[];
+  ciudad: string;
 }
-const { portales } = Astro.props;
+const { portales, ciudad } = Astro.props;
 const ORIGEN: Record<string, string> = {
   alkosto: 'De su página de ofertas',
   ktronix: 'De su página de ofertas',
@@ -19,7 +20,7 @@ const nota = (p: Portal) =>
   `${ORIGEN[p.id] ?? 'Lo más vendido en su tienda en línea'}, ${fechaCorta(p.medido_en)}. ` +
   (p.id === 'falabella'
     ? 'Falabella no publica el código de barras, así que aquí solo va su precio.'
-    : 'Precios de Bogotá. Si otra tienda vende el mismo producto, te decimos a cuánto.');
+    : `Precios de ${ciudad}. Si otra tienda vende el mismo producto, te decimos a cuánto.`);
 
 const destino = (d: Destacado) => {
   const href = enlaceProducto(d.ean, d.nombre);

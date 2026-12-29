@@ -7,8 +7,9 @@ import { pesos, tiendasEn, type ProductoHome } from '../lib/homePrecios';
 interface Props {
   productos: ProductoHome[];
   fecha: string;
+  ciudad: string;
 }
-const { productos, fecha } = Astro.props;
+const { productos, fecha, ciudad } = Astro.props;
 const menor = (p: ProductoHome) => p.precios[0].precio;
 const mayor = (p: ProductoHome) => p.precios.at(-1)!.precio;
 ---
@@ -54,7 +55,7 @@ const mayor = (p: ProductoHome) => p.precios.at(-1)!.precio;
       ))}
     </div>
   )}
-  <p class="duelo-fecha">Precios de Bogotá, {fecha}</p>
+  <p class="duelo-fecha">Precios de {ciudad}, {fecha}</p>
 </aside>
 
 <script>

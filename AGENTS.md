@@ -137,6 +137,7 @@ src/
 ├── pages/
 │   ├── index.astro               # Comparador
 │   ├── perfil.astro
+│   ├── tiendas/                  # Una página por tienda
 │   ├── asistente.astro
 │   ├── privacidad.astro
 │   ├── terminos.astro

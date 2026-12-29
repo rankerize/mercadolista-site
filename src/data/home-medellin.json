@@ -1,0 +1,3909 @@
+{
+  "precios": {
+    "medido_en": "2026-12-29T16:26:22.951Z",
+    "precios": {
+      "7707284458406": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 44520,
+          "url": "https://www.olimpica.com/cafe-juan-valdez-cumbre-molido-454g-7707284458406-2206453/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 48300,
+          "url": "https://www.exito.com/cafe-molido-cumbre-juan-valdez-454-gr-3027175/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 48300,
+          "url": "https://www.jumbocolombia.com/cafe-juan-valdez-cumbre-molido-454gr/p"
+        }
+      ],
+      "7704353489859": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 309315,
+          "url": "https://www.exito.com/microondas-haceb-07-20l-inox-9003706-3261426/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 309315,
+          "url": "https://www.carulla.com/microondas-haceb-07-20l-inox-9003706-3261426/p"
+        },
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 319900,
+          "url": "https://www.alkosto.com/horno-microondas-haceb-07-pies-20-litros-plata-push/p/7704353489859"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 326392,
+          "url": "https://www.olimpica.com/horno-microondas-haceb-0-7---20l-pl-push/p"
+        }
+      ],
+      "7500435160544": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 34392,
+          "url": "https://www.olimpica.com/detergente-liquido-ariel-limpieza-profunda-1-8l-jabon-3-en-1/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 43100,
+          "url": "https://www.exito.com/detergente-liquido-ariel-18-ml-3115462/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 49950,
+          "url": "https://www.jumbocolombia.com/detergente-liquido-ariel-doble-poder-concentrado-de-1-8l/p"
+        }
+      ],
+      "7702511000038": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 13500,
+          "url": "https://www.olimpica.com/arroz-diana-3-kg-7702511000038-518233/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 14400,
+          "url": "https://www.exito.com/arroz-blanco-bolsa-x-3000g-878679/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 14400,
+          "url": "https://www.jumbocolombia.com/arroz-diana-x-3-kg/p"
+        }
+      ],
+      "7702406000150": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 9900,
+          "url": "https://www.olimpica.com/azucar-manuelita-poliet-2-5-kg/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 14150,
+          "url": "https://www.exito.com/azucar-blanc-manuelita-2500-gr-305993/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 14180,
+          "url": "https://www.jumbocolombia.com/azucar-manuelita-alta-pureza-x-2-5-kilo/p"
+        }
+      ],
+      "7702367001029": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 12960,
+          "url": "https://www.olimpica.com/atun-van-camp-s-aceite-3x80g/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 14650,
+          "url": "https://www.exito.com/lomitos-de-atun-en-aceite-tripack-117627/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 15990,
+          "url": "https://www.jumbocolombia.com/atun-van-camps-aceite-lomito-3und-52g-c-u-drenado-21359/p"
+        }
+      ],
+      "7701018076430": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 46725,
+          "url": "https://www.olimpica.com/aceite-premier-girasol-2700ml/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 57600,
+          "url": "https://www.exito.com/aceite-girasol-premier-2700-ml-3139673/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 57600,
+          "url": "https://www.jumbocolombia.com/aceite-premier-girasol-x2700ml/p"
+        }
+      ],
+      "7702001163083": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 7425,
+          "url": "https://www.olimpica.com/beb-alpina-avena-original-natural-1000g/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 11100,
+          "url": "https://www.exito.com/bebida-avena-original-alpina-95057-ml-3084954/p"
+        }
+      ],
+      "7509546000350": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 13000,
+          "url": "https://www.exito.com/crema-dental-triple-accion-x-150-ml-742540/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 13000,
+          "url": "https://www.jumbocolombia.com/crema-dental-colgate-triple-accion-150-ml-0605765/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 13800,
+          "url": "https://www.olimpica.com/crema-dental-colgate-triple-accion-150-ml/p"
+        }
+      ],
+      "7702001012138": [
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 60630,
+          "url": "https://www.jumbocolombia.com/queso-parmesano-rallado-alpina-500g-0008218/p"
+        }
+      ],
+      "8806099025175": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 4699900,
+          "url": "https://www.exito.com/televisor-samsung-75-pulgadas-neo-qled-uhd-4k-smart-tv-qn75qn70hakxzl-3253065/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 4699900,
+          "url": "https://www.carulla.com/televisor-samsung-75-pulgadas-neo-qled-uhd-4k-smart-tv-qn75qn70hakxzl-3253065/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 4699900,
+          "url": "https://www.jumbocolombia.com/televisor-samsung-75-pulgadas-neo-qled-smart-tv-qn75qn70hakxzl-3746496/p"
+        },
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 4699900,
+          "url": "https://www.alkosto.com/tv-samsung-75-pulgadas-1905-cm-75qn70h-4k-uhd-mini-led/p/8806099025175"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 6859930,
+          "url": "https://www.olimpica.com/televisor-samsung-75-pulgadas-189cm-neo-qled-4k-qn75qn70h/p"
+        }
+      ],
+      "1200130019463": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 739900,
+          "url": "https://www.alkosto.com/parlante-jbl-inalambrico-bluetooth-charge-6-45w-negro/p/1200130019463"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 1249900,
+          "url": "https://www.exito.com/parlantes-jbl-jblcharge6blkam-45w-negro-negro-3245759/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 1249900,
+          "url": "https://www.carulla.com/parlantes-jbl-jblcharge6blkam-45w-negro-negro-3245759/p"
+        }
+      ],
+      "0195951409382": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 5899010,
+          "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-negro-camara-48mpx/p/195951409382"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 6199000,
+          "url": "https://www.jumbocolombia.com/celular-iphone-18-pro-max-5g-12gb-ram256gb-negro-455633/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 6219900,
+          "url": "https://www.exito.com/celular-apple-iphone-18-pro-256-gb-12-gb-ram-negro-3268817/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 6219900,
+          "url": "https://www.carulla.com/celular-apple-iphone-18-pro-256-gb-12-gb-ram-negro-3268817/p"
+        }
+      ],
+      "6942351427744": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 799900,
+          "url": "https://www.exito.com/televisor-hisense-43-pulgadas-qled-fhd-smart-tv-43q4sv-3242627/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 799900,
+          "url": "https://www.carulla.com/televisor-hisense-43-pulgadas-qled-fhd-smart-tv-43q4sv-3242627/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 816957,
+          "url": "https://www.olimpica.com/televisor-hisense-43-pulgadas-hi-qled-fhd-43q4sv/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 829900,
+          "url": "https://www.jumbocolombia.com/televisor-hisense-43-pulgadas-qled-fhd-4k-smart-tv-43q4sv-3742193/p"
+        }
+      ],
+      "7704353446654": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 1619900,
+          "url": "https://www.alkosto.com/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris/p/7704353446654"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 1631296,
+          "url": "https://www.olimpica.com/lavadora-haceb-ivy-18-kg/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 1649274,
+          "url": "https://www.exito.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 1649274,
+          "url": "https://www.carulla.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 2448900,
+          "url": "https://www.jumbocolombia.com/lavadora-haceb-ivy-18kg-digital-gris-cargasup/p"
+        }
+      ],
+      "7702073030535": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 155773,
+          "url": "https://www.exito.com/olla-a-presion-imusa-smart-6-litros-27718/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 155773,
+          "url": "https://www.carulla.com/olla-a-presion-imusa-smart-6-litros-27718/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 166900,
+          "url": "https://www.olimpica.com/olla-a-presion-imusa-aluminio-6l-smart/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 167990,
+          "url": "https://www.jumbocolombia.com/olla-a-presion--al-ci-6-litros-smart-imusa/p"
+        }
+      ],
+      "7702561724182": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 61530,
+          "url": "https://www.exito.com/sarten-ultra-30-tapa-de-vidri-universal-l72418-950879/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 61530,
+          "url": "https://www.carulla.com/sarten-ultra-30-tapa-de-vidri-universal-l72418-950879/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 87900,
+          "url": "https://www.jumbocolombia.com/sarten-6-ultra-tv-30-cm-universal-3402285/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 93900,
+          "url": "https://www.olimpica.com/sarten-universal-6-ultra-tv-30cm/p"
+        }
+      ],
+      "7501007528434": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 56250,
+          "url": "https://www.olimpica.com/crem-lubriderm-repar-intensiva-946ml/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 73600,
+          "url": "https://www.jumbocolombia.com/crema-corporal-lubriderm-reparacion-intensiva-946-ml-3399165/p"
+        }
+      ],
+      "7500435116886": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 31990,
+          "url": "https://www.olimpica.com/maquina-de-afeitar-prestobarb3-desechable-x-6-unidades-7500435116886--2099558/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 45790,
+          "url": "https://www.jumbocolombia.com/maquina-de-afeitar-gillette-prestobarba3-6-und-3345097/p"
+        }
+      ],
+      "7702010631795": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 42700,
+          "url": "https://www.exito.com/cepillo-dental-360-base-x-5-und-medio-728866/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 44350,
+          "url": "https://www.olimpica.com/cep-dent-colgate-360-x5-un-p-esp/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 46920,
+          "url": "https://www.jumbocolombia.com/cepillo-de-dientes-medio-colgate-360--x5-und/p"
+        }
+      ],
+      "7701021147585": [
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 67192,
+          "url": "https://www.olimpica.com/panal-winny-sec-etapa-4-x-50-unidades-7701021147585--910823/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 84500,
+          "url": "https://www.exito.com/panal-winny-et4-ultratri-x-50-u-560837/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 85290,
+          "url": "https://www.jumbocolombia.com/panal-winny-ult-sec-etapa-4-x-50-uni/p"
+        }
+      ],
+      "0194735178285": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 83930,
+          "url": "https://www.alkosto.com/set-juego-barbie-piscina-con-muneca/p/194735178285"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 119900,
+          "url": "https://www.exito.com/muneca-alberca-glam-barbie-3156799/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 119900,
+          "url": "https://www.carulla.com/muneca-alberca-glam-barbie-3156799/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 119900,
+          "url": "https://www.olimpica.com/muñec-barbie-alberca-glam/p"
+        }
+      ],
+      "7702521104825": [
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 34240,
+          "url": "https://www.jumbocolombia.com/cat-chow-hogarenos-forty-defense-x-1-5-kg-purina/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 42600,
+          "url": "https://www.exito.com/alimento-para-gatos-cat-chow-hogarenos-x-15-kilos-197778/p"
+        }
+      ],
+      "7500569086055": [
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 199900,
+          "url": "https://www.exito.com/morral-xtrem-3234104/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 199900,
+          "url": "https://www.carulla.com/morral-xtrem-3234104/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 199900,
+          "url": "https://www.olimpica.com/morral-lexington-6xt-negro/p"
+        }
+      ],
+      "0840493602639": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 499050,
+          "url": "https://www.alkosto.com/celular-motorola-g06-128gb-4g-verde-ram-4gb-bateria/p/840493602639"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 517926,
+          "url": "https://www.olimpica.com/celular-motorola-g06-128gb-verde/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 524925,
+          "url": "https://www.exito.com/celular-motorola-moto-g06-128-gb-4-gb-ram-verde-3226182/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 524925,
+          "url": "https://www.carulla.com/celular-motorola-moto-g06-128-gb-4-gb-ram-verde-3226182/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 599900,
+          "url": "https://www.jumbocolombia.com/celular-motorola-g06-4-gb-ram-128-gb-verde-3714382/p"
+        }
+      ],
+      "6942351427843": [
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 1799900,
+          "url": "https://www.jumbocolombia.com/televisor-hisense-55-pulgadas-miniled-4k-smart-tv-55u6esv-3742195/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 1949900,
+          "url": "https://www.exito.com/televisor-hisense-55-pulgadas-uled-uhd-4k-smart-tv-55u6esv-3246405/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 1949900,
+          "url": "https://www.carulla.com/televisor-hisense-55-pulgadas-uled-uhd-4k-smart-tv-55u6esv-3246405/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 2090949,
+          "url": "https://www.olimpica.com/televisor-hisense-55-pulgadas-uled-miniled-u6esv/p"
+        }
+      ],
+      "8806097046462": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 260900,
+          "url": "https://www.alkosto.com/barra-sonido-samsung-hw-b400f-zl-negro/p/8806097046462"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 269900,
+          "url": "https://www.jumbocolombia.com/barra-de-sonido-samsung-hw-b400fzl-396589/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 299900,
+          "url": "https://www.exito.com/barra-de-sonido-samsung-b400fzl-24-w-20-negro-negro-3221116/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 299900,
+          "url": "https://www.carulla.com/barra-de-sonido-samsung-b400fzl-24-w-20-negro-negro-3221116/p"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 305745,
+          "url": "https://www.olimpica.com/barra-sonido-samsung-2ch-20w-hw-b400f-zl/p"
+        }
+      ]
+    },
+    "imagenes": {
+      "7707284458406": "https://exitocol.vteximg.com.br/arquivos/ids/38601328-500-500/Cafe-Molido-Cumbre-JUAN-VALDEZ-454-gr-3054603_a.jpg?v=639330343153930000",
+      "7704353489859": "https://carulla.vteximg.com.br/arquivos/ids/26299051-500-500/Microondas-HACEB-07-20L-INOX-9003706-3877812_a.jpg?v=639251061133930000",
+      "7500435160544": "https://exitocol.vteximg.com.br/arquivos/ids/38564687-500-500/Detergente-Liquido-ARIEL-18-ml-3362316_a.jpg?v=639329974257900000",
+      "7702511000038": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/186321-500-500/7702511000038.jpg?v=637813981854430000",
+      "7702406000150": "https://exitocol.vteximg.com.br/arquivos/ids/38597797-500-500/Azucar-Blanc-MANUELITA-2500-gr-271622_a.jpg?v=639330292305500000",
+      "7702367001029": "https://exitocol.vteximg.com.br/arquivos/ids/38532606-500-500/Lomitos-De-Atun-En-Aceite-Tripack-166744_a.jpg?v=639329804910470000",
+      "7701018076430": "https://exitocol.vteximg.com.br/arquivos/ids/38606906-500-500/Aceite-Girasol-PREMIER-2700-ml-3452372_a.jpg?v=639330412071170000",
+      "7702001163083": "https://exitocol.vteximg.com.br/arquivos/ids/38563082-500-500/Bebida-Avena-Original-ALPINA-95057-ml-3266818_a.jpg?v=639329955973200000",
+      "7509546000350": "https://exitocol.vteximg.com.br/arquivos/ids/38519569-500-500/Crema-Dental-Triple-Accion-X-150-ml-147120_a.jpg?v=639329720404570000",
+      "8806099025175": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/984435-500-500/8806099025175-1.jpg?v=639334514845870000",
+      "1200130019463": "https://exitocol.vteximg.com.br/arquivos/ids/36320555-500-500/Parlantes-JBL-JBLCHARGE6BLKAM-45W-Negro-Negro-3823730_a.jpg?v=639275825257570000",
+      "0195951409382": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/956785-500-500/195951409382-1.jpg?v=639256801334000000",
+      "6942351427744": "https://exitocol.vteximg.com.br/arquivos/ids/37543040-500-500/Televisor-HISENSE-43-pulgadas-QLED-Fhd-Smart-TV-43Q4SV-3810784_a.jpg?v=639312171907100000",
+      "7704353446654": "https://exitocol.vteximg.com.br/arquivos/ids/35924583-500-500/Lavadora-HACEB-Carga-Superior-18-kg-40-lb-9002781-3374656_a.jpg?v=639270736648600000",
+      "7702073030535": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/200836-500-500/7702073030535-1.jpg?v=637814148671400000",
+      "7702561724182": "https://exitocol.vteximg.com.br/arquivos/ids/34737651-500-500/SARTEN-ULTRA-30-TAPA-DE-VIDRI-UNIVERSAL-L72418-1504470_a.jpg?v=639222419316230000",
+      "7702010631795": "https://exitocol.vteximg.com.br/arquivos/ids/38520121-500-500/Cepillo-Dental-360-Base-X-5-Und-Medio-114143_a.jpg?v=639329722546000000",
+      "7701021147585": "https://exitocol.vteximg.com.br/arquivos/ids/38556835-500-500/Panal-winny-et4-ultratri-x-50-u-702486_a.jpg?v=639329883648130000",
+      "0194735178285": "https://exitocol.vteximg.com.br/arquivos/ids/35278711-500-500/Muneca-Alberca-Glam-BARBIE-3517986_a.jpg?v=639250807097170000",
+      "7702521104825": "https://exitocol.vteximg.com.br/arquivos/ids/34388847-500-500/Alimento-Para-Gatos-Cat-Chow-Hogarenos-X-15-Kilos-295376_a.jpg?v=639211372872370000",
+      "7500569086055": "https://exitocol.vteximg.com.br/arquivos/ids/36486769-500-500/Morral-XTREM-3784339_a.jpg?v=639280183092670000",
+      "0840493602639": "https://exitocol.vteximg.com.br/arquivos/ids/39325320-500-500/Celular-MOTOROLA-Moto-G06-128-GB-4-GB-RAM-Verde-3753964_a.jpg?v=639340910149570000",
+      "6942351427843": "https://exitocol.vteximg.com.br/arquivos/ids/38931706-500-500/Televisor-HISENSE-55-pulgadas-ULED-Uhd-4K-Smart-TV-55U6ESV-3825758_a.jpg?v=639335544364700000",
+      "8806097046462": "https://exitocol.vteximg.com.br/arquivos/ids/36299698-500-500/Barra-de-Sonido-SAMSUNG-B400FZL-24-W-20-Negro-negro-3734334_a.jpg?v=639275168140770000"
+    }
+  },
+  "portales": {
+    "medido_en": "2026-12-29T16:26:24.125Z",
+    "portales": [
+      {
+        "id": "exito",
+        "nombre": "Éxito",
+        "medido_en": "2026-12-29T16:26:24.125Z",
+        "productos": [
+          {
+            "ean": "1241401050000",
+            "nombre": "5 x Bananos",
+            "marca": "SM",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/29424717-400-400/Banano.jpg?v=638893300681300000",
+            "precio": 2356,
+            "url": "https://www.exito.com/bananos-x-5-124210755/p",
+            "otras": []
+          },
+          {
+            "ean": "7701002106235",
+            "nombre": "Lomitos de atún FRESCAMPO en agua (110.5 gr)",
+            "marca": "FRESCAMPO",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38633688-400-400/Lomitos-De-Atun-FRESCAMPO-Agua-y-Sal-1105-gr-3804672_a.jpg?v=639330543562100000",
+            "precio": 4450,
+            "url": "https://www.exito.com/lomitos-de-atun-frescampo-agua-y-sal-1105-gr-3241101/p",
+            "otras": []
+          },
+          {
+            "ean": "7701002082065",
+            "nombre": "Leche FRESCAMPO entera UHT paquete (5400 ml)",
+            "marca": "FRESCAMPO",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38573556-400-400/Leche-FRESCAMPO-Uht-Entera-5400-ml-3750920_a.jpg?v=639330071474970000",
+            "precio": 18900,
+            "url": "https://www.exito.com/leche-frescampo-uht-entera-5400-ml-3225371/p",
+            "otras": []
+          },
+          {
+            "ean": "7701002106655",
+            "nombre": "Leche FRESCAMPO entera UHT maxilitro paquete (6600 ml)",
+            "marca": "FRESCAMPO",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38573554-400-400/Leche-FRESCAMPO-Uht-Entera-6600-ml-3750918_a.jpg?v=639330071445030000",
+            "precio": 23100,
+            "url": "https://www.exito.com/leche-frescampo-uht-entera-6600-ml-3225369/p",
+            "otras": []
+          },
+          {
+            "ean": "7702535024447",
+            "nombre": "Gaseosa COCA COLA familiar (3000 ml)",
+            "marca": "COCA COLA",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38561539-400-400/GASEOSA-COCACOLA-COCA-COLA-3000-ml-3133440_a.jpg?v=639329938577700000",
+            "precio": 8880,
+            "url": "https://www.exito.com/gaseosa-cocacola-coca-cola-3000-ml-3048038/p",
+            "otras": []
+          },
+          {
+            "ean": "7701001051086",
+            "nombre": "Banano 1 und",
+            "marca": "SM",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38535073-400-400/Banano-Unidad-639180_a.jpg?v=639329813234370000",
+            "precio": 448,
+            "url": "https://www.exito.com/banano-unidad-937109/p",
+            "otras": []
+          },
+          {
+            "ean": "7702535007914",
+            "nombre": "Gaseosa Coca Cola ZERO botella familiar (2500 ml)",
+            "marca": "ZERO",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38526470-400-400/Coca-Cola-Sin-Azucar-X-2500-ml-308279_a.jpg?v=639329766233070000",
+            "precio": 6550,
+            "url": "https://www.exito.com/coca-cola-sin-azucar-x-2500-ml-904178/p",
+            "otras": [
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 10590,
+                "url": "https://www.jumbocolombia.com/gaseosa-coca-cola-zero-x-2-5l/p"
+              }
+            ]
+          },
+          {
+            "ean": "7701001736068",
+            "nombre": "Lenteja FRESCAMPO granos seleccionados (500 gr)",
+            "marca": "FRESCAMPO",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38594390-400-400/Lenteja-1121547_a.jpg?v=639330243521130000",
+            "precio": 1590,
+            "url": "https://www.exito.com/lenteja-837337/p",
+            "otras": []
+          }
+        ]
+      },
+      {
+        "id": "jumbo",
+        "nombre": "Jumbo",
+        "medido_en": "2026-12-29T16:26:24.125Z",
+        "productos": [
+          {
+            "ean": "7703616329383",
+            "nombre": "Aceite Cuisine&Co Mezcla Vegetal x3000Ml",
+            "marca": "CUISINE & CO NBE MP",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/673753-400-400/7703616329383-1.jpg?v=638628003736930000",
+            "precio": 23350,
+            "url": "https://www.jumbocolombia.com/aceite-cuisine-co-mezcla-vegetal-x3000ml/p",
+            "otras": []
+          },
+          {
+            "ean": "949",
+            "nombre": "Tomate chonto x 500gr",
+            "marca": "A GRANEL",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/204905-400-400/TOMATE-CHONTO.jpg?v=637814198665930000",
+            "precio": 4912,
+            "url": "https://www.jumbocolombia.com/tomate-chonto-x-500-g/p",
+            "otras": []
+          },
+          {
+            "ean": "7702129003445",
+            "nombre": "Leche Colanta Entera Bolsa x12Und x1100ml c/u",
+            "marca": "COLANTA",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/944965-400-400/7702129003445-1.png?v=639216256585600000",
+            "precio": 69990,
+            "url": "https://www.jumbocolombia.com/leche-colanta-entera-bolsa-12und-451192/p",
+            "otras": []
+          },
+          {
+            "ean": "21322723",
+            "nombre": "Ancheta Copos de Amor, 2026",
+            "marca": "ANCHETAS 2026",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/972191-400-400/21322723-1.jpg?v=639286991063130000",
+            "precio": 66990,
+            "url": "https://www.jumbocolombia.com/ancheta-copos-de-amor-2026-447143/p",
+            "otras": []
+          },
+          {
+            "ean": "7702425485488",
+            "nombre": "Papel Higiénico Scott Cuidado Completo Triple Hoja, 12 rollos",
+            "marca": "SCOTT",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/955591-400-400/7702425485488-1.jpg?v=639250107420200000",
+            "precio": 20600,
+            "url": "https://www.jumbocolombia.com/papel-higienico-scott-cuidado-completo-triple-hoja-12-rollos-365961/p",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 16480,
+                "url": "https://www.exito.com/papel-scott-triple-hoja-cuidado-12-unidad-3206441/p"
+              }
+            ]
+          },
+          {
+            "ean": "7702026148492",
+            "nombre": "Papel higiénico Familia Acolchamax megarollo x12 rollos",
+            "marca": "FAMILIA",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/673225-400-400/7702026148492-1.jpg?v=638627010697800000",
+            "precio": 29400,
+            "url": "https://www.jumbocolombia.com/papelhig-familia-acolchamax-meg-x12rl-x29-64m-c-u/p",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 22200,
+                "url": "https://www.exito.com/papel-acolchamax-mega-familia-3552-mts-3117835/p"
+              },
+              {
+                "tienda": "olimpica",
+                "nombre": "Olímpica",
+                "precio": 29750,
+                "url": "https://www.olimpica.com/p-higuienico-familia-acmax-mega-ca-29-6m-x12/p"
+              }
+            ]
+          },
+          {
+            "ean": "7702129004985",
+            "nombre": "Leche Deslactosada Colanta Bolsa x6 Und x1000ml",
+            "marca": "COLANTA",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/927680-400-400/7702129004985-1.jpg?v=639155856979100000",
+            "precio": 32200,
+            "url": "https://www.jumbocolombia.com/leche-colanta-deslactosada-bol-uht-x6undx1000mlc-u/p",
+            "otras": [
+              {
+                "tienda": "olimpica",
+                "nombre": "Olímpica",
+                "precio": 28560,
+                "url": "https://www.olimpica.com/leche-uht-colanta-deslactosada-1000ml-x6/p"
+              },
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 32200,
+                "url": "https://www.exito.com/leche-uht-deslactosada-colanta-6000-ml-3069108/p"
+              }
+            ]
+          },
+          {
+            "ean": "7501007528434",
+            "nombre": "Crema Corporal Lubriderm Reparación Intensiva 946 ml",
+            "marca": "LUBRIDERM",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/849365-400-400/7501007528434-1.jpg?v=638941446586100000",
+            "precio": 73600,
+            "url": "https://www.jumbocolombia.com/crema-corporal-lubriderm-reparacion-intensiva-946-ml-3399165/p",
+            "otras": [
+              {
+                "tienda": "olimpica",
+                "nombre": "Olímpica",
+                "precio": 56250,
+                "url": "https://www.olimpica.com/crem-lubriderm-repar-intensiva-946ml/p"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alkosto",
+        "nombre": "Alkosto",
+        "medido_en": "2026-12-29T16:26:24.125Z",
+        "productos": [
+          {
+            "ean": "7705946477086",
+            "nombre": "TV KALLEY 65\" 65G315 4K-UHD MAX LED Smart TV Google",
+            "marca": "KALLEY",
+            "imagen": "https://cdn.dam.alkosto.com/products/7705946477086/7705946477086-001.webp/tv-kalley-65-pulgadas-164-cm-65g315-4k-uhd-max-led-smart-tv-google?w=310",
+            "precio": 1999900,
+            "url": "https://www.alkosto.com/tv-kalley-65-pulgadas-164-cm-65g315-4k-uhd-max-led-smart/p/7705946477086",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 1999900,
+                "url": "https://www.exito.com/televisor-kalley-65-pulgadas-led-uhd-4k-smart-tv-65g315-3235232/p"
+              },
+              {
+                "tienda": "carulla",
+                "nombre": "Carulla",
+                "precio": 1999900,
+                "url": "https://www.carulla.com/televisor-kalley-65-pulgadas-led-uhd-4k-smart-tv-65g315-3235232/p"
+              }
+            ]
+          },
+          {
+            "ean": "198157015135",
+            "nombre": "Tablet LENOVO 11\" Idea Tab 8GB, 128GB, WiFi, Gris",
+            "marca": "LENOVO",
+            "imagen": "https://cdn.dam.alkosto.com/products/198157015135/198157015135-001.webp/tablet-lenovo-11-pulgadas-idea-tab-8gb-128gb-wifi-gris?w=310",
+            "precio": 949070,
+            "url": "https://www.alkosto.com/tablet-lenovo-11-pulgadas-idea-tab-8gb-128gb-wifi-gris/p/198157015135",
+            "otras": []
+          },
+          {
+            "ean": "195951409405",
+            "nombre": "iPhone 18 Pro Max, 256GB, 5G, Borgoña, Cámara 48Mpx",
+            "marca": "APPLE",
+            "imagen": "https://cdn.dam.alkosto.com/products/195951409405/195951409405-001.webp/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx?w=310",
+            "precio": 5899010,
+            "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405",
+            "otras": []
+          },
+          {
+            "ean": "7705946482448",
+            "nombre": "TV KALLEY 50\" 50GQ200 FHD QLED Smart TV Google",
+            "marca": "KALLEY",
+            "imagen": "https://cdn.dam.alkosto.com/products/7705946482448/7705946482448-001.webp/tv-kalley-50-pulgadas-126-cm-50gq200-fhd-qled-smart-tv-google?w=310",
+            "precio": 1149900,
+            "url": "https://www.alkosto.com/tv-kalley-50-pulgadas-126-cm-50gq200-fhd-qled-smart-tv/p/7705946482448",
+            "otras": []
+          },
+          {
+            "ean": "826581474418",
+            "nombre": "Computador Portátil HP 15\" fd1151la Táctil, Intel Core 5, RAM 8GB, Disco SSD 512GB, Plateado",
+            "marca": "HP",
+            "imagen": "https://cdn.dam.alkosto.com/products/826581474418/826581474418-001.webp/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel-core-5-ram-8gb-disco-ssd-512gb-plateado?w=310",
+            "precio": 2199070,
+            "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel/p/826581474418",
+            "otras": []
+          },
+          {
+            "ean": "4711636625630",
+            "nombre": "Computador Portátil ASUS Vivobook 15.6\" X1504MA, Intel Core 5 Serie 3, RAM 8GB, Disco SSD 512GB, Azul",
+            "marca": "ASUS",
+            "imagen": "https://cdn.dam.alkosto.com/products/4711636625630/4711636625630-001.webp/computador-portatil-asus-vivobook-156-pulgadas-x1504ma-intel-core-5-serie-3--ram-8gb--disco-ssd-512gb--azul?w=310",
+            "precio": 2149050,
+            "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
+            "otras": [
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 2349900,
+                "url": "https://www.jumbocolombia.com/computador-portatil-asus-vivobook-15-x1504ma-bq919w-469072/p"
+              }
+            ]
+          },
+          {
+            "ean": "7705946307406",
+            "nombre": "Ventilador 3 en 1 KALLEY K-V31N02 Negro",
+            "marca": "KALLEY",
+            "imagen": "https://cdn.dam.alkosto.com/products/7705946307406/7705946307406-001.webp/ventilador-3-en-1-kalley-k-v31n02-negro?w=310",
+            "precio": 149900,
+            "url": "https://www.alkosto.com/ventilador-3-en-1-kalley-k-v31n02-negro/p/7705946307406",
+            "otras": []
+          },
+          {
+            "ean": "1200130024184",
+            "nombre": "Parlante JBL Inalámbrico Bluetooth Boombox 4 200W Negro",
+            "marca": "JBL",
+            "imagen": "https://cdn.dam.alkosto.com/products/1200130024184/1200130024184-001.webp/parlante-jbl-inalambrico-bluetooth-boombox-4-200w-negro?w=310",
+            "precio": 1999000,
+            "url": "https://www.alkosto.com/parlante-jbl-inalambrico-bluetooth-boombox-4-200w-negro/p/1200130024184",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 2199900,
+                "url": "https://www.exito.com/parlantes-jbl-jblboombox4blkam-200w-negro-negro-3245757/p"
+              },
+              {
+                "tienda": "carulla",
+                "nombre": "Carulla",
+                "precio": 2199900,
+                "url": "https://www.carulla.com/parlantes-jbl-jblboombox4blkam-200w-negro-negro-3245757/p"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "falabella",
+        "nombre": "Falabella",
+        "medido_en": "2026-12-29T16:26:24.125Z",
+        "productos": [
+          {
+            "nombre": "Celular 18 Pro Max, 5G, 512 GB, 12GB RAM",
+            "marca": "XIAOMI",
+            "imagen": "https://media.falabella.com.co/falabellaCO/73787488_1/w=400,h=400,fit=pad",
+            "precio": 6799900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73787486/xiaomi-18-pro-max-12512-azul",
+            "tarjeta": 6599900
+          },
+          {
+            "nombre": "COMBO LZ40ME7977103",
+            "marca": "LAZO",
+            "imagen": "https://media.falabella.com.co/falabellaCO/73461768_1/w=400,h=400,fit=pad",
+            "precio": 80690,
+            "url": "https://www.falabella.com.co/falabella-co/product/73461766/combo-lz40me7977103",
+            "tarjeta": null
+          },
+          {
+            "nombre": "Juego de ollas antiadherente Aluminio 15 piezas",
+            "marca": "UNIVERSAL",
+            "imagen": "https://media.falabella.com.co/falabellaCO/73171801_1/w=400,h=400,fit=pad",
+            "precio": 249990,
+            "url": "https://www.falabella.com.co/falabella-co/product/73171801/juego-de-ollas-antiadherente-universal-l39737-en-aluminio-15-piezas",
+            "tarjeta": 219990
+          },
+          {
+            "nombre": "Portátil 15-Fd1151La Intel Core 5 120U 10Cores/8Gb/ 512Gb Ssd/Fhd 15.6/Touch Plata Natural Win11 1.65Kg",
+            "marca": "HP",
+            "imagen": "https://media.falabella.com.co/falabellaCO/73729044_1/w=400,h=400,fit=pad",
+            "precio": 2199000,
+            "url": "https://www.falabella.com.co/falabella-co/product/73729044/lapthp15-fd1151lac5-8g512fhdtou",
+            "tarjeta": 2159900
+          },
+          {
+            "nombre": "IPhone 18 Pro, 5G, 256GB, 12GB RAM",
+            "marca": "APPLE",
+            "imagen": "https://media.falabella.com.co/falabellaCO/73730313_1/w=400,h=400,fit=pad",
+            "precio": 5639900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730314/iphone-18-pro-256gb-azul",
+            "tarjeta": 5299900
+          },
+          {
+            "nombre": "Morral Hombre De hombro BP EXPLOR S26",
+            "marca": "BEARCLIFF",
+            "imagen": "https://media.falabella.com.co/falabellaCO/883583108_1/w=400,h=400,fit=pad",
+            "precio": 119990,
+            "url": "https://www.falabella.com.co/falabella-co/product/883583107/morral-hombre-bearcliff-de-hombro-bp-explor-s26",
+            "tarjeta": null
+          },
+          {
+            "nombre": "Juego de ollas Tramontina: Victoria. Bateria Antiadherente 38 piezas",
+            "marca": "TRAMONTINA",
+            "imagen": "https://media.falabella.com.co/falabellaCO/882891850_1/w=400,h=400,fit=pad",
+            "precio": 249990,
+            "url": "https://www.falabella.com.co/falabella-co/product/882891850/juego-de-ollas-tramontina-victoria-bateria-antiadherente-38-piezas",
+            "tarjeta": null
+          },
+          {
+            "nombre": "Portátil Lenovo, Intel Core 5, 16GB de RAM, 512GB SSD de Almacenamiento, Pantalla 15,3 pulgadas, Computador Portátil",
+            "marca": "Lenovo",
+            "imagen": "https://media.falabella.com.co/falabellaCO/73717840_1/w=400,h=400,fit=pad",
+            "precio": 2499900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73717840/portatil-lenovo-slim3-15irh10-i5",
+            "tarjeta": null
+          }
+        ]
+      },
+      {
+        "id": "olimpica",
+        "nombre": "Olímpica",
+        "medido_en": "2026-12-29T16:26:24.125Z",
+        "productos": [
+          {
+            "ean": "24030526",
+            "nombre": "Banano Maduro",
+            "marca": "Sin Marca",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1156556-400-400/24030526.jpg?v=638312539046900000",
+            "precio": 3600,
+            "url": "https://www.olimpica.com/banano-maduro/p",
+            "otras": []
+          },
+          {
+            "ean": "24030229",
+            "nombre": "Tomate Río Grande/Ciruelo",
+            "marca": "Sin Marca",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/865381-400-400/24030229.jpg?v=639245666169570000",
+            "precio": 6000,
+            "url": "https://www.olimpica.com/tomate-rio-grande-ciruelo/p",
+            "otras": []
+          },
+          {
+            "ean": "24030342",
+            "nombre": "Ají Dulce Topito",
+            "marca": "Sin Marca",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1156550-400-400/24030342.jpg?v=638312534100270000",
+            "precio": 12000,
+            "url": "https://www.olimpica.com/aji-dulce-topito/p",
+            "otras": []
+          },
+          {
+            "ean": "7700136856870",
+            "nombre": "Aire Acondicionado Olimpo Neox Inverter 12000 BTU 110 Voltios Clase D Olaci12-110Mid26",
+            "marca": "Olimpo",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2524594-400-400/2346290-1.jpg?v=639311444441100000",
+            "precio": 1124955,
+            "url": "https://www.olimpica.com/aire-acondicionado-olimpo-12000btu-110v-inverter-clase--d/p",
+            "otras": []
+          },
+          {
+            "ean": "24030533",
+            "nombre": "Guineo Verde",
+            "marca": "Sin Marca",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/865393-400-400/24030533.jpg?v=639130022925330000",
+            "precio": 3300,
+            "url": "https://www.olimpica.com/guineo-verde/p",
+            "otras": []
+          },
+          {
+            "ean": "7702007084535",
+            "nombre": "CHOCOLATE CORONA 450G",
+            "marca": "CORONA",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2424831-400-400/7702007084535_1.jpg?v=639203310537530000",
+            "precio": 13000,
+            "url": "https://www.olimpica.com/chocolate-corona-450g/p",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 15990,
+                "url": "https://www.exito.com/chocolate-de-mesa-corona-tradicional-pastillado-450-gr-3190994/p"
+              }
+            ]
+          },
+          {
+            "ean": "7501125184864",
+            "nombre": "Electrolit Suero Rehidratante Maracuyá 625 ML",
+            "marca": "ELECTROLIT",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2383009-400-400/Botellas_MARACUYA_1.jpg?v=639113412382930000",
+            "precio": 8750,
+            "url": "https://www.olimpica.com/electrolit-rehidratacion-maracuy-frasco-x-625-mililitros-7501125184864-2067165/p",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 8500,
+                "url": "https://www.exito.com/suero-oral-maracuya-electrolit-4046662-149151/p"
+              },
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 8500,
+                "url": "https://www.jumbocolombia.com/suero-electrolit-rehidratante-maracuya-x625ml/p"
+              }
+            ]
+          },
+          {
+            "ean": "7702084137520",
+            "nombre": "Harina Pan de Maíz Blanco 1 Kg",
+            "marca": "Pan",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/685195-400-400/7702084137520.jpg?v=637684581490100000",
+            "precio": 3400,
+            "url": "https://www.olimpica.com/harina-de-maiz-blanco-pan-1-kg-7702084137520--2004701/p",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 3480,
+                "url": "https://www.exito.com/harina-pan-maiz-blanca-x-1000-gr-370181/p"
+              },
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 3690,
+                "url": "https://www.jumbocolombia.com/harina-pan-blanca-x-1000-g/p"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "d1",
+        "nombre": "D1",
+        "medido_en": "2026-12-29T16:26:24.125Z",
+        "productos": [
+          {
+            "ean": "7702511000014",
+            "nombre": "Arroz Diana 500 G",
+            "marca": "DIANA",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/207234-400-400/Diana-vitamor-talega500g-Alimentos-300001-Rojo-Lateral-12002073-01.png?v=639340898213030000",
+            "precio": 2100,
+            "url": "https://www.d1.com.co/arroz-diana-500g-12002073/p",
+            "otras": [
+              {
+                "tienda": "olimpica",
+                "nombre": "Olímpica",
+                "precio": 2150,
+                "url": "https://www.olimpica.com/arroz-diana-500-gr-7702511000014-518231/p"
+              },
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 2240,
+                "url": "https://www.exito.com/arroz-diana-500-gr-479512/p"
+              }
+            ]
+          },
+          {
+            "ean": "7707361719802",
+            "nombre": "Leche Entera Bolsa UHT Latti 900 Ml",
+            "marca": "LATTI",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/208162-400-400/leche-entera-bolsa-uht-latti-900ml-12000094-1.png?v=639307853716030000",
+            "precio": 3150,
+            "url": "https://www.d1.com.co/leche-entera-bolsa-uht-latti-900ml-12000094/p",
+            "otras": []
+          },
+          {
+            "ean": "7700304855339",
+            "nombre": "Leche Deslactosada Bolsa UHT Latti 900 Ml",
+            "marca": "LATTI",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/208164-400-400/leche-deslactosada-bolsa-uht-latti-900ml-12005757-1.png?v=639307856042400000",
+            "precio": 3250,
+            "url": "https://www.d1.com.co/leche-deslactosada-bolsa-uht-latti-900ml-12005757/p",
+            "otras": []
+          },
+          {
+            "ean": "7709760447539",
+            "nombre": "Leche Entera Tetrapak UHT Latti 900 Ml",
+            "marca": "LATTI",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/207597-400-400/leche-entera-tetra-pak-uht-latti-900ml-12000543-01.png?v=639294920634970000",
+            "precio": 3550,
+            "url": "https://www.d1.com.co/leche-entera-tetrapak-uht-latti-900ml-12000543/p",
+            "otras": []
+          },
+          {
+            "ean": "7700304769025",
+            "nombre": "Lenteja el Estío 500 Grs",
+            "marca": "EL ESTÍO",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198845-400-400/lenteja-el-estio-500grs-12000042-01.png.png?v=639340898217800000",
+            "precio": 1590,
+            "url": "https://www.d1.com.co/lenteja-el-estio-500g-12000042/p",
+            "otras": []
+          },
+          {
+            "ean": "7707426917433",
+            "nombre": "Blanqueador Brilla King 2000 Ml",
+            "marca": "BRILLA KING",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198954-400-400/blanqueador-desinfectante-brilla-king-2000ml-12000089-01.png.png?v=639179630189930000",
+            "precio": 3100,
+            "url": "https://www.d1.com.co/blanqueador-brilla-king-2000ml-12000089/p",
+            "otras": []
+          },
+          {
+            "ean": "7702090073065",
+            "nombre": "Agua sin Gas Cristal 300 Ml",
+            "marca": "CRISTAL",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/204182-400-400/agua-sin-gas-cristal-300ml-12007109-01.png?v=639335510879330000",
+            "precio": 600,
+            "url": "https://www.d1.com.co/agua-sin-gas-cristal-300ml-12007109/p",
+            "otras": []
+          },
+          {
+            "ean": "7700304528806",
+            "nombre": "Líquido Lavaloza Brilla King 500 Ml",
+            "marca": "BRILLA KING",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199178-400-400/lavaloza-liquido-limon-aloe-vera-brilla-king-500ml-12000231-01.png.png?v=639179635203300000",
+            "precio": 2600,
+            "url": "https://www.d1.com.co/lavaloza-liquido-brilla-king-500ml-12000231/p",
+            "otras": []
+          }
+        ]
+      },
+      {
+        "id": "ktronix",
+        "nombre": "Ktronix",
+        "medido_en": "2026-12-29T16:26:24.125Z",
+        "productos": [
+          {
+            "ean": "198157015135",
+            "nombre": "Tablet LENOVO 11\" Idea Tab 8GB, 128GB, WiFi, Gris",
+            "marca": "LENOVO",
+            "imagen": "https://cdn.dam.ktronix.com/products/198157015135/198157015135-001.webp/tablet-lenovo-11-pulgadas-idea-tab-8gb-128gb-wifi-gris?w=310",
+            "precio": 949070,
+            "url": "https://www.ktronix.com/tablet-lenovo-11-pulgadas-idea-tab-8gb-128gb-wifi-gris/p/198157015135",
+            "otras": []
+          },
+          {
+            "ean": "195951409405",
+            "nombre": "iPhone 18 Pro Max, 256GB, 5G, Borgoña, Cámara 48Mpx",
+            "marca": "APPLE",
+            "imagen": "https://cdn.dam.ktronix.com/products/195951409405/195951409405-001.webp/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx?w=310",
+            "precio": 5899010,
+            "url": "https://www.ktronix.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405",
+            "otras": []
+          },
+          {
+            "ean": "4711636625630",
+            "nombre": "Computador Portátil ASUS Vivobook 15.6\" X1504MA, Intel Core 5 Serie 3, RAM 8GB, Disco SSD 512GB, Azul",
+            "marca": "ASUS",
+            "imagen": "https://cdn.dam.ktronix.com/products/4711636625630/4711636625630-001.webp/computador-portatil-asus-vivobook-156-pulgadas-x1504ma-intel-core-5-serie-3--ram-8gb--disco-ssd-512gb--azul?w=310",
+            "precio": 2149050,
+            "url": "https://www.ktronix.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
+            "otras": [
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 2349900,
+                "url": "https://www.jumbocolombia.com/computador-portatil-asus-vivobook-15-x1504ma-bq919w-469072/p"
+              }
+            ]
+          },
+          {
+            "ean": "8806096625446",
+            "nombre": "Lavadora LG Carga Superior 19 Kilos WT19OVTB Negro",
+            "marca": "LG",
+            "imagen": "https://cdn.dam.ktronix.com/products/8806096625446/8806096625446-001.webp/lavadora-lg-carga-superior-19-kilos-wt19ovtb-negro?w=310",
+            "precio": 1699900,
+            "url": "https://www.ktronix.com/lavadora-lg-carga-superior-19-kilos-wt19ovtb-negro/p/8806096625446",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 1699000,
+                "url": "https://www.exito.com/lavadora-c-superior-19-k-negra-lg-carga-superior-19-kg-42-lb-wt19ovtbanbecol-3238314/p"
+              },
+              {
+                "tienda": "carulla",
+                "nombre": "Carulla",
+                "precio": 1699000,
+                "url": "https://www.carulla.com/lavadora-c-superior-19-k-negra-lg-carga-superior-19-kg-42-lb-wt19ovtbanbecol-3238314/p"
+              },
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 1699900,
+                "url": "https://www.jumbocolombia.com/lavadora-carga-superior-automatica-19-kg-lg-wt19ovtb-negro-421245/p"
+              }
+            ]
+          },
+          {
+            "ean": "195951415048",
+            "nombre": "iPhone 18 Pro, 256GB, 5G, Borgoña, Cámara 48Mpx",
+            "marca": "APPLE",
+            "imagen": "https://cdn.dam.ktronix.com/products/195951415048/195951415048-001.webp/iphone-18-pro-256gb-5g-borgona-camara-48mpx?w=310",
+            "precio": 5399010,
+            "url": "https://www.ktronix.com/iphone-18-pro-256gb-5g-borgona-camara-48mpx/p/195951415048",
+            "otras": [
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 5639000,
+                "url": "https://www.jumbocolombia.com/celular-iphone-18-pro-5g-12gb-ram256gb-borgona-455639/p"
+              }
+            ]
+          },
+          {
+            "ean": "195950543612",
+            "nombre": "Audifonos APPLE AirPods Pro 3 Estuche MagSafe USB-C Blanco",
+            "marca": "APPLE",
+            "imagen": "https://cdn.dam.ktronix.com/products/195950543612/195950543612-001.webp/audifonos-apple-airpods-pro-3-estuche-magsafe-usb-c-blanco?w=310",
+            "precio": 999010,
+            "url": "https://www.ktronix.com/audifonos-apple-airpods-pro-3-estuche-magsafe-usb-c-blanco/p/195950543612",
+            "otras": [
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 999000,
+                "url": "https://www.jumbocolombia.com/airpods-pro-3-467276/p"
+              }
+            ]
+          },
+          {
+            "ean": "199642458734",
+            "nombre": "Computador Portátil HP 15\" fc0287la, AMD Ryzen 7, RAM 8GB, Disco SSD 512GB, Plateado",
+            "marca": "HP",
+            "imagen": "https://cdn.dam.ktronix.com/products/199642458734/199642458734-001.webp/computador-portatil-hp-15-pulgadas-fc0287la-amd-ryzen-7-ram-8gb-disco-ssd-512gb-plateado?w=310",
+            "precio": 2299070,
+            "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fc0287la-amd-ryzen-7/p/199642458734",
+            "otras": [
+              {
+                "tienda": "jumbo",
+                "nombre": "Jumbo",
+                "precio": 2399000,
+                "url": "https://www.jumbocolombia.com/portatil-hp-15-fc0287-amd-ryzen-7-ram-8gb-512gb-431186/p"
+              }
+            ]
+          },
+          {
+            "ean": "8806097665427",
+            "nombre": "Tablet SAMSUNG 10.9\" Tab S10 Lite 128GB WiFi Gris",
+            "marca": "SAMSUNG",
+            "imagen": "https://cdn.dam.ktronix.com/products/8806097665427/8806097665427-001.webp/tablet-samsung-109-pulgadas-tab-s10-lite-128gb-wifi-gris?w=310",
+            "precio": 999930,
+            "url": "https://www.ktronix.com/tablet-samsung-109-pulgadas-tab-s10-lite-128gb-wifi-gris/p/8806097665427",
+            "otras": [
+              {
+                "tienda": "exito",
+                "nombre": "Éxito",
+                "precio": 1799900,
+                "url": "https://www.exito.com/tablet-samsung-galaxy-galaxy-tab-s10-lite-109-pulgadas-wifi-128-gb-6-gb-ram-gris-3225556/p"
+              },
+              {
+                "tienda": "carulla",
+                "nombre": "Carulla",
+                "precio": 1799900,
+                "url": "https://www.carulla.com/tablet-samsung-galaxy-galaxy-tab-s10-lite-109-pulgadas-wifi-128-gb-6-gb-ram-gris-3225556/p"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "easy",
+        "nombre": "Easy",
+        "medido_en": "2026-12-29T16:26:24.125Z",
+        "productos": [
+          {
+            "ean": "2090000016857",
+            "nombre": "Bloque Tradicional N.5 33x23x11,5 Santafé",
+            "marca": "SANTAFE",
+            "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/176827-400-400/bloque-tradicional-n.5-33x23x11-2C5-santafe-1.jpg?v=638066276696100000",
+            "precio": 2500,
+            "url": "https://www.easy.com.co/bloque-tradicional-n-5-33x23x11-5-santaf/p",
+            "otras": []
+          },
+          {
+            "ean": "7707116192829",
+            "nombre": "Cerámica para piso Mármol westen beige 50x50 cm 2.75 m2 San Lorenzo",
+            "marca": "CERAMICA SAN LORENZO",
+            "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/269824-400-400/7707116192829-1.jpg?v=638968263733470000",
+            "precio": 68500,
+            "url": "https://www.easy.com.co/ceramica-para-piso-marmol-westen-beige-50x50-cm-2-75-m2-san-lorenzo-1499570/p",
+            "otras": []
+          },
+          {
+            "ean": "7800155498010",
+            "nombre": "Sanitario one piece Vessanti Fiorella II blanco",
+            "marca": "VESSANTI",
+            "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/254354-400-400/7800155498010-1.jpg?v=638845836253700000",
+            "precio": 349900,
+            "url": "https://www.easy.com.co/sanitario-one-piece-vessanti-fiorella-ii-blanco-1449288/p",
+            "otras": []
+          },
+          {
+            "ean": "2082005799149",
+            "nombre": "Barra corrugada 12 mm Reyna",
+            "marca": "REYNA",
+            "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/239315-400-400/2082005799149-1.jpg?v=638653218010200000",
+            "precio": 20990,
+            "url": "https://www.easy.com.co/barra-corrugada-12-mm-600-cm-reyna-1444803/p",
+            "otras": []
+          },
+          {
+            "ean": "7701280014765",
+            "nombre": "Teja Colonial Proteja",
+            "marca": "PROTEJA",
+            "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/191733-400-400/teja-colonial-proteja-1.jpg?v=638066302627870000",
+            "precio": 97235,
+            "url": "https://www.easy.com.co/teja-proteja-colonial-pintada-160cm/p",
+            "otras": []
+          },
+          {
+            "ean": "6942138912180",
+            "nombre": "Colchón Inflable Doble Best Way más 2 Almohadas e Inflador Manual",
+            "marca": "BESTWAY",
+            "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/171349-400-400/colchon-inflable-doble-best-way-mas-2-almohadas-e-inflador-1.jpg?v=638066272779330000",
+            "precio": 99900,
+            "url": "https://www.easy.com.co/cbo-colchon-infl-dbalmohadainflador-bw/p",
+            "otras": []
+          },
+          {
+            "ean": "7707343041525",
+            "nombre": "Adhesivo Cerámica Interior Maestro gris x25kg",
+            "marca": "PEGO PERFECTO",
+            "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/181906-400-400/adhesivo-ceramica-interior-maestro-gris-x25kg-1.jpg?v=638066281849970000",
+            "precio": 25900,
+            "url": "https://www.easy.com.co/adhesivo-pegomaestro-grisx25kilos/p",
+            "otras": []
+          },
+          {
+            "ean": "2600000161879",
+            "nombre": "Barra Corrugada G-60 1/2 Pg x 6Mts Diaco",
+            "marca": "DIACO",
+            "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/221359-400-400/2600000161879-1.jpg?v=638405934387200000",
+            "precio": 25350,
+            "url": "https://www.easy.com.co/barra-corrugada-g-60-12-pg-x-6mts-diaco/p",
+            "otras": []
+          }
+        ]
+      }
+    ]
+  },
+  "vitrinas": {
+    "medido_en": "2026-12-29T16:26:26.012Z",
+    "celulares": [
+      {
+        "ean": "840493626635",
+        "nombre": "Celular MOTOROLA Edge 60 Fusion, 128GB, 5G, Azul, RAM 8GB, Batería 5200mAh, Cámara 50Mpx",
+        "imagen": "https://cdn.dam.alkosto.com/products/840493626635/840493626635-001.webp/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb-bateria-5200mah-camara-50mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 999050,
+            "url": "https://www.alkosto.com/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb/p/840493626635"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 999050,
+            "url": "https://www.ktronix.com/celular-motorola-edge-60-fusion-128gb-5g-azul-ram-8gb/p/840493626635"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 2299900,
+            "url": "https://www.olimpica.com/celular-motorola-edge-60-fusion-azul-128gb/p"
+          }
+        ]
+      },
+      {
+        "ean": "6932554400705",
+        "nombre": "Celular REDMI Note 17 256 4G Negro",
+        "imagen": "https://cdn.dam.alkosto.com/products/6932554400705/6932554400705-001.webp/celular-redmi-note-17-256-4g-negro?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 899050,
+            "url": "https://www.alkosto.com/celular-redmi-note-17-256-4g-negro/p/6932554400705"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 899050,
+            "url": "https://www.ktronix.com/celular-redmi-note-17-256-4g-negro/p/6932554400705"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 899900,
+            "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-note-17-6gb-256gb-black-459626/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 949900,
+            "url": "https://www.exito.com/celular-xiaomi-redmi-note-17-6256-ng-256-gb-6-gb-ram-negro-3264504/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 949900,
+            "url": "https://www.carulla.com/celular-xiaomi-redmi-note-17-6256-ng-256-gb-6-gb-ram-negro-3264504/p"
+          }
+        ]
+      },
+      {
+        "ean": "840493610641",
+        "nombre": "Celular MOTOROLA G67, 256GB, 5G, Gris, RAM 8GB, Batería 5200mAh, Cámara 50Mpx",
+        "imagen": "https://cdn.dam.alkosto.com/products/840493610641/840493610641-001.webp/celular-motorola-g67-256gb-5g-gris-ram-8gb-bateria-5200mah-camara-50mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 979050,
+            "url": "https://www.alkosto.com/celular-motorola-g67-256gb-5g-gris-ram-8gb-bateria-5200mah/p/840493610641"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 979050,
+            "url": "https://www.ktronix.com/celular-motorola-g67-256gb-5g-gris-ram-8gb-bateria-5200mah/p/840493610641"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1899900,
+            "url": "https://www.olimpica.com/celular-motorola-g67-gris-8-256gb/p"
+          }
+        ]
+      },
+      {
+        "ean": "8806097667063",
+        "nombre": "Celular SAMSUNG Galaxy A17, 256GB, 4G, Negro, RAM 8GB, Batería 5000mAh, Cámara 50Mpx",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806097667063/8806097667063-001.webp/celular-samsung-galaxy-a17-256gb-4g-negro-ram-8gb-bateria-5000mah-camara-50mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 969050,
+            "url": "https://www.alkosto.com/celular-samsung-galaxy-a17-256gb-4g-negro-ram-8gb-bateria/p/8806097667063"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 969050,
+            "url": "https://www.ktronix.com/celular-samsung-galaxy-a17-256gb-4g-negro-ram-8gb-bateria/p/8806097667063"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 999900,
+            "url": "https://www.exito.com/celular-samsung-galaxy-a17-256-gb-8-gb-ram-negro-3225939/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 999900,
+            "url": "https://www.carulla.com/celular-samsung-galaxy-a17-256-gb-8-gb-ram-negro-3225939/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 999900,
+            "url": "https://www.olimpica.com/celular-samsung-a17-lte-8gb-256gb-negro/p"
+          }
+        ]
+      },
+      {
+        "ean": "195950638998",
+        "nombre": "iPhone 17 Pro Max 5G 256GB 12GB RAM Naranja",
+        "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/36674400-400-400/Celular-APPLE-iPhone-17-Pro-Max-5G-256-GB-12-GB-RAM-Naranja-3755246_a.jpg?v=639287275241700000",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 5689000,
+            "url": "https://www.exito.com/celular-apple-iphone-17-pro-max-5g-256-gb-12-gb-ram-naranja-3226432/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 5689000,
+            "url": "https://www.carulla.com/celular-apple-iphone-17-pro-max-5g-256-gb-12-gb-ram-naranja-3226432/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 5689000,
+            "url": "https://www.jumbocolombia.com/celular-iphone-17-pro-max-5g-12gb-ram-256gb-naranj-436454/p"
+          }
+        ]
+      },
+      {
+        "ean": "840493616766",
+        "nombre": "Celular MOTOROLA G17 Power, 256GB, 4G, Celeste, RAM 4GB, Batería 6000mAh, Cámara 50Mpx",
+        "imagen": "https://cdn.dam.alkosto.com/products/840493616766/840493616766-001.webp/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb-bateria-6000mah-camara-50mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 719050,
+            "url": "https://www.alkosto.com/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb/p/840493616766"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 719050,
+            "url": "https://www.ktronix.com/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb/p/840493616766"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 719900,
+            "url": "https://www.jumbocolombia.com/celular-motorola-g17-power-4gb-256gb-celeste-3743780/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1599900,
+            "url": "https://www.olimpica.com/celular-motorola-g17-power-celeste-256gb/p"
+          }
+        ]
+      },
+      {
+        "ean": "6939093009321",
+        "nombre": "Celular REDMI Note 17, 256GB, 4G, Morado, RAM 6GB, Batería 7700mAh, Cámara 50Mpx",
+        "imagen": "https://cdn.dam.alkosto.com/products/6939093009321/6939093009321-001.webp/celular-redmi-note-17-256gb-4g-morado-ram-6gb-bateria-7700mah-camara-50mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 899050,
+            "url": "https://www.alkosto.com/celular-redmi-note-17-256gb-4g-morado-ram-6gb-bateria/p/6939093009321"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 899050,
+            "url": "https://www.ktronix.com/celular-redmi-note-17-256gb-4g-morado-ram-6gb-bateria/p/6939093009321"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 949900,
+            "url": "https://www.exito.com/celular-xiaomi-redmi-note-17-6256-mr-256-gb-6-gb-ram-morado-3264503/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 949900,
+            "url": "https://www.carulla.com/celular-xiaomi-redmi-note-17-6256-mr-256-gb-6-gb-ram-morado-3264503/p"
+          }
+        ]
+      },
+      {
+        "ean": "6932554442958",
+        "nombre": "Celular REDMI Note 17, 256GB, 4G, Azul, RAM 6GB, Batería 7700mAh, Cámara 50Mpx",
+        "imagen": "https://cdn.dam.alkosto.com/products/6932554442958/6932554442958-001.webp/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria-7700mah-camara-50mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 899050,
+            "url": "https://www.alkosto.com/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria/p/6932554442958"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 899050,
+            "url": "https://www.ktronix.com/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria/p/6932554442958"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 899900,
+            "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-note-17-6gb-256gb-sky-teal-459630/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 949900,
+            "url": "https://www.exito.com/celular-xiaomi-redmi-note-17-6256-az-256-gb-6-gb-ram-azul-3264502/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 949900,
+            "url": "https://www.carulla.com/celular-xiaomi-redmi-note-17-6256-az-256-gb-6-gb-ram-azul-3264502/p"
+          }
+        ]
+      }
+    ],
+    "televisores": [
+      {
+        "ean": "7705191046365",
+        "nombre": "TV CHALLENGER 43\" 43KG90 FHD LED Smart TV Google",
+        "imagen": "https://cdn.dam.alkosto.com/products/7705191046365/7705191046365-001.webp/tv-challenger-43-pulgadas-108-cm-43kg90-fhd-led-smart-tv-google?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 899900,
+            "url": "https://www.jumbocolombia.com/televisor-led43kg90-bt-google-tv-t2-3717583/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 899900,
+            "url": "https://www.olimpica.com/televisor-challenger-43-pulgadas-full-hd-google-tv--led-43kg90-bt-t2/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 899900,
+            "url": "https://www.easy.com.co/televisor-challenger-smart-tv-43-led-43kg90-bt-t2-google-tv-1502666/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 899900,
+            "url": "https://www.alkosto.com/tv-challenger-43-pulgadas-108-cm-43kg90-fhd-led-smart-tv/p/7705191046365"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 899900,
+            "url": "https://www.ktronix.com/tv-challenger-43-pulgadas-108-cm-43kg90-fhd-led-smart-tv/p/7705191046365"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1159900,
+            "url": "https://www.exito.com/televisor-challenger-43-pulgadas-led-fhd-smart-tv-43kg90-3232595/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1159900,
+            "url": "https://www.carulla.com/televisor-challenger-43-pulgadas-led-fhd-smart-tv-43kg90-3232595/p"
+          }
+        ]
+      },
+      {
+        "ean": "7705191047652",
+        "nombre": "TV CHALLENGER 55\" 55TG2770 4K-UHD LED Smart TV Google",
+        "imagen": "https://cdn.dam.alkosto.com/products/7705191047652/7705191047652-001.webp/tv-challenger-55-pulgadas-139-cm-55tg2770-4k-uhd-led-smart-tv-google?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1329900,
+            "url": "https://www.exito.com/televisor-challenger-challenger-55-pulgadas-led-uhd-4k-smart-tv-55tg2770-3266213/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1329900,
+            "url": "https://www.carulla.com/televisor-challenger-challenger-55-pulgadas-led-uhd-4k-smart-tv-55tg2770-3266213/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1329900,
+            "url": "https://www.jumbocolombia.com/televisor-challenger-55-led-uhd-bt-googletv-55tg2770-452518/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1329900,
+            "url": "https://www.alkosto.com/tv-challenger-55-pulgadas-139-cm-55tg2770-4k-uhd-led-smart/p/7705191047652"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1329900,
+            "url": "https://www.ktronix.com/tv-challenger-55-pulgadas-139-cm-55tg2770-4k-uhd-led-smart/p/7705191047652"
+          }
+        ]
+      },
+      {
+        "ean": "7709492639271",
+        "nombre": "Televisor CAIXUN 40 pulgadas QLED Fhd Smart TV C40KAFGQ control remoto, manual de uso, base de mesa.",
+        "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37291153-400-400/Televisor-CAIXUN-40-pulgadas-QLED-Fhd-Smart-TV-C40KAFGQ-3892873_a.jpg?v=639305422118600000",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 799900,
+            "url": "https://www.jumbocolombia.com/televisor-caixun-40-smart-tv-qled-4k-c40kafgq-450266/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 829900,
+            "url": "https://www.exito.com/televisor-caixun-40-pulgadas-qled-fhd-smart-tv-c40kafgq-3265042/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 829900,
+            "url": "https://www.carulla.com/televisor-caixun-40-pulgadas-qled-fhd-smart-tv-c40kafgq-3265042/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 854954,
+            "url": "https://www.olimpica.com/televisor-caixun-40-pulgadas-101cm-google-qled-fhd-c40kafgq/p"
+          }
+        ]
+      },
+      {
+        "ean": "8806097978336",
+        "nombre": "TV SAMSUNG 65\" 65U8000H 4K-UHD LED Crystal Smart TV con IA",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806097978336/8806097978336-001.webp/tv-samsung-65-pulgadas-1651-cm-65u8000h-4k-uhd-led-crystal-smart-tv-con-ia?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 2199900,
+            "url": "https://www.exito.com/televisor-samsung-65-pulgadas-led-uhd-4k-smart-tv-un65u8000hkxzl-3251270/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 2199900,
+            "url": "https://www.carulla.com/televisor-samsung-65-pulgadas-led-uhd-4k-smart-tv-un65u8000hkxzl-3251270/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 2199900,
+            "url": "https://www.jumbocolombia.com/televisor-samsung-65-pulgadas-led-uhd-4k-smart-tv-un65u8000hkxzl-3749771/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2199900,
+            "url": "https://www.alkosto.com/tv-samsung-65-pulgadas-1651-cm-65u8000h-4k-uhd-led-crystal/p/8806097978336"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2199900,
+            "url": "https://www.ktronix.com/tv-samsung-65-pulgadas-1651-cm-65u8000h-4k-uhd-led-crystal/p/8806097978336"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 2486326,
+            "url": "https://www.olimpica.com/televisor-samsung-65-pulgadas-163cm-uhd-4k-un65u8000h/p"
+          }
+        ]
+      },
+      {
+        "ean": "8806096846483",
+        "nombre": "TV LG 70\" 70NU850BPSD NANO 4K-UHD LED Smart TV con IA",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806096846483/8806096846483-001.webp/tv-lg-70-pulgadas-177-cm-70nu850bpsd-nano-4k-uhd-led-smart-tv-con-ia?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 2399900,
+            "url": "https://www.exito.com/televisor-lg-70-pulgadas-led-uhd-4k-smart-tv-70nu850bpsd-3263497/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 2399900,
+            "url": "https://www.carulla.com/televisor-lg-70-pulgadas-led-uhd-4k-smart-tv-70nu850bpsd-3263497/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2449900,
+            "url": "https://www.alkosto.com/tv-lg-70-pulgadas-177-cm-70nu850bpsd-nano-4k-uhd-led-smart/p/8806096846483"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2449900,
+            "url": "https://www.ktronix.com/tv-lg-70-pulgadas-177-cm-70nu850bpsd-nano-4k-uhd-led-smart/p/8806096846483"
+          }
+        ]
+      },
+      {
+        "ean": "6921732845438",
+        "nombre": "TV TCL 55\" 55C6K 4K-UHD QD-MINI LED Smart TV Google",
+        "imagen": "https://cdn.dam.alkosto.com/products/6921732845438/6921732845438-001.webp/tv-tcl-55-pulgadas-139-cm-55c6k-4k-uhd-qd-mini-led-smart-tv-google?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2399900,
+            "url": "https://www.alkosto.com/tv-tcl-55-pulgadas-139-cm-55c6k-4k-uhd-qd-mini-led-smart/p/6921732845438"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2399900,
+            "url": "https://www.ktronix.com/tv-tcl-55-pulgadas-139-cm-55c6k-4k-uhd-qd-mini-led-smart/p/6921732845438"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 5999900,
+            "url": "https://www.exito.com/televisor-tcl-55-pulgadas-mini-led-uhd-4k-smart-tv-55c6k-3215490/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 5999900,
+            "url": "https://www.carulla.com/televisor-tcl-55-pulgadas-mini-led-uhd-4k-smart-tv-55c6k-3215490/p"
+          }
+        ]
+      },
+      {
+        "ean": "8806099123215",
+        "nombre": "TV SAMSUNG 75\" 75U8500H 4K-UHD LED Crystal Smart TV con IA",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806099123215/8806099123215-001.webp/tv-samsung-75-pulgadas-1905-cm-75u8500h-4k-uhd-led-crystal-smart-tv-con-ia?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 2899900,
+            "url": "https://www.exito.com/televisor-samsung-75-pulgadas-led-uhd-4k-smart-tv-un75u8500hkxzl-3253060/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 2899900,
+            "url": "https://www.carulla.com/televisor-samsung-75-pulgadas-led-uhd-4k-smart-tv-un75u8500hkxzl-3253060/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 2899900,
+            "url": "https://www.jumbocolombia.com/televisor-samsung-75-pulgadas-led-uhd-4k-smart-tv-un75u8500hkxzl-3749789/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2899900,
+            "url": "https://www.alkosto.com/tv-samsung-75-pulgadas-1905-cm-75u8500h-4k-uhd-led-crystal/p/8806099123215"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2899900,
+            "url": "https://www.ktronix.com/tv-samsung-75-pulgadas-1905-cm-75u8500h-4k-uhd-led-crystal/p/8806099123215"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 3233934,
+            "url": "https://www.olimpica.com/televisor-samsung-75-pulgadas-189cm-uhd-4k-un75u8500h/p"
+          }
+        ]
+      },
+      {
+        "ean": "8806096753453",
+        "nombre": "TV LG 50\" 50QNED70BSA 4K-UHD QNED Mini LED Smart TV WebOS con IA",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806096753453/8806096753453-001.webp/tv-lg-50-pulgadas-127-cm-50qned70bsa-4k-uhd-qned-mini-led-smart-tv-webos-con-ia?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1649900,
+            "url": "https://www.exito.com/televisor-lg-50-pulgadas-qned-uhd-4k-smart-tv-50qned70bsa-3256268/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1649900,
+            "url": "https://www.carulla.com/televisor-lg-50-pulgadas-qned-uhd-4k-smart-tv-50qned70bsa-3256268/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1699900,
+            "url": "https://www.alkosto.com/tv-lg-50-pulgadas-127-cm-50qned70bsa-4k-uhd-qned-mini-led/p/8806096753453"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1699900,
+            "url": "https://www.ktronix.com/tv-lg-50-pulgadas-127-cm-50qned70bsa-4k-uhd-qned-mini-led/p/8806096753453"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1727946,
+            "url": "https://www.olimpica.com/televisor-lg-50-pulgadas-qned-miniled-4k-50qned70bsa-con-ai-magic-remote/p"
+          }
+        ]
+      }
+    ],
+    "tv32": [
+      {
+        "ean": "7705191046389",
+        "nombre": "TV CHALLENGER 32\" 32KG90 HD LED Smart TV Google",
+        "imagen": "https://cdn.dam.alkosto.com/products/7705191046389/7705191046389-001.webp/tv-challenger-32-pulgadas-80-cm-32kg90-hd-led-smart-tv-google?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 599900,
+            "url": "https://www.exito.com/televisor-challenger-32-pulgadas-led-hd-smart-tv-32kg90-3232596/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 599900,
+            "url": "https://www.carulla.com/televisor-challenger-32-pulgadas-led-hd-smart-tv-32kg90-3232596/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 599900,
+            "url": "https://www.jumbocolombia.com/televisor-led32kg90-bt-google-tv-t2-3717584/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 599900,
+            "url": "https://www.olimpica.com/televisor-challenger-32-pulgadas-hd-google-tv--led-32kg90-bt-t2/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 599900,
+            "url": "https://www.easy.com.co/televisor-challenger-smart-tv-32-led-32kg90-bt-t2-1502988/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 599900,
+            "url": "https://www.alkosto.com/tv-challenger-32-pulgadas-80-cm-32kg90-hd-led-smart-tv/p/7705191046389"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 599900,
+            "url": "https://www.ktronix.com/tv-challenger-32-pulgadas-80-cm-32kg90-hd-led-smart-tv/p/7705191046389"
+          }
+        ]
+      },
+      {
+        "ean": "7705946476911",
+        "nombre": "TV KALLEY 32\" 32GQ200 FHD QLED Smart TV Google",
+        "imagen": "https://cdn.dam.alkosto.com/products/7705946476911/7705946476911-001.webp/tv-kalley-32-pulgadas-80-cm-32gq200-fhd-qled-smart-tv-google?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 629900,
+            "url": "https://www.exito.com/televisor-kalley-32-pulgadas-qled-fhd-smart-tv-32gq200-3247546/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 629900,
+            "url": "https://www.carulla.com/televisor-kalley-32-pulgadas-qled-fhd-smart-tv-32gq200-3247546/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 629900,
+            "url": "https://www.alkosto.com/tv-kalley-32-pulgadas-80-cm-32gq200-fhd-qled-smart-tv/p/7705946476911"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 629900,
+            "url": "https://www.ktronix.com/tv-kalley-32-pulgadas-80-cm-32gq200-fhd-qled-smart-tv/p/7705946476911"
+          }
+        ]
+      },
+      {
+        "ean": "7709562439268",
+        "nombre": "Televisor CAIXUN 32 pulgadas QLED Hd Smart TV C32KAHGQ control remoto, manual de uso, base de mesa.",
+        "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37291161-400-400/Televisor-CAIXUN-32-pulgadas-QLED-Hd-Smart-TV-C32KAHGQ-3892875_a.jpg?v=639305422161900000",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 649900,
+            "url": "https://www.exito.com/televisor-caixun-32-pulgadas-qled-hd-smart-tv-c32kahgq-3265044/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 649900,
+            "url": "https://www.carulla.com/televisor-caixun-32-pulgadas-qled-hd-smart-tv-c32kahgq-3265044/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 649900,
+            "url": "https://www.jumbocolombia.com/televisor-caixun-32-smart-tv-qled-4k-c32kahgq-450268/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 659358,
+            "url": "https://www.olimpica.com/televisor-caixun-32-pulgadas-81cm-google-qled-hd-c32kahgq/p"
+          }
+        ]
+      },
+      {
+        "ean": "7707138090561",
+        "nombre": "TV HYUNDAI 32\" HYLED3258QR HD QLED Smart TV Roku",
+        "imagen": "https://cdn.dam.alkosto.com/products/7707138090561/7707138090561-001.webp/tv-hyundai-32-pulgadas-813-cm-hyled3258qr-hd-qled-smart-tv-roku?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 579900,
+            "url": "https://www.exito.com/televisor-hyundai-32-pulgadas-qled-hd-smart-tv-hyled3258qr-3242328/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 579900,
+            "url": "https://www.alkosto.com/tv-hyundai-32-pulgadas-813-cm-hyled3258qr-hd-qled-smart-tv/p/7707138090561"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 579900,
+            "url": "https://www.ktronix.com/tv-hyundai-32-pulgadas-813-cm-hyled3258qr-hd-qled-smart-tv/p/7707138090561"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 584041,
+            "url": "https://www.olimpica.com/televisor-led-hyundai-32-pulgadas-81-2cm-hyled3258-roku/p"
+          }
+        ]
+      },
+      {
+        "ean": "7705191047614",
+        "nombre": "TV CHALLENGER 32\" 32KR14 T2 HD LED Smart TV Roku",
+        "imagen": "https://cdn.dam.alkosto.com/products/7705191047614/7705191047614-001.webp/tv-challenger-32-pulgadas-80-cm-32kr14-t2-hd-led-smart-tv-roku?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 509900,
+            "url": "https://www.exito.com/televisor-challenger-32-pulgadas-led-hd-smart-tv-32kr14-3250530/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 509900,
+            "url": "https://www.carulla.com/televisor-challenger-32-pulgadas-led-hd-smart-tv-32kr14-3250530/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 509900,
+            "url": "https://www.alkosto.com/tv-challenger-32-pulgadas-80-cm-32kr14-t2-hd-led-smart-tv/p/7705191047614"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 509900,
+            "url": "https://www.ktronix.com/tv-challenger-32-pulgadas-80-cm-32kr14-t2-hd-led-smart-tv/p/7705191047614"
+          }
+        ]
+      },
+      {
+        "ean": "6921732899332",
+        "nombre": "TV TCL 32\" 32S5K FHD QLED Smart TV Google",
+        "imagen": "https://cdn.dam.alkosto.com/products/6921732899332/6921732899332-001.webp/tv-tcl-32-pulgadas-81-cm-32s5k-fhd-qled-smart-tv-google?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 649900,
+            "url": "https://www.jumbocolombia.com/televisor-tcl-32-pulgadas-qled-fhd-32s5k-3741921/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 649900,
+            "url": "https://www.alkosto.com/tv-tcl-32-pulgadas-81-cm-32s5k-fhd-qled-smart-tv-google/p/6921732899332"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 649900,
+            "url": "https://www.ktronix.com/tv-tcl-32-pulgadas-81-cm-32s5k-fhd-qled-smart-tv-google/p/6921732899332"
+          }
+        ]
+      },
+      {
+        "ean": "7701002141014",
+        "nombre": "Televisor FINLANDEK 32 pulgadas LED Hd Smart TV FILED3202iR",
+        "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/36300234-400-400/Televisor-FINLANDEK-32-pulgadas-LED-Hd-Smart-TV-FILED3202iR-3820987_a.jpg?v=639275171780670000",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 494799,
+            "url": "https://www.exito.com/televisor-finlandek-32-pulgadas-led-hd-smart-tv-filed3202ir-3244777/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 494799,
+            "url": "https://www.carulla.com/televisor-finlandek-32-pulgadas-led-hd-smart-tv-filed3202ir-3244777/p"
+          }
+        ]
+      },
+      {
+        "ean": "6973230615891",
+        "nombre": "Televisor iFFALCON 32 pulgadas LED Fhd Smart TV 32S45AR",
+        "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37354541-400-400/Televisor-iFFALCON-32-pulgadas-LED-Fhd-Smart-TV-32S45AR-3932781_a.jpg?v=639307194873900000",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 999900,
+            "url": "https://www.exito.com/televisor-iffalcon-32-pulgadas-led-fhd-smart-tv-32s45ar-3276141/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 999900,
+            "url": "https://www.carulla.com/televisor-iffalcon-32-pulgadas-led-fhd-smart-tv-32s45ar-3276141/p"
+          }
+        ]
+      }
+    ],
+    "portatiles": [
+      {
+        "ean": "828132113647",
+        "nombre": "Computador Portátil LENOVO IdeaPad Slim 3 15.6\", Intel U300, RAM 8GB, Disco SSD 256GB, Gris",
+        "imagen": "https://cdn.dam.alkosto.com/products/828132113647/828132113647-001.webp/computador-portatil-lenovo-ideapad-slim-3-156-pulgadas-intel-u300-ram-8gb-disco-ssd-256gb-gris?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1699900,
+            "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-intel-u300-8gb-256gb-447870/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1799070,
+            "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-156-pulgadas/p/828132113647"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1799070,
+            "url": "https://www.ktronix.com/computador-portatil-lenovo-ideapad-slim-3-156-pulgadas/p/828132113647"
+          }
+        ]
+      },
+      {
+        "ean": "199276612137",
+        "nombre": "Computador Portátil Lenovo idepad Slim 3 15.6\" Tactil, AMD Ryzen 5, RAM 8GB, Disco SSD 512GB, Azul",
+        "imagen": "https://cdn.dam.alkosto.com/products/199276612137/199276612137-001.webp/computador-portatil-lenovo-idepad-slim-3-156-pulgadas-tactil-amd-ryzen-5-ram-8gb-disco-ssd-512gb-azul?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 2199900,
+            "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-amd-ryzen-5-ram-8gb-512gb-447859/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 2207540,
+            "url": "https://www.olimpica.com/computador-portatil-lenovo-sl3-15amn8-r5-8g-512g-11s-touch/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2299070,
+            "url": "https://www.alkosto.com/computador-portatil-lenovo-idepad-slim-3-156-pulgadas/p/199276612137"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2299070,
+            "url": "https://www.ktronix.com/computador-portatil-lenovo-idepad-slim-3-156-pulgadas/p/199276612137"
+          }
+        ]
+      },
+      {
+        "ean": "4711636576710",
+        "nombre": "Computador Portátil ASUS Vivobook Go 15.6\" E1504TA, Intel Procesador N150, RAM 8GB, Disco 256GB, Negro",
+        "imagen": "https://cdn.dam.alkosto.com/products/4711636576710/4711636576710-001.webp/computador-portatil-asus-vivobook-go-156-pulgadas-e1504ta-intel-procesador-n150-ram-8gb-disco-256gb-negro?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1499900,
+            "url": "https://www.jumbocolombia.com/computador-portatil-asus-vivobook-go-15-e1504ta-bq318w-438247/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1599050,
+            "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-go-156-pulgadas-e1504ta/p/4711636576710"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1599050,
+            "url": "https://www.ktronix.com/computador-portatil-asus-vivobook-go-156-pulgadas-e1504ta/p/4711636576710"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1602405,
+            "url": "https://www.exito.com/portatil-asus-vivobook-go-15-intel-celeron-n-150-ram-8-gb-256-gb-ssd-e1504ta-bq318w-3257480/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1602405,
+            "url": "https://www.carulla.com/portatil-asus-vivobook-go-15-intel-celeron-n-150-ram-8-gb-256-gb-ssd-e1504ta-bq318w-3257480/p"
+          }
+        ]
+      },
+      {
+        "ean": "198990787213",
+        "nombre": "Computador Portátil HP 15\" fd0131la Táctil, Intel Core i3, RAM 8GB, Disco SSD 512GB, Azul",
+        "imagen": "https://cdn.dam.alkosto.com/products/198990787213/198990787213-001.webp/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel-core-i3-ram-8gb-disco-ssd-512gb-azul?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1849070,
+            "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1849070,
+            "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1999000,
+            "url": "https://www.jumbocolombia.com/portatil-hp-15-fd0131la-touch-intel-core-i3-465686/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1999600,
+            "url": "https://www.olimpica.com/computador-portatil-hp-15-fd0131la-core-i3-n305-8gb-512gb-ssd-15-6-fhd-tactil-windows-11/p"
+          }
+        ]
+      },
+      {
+        "ean": "199276486547",
+        "nombre": "Computador Portátil LENOVO Ideapad Slim 3, 14\" OLED, Intel Core 5, RAM 8GB, Disco SSD 512GB, Azul",
+        "imagen": "https://cdn.dam.alkosto.com/products/199276486547/199276486547-001.webp/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled-intel-core-5-ram-8gb-disco-ssd-512gb-azul?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2299070,
+            "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2299070,
+            "url": "https://www.ktronix.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276486547"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 2399900,
+            "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-intel-core-i5-ia-ram-8gb-512gb-447866/p"
+          }
+        ]
+      },
+      {
+        "ean": "821844165904",
+        "nombre": "Computador Portátil HP Omnibook 14\" 14-hy0030la, AMD Ryzen 3, RAM 8GB, Disco SSD 512GB, Negro",
+        "imagen": "https://cdn.dam.alkosto.com/products/821844165904/821844165904-001.webp/computador-portatil-hp-omnibook-14-pulgadas-14-hy0030la-amd-ryzen-3-ram-8gb-disco-ssd-512gb-negro?w=310",
+        "precios": [
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1885540,
+            "url": "https://www.olimpica.com/computador-portatil-hp-14-hy0030la-ryzen-3--8gb-512gb-ssd-14-2k-windows-11/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1899000,
+            "url": "https://www.jumbocolombia.com/portatil-hp-14-hy0030-amd-ryzen-3-ram-8gb-512gb-431182/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1899070,
+            "url": "https://www.alkosto.com/computador-portatil-hp-omnibook-14-pulgadas-14-hy0030la/p/821844165904"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1899070,
+            "url": "https://www.ktronix.com/computador-portatil-hp-omnibook-14-pulgadas-14-hy0030la/p/821844165904"
+          }
+        ]
+      },
+      {
+        "ean": "826581474418",
+        "nombre": "Computador Portátil HP 15\" fd1151la Táctil, Intel Core 5, RAM 8GB, Disco SSD 512GB, Plateado",
+        "imagen": "https://cdn.dam.alkosto.com/products/826581474418/826581474418-001.webp/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel-core-5-ram-8gb-disco-ssd-512gb-plateado?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2199070,
+            "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel/p/826581474418"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2199070,
+            "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd1151la-tactil-intel/p/826581474418"
+          }
+        ]
+      },
+      {
+        "ean": "4711636625630",
+        "nombre": "Computador Portátil ASUS Vivobook 15.6\" X1504MA, Intel Core 5 Serie 3, RAM 8GB, Disco SSD 512GB, Azul",
+        "imagen": "https://cdn.dam.alkosto.com/products/4711636625630/4711636625630-001.webp/computador-portatil-asus-vivobook-156-pulgadas-x1504ma-intel-core-5-serie-3--ram-8gb--disco-ssd-512gb--azul?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2149050,
+            "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2149050,
+            "url": "https://www.ktronix.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 2349900,
+            "url": "https://www.jumbocolombia.com/computador-portatil-asus-vivobook-15-x1504ma-bq919w-469072/p"
+          }
+        ]
+      }
+    ],
+    "neveras": [
+      {
+        "ean": "7704712418391",
+        "nombre": "Nevera MABE No Frost Congelador Superior 230 Litros RMA247FXCG Grafito",
+        "imagen": "https://cdn.dam.alkosto.com/products/7704712418391/7704712418391-001.webp/nevera-mabe-no-frost-congelador-superior-230-litros-rma247fxcg-grafito?w=310",
+        "precios": [
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1502900,
+            "url": "https://www.olimpica.com/nevera-mabe-no-frost-247l-brutos-rma247fxcg/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1524083,
+            "url": "https://www.exito.com/nevera-mabe-no-frost-congelador-superior-247l-rma247fxcg-rma247fxcg-grafito-3251445/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1524083,
+            "url": "https://www.carulla.com/nevera-mabe-no-frost-congelador-superior-247l-rma247fxcg-rma247fxcg-grafito-3251445/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1539900,
+            "url": "https://www.jumbocolombia.com/nevera-no-frost-247l-brutos-grafito-mabe-rma247fxcg-436488/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 1539900,
+            "url": "https://www.easy.com.co/nevera-no-frost-247l-rma247fxcg-grafito-mabe-1528072/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1539900,
+            "url": "https://www.alkosto.com/nevera-mabe-no-frost-congelador-superior-230-litros/p/7704712418391"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1539900,
+            "url": "https://www.ktronix.com/nevera-mabe-no-frost-congelador-superior-230-litros/p/7704712418391"
+          }
+        ]
+      },
+      {
+        "ean": "7909569469194",
+        "nombre": "Nevera ELECTROLUX Frost Congelador Inferior 173 Litros ERB163HB Negro",
+        "imagen": "https://cdn.dam.alkosto.com/products/7909569469194/7909569469194-001.webp/nevera-electrolux-frost-congelador-inferior-173-litros-erb163hb-negro?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1038142,
+            "url": "https://www.exito.com/nevera-electrolux-frost-congelador-inferior-173-litros-erb163hb-erb163hb-negro-inox-3209725/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1038142,
+            "url": "https://www.carulla.com/nevera-electrolux-frost-congelador-inferior-173-litros-erb163hb-erb163hb-negro-inox-3209725/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1049900,
+            "url": "https://www.jumbocolombia.com/nevera-electrolux-173lt-bottom-mount-erb163hb-negro-469387/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1049900,
+            "url": "https://www.alkosto.com/nevera-electrolux-frost-congelador-inferior-173-litros/p/7909569469194"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1049900,
+            "url": "https://www.ktronix.com/nevera-electrolux-frost-congelador-inferior-173-litros/p/7909569469194"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1091916,
+            "url": "https://www.olimpica.com/nevera-electrolux-tipo-europeo-frost-negro/p"
+          }
+        ]
+      },
+      {
+        "ean": "7704353458428",
+        "nombre": "Nevera HACEB No frost Congelador Superior 391 litros N404 Manija Integrada Dispensador de Agua Gris Plomo",
+        "imagen": "https://cdn.dam.alkosto.com/products/7704353458428/7704353458428-001.webp/nevera-haceb-no-frost-congelador-superior-391-litros-n404-manija-integrada-dispensador-agua-gris-plomo?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1789900,
+            "url": "https://www.jumbocolombia.com/nevera-haceb-404lt-hao7164nt40-manij-integrad-gris/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 1799900,
+            "url": "https://www.easy.com.co/nevera-haceb-no-frost-gris-plomo-404l/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1813707,
+            "url": "https://www.exito.com/nevera-haceb-no-frost-congelador-superior-404-lts-9003123-gris-plomo-3179393/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1813707,
+            "url": "https://www.carulla.com/nevera-haceb-no-frost-congelador-superior-404-lts-9003123-gris-plomo-3179393/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1899900,
+            "url": "https://www.alkosto.com/nevera-haceb-no-frost-congelador-superior-391-litros-n404/p/7704353458428"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1899900,
+            "url": "https://www.ktronix.com/nevera-haceb-no-frost-congelador-superior-391-litros-n404/p/7704353458428"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1967053,
+            "url": "https://www.olimpica.com/nevera-haceb-alc-404-se-da-mi-plomo-r2/p"
+          }
+        ]
+      },
+      {
+        "ean": "7704712518350",
+        "nombre": "Nevera MABE No Frost Congelador Superior 394 Litros RMP415YCC Black Steel",
+        "imagen": "https://cdn.dam.alkosto.com/products/7704712518350/7704712518350-001.webp/nevera-mabe-no-frost-congelador-superior-394-litros-rmp415ycc-black-steel?w=310",
+        "precios": [
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1912900,
+            "url": "https://www.olimpica.com/nevera-no-frost-415-l-brutos-black-steel-mabe-rmp415ycc/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1949900,
+            "url": "https://www.jumbocolombia.com/nevera-no-frost-415-l--brutos-black-steel-mabe-rmp415ycc-368611/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 1949900,
+            "url": "https://www.easy.com.co/nevera-no-frost-415l-rmp415ycc-black-steel-mabe-1482190/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1949900,
+            "url": "https://www.alkosto.com/nevera-mabe-no-frost-congelador-superior-394-litros/p/7704712518350"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1949900,
+            "url": "https://www.ktronix.com/nevera-mabe-no-frost-congelador-superior-394-litros/p/7704712518350"
+          }
+        ]
+      },
+      {
+        "ean": "8806096495742",
+        "nombre": "Nevera LG No Frost Congelador Superior 217 Litros VT22BPY Gris",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806096495742/8806096495742-001.webp/nevera-lg-no-frost-congelador-superior-217-litros-vt22bpy-gris?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1499900,
+            "url": "https://www.jumbocolombia.com/nevera-lg-top-freezer-217-litros-multi-air-flow-vt22bpy-plata-mate-387674/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1539000,
+            "url": "https://www.exito.com/nevera-lg-no-frost-congelador-superior-217-litros-top-freezer-vt22bpyapycclm-gris-3219337/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1539000,
+            "url": "https://www.carulla.com/nevera-lg-no-frost-congelador-superior-217-litros-top-freezer-vt22bpyapycclm-gris-3219337/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1539900,
+            "url": "https://www.alkosto.com/nevera-lg-no-frost-congelador-superior-217-litros-vt22bpy/p/8806096495742"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1539900,
+            "url": "https://www.ktronix.com/nevera-lg-no-frost-congelador-superior-217-litros-vt22bpy/p/8806096495742"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1559948,
+            "url": "https://www.olimpica.com/nevera-lg-212l-topmount-vt22bpy-apycclm/p"
+          }
+        ]
+      },
+      {
+        "ean": "7704353474985",
+        "nombre": "Nevera HACEB No Frost Congelador Superior 226 Litros con Dispensador de Agua Manija Integrada Inverter N243 Gris Titanio",
+        "imagen": "https://cdn.dam.alkosto.com/products/7704353474985/7704353474985-001.webp/nevera-haceb-no-frost-congelador-superior-226-litros-con-dispensador-agua-manija-integrada-inverter-n243-gris-titanio?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1549900,
+            "url": "https://www.alkosto.com/nevera-haceb-no-frost-congelador-superior-226-litros-con/p/7704353474985"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1549900,
+            "url": "https://www.ktronix.com/nevera-haceb-no-frost-congelador-superior-226-litros-con/p/7704353474985"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1588248,
+            "url": "https://www.olimpica.com/nevera-haceb-243-litros-sin-escarcha-dispensador-de-agua-manija-integrada-titanio-inverter/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 1599900,
+            "url": "https://www.easy.com.co/nevera-no-frost-h6164nt24a-titanio-243-l-haceb-1512707/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1617900,
+            "url": "https://www.jumbocolombia.com/nevera-haceb-243l-sin-escarcha-manija-interna-titanio-gris-inverter-402490/p"
+          }
+        ]
+      },
+      {
+        "ean": "7909569530825",
+        "nombre": "Nevera ELECTROLUX No Frost Congelador Superior 323 Litros Inverter ERT34A3C6DC Negro",
+        "imagen": "https://cdn.dam.alkosto.com/products/7909569530825/7909569530825-001.webp/nevera-electrolux-no-frost-congelador-superior-323-litros-inverter-ert34a3c6dc-negro?w=310",
+        "precios": [
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1563447,
+            "url": "https://www.olimpica.com/nevera-electrolux-top-mount-inverter-340-lts-negra/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1681443,
+            "url": "https://www.exito.com/nevera-electrolux-no-frost-323-litros-ert34a3c6dc-negro-3255879/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1681443,
+            "url": "https://www.carulla.com/nevera-electrolux-no-frost-323-litros-ert34a3c6dc-negro-3255879/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1699900,
+            "url": "https://www.alkosto.com/nevera-electrolux-no-frost-congelador-superior-323-litros/p/7909569530825"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1699900,
+            "url": "https://www.ktronix.com/nevera-electrolux-no-frost-congelador-superior-323-litros/p/7909569530825"
+          }
+        ]
+      },
+      {
+        "ean": "7705191041766",
+        "nombre": "Nevera No Frost CHALLENGER 300 Litros CR317 Titanium",
+        "imagen": "https://cdn.dam.alkosto.com/products/7705191041766/7705191041766-001.webp/nevera-no-frost-challenger-300-litros-cr317-titanium?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1729900,
+            "url": "https://www.jumbocolombia.com/nevera-challenger--317lt-lumina-cr317-panel-digita/p"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1729900,
+            "url": "https://www.olimpica.com/nevera-challenger-317lt-n-f-cr-317/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 1729900,
+            "url": "https://www.easy.com.co/nevera-challenger-317l-cr317-paneld/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1729900,
+            "url": "https://www.alkosto.com/nevera-no-frost-challenger-300-litros-cr317-titanium/p/7705191041766"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1729900,
+            "url": "https://www.ktronix.com/nevera-no-frost-challenger-300-litros-cr317-titanium/p/7705191041766"
+          }
+        ]
+      }
+    ],
+    "lavadoras": [
+      {
+        "ean": "8806096621363",
+        "nombre": "Lavadora LG Carga Superior 20 Kilos WT20NBTX6T Negro Brillante",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806096621363/8806096621363-001.webp/lavadora-lg-carga-superior-20-kilos-wt20nbtx6t-negro-brillante?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1979000,
+            "url": "https://www.exito.com/lavadora-c-superior-20-k-negra-lg-carga-superior-20-kg-44lb-wt20nbtx6tanbecol-3247532/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1979000,
+            "url": "https://www.carulla.com/lavadora-c-superior-20-k-negra-lg-carga-superior-20-kg-44lb-wt20nbtx6tanbecol-3247532/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1979900,
+            "url": "https://www.jumbocolombia.com/lavadora-carga-superior-20-kg-lg-wt20nbtx6t-431323/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1979900,
+            "url": "https://www.alkosto.com/lavadora-lg-carga-superior-20-kilos-wt20nbtx6t-negro/p/8806096621363"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1979900,
+            "url": "https://www.ktronix.com/lavadora-lg-carga-superior-20-kilos-wt20nbtx6t-negro/p/8806096621363"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1979945,
+            "url": "https://www.olimpica.com/lavadora-lg-carga-superior-20kg-wt20nbtx6t-negro-con-aidd-easyunload/p"
+          }
+        ]
+      },
+      {
+        "ean": "757638389853",
+        "nombre": "Lavadora MABE Semi Automática Carga Superior 11 Kilos LMD1123HBAB0 Blanca",
+        "imagen": "https://cdn.dam.alkosto.com/products/757638389853/757638389853-001.webp/lavadora-mabe-semi-automatica-carga-superior-11-kilos-lmd1123hbab0-blanca?w=310",
+        "precios": [
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 588900,
+            "url": "https://www.olimpica.com/lavadora-semiautomatica-de-11kg-blanca-mabe---lmd1123hbab0/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 589900,
+            "url": "https://www.easy.com.co/lavadora-semi-automatica-propela-11-kg/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 599900,
+            "url": "https://www.alkosto.com/lavadora-mabe-semi-automatica-carga-superior-11-kilos/p/757638389853"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 599900,
+            "url": "https://www.ktronix.com/lavadora-mabe-semi-automatica-carga-superior-11-kilos/p/757638389853"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 629900,
+            "url": "https://www.jumbocolombia.com/lavadora-semiautomat-mabe-lmd1123hbab0-11kg-blanca/p"
+          }
+        ]
+      },
+      {
+        "ean": "8806091466976",
+        "nombre": "Lavadora LG Carga Frontal 22 Kilos WM22VV26R Gris",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806091466976/8806091466976-001.webp/lavadora-lg-carga-frontal-22-kilos-wm22vv26r-gris?w=310",
+        "precios": [
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 3391000,
+            "url": "https://www.exito.com/lavadora-carga-frontal-22kg48lbs-lg-carga-frontal-22-kg-48lb-wm22vv26rassecol-3221614/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 3391000,
+            "url": "https://www.carulla.com/lavadora-carga-frontal-22kg48lbs-lg-carga-frontal-22-kg-48lb-wm22vv26rassecol-3221614/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 3391900,
+            "url": "https://www.jumbocolombia.com/lavadora-carga-frontal-22kg-6-motion-gris-wm22vv26r-200590/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 3391900,
+            "url": "https://www.alkosto.com/lavadora-lg-carga-frontal-22-kilos-wm22vv26r-gris/p/8806091466976"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 3391900,
+            "url": "https://www.ktronix.com/lavadora-lg-carga-frontal-22-kilos-wm22vv26r-gris/p/8806091466976"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 3391947,
+            "url": "https://www.olimpica.com/lavadora-lg-22kg-wm22vv26r-assecol/p"
+          }
+        ]
+      },
+      {
+        "ean": "8806096671344",
+        "nombre": "Lavadora LG Carga Superior 13 Kilos WT13NVTB Negro",
+        "imagen": "https://cdn.dam.alkosto.com/products/8806096671344/8806096671344-001.webp/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1419900,
+            "url": "https://www.jumbocolombia.com/lavadora-carga-superior-automatica-13-kg-lg-wt13nvtb-negro-421247/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1449000,
+            "url": "https://www.exito.com/lavadora-c-superior-13-k-negra-lg-carga-superior-13-kg-29-lb-wt13nvtbdnbecol-3242517/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1449000,
+            "url": "https://www.carulla.com/lavadora-c-superior-13-k-negra-lg-carga-superior-13-kg-29-lb-wt13nvtbdnbecol-3242517/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1449900,
+            "url": "https://www.alkosto.com/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro/p/8806096671344"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1449900,
+            "url": "https://www.ktronix.com/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro/p/8806096671344"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1449950,
+            "url": "https://www.olimpica.com/lavadora-lg-13-kg-carga-superior-automatica-wt13nvtb-negro/p"
+          }
+        ]
+      },
+      {
+        "ean": "757638430708",
+        "nombre": "Lavadora MABE Carga Superior 11 Kilos LMA1120WDGAB0 Diamond gray",
+        "imagen": "https://cdn.dam.alkosto.com/products/757638430708/757638430708-001.webp/lavadora-mabe-carga-superior-11-kilos-lma1120wdgab0-diamond-gray?w=310",
+        "precios": [
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1042900,
+            "url": "https://www.olimpica.com/lavadora-aqua-saver-green-automatica-11-kg-diamond-gray-mabe---lma1120wdgab/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1099900,
+            "url": "https://www.jumbocolombia.com/lavadora-aqua-saver-green-11-kg-lma1120wdgab0-427768/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 1099900,
+            "url": "https://www.easy.com.co/lavadora-automatica-mabe-diamond-gray-11kg-lma1120wdgab0-1513378/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1099900,
+            "url": "https://www.alkosto.com/lavadora-mabe-carga-superior-11-kilos-lma1120wdgab0/p/757638430708"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1099900,
+            "url": "https://www.ktronix.com/lavadora-mabe-carga-superior-11-kilos-lma1120wdgab0/p/757638430708"
+          }
+        ]
+      },
+      {
+        "ean": "7704353459197",
+        "nombre": "Lavadora HACEB Carga Superior 22 Kilos con Panel Digital Gris",
+        "imagen": "https://cdn.dam.alkosto.com/products/7704353459197/7704353459197-001.webp/lavadora-haceb-carga-superior-22-kilos-con-panel-digital-gris?w=310",
+        "precios": [
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 2039900,
+            "url": "https://www.jumbocolombia.com/lavadora-haceb-22kg-lavcs22kgdgc-gris-402522/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 2099900,
+            "url": "https://www.alkosto.com/lavadora-haceb-carga-superior-22-kilos-con-panel-digital/p/7704353459197"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 2099900,
+            "url": "https://www.ktronix.com/lavadora-haceb-carga-superior-22-kilos-con-panel-digital/p/7704353459197"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 2132921,
+            "url": "https://www.olimpica.com/lavadora-haceb-cs-22-kilogramos-digital-gc/p"
+          },
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 2149900,
+            "url": "https://www.easy.com.co/lavadora-haceb-22-kg-la22evi16a-id1i-gris-1510430/p"
+          }
+        ]
+      },
+      {
+        "ean": "7704353446654",
+        "nombre": "Lavadora HACEB Carga Superior 18 Kilos IVY Digital Gris Coal",
+        "imagen": "https://cdn.dam.ktronix.com/products/7704353446654/7704353446654-001.webp/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris-coal?w=310",
+        "precios": [
+          {
+            "tienda": "easy",
+            "nombre": "Easy",
+            "precio": 1539900,
+            "url": "https://www.easy.com.co/lavadora-ivy-18-kg-digital-gris/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1619900,
+            "url": "https://www.alkosto.com/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris/p/7704353446654"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1619900,
+            "url": "https://www.ktronix.com/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris/p/7704353446654"
+          },
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1631296,
+            "url": "https://www.olimpica.com/lavadora-haceb-ivy-18-kg/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1649274,
+            "url": "https://www.exito.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1649274,
+            "url": "https://www.carulla.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 2448900,
+            "url": "https://www.jumbocolombia.com/lavadora-haceb-ivy-18kg-digital-gris-cargasup/p"
+          }
+        ]
+      },
+      {
+        "ean": "7861106359729",
+        "nombre": "Lavadora ELECTROLUX Carga Superior 12 Kilos EWIW12F6USVG Gris",
+        "imagen": "https://cdn.dam.alkosto.com/products/7861106359729/7861106359729-001.webp/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg-gris?w=310",
+        "precios": [
+          {
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "precio": 1088133,
+            "url": "https://www.olimpica.com/lavadora-electrolux-impeller-digital-12-kilos-gris/p"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 1149900,
+            "url": "https://www.jumbocolombia.com/lavadora-electrolux-cargsup-12kg-ewiw12f6usvs-gris-469378/p"
+          },
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 1149900,
+            "url": "https://www.alkosto.com/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg/p/7861106359729"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 1149900,
+            "url": "https://www.ktronix.com/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg/p/7861106359729"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 1151952,
+            "url": "https://www.exito.com/lavadora-electrolux-carga-superior-12-kg-26-lb-ewiw12f6usvs-3148326/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 1151952,
+            "url": "https://www.carulla.com/lavadora-electrolux-carga-superior-12-kg-26-lb-ewiw12f6usvs-3148326/p"
+          }
+        ]
+      }
+    ],
+    "iphone": [
+      {
+        "ean": "195951415048",
+        "nombre": "iPhone 18 Pro, 256 GB",
+        "imagen": "https://cdn.dam.alkosto.com/products/195951415048/195951415048-001.webp/iphone-18-pro-256gb-5g-borgona-camara-48mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 5399010,
+            "url": "https://www.alkosto.com/iphone-18-pro-256gb-5g-borgona-camara-48mpx/p/195951415048"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 5399010,
+            "url": "https://www.ktronix.com/iphone-18-pro-256gb-5g-borgona-camara-48mpx/p/195951415048"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 5639000,
+            "url": "https://www.jumbocolombia.com/celular-iphone-18-pro-5g-12gb-ram256gb-plata-455663/p"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 5639900,
+            "url": "https://www.exito.com/celular-apple-iphone-18-pro-256-gb-12-gb-ram-negro-3268813/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 5639900,
+            "url": "https://www.carulla.com/celular-apple-iphone-18-pro-256-gb-12-gb-ram-plata-3268816/p"
+          },
+          {
+            "tienda": "falabella",
+            "nombre": "Falabella",
+            "precio": 5639900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730314/iphone-18-pro-256gb-azul"
+          }
+        ]
+      },
+      {
+        "ean": "195951409405",
+        "nombre": "iPhone 18 Pro Max, 256 GB",
+        "imagen": "https://cdn.dam.alkosto.com/products/195951409405/195951409405-001.webp/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 5899010,
+            "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 5899010,
+            "url": "https://www.ktronix.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405"
+          },
+          {
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "precio": 6199000,
+            "url": "https://www.jumbocolombia.com/celular-iphone-18-pro-max-5g-12gb-ram256gb-negro-455633/p"
+          },
+          {
+            "tienda": "falabella",
+            "nombre": "Falabella",
+            "precio": 6199900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730330/iphone-18-pro-max-256gb-azul"
+          },
+          {
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "precio": 6219900,
+            "url": "https://www.exito.com/celular-apple-iphone-18-pro-256-gb-12-gb-ram-negro-3268817/p"
+          },
+          {
+            "tienda": "carulla",
+            "nombre": "Carulla",
+            "precio": 6219900,
+            "url": "https://www.carulla.com/celular-apple-iphone-18-pro-256-gb-12-gb-ram-plata-3268820/p"
+          }
+        ]
+      },
+      {
+        "ean": "195951415093",
+        "nombre": "iPhone 18 Pro, 512 GB",
+        "imagen": "https://cdn.dam.alkosto.com/products/195951415093/195951415093-001.webp/iphone-18-pro-512gb-5g-azul-camara-48mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 6299010,
+            "url": "https://www.alkosto.com/iphone-18-pro-512gb-5g-azul-camara-48mpx/p/195951415093"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 6299010,
+            "url": "https://www.ktronix.com/iphone-18-pro-512gb-5g-azul-camara-48mpx/p/195951415093"
+          },
+          {
+            "tienda": "falabella",
+            "nombre": "Falabella",
+            "precio": 6559900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730318/iphone-18-pro-512gb-azul"
+          }
+        ]
+      },
+      {
+        "ean": "195951409443",
+        "nombre": "iPhone 18 Pro Max, 512 GB",
+        "imagen": "https://cdn.dam.alkosto.com/products/195951409443/195951409443-001.webp/iphone-18-pro-max-512gb-5g-borgona-camara-48mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 6849010,
+            "url": "https://www.alkosto.com/iphone-18-pro-max-512gb-5g-borgona-camara-48mpx/p/195951409443"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 6849010,
+            "url": "https://www.ktronix.com/iphone-18-pro-max-512gb-5g-borgona-camara-48mpx/p/195951409443"
+          },
+          {
+            "tienda": "falabella",
+            "nombre": "Falabella",
+            "precio": 7119900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730331/iphone-18-pro-max-512gb-negro"
+          }
+        ]
+      },
+      {
+        "ean": "195951415130",
+        "nombre": "iPhone 18 Pro, 1 TB",
+        "imagen": "https://cdn.dam.alkosto.com/products/195951415130/195951415130-001.webp/iphone-18-pro-1-tera-5g-azul-camara-48mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 8299010,
+            "url": "https://www.alkosto.com/iphone-18-pro-1-tera-5g-azul-camara-48mpx/p/195951415130"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 8299010,
+            "url": "https://www.ktronix.com/iphone-18-pro-1-tera-5g-azul-camara-48mpx/p/195951415130"
+          },
+          {
+            "tienda": "falabella",
+            "nombre": "Falabella",
+            "precio": 8409900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730319/iphone-18-pro-1tb-negro"
+          }
+        ]
+      },
+      {
+        "ean": "195951409498",
+        "nombre": "iPhone 18 Pro Max, 1 TB",
+        "imagen": "https://cdn.dam.alkosto.com/products/195951409498/195951409498-001.webp/iphone-18-pro-max-1-tera-5g-azul-camara-48mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 8869010,
+            "url": "https://www.alkosto.com/iphone-18-pro-max-1-tera-5g-azul-camara-48mpx/p/195951409498"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 8869010,
+            "url": "https://www.ktronix.com/iphone-18-pro-max-1-tera-5g-azul-camara-48mpx/p/195951409498"
+          },
+          {
+            "tienda": "falabella",
+            "nombre": "Falabella",
+            "precio": 8959900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730338/iphone-18-pro-max-1tb-azul"
+          }
+        ]
+      },
+      {
+        "ean": "195951415178",
+        "nombre": "iPhone 18 Pro, 2 TB",
+        "imagen": "https://cdn.dam.alkosto.com/products/195951415178/195951415178-001.webp/iphone-18-pro-2-teras-5g-azul-camara-48mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 11029010,
+            "url": "https://www.alkosto.com/iphone-18-pro-2-teras-5g-azul-camara-48mpx/p/195951415178"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 11029010,
+            "url": "https://www.ktronix.com/iphone-18-pro-2-teras-5g-azul-camara-48mpx/p/195951415178"
+          },
+          {
+            "tienda": "falabella",
+            "nombre": "Falabella",
+            "precio": 11169900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730326/iphone-18-pro-2tb-azul"
+          }
+        ]
+      },
+      {
+        "ean": "195951409535",
+        "nombre": "iPhone 18 Pro Max, 2 TB",
+        "imagen": "https://cdn.dam.alkosto.com/products/195951409535/195951409535-001.webp/iphone-18-pro-max-2-teras-5g-azul-camara-48mpx?w=310",
+        "precios": [
+          {
+            "tienda": "alkosto",
+            "nombre": "Alkosto",
+            "precio": 11589010,
+            "url": "https://www.alkosto.com/iphone-18-pro-max-2-teras-5g-azul-camara-48mpx/p/195951409535"
+          },
+          {
+            "tienda": "ktronix",
+            "nombre": "Ktronix",
+            "precio": 11589010,
+            "url": "https://www.ktronix.com/iphone-18-pro-max-2-teras-5g-negro-camara-48mpx/p/195951409504"
+          },
+          {
+            "tienda": "falabella",
+            "nombre": "Falabella",
+            "precio": 11719900,
+            "url": "https://www.falabella.com.co/falabella-co/product/73730340/iphone-18-pro-max-2tb-plata"
+          }
+        ]
+      }
+    ]
+  },
+  "basicos": {
+    "medido_en": "2026-12-29T16:26:27.172Z",
+    "basicos": [
+      {
+        "id": "leche-litro",
+        "nombre": "Leche entera",
+        "medida": "1 litro",
+        "buscar": "leche entera",
+        "opciones": [
+          {
+            "ean": "7702129001052",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Leche Colanta Entera 1 Lt",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1491262-400-400/7702129001052.jpg?v=638633868094930000",
+            "precio": 3600,
+            "url": "https://www.olimpica.com/leche-refrig-colanta-ent-1-l/p"
+          },
+          {
+            "ean": "7701002106648",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Leche FRESCAMPO entera UHT bolsa maxilitro (1100 ml)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38573555-400-400/Leche-FRESCAMPO-Uht-Entera-1100-ml-3750919_a.jpg?v=639330071460170000",
+            "precio": 3850,
+            "url": "https://www.exito.com/leche-frescampo-uht-entera-1100-ml-3225370/p"
+          },
+          {
+            "ean": "7702129001052",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Leche Entera Colanta Pasteurizada x1lt",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/927649-400-400/7702129001052-1.jpg?v=639155856925430000",
+            "precio": 4590,
+            "url": "https://www.jumbocolombia.com/leche-entera-colanta-pasteurizada-x1lt-0019171/p"
+          }
+        ]
+      },
+      {
+        "id": "huevos-aa",
+        "nombre": "Huevos AA",
+        "medida": "30 unidades",
+        "buscar": "huevos",
+        "opciones": [
+          {
+            "ean": "7700624102038",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Huevo Nápoles Rojo AA X30 Unds",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/645420-400-400/7700624102038.jpg?v=638948477213470000",
+            "precio": 14722,
+            "url": "https://www.olimpica.com/huevo-napoles-aar-x30-vitafilado-7700624102038-2037326/p"
+          },
+          {
+            "ean": "7703039003075",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Huevos AA SMN rojo (30 und)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38552216-400-400/AA-ROJO-DE-30-AMARR-AVICOLA-TRIPLE-A-30-und-429693_a.jpg?v=639329862040900000",
+            "precio": 17900,
+            "url": "https://www.exito.com/aa-rojo-de-30-amarr-avicola-triple-a-30-und-662450/p"
+          },
+          {
+            "ean": "7703616300832",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Huevos AA rojos Cuisine&Co x30und",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/202402-400-400/7703616300832.jpg?v=637814158495730000",
+            "precio": 18690,
+            "url": "https://www.jumbocolombia.com/huevos-cuisine-co-aa-rojo-x30und-3339468/p"
+          }
+        ]
+      },
+      {
+        "id": "pan",
+        "nombre": "Pan tajado",
+        "medida": "450 a 500 g",
+        "buscar": "pan tajado",
+        "opciones": [
+          {
+            "ean": "7701002139820",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Pan tajado FRESCAMPO blanco (450 gr)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38634065-400-400/Pan-FRESCAMPO-450-gr-3848252_a.jpg?v=639330546258100000",
+            "precio": 2980,
+            "url": "https://www.exito.com/pan-frescampo-450-gr-3252766/p"
+          },
+          {
+            "ean": "7700304916313",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Pan Tajado Blanco Horneaditos 450 Grs",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198872-400-400/pan-tajado-blanco-horneaditos-450gr-12000050-01.png.png?v=639179628525000000",
+            "precio": 2990,
+            "url": "https://www.d1.com.co/pan-tajado-blanco-horneaditos-450g-12000050/p"
+          },
+          {
+            "ean": "7701008835955",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Pan Olimpica Tajado Blanco Tradicional 450 G",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1472066-400-400/2299068.png?v=638585424128870000",
+            "precio": 3270,
+            "url": "https://www.olimpica.com/pan-taj-bco-tradic-olimpica-450g/p"
+          },
+          {
+            "ean": "7705326756381",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Pan Tajado Bimbo Integral Semillas 460g",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/923148-400-400/7705326756381-1.png?v=639142985476900000",
+            "precio": 7890,
+            "url": "https://www.jumbocolombia.com/pan-tajado-bimbo-integral-semillas-460g-3741053/p"
+          }
+        ]
+      },
+      {
+        "id": "huevos-aaa",
+        "nombre": "Huevos AAA",
+        "medida": "30 unidades",
+        "buscar": "huevos aaa",
+        "opciones": [
+          {
+            "ean": "7703910504011",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Huevos AAA PROMOCION blanco (30 und)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38601492-400-400/Huevo-Blanco-AAA-x-30-PROMOCION-30-und-3068858_a.jpg?v=639330345973230000",
+            "precio": 20500,
+            "url": "https://www.exito.com/huevo-blanco-aaa-x-30-promocion-30-und-3031664/p"
+          },
+          {
+            "ean": "7706772101305",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Huevos AAA rojos Santa Anita x30und",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/200353-400-400/7706772101305.jpg?v=637814145883200000",
+            "precio": 27390,
+            "url": "https://www.jumbocolombia.com/huevo-aaa-rojo--30-marca-blanca/p"
+          }
+        ]
+      },
+      {
+        "id": "arroz",
+        "nombre": "Arroz blanco",
+        "medida": "500 g",
+        "buscar": "arroz",
+        "opciones": [
+          {
+            "ean": "7707105817016",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "ARROZ O 500 GRS",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1488537-400-400/7707105817016.jpg?v=638627258712800000",
+            "precio": 1700,
+            "url": "https://www.olimpica.com/arroz--o-500-grs/p"
+          },
+          {
+            "ean": "7700304878796",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Arroz Estándar Albar 500 Grs",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198876-400-400/arroz-blanco-albar-500gr-12000051-01.png.png?v=639340898217400000",
+            "precio": 1750,
+            "url": "https://www.d1.com.co/arroz-estandar-albar-500grs-12000051/p"
+          },
+          {
+            "ean": "7701001900032",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Arroz EXITO MARCA PROPIA blanco (500 gr)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38602599-400-400/Arroz-Blanco-EXITO-MARCA-PROPIA-500-gr-3181789_a.jpg?v=639330362233570000",
+            "precio": 1760,
+            "url": "https://www.exito.com/arroz-blanco-exito-marca-propia-500-gr-3064267/p"
+          }
+        ]
+      },
+      {
+        "id": "huevos-a",
+        "nombre": "Huevos tipo A",
+        "medida": "30 unidades",
+        "buscar": "huevos",
+        "opciones": [
+          {
+            "ean": "781159420344",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Huevo Tipo A Sol Naciente 30 Und",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199498-400-400/huevo-tipo-a-sol-naciente-30und-12000344-01.png.png?v=639179641011170000",
+            "precio": 14990,
+            "url": "https://www.d1.com.co/huevo-tipo-a-sol-naciente-30-und-12000344/p"
+          },
+          {
+            "ean": "7703039403257",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Huevos A SMN rojo (30 und)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38529262-400-400/Huevo-Rojo-A-X-30-Insuperable-1032680_a.jpg?v=639329795168030000",
+            "precio": 15490,
+            "url": "https://www.exito.com/huevo-rojo-a-x-30-insuperable-742696/p"
+          },
+          {
+            "ean": "7703616078533",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Huevos A rojos Máxima x30und",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/192819-400-400/7703616078533---1.jpg?v=637814022121930000",
+            "precio": 17990,
+            "url": "https://www.jumbocolombia.com/huevo-maxima-a-rojo-x-30-und/p"
+          }
+        ]
+      },
+      {
+        "id": "aceite",
+        "nombre": "Aceite de girasol",
+        "medida": "900 ml",
+        "buscar": "aceite girasol",
+        "opciones": [
+          {
+            "ean": "7701001900230",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Aceite de girasol FRESCAMPO botella (900 ml)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38628024-400-400/Aceite-de-Girasol-FRESCAMPO-900-ml-3355100_a.jpg?v=639330504065470000",
+            "precio": 7990,
+            "url": "https://www.exito.com/aceite-de-girasol-frescampo-900-ml-3113563/p"
+          },
+          {
+            "ean": "7700304949700",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Aceite de Girasol Don Olio 900 Ml",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/201943-400-400/aceite-de-girasol-don-olio-900ml-12004357-01.png.png?v=639337310098700000",
+            "precio": 7990,
+            "url": "https://www.d1.com.co/aceite-girasol-don-olio-12004357/p"
+          },
+          {
+            "ean": "7793377000317",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Aceite Lágrimas Del Sol de Girasol 900 Ml",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1387819-400-400/7793377000317.jpg?v=638493935796800000",
+            "precio": 9990,
+            "url": "https://www.olimpica.com/aceite-de-girasol-lagrimas-del-sol-900-ml-7793377000317--1625829/p"
+          },
+          {
+            "ean": "7701018065991",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Aceite Oleocali girasol x900ml",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/192262-400-400/7701018065991.jpg?v=637814018773000000",
+            "precio": 15290,
+            "url": "https://www.jumbocolombia.com/aceite-girasol-oleocali-x-900-cc/p"
+          }
+        ]
+      },
+      {
+        "id": "leche-900",
+        "nombre": "Leche entera",
+        "medida": "900 ml",
+        "buscar": "leche entera",
+        "opciones": [
+          {
+            "ean": "7701002082058",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Leche FRESCAMPO entera UHT bolsa (900 ml)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38573557-400-400/Leche-FRESCAMPO-Uht-Entera-900-ml-3750921_a.jpg?v=639330071489430000",
+            "precio": 3150,
+            "url": "https://www.exito.com/leche-frescampo-uht-entera-900-ml-3225372/p"
+          },
+          {
+            "ean": "7707361719802",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Leche Entera Bolsa UHT Latti 900 Ml",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/208162-400-400/leche-entera-bolsa-uht-latti-900ml-12000094-1.png?v=639307853716030000",
+            "precio": 3150,
+            "url": "https://www.d1.com.co/leche-entera-bolsa-uht-latti-900ml-12000094/p"
+          },
+          {
+            "ean": "7703616190181",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Leche Entera Máxima Bolsa x900ml",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/630772-400-400/7703616190181-1.jpg?v=638526802292870000",
+            "precio": 3490,
+            "url": "https://www.jumbocolombia.com/leche-entera-maxima-bolsa-x900ml-0906769/p"
+          },
+          {
+            "ean": "7701008845275",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Leche Medalla de Oro Entera 900 Ml",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1882258-400-400/7701008845275.jpg?v=638872407797900000",
+            "precio": 3990,
+            "url": "https://www.olimpica.com/leche-medalla-de-oro-entera-t-pack-900ml/p"
+          }
+        ]
+      },
+      {
+        "id": "azucar",
+        "nombre": "Azúcar",
+        "medida": "1 kg",
+        "buscar": "azucar",
+        "opciones": [
+          {
+            "ean": "7701001929187",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Azúcar FRESCAMPO Morena (1000 gr)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38563803-400-400/Azucar-Morena-FRESCAMPO-1000-gr-3310409_a.jpg?v=639329964315500000",
+            "precio": 3350,
+            "url": "https://www.exito.com/azucar-morena-frescampo-1000-gr-3096349/p"
+          },
+          {
+            "ean": "7707007200459",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Azúcar Blanca 1000 Grs",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/204384-400-400/azucar-blanca-1000-grs-12000249.png?v=639340898213870000",
+            "precio": 3390,
+            "url": "https://www.d1.com.co/azucar-blanca-1000g-12000249/p"
+          },
+          {
+            "ean": "7707007200459",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Azúcar Mayagüez Blanca 1 Kg",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1125574-400-400/7707007200459.jpg?v=638252084541000000",
+            "precio": 3825,
+            "url": "https://www.olimpica.com/azucar-mayaguez-bca-1kg/p"
+          },
+          {
+            "ean": "7707007200411",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Azúcar Mayaguez morena x1000g",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/829992-400-400/7707007200411-1.jpg?v=638913840573970000",
+            "precio": 5080,
+            "url": "https://www.jumbocolombia.com/azucar-morena-mayaguez-x-1000-g/p"
+          }
+        ]
+      },
+      {
+        "id": "cafe",
+        "nombre": "Café molido",
+        "medida": "500 g",
+        "buscar": "cafe molido",
+        "opciones": [
+          {
+            "ean": "7702040047009",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Café AGUILA ROJA molido (500 gr)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38610662-400-400/Cafe-Molido-500-gr-13528_a.jpg?v=639330439390170000",
+            "precio": 19350,
+            "url": "https://www.exito.com/cafe-molido-500-gr-50368/p"
+          },
+          {
+            "ean": "7700304564460",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Café Tostado/Molido Viejo Molino 500 Grs",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199098-400-400/cafe-tostado-y-molido-viejo-molino-500g-12000184-01.png.png?v=639341520565830000",
+            "precio": 19450,
+            "url": "https://www.d1.com.co/cafe-tostado-molido-viejo-molino-12000184/p"
+          },
+          {
+            "ean": "7701008506237",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Café Medalla de Oro Molido 500 G",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2388481-400-400/7701008506237_1.jpg?v=639128954587970000",
+            "precio": 19900,
+            "url": "https://www.olimpica.com/cafe-medalla-oro-mol-500-g/p"
+          },
+          {
+            "ean": "7703616067513",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Café Máxima tostado molido x500g",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/626914-400-400/7703616067513-1.jpg?v=638509483905800000",
+            "precio": 25490,
+            "url": "https://www.jumbocolombia.com/cafe-maxima-tostado-molido-x500g-3532812/p"
+          }
+        ]
+      },
+      {
+        "id": "lentejas",
+        "nombre": "Lentejas",
+        "medida": "500 g",
+        "buscar": "lenteja",
+        "opciones": [
+          {
+            "ean": "7701008001374",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Lenteja Olimpica 500 G",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2354806-400-400/7701008001374.jpg?v=639071317918770000",
+            "precio": 1560,
+            "url": "https://www.olimpica.com/lenteja-olimpica--500-g-7701008001374-2000171/p"
+          },
+          {
+            "ean": "7701001736068",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Lenteja FRESCAMPO granos seleccionados (500 gr)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38594390-400-400/Lenteja-1121547_a.jpg?v=639330243521130000",
+            "precio": 1590,
+            "url": "https://www.exito.com/lenteja-837337/p"
+          },
+          {
+            "ean": "7700304769025",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Lenteja el Estío 500 Grs",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198845-400-400/lenteja-el-estio-500grs-12000042-01.png.png?v=639340898217800000",
+            "precio": 1590,
+            "url": "https://www.d1.com.co/lenteja-el-estio-500g-12000042/p"
+          },
+          {
+            "ean": "7702511002933",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Lenteja Diana x500g",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/975024-400-400/7702511002933-1.jpg?v=639294083025700000",
+            "precio": 2750,
+            "url": "https://www.jumbocolombia.com/lenteja-diana-x-500g/p"
+          }
+        ]
+      },
+      {
+        "id": "panela",
+        "nombre": "Panela pulverizada",
+        "medida": "500 g",
+        "buscar": "panela pulverizada",
+        "opciones": [
+          {
+            "ean": "7701002011126",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Panela Pulverizada FRESCAMPO 500 gr",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38633623-400-400/Panela-Pulverizada-FRESCAMPO-500-gr-3791912_a.jpg?v=639330543173430000",
+            "precio": 6500,
+            "url": "https://www.exito.com/panela-pulverizada-frescampo-500-gr-3238128/p"
+          },
+          {
+            "ean": "7709439551086",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Panela Fonce pulverizada natural x500g",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/201846-400-400/7709439551086.jpg?v=637814155224570000",
+            "precio": 6910,
+            "url": "https://www.jumbocolombia.com/panela-fonce-pulverizada-natural-x500g/p"
+          }
+        ]
+      },
+      {
+        "id": "spaghetti",
+        "nombre": "Espaguetis",
+        "medida": "500 g",
+        "buscar": "spaghetti",
+        "opciones": [
+          {
+            "ean": "7707237416057",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Pastas LA NIEVE spaghetti (500 gr)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38552772-400-400/SPAGUETTI-LA-NIEVE-500-gr-1102091_a.jpg?v=639329863926700000",
+            "precio": 2210,
+            "url": "https://www.exito.com/spaguetti-la-nieve-500-gr-773667/p"
+          },
+          {
+            "ean": "7702020113014",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Pasta spaghetti Pastas La Muñeca x500g",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/478797-400-400/7702020113014.jpg?v=638173657448100000",
+            "precio": 3810,
+            "url": "https://www.jumbocolombia.com/pasta-spaghetti-pastas-la-muneca-x-500g/p"
+          },
+          {
+            "ean": "7709539834843",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "PASTA SPAGHETTI FERRARA 500G",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1857918-400-400/7709539834843.jpg?v=638839750676900000",
+            "precio": 3990,
+            "url": "https://www.olimpica.com/pasta-spaghetti-ferrara-500g/p"
+          },
+          {
+            "ean": "7700304878482",
+            "tienda": "d1",
+            "nombre": "D1",
+            "producto": "Spaghetti Deliziare 500 G",
+            "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199332-400-400/spaghetti-deliziare-500gr-12000286-vista frontal.png.png?v=639340839186700000",
+            "precio": 3990,
+            "url": "https://www.d1.com.co/spaghetti-deliziare-500g-12000286/p"
+          }
+        ]
+      },
+      {
+        "id": "mantequilla",
+        "nombre": "Mantequilla",
+        "medida": "250 g",
+        "buscar": "mantequilla",
+        "opciones": [
+          {
+            "ean": "7707222550643",
+            "tienda": "exito",
+            "nombre": "Éxito",
+            "producto": "Mantequilla BETANIA sin sal (250 gr)",
+            "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38562178-400-400/Mantequilla-250-gr-3207493_a.jpg?v=639329945519200000",
+            "precio": 14250,
+            "url": "https://www.exito.com/mantequilla-250-gr-3070803/p"
+          },
+          {
+            "ean": "7702129030236",
+            "tienda": "olimpica",
+            "nombre": "Olímpica",
+            "producto": "Mantequilla Colanta con Sal Barra 250 G",
+            "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1423172-400-400/7702129030236.jpg?v=639268013236330000",
+            "precio": 14320,
+            "url": "https://www.olimpica.com/mantequilla-colanta-con-sal-barra-250-g-7702129030236-850031/p"
+          },
+          {
+            "ean": "7707365175192",
+            "tienda": "jumbo",
+            "nombre": "Jumbo",
+            "producto": "Mantequilla Dejamu Sin Sal x250grs",
+            "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/769097-400-400/7707365175192-1.jpg?v=638779242959030000",
+            "precio": 17490,
+            "url": "https://www.jumbocolombia.com/mantequilla-dejamu-sin-sal-x250grs-3635861/p"
+          }
+        ]
+      }
+    ]
+  }
+}

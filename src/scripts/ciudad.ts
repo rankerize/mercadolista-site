@@ -2,6 +2,11 @@
 const CLAVE = 'comparador-ciudad';
 const PREGUNTADA = 'ciudad-preguntada';
 
+/** Copia en una cookie para que el servidor arme el inicio con los precios de esa ciudad. */
+export function anotarCookie(id: string): void {
+  document.cookie = `ciudad=${encodeURIComponent(id)}; path=/; max-age=31536000; samesite=lax`;
+}
+
 /** null si la persona todavía no ha elegido. */
 export function ciudadGuardada(): string | null {
   try {
@@ -21,6 +26,7 @@ export function guardarCiudad(id: string): void {
   } catch {
     // Sin almacenamiento la elección vale solo para esta página.
   }
+  anotarCookie(id);
   if (antes !== id) document.dispatchEvent(new CustomEvent('ciudad', { detail: id }));
 }
 
@@ -38,4 +44,20 @@ export function marcarPreguntada(): void {
   } catch {
     // Se volverá a preguntar en la próxima visita.
   }
+}
+
+/**
+ * Para páginas con precios armados en el servidor (`<body data-ciudad>`): si la ciudad cambia, vuelve a pedirlas.
+ * `enReposo` evita recargar cuando hay algo a medias; los precios siguen diciendo de qué ciudad son.
+ */
+export function recargarPorCiudad(enReposo: () => boolean = () => true): void {
+  const actualizar = (id: string) => {
+    if (id === document.body.dataset.ciudad) return;
+    anotarCookie(id);
+    // Sin cookies el servidor no se entera y recargar no serviría.
+    if (enReposo() && document.cookie.includes(`ciudad=${id}`)) location.reload();
+  };
+  const guardada = ciudadGuardada();
+  if (guardada) actualizar(guardada);
+  document.addEventListener('ciudad', (e) => actualizar((e as CustomEvent<string>).detail));
 }

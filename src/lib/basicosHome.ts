@@ -1,7 +1,7 @@
 // Mercado básico del home: leche, huevos, pan… Aquí se compara el mismo tipo y tamaño, no la misma marca:
 // de cada tienda queda la opción más barata, con su nombre a la vista.
 import copiaInicial from '../data/home-basicos.json';
-import { copiaDiaria } from './copiaDiaria';
+import { copiaPorCiudad, type CiudadHome } from './ciudadesHome';
 import { listaVtex, VTEX, type Articulo } from './tiendasHome';
 
 export interface OpcionBasico {
@@ -90,13 +90,13 @@ export function armarBasico(r: Regla, porTienda: { id: string; nombre: string; a
   return { id: r.id, nombre: r.nombre, medida: r.medida, buscar: r.buscar, opciones: opciones.sort((a, b) => a.precio - b.precio) };
 }
 
-export async function consultarBasicos(): Promise<CopiaBasicos> {
+export async function consultarBasicos(ciudad: CiudadHome): Promise<CopiaBasicos> {
   const tiendas = VTEX.filter((s) => s.id !== 'easy'); // Easy no vende mercado
   const busquedas = [...new Set(REGLAS.map((r) => r.buscar))];
   const leidas = new Map(
     await Promise.all(
       busquedas.map(async (b) => [b, await Promise.all(tiendas.map(async (s) => ({
-        id: s.id, nombre: s.name, articulos: await listaVtex(s, `ft=${encodeURIComponent(b)}&O=OrderByTopSaleDESC`),
+        id: s.id, nombre: s.name, articulos: await listaVtex(s, `ft=${encodeURIComponent(b)}&O=OrderByTopSaleDESC`, ciudad),
       })))] as const),
     ),
   );
@@ -105,4 +105,4 @@ export async function consultarBasicos(): Promise<CopiaBasicos> {
   return { medido_en: new Date().toISOString(), basicos };
 }
 
-export const basicosHome = copiaDiaria('los básicos', copiaInicial as CopiaBasicos, consultarBasicos);
+export const basicosHome = copiaPorCiudad('los básicos', 'basicos', copiaInicial as CopiaBasicos, consultarBasicos);

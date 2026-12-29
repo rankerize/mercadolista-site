@@ -5,6 +5,7 @@ import { getRootDepartments } from '../../lib/collectionTaxonomy';
 import Nav from '../../components/Nav.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
+import PieSitio from '../../components/PieSitio.astro';
 
 const BASE = 'https://mercadolista.com';
 const rootDepartments = getRootDepartments();
@@ -93,9 +94,7 @@ const rootDepartments = getRootDepartments();
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>© {new Date().getFullYear()} Mercado Lista · Precios consultados en tiempo real en Colombia</p>
-    </footer>
+    <PieSitio />
 
     <style>
       .cat-index { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
@@ -110,7 +109,6 @@ const rootDepartments = getRootDepartments();
       .cat-info { display: flex; flex-direction: column; gap: 0.2rem; }
       .cat-info strong { font-size: 0.95rem; color: var(--ink); }
       .cat-count { font-size: 0.78rem; color: var(--muted, #666); }
-      .site-footer { text-align: center; padding: 2rem 1rem; color: #999; font-size: 0.8rem; border-top: 1px solid #f0f0f0; }
     </style>
   </body>
 </html>

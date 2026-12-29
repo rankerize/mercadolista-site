@@ -1,6 +1,6 @@
 // Vitrinas del home por categoría y la del iPhone 18, con el enlace directo al producto en cada tienda.
 import copiaInicial from '../data/home-vitrinas.json';
-import { copiaDiaria } from './copiaDiaria';
+import { copiaPorCiudad, type CiudadHome } from './ciudadesHome';
 import { claveEan, preciosDe, type EnTienda, type PrecioTienda } from './homePrecios';
 import { fotoFalabella, leerFalabella, productosFalabella } from './portalesHome';
 import { ALGOLIA, listaAlgolia, listaVtex, preciosEnTiendas, VTEX, type Articulo } from './tiendasHome';
@@ -97,11 +97,11 @@ export function fichasIphone(ofertas: EnVenta[]): Ficha[] {
     .sort((a, b) => a.precios[0].precio - b.precios[0].precio);
 }
 
-async function buscarIphone(): Promise<Ficha[]> {
+async function buscarIphone(ciudad: CiudadHome): Promise<Ficha[]> {
   const deTienda = (id: string, nombreTienda: string) => (a: Articulo): EnVenta => ({ ...a, tienda: id, nombreTienda });
   const listas = await Promise.all([
     ...ALGOLIA.map((s) => listaAlgolia(s, { categoria: 'iphone-18' }).then((l) => l.map(deTienda(s.id, s.name)))),
-    ...VTEX.map((s) => listaVtex(s, 'ft=iphone%2018').then((l) => l.map(deTienda(s.id, s.name)))),
+    ...VTEX.map((s) => listaVtex(s, 'ft=iphone%2018', ciudad).then((l) => l.map(deTienda(s.id, s.name)))),
     leerFalabella('/search?Ntt=iphone%2018').then((html) =>
       productosFalabella(html, 48).map((o): EnVenta => ({
         tienda: o.store_id, nombreTienda: o.store_name, nombre: o.name, imagen: fotoFalabella(o.image!), precio: o.price, url: o.url,
@@ -111,24 +111,24 @@ async function buscarIphone(): Promise<Ficha[]> {
   return fichasIphone(listas.flat());
 }
 
-export async function consultarVitrinas(): Promise<CopiaVitrinas> {
+export async function consultarVitrinas(ciudad: CiudadHome): Promise<CopiaVitrinas> {
   const [iphone, ...listas] = await Promise.all([
-    buscarIphone(),
+    buscarIphone(ciudad),
     ...BUSQUEDAS.map(async (b) =>
       candidatos(
         await Promise.all([
           ...ALGOLIA.map((s) => listaAlgolia(s, b.categoria ? { categoria: b.categoria(s.id) } : { texto: b.texto })),
-          ...VTEX.map((s) => listaVtex(s, `ft=${encodeURIComponent(b.texto)}&O=OrderByTopSaleDESC`)),
+          ...VTEX.map((s) => listaVtex(s, `ft=${encodeURIComponent(b.texto)}&O=OrderByTopSaleDESC`, ciudad)),
         ]),
         b.sirve,
       ),
     ),
   ] as const);
   const lecturas = listas as Articulo[][];
-  const porTienda = await preciosEnTiendas(lecturas.flat().map((a) => a.ean));
+  const porTienda = await preciosEnTiendas(lecturas.flat().map((a) => a.ean), ciudad);
   const fichas = Object.fromEntries(BUSQUEDAS.map((b, i) => [b.id, armarFichas(lecturas[i], porTienda)])) as Record<Vitrina, Ficha[]>;
   if (!fichas.celulares.length || !fichas.televisores.length) throw new Error('Las tiendas no devolvieron celulares o televisores');
   return { medido_en: new Date().toISOString(), ...fichas, iphone };
 }
 
-export const vitrinasHome = copiaDiaria('las vitrinas', copiaInicial as CopiaVitrinas, consultarVitrinas);
+export const vitrinasHome = copiaPorCiudad('las vitrinas', 'vitrinas', copiaInicial as CopiaVitrinas, consultarVitrinas);

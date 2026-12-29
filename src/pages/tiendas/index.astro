@@ -1,0 +1,29 @@
+---
+import SelloTienda from '../../components/SelloTienda.astro';
+import TiendaPagina from '../../components/TiendaPagina.astro';
+import { TIENDAS } from '../../lib/paginaTienda';
+---
+
+<TiendaPagina
+  titulo="Tiendas que comparamos en Colombia · Mercado Lista"
+  descripcion="Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella y Easy: mira lo destacado de cada tienda y compara sus precios con las demás."
+  ruta="/tiendas"
+  migas={[['Tiendas', '/tiendas']]}
+>
+  <h1>Tiendas que comparamos</h1>
+  <p class="tp-texto">Entra a una tienda para ver sus productos destacados y en cuáles está más barata que las demás.</p>
+  <ul class="tiendas">
+    {TIENDAS.map((t) => (
+      <li><a href={`/tiendas/${t.id}`}><SelloTienda tienda={t.id} lado={56} /><span><strong>{t.nombre}</strong>{t.vende}</span></a></li>
+    ))}
+  </ul>
+</TiendaPagina>
+
+<style>
+  .tiendas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+  .tiendas a { display: flex; align-items: center; gap: 1rem; height: 100%; padding: 1.2rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; color: var(--muted); line-height: 1.35; text-decoration: none; }
+  .tiendas a:hover { border-color: var(--pine); }
+  .tiendas strong { display: block; color: var(--ink); font-size: 1.2rem; font-weight: 600; }
+  @media (max-width: 860px) { .tiendas { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .tiendas { grid-template-columns: 1fr; gap: 0.7rem; } }
+</style>

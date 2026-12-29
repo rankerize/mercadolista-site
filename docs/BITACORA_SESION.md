@@ -271,4 +271,5 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 
 - Ventana para elegir la ciudad en la primera visita (solo se abre sola en el inicio) y botón de ciudad en el menú. Detalle en `docs/funciones/home.md`.
 - **Error corregido:** el inicio guardaba la ciudad como `comparador-ciudad` y las categorías como `mercadolista_city`, así que no la compartían. Regla: leerla y escribirla solo con `src/scripts/ciudad.ts`.
-- **Pendiente, si César lo pide:** destacados del inicio por ciudad, empezando por Medellín, Cali y Barranquilla.
+- **Precios del inicio por ciudad:** Medellín, Cali y Barranquilla ya tienen los suyos; las otras ocho ven los de Bogotá, con aviso. Carulla no devolvió destacados en Medellín ni en Cali.
+- **Páginas de tienda** (`/tiendas`) y un solo pie de página verde oscuro para todo el sitio. Detalle en `docs/funciones/tiendas.md`.

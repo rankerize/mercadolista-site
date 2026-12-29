@@ -67,14 +67,27 @@ describe('preciosHome', () => {
   it('no consulta las tiendas si la copia es de hoy', async () => {
     const red = vi.fn();
     vi.stubGlobal('fetch', red);
-    expect(await (await cargar(1))()).not.toBeNull();
+    expect(await (await cargar(1))('bogota')).not.toBeNull();
     expect(red).not.toHaveBeenCalled();
   });
   it('si las tiendas fallan muestra la copia anterior, y a los 7 días la oculta', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('sin red')));
-    expect(await (await cargar(72))()).not.toBeNull();
+    expect(await (await cargar(72))('bogota')).not.toBeNull();
     vi.resetModules();
-    expect(await (await cargar(200))()).toBeNull();
+    expect(await (await cargar(200))('bogota')).toBeNull();
+  });
+  it('consulta la zona de la ciudad pedida y no mezcla ciudades', async () => {
+    vi.doMock('../src/data/home-cali.json', () => ({
+      default: { precios: { medido_en: new Date(Date.now() - 72 * 3_600_000).toISOString(), precios: {} } },
+    }));
+    const red = vi.fn((_url: string) => Promise.reject(new Error('sin red')));
+    vi.stubGlobal('fetch', red);
+    const preciosHome = await cargar(1);
+    await preciosHome('cali');
+    const zonas = red.mock.calls.map(([url]) => url).filter((u) => u.includes('/regions'));
+    expect(zonas.length).toBeGreaterThan(0);
+    expect(zonas.every((u) => u.includes('postalCode=76001'))).toBe(true);
+    vi.doUnmock('../src/data/home-cali.json');
   });
   it('renueva la copia vieja con lo que responden las tiendas', async () => {
     const alkosto = { code_string: CAFE, name_text_es: 'Café', lowestprice_double: 700, instockflag_boolean: true };
@@ -85,7 +98,7 @@ describe('preciosHome', () => {
       if (url.includes('algolia')) return Response.json({ hits: [alkosto] });
       return Response.json(url.includes('/regions') ? [{ id: 'r', sellers: [{}] }] : [producto(CAFE, oferta('1', 777))]);
     }));
-    const datos = await (await cargar(200))();
+    const datos = await (await cargar(200))('bogota');
     expect(datos?.productos.get(CAFE)?.precios.map((p) => p.precio)).toEqual([700, 777, 777, 777, 777]);
   });
 });
