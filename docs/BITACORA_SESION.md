@@ -274,3 +274,11 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Precios del inicio por ciudad:** Medellín, Cali y Barranquilla ya tienen los suyos; las otras ocho ven los de Bogotá, con aviso. Carulla no devolvió destacados en Medellín ni en Cali.
 - **Un solo pie de página** verde oscuro para todo el sitio, con enlace a la página de cada tienda.
 - **Trabajo repetido:** dos sesiones hicieron `/tiendas` a la vez. Se conservó la que ya estaba publicada, que compara más productos. Regla: hacer `git fetch` y mirar `main` al empezar una función nueva, no solo al publicar.
+
+### Añadido el mismo día: unión de la rama del catálogo de tiendas
+
+- **Publicado (`1df4a0d`):** conectores de Alkosto, Ktronix y Falabella, ajuste para Easy y mapeos revisados de D1, Easy, Alkosto y Ktronix. Detalle en `docs/CATALOGO_PROPIO.md`.
+- **Corregido al unir:** la rama daba por copiadas las nueve tiendas, pero el VPS copia cuatro. `TIENDAS_COPIADAS` queda en cuatro y una prueba compara esa lista con `scripts/catalogo/vps/copiar.sh`. Las otras cinco se buscan en vivo.
+- **Verificación:** 279 pruebas, compilación correcta y el mismo reparto de categorías que antes en las cuatro tiendas copiadas. En línea, Televisores muestra ofertas de ocho tiendas. No se ejecutaron las copias de las cinco nuevas ni se tocó el VPS.
+- **Pendiente, en orden:** leer los términos de las cinco tiendas, crear el mapeo de Falabella, adaptar los guiones del VPS y medir la base antes de instalar.
+- **Sin publicar:** la rama `feat/sinonimos-categorias` tiene el plan de SEO (`docs/seo/SEO.md` y su Excel) y cambios de recetas y asistente. Choca con `main` en `docs/PLAN_CATALOGO_SUPABASE.md`.
