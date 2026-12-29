@@ -2162,6 +2162,35 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
         text-decoration: underline;
       }
 
+      /* El enlace del nombre cubre toda la tarjeta; los botones quedan por encima. */
+      .card-title a::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: 16px;
+      }
+
+      .card-title a:focus-visible {
+        outline: none;
+      }
+
+      .card-title a:focus-visible::after {
+        outline: 3px solid #b64a28;
+        outline-offset: 2px;
+      }
+
+      .cat-product-card .btn-seguir,
+      .cat-product-card .card-others a,
+      .cat-product-card .card-actions > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      .cat-product-card .btn-seguir {
+        align-self: flex-start;
+      }
+
       .card-thumb-fallback {
         font-size: 3rem;
       }

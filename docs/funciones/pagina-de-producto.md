@@ -28,7 +28,7 @@ La respuesta se guarda 15 minutos en memoria, o 2 si faltó algo.
 
 ## Desde dónde se llega
 
-El home, las categorías, la búsqueda y las colecciones, por la foto o el nombre. El botón «Ver en…» sigue llevando a la tienda.
+El home, las categorías, la búsqueda y las colecciones, por la foto o el nombre. En las categorías, la búsqueda y las colecciones sirve toda la tarjeta. «Ver en…», «Avísame si baja», «+» y los enlaces a otras tiendas conservan su propia acción.
 
 ## Límites
 
