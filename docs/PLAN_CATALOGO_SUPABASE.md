@@ -1,6 +1,6 @@
 # Plan: pasar el catálogo propio a Supabase
 
-Fecha: 27 de diciembre de 2026. **Estado: etapas 1, 2 y 3 hechas; el catálogo se copia cada noche y sigue apagado para la web.**
+Fecha: 27 de diciembre de 2026. **Estado al 29 de diciembre: etapas 1 a 4 hechas. El catálogo se copia cada noche y la web lo usa. La etapa 5 no ha empezado.**
 
 ## Qué se gana
 
@@ -37,6 +37,9 @@ Los tiempos son de un contenedor local limitado a 1 núcleo y 1 GB. En el VPS ha
 ## Etapas
 
 Cada una termina en una revisión; la siguiente empieza solo con el visto bueno de César.
+
+La etapa 4 se hizo tras una sola noche completa, y no tres, porque apagar el catálogo es rápido. Conviene
+revisar las copias del 30 y el 31 de diciembre.
 
 | Etapa | Qué se hace | Se avanza si | Cómo se deshace |
 |---|---|---|---|

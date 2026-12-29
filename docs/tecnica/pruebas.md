@@ -4,7 +4,7 @@
 npm test
 ```
 
-El 28 de diciembre de 2026, el commit `7420cc2` de `main` pasaba **168 pruebas en 11 archivos**.
+El 29 de diciembre de 2026, el commit `00dfdd6` de `main` pasaba **252 pruebas** con Astro 7 y Vitest 4.
 
 | Archivo | Qué cubre |
 |---|---|
@@ -16,6 +16,10 @@ El 28 de diciembre de 2026, el commit `7420cc2` de `main` pasaba **168 pruebas e
 | `tests/alertas.test.ts`, `tests/alertasApi.test.ts` | Alertas por correo |
 | `tests/seguimiento.test.ts` | Avísame si baja |
 | `tests/cookies.test.ts` | Permiso de cookies |
+| `tests/producto.test.ts` | Página de producto |
+| `tests/sitemapProductos.test.ts` | Sitemap de productos |
+| `tests/paginacion.test.ts` | Páginas de cada categoría |
+| `tests/plpSeo.test.ts`, `tests/verdictCard.test.ts` | Títulos, textos y recuadro de las categorías |
 
 ## Lo que no cubren
 

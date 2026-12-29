@@ -209,7 +209,7 @@ node scripts/catalogo/repartir.mjs <carpeta>            # deja categorias-taxco.
   detenía; ahora el rango se divide y sigue.
 - Faltan D1, Easy, Alkosto, Ktronix y Falabella.
 
-### Páginas de categoría desde el catálogo (solo en local, 2026-12-27)
+### Páginas de categoría desde el catálogo (en producción desde el 2026-12-29)
 
 ```bash
 docker start catalogo-fase0
@@ -310,7 +310,7 @@ ssh vps-fala systemctl disable --now catalogo.timer    # apagarla
 - **Una sola escritura a la vez.** La migración vive en la rama de la otra sesión; hay que
   coordinar para no pisar sus cambios.
 
-## Pendiente de decidir
+## Estado y pendientes
 
-- ¿Confirmas que la base del catálogo es el Supabase autoalojado?
-- ¿Empezamos por la fase 0 en una base local antes de tocar el servidor?
+- Decidido y hecho: la base es el Supabase autoalojado y la web lo usa desde el 2026-12-29.
+- Falta decidir si se suman D1, Easy, Alkosto, Ktronix y Falabella. Antes hay que leer sus términos.

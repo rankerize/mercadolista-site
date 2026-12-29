@@ -1,6 +1,6 @@
 # Categorías
 
-**Rutas:** `/categoria`, `/categoria/…` · **API:** `GET /api/categoria` · **Estado:** publicadas, con búsqueda por texto
+**Rutas:** `/categoria`, `/categoria/…` · **API:** `GET /api/categoria` · **Estado:** publicadas, con el catálogo propio encendido
 
 ## Qué hace
 
@@ -10,7 +10,7 @@ Permite recorrer 3.266 categorías en varios niveles, con productos, filtros, or
 
 En este orden:
 
-1. **Catálogo propio**, si está encendido (`CATALOGO=activado`). Cubre Éxito, Carulla, Jumbo y Olímpica en Bogotá. El VPS lo copia cada noche, pero **la web todavía no lo usa** (comprobado el 28 de diciembre de 2026). Ver [Catálogo propio](../CATALOGO_PROPIO.md) y [su plan](../PLAN_CATALOGO_SUPABASE.md).
+1. **Catálogo propio**, si está encendido (`CATALOGO=activado`). Cubre Éxito, Carulla, Jumbo y Olímpica en Bogotá. El VPS lo copia cada noche y **la web lo usa desde el 29 de diciembre de 2026**. Las demás tiendas se buscan en vivo y se suman. Si una categoría tiene menos de 12 ofertas copiadas, sigue como sin catálogo. Ver [Catálogo propio](../CATALOGO_PROPIO.md) y [su plan](../PLAN_CATALOGO_SUPABASE.md).
 2. [Lo guardado de madrugada](busquedas-guardadas.md).
 3. Consulta en vivo.
 

@@ -179,3 +179,62 @@ ERR-018 y ERR-019 en `BITACORA_DE_ERRORES.md`. Aciertos: OK-009 y OK-010.
 2. **SEO:** revisar en Search Console, en unas semanas, cuántos productos se indexan y si las categorías mantienen sus visitas.
 3. **Sin probar:** arrastrar las fotos con el dedo en un teléfono real y pasar el schema por el validador de Google.
 4. Siguen abiertos los pendientes de la entrada anterior.
+
+---
+
+## 2026-12-29 — Catálogo propio encendido y páginas abiertas a Google
+
+**Entorno:** local, Git, VPS, Supabase y producción. Cubre el trabajo de esta sesión del 27 al 29 de diciembre sobre el catálogo y las categorías.
+
+### Objetivos cumplidos
+
+- **Búsqueda de las categorías** corregida: 639 buscan solo su nombre (`03b92f3`).
+- **Catálogo propio** en Supabase, con Éxito, Carulla, Jumbo y Olímpica y precios de Bogotá. Encendido el 29 de diciembre: César agregó la variable `CATALOGO` en Hostinger.
+- **Copia diaria** a la 1:30 a. m. en el VPS. La primera automática, el 29 de diciembre, terminó completa en las cuatro tiendas.
+- **Ofertas agotadas** fuera de la web y **sitemap de productos** con 13.983 direcciones (`a92b5b8`).
+- **Paginación** con dirección propia y enlaces para Google en las categorías (`00dfdd6`).
+- Comprobado: 252 pruebas con Astro 7, compilación, 12 páginas en línea antes y después de publicar, y la navegación en el navegador.
+
+### Decisiones
+
+- César informó que habló con las tiendas y pidió continuar con las copias completas.
+- El catálogo se encendió tras una noche completa, y no tres, porque apagarlo es rápido.
+- Google recibe hasta 50 páginas por categoría. En el sitemap de productos, Éxito y Carulla cuentan como una sola cadena.
+
+### Archivos, tablas y servidores modificados
+
+- Web: `src/lib/catalogoPlp.ts`, `src/lib/paginacion.ts`, `src/lib/sitemapProductos.ts`, `src/lib/verdictCard.ts`, `src/components/PlpView.astro`, `src/pages/categoria/`, `src/pages/api/categoria.ts`, `src/pages/sitemap-productos.xml.ts` y sus pruebas.
+- Copia y categorías: `scripts/catalogo/` y `taxonomia/mapeo-*-taxco.csv`.
+- Supabase: esquema nuevo `catalogo`, cerrado al público, y las funciones `public.catalogo_plp` y `public.catalogo_sitemap`.
+- VPS: `/opt/catalogo/` con `catalogo.timer`, y el proceso de `/opt/busquedas/` actualizado.
+- Respaldos en el VPS: copia cifrada de Supabase del 28 de diciembre (02:01 UTC), `/opt/busquedas/respaldo-2026-12-27/` y `/opt/catalogo/respaldo-funciones-20261229/`.
+
+### Zonas protegidas
+
+No se tocaron las cuentas, las listas de usuarios, las reglas de Firestore, las otras bases del VPS ni la rama de migración a Supabase. Las cinco tiendas que faltan no se copiaron en esta sesión. Las variables de Hostinger las cambió César.
+
+### Estado del repositorio
+
+- Todo está en `main`. El último commit de código es `00dfdd6`.
+- La carpeta principal sigue en `feat/sinonimos-categorias`, atrasada frente a `main`, con archivos sin commit de otras sesiones y Astro 5 instalado. No se tocó.
+- `feat/catalogo-tiendas` (D1, Easy, Alkosto, Ktronix y Falabella) es de otra sesión, no tiene commit y toca varios de estos archivos. Hay que unirla con cuidado.
+- Revisión de claves antes de subir: ninguna.
+
+### Trabajo de otras sesiones en esos días
+
+- Astro 7 y Vitest 4 (`08ff159`, `0f79d34`): cierran dos fallas de la web, y los avisos de npm bajaron de 24 a 10, ninguno crítico según esa sesión. César confirmó allá que el inicio de sesión con Google funciona.
+- Textos, preguntas y H1 de categorías y colecciones (`6880472`, `78a6600`, `5a877ec`), y recuadro de precio (`f7f9d58`).
+
+### Errores y fricciones
+
+De ERR-021 a ERR-030 en `BITACORA_DE_ERRORES.md`. Siguen abiertos ERR-013, ERR-015, ERR-029 y ERR-030. Aciertos: de OK-011 a OK-015.
+
+### Pendientes, por prioridad
+
+1. **Desarrollo:** revisar la copia del 30 de diciembre, la primera con el catálogo encendido y Astro 7, y la carga del VPS.
+2. **César:** enviar `https://mercadolista.com/sitemap.xml` en Search Console.
+3. **Desarrollo:** arreglar el botón «Ingresar» (ERR-029) y las etiquetas de los filtros (ERR-030).
+4. **César:** cambiar la clave de Resend (ERR-015) y poner `GEMINI_API_KEY` en Hostinger (ERR-013).
+5. **César:** guardar por escrito los permisos de las tiendas, sobre todo el de Olímpica.
+6. **Desarrollo, cuando César lo pida:** avisar por correo si falla la copia, bajar el tiempo de las categorías y sumar las cinco tiendas que faltan, después de leer sus términos.
+7. **SEO:** en unas semanas, ver en Search Console cuántas páginas nuevas leyó Google y si conviene mover el tope de 50.

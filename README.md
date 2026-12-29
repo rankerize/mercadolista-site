@@ -2,7 +2,7 @@
 
 Comparador de precios en tiempo real para compras en Colombia (supermercados, tecnología y hogar) y tiendas internacionales (Amazon, eBay, AliExpress).
 
-Construido en **Astro 5 (SSR)** con Node.js y TypeScript. Los usuarios y las listas compartidas viven en **Firebase** (Auth + Firestore), proyecto `mercadologo`.
+Construido en **Astro 7 (SSR)** con Node.js y TypeScript. Los usuarios y las listas compartidas viven en **Firebase** (Auth + Firestore), proyecto `mercadologo`.
 
 La documentación, con un archivo por función y las bitácoras, empieza en [`docs/README.md`](docs/README.md). Las reglas para agentes están en [`AGENTS.md`](AGENTS.md).
 

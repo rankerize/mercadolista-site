@@ -1,6 +1,6 @@
 # Documentación de Mercado Lista
 
-Un documento por función, más la parte técnica y las bitácoras. Revisada el 28 de diciembre de 2026 contra el código de `main`.
+Un documento por función, más la parte técnica y las bitácoras. Revisada el 29 de diciembre de 2026 contra el código de `main`.
 
 ## Funciones
 
@@ -13,7 +13,7 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 | [Lista de compras](funciones/lista-de-compras.md) | `/` | ✅ Publicada |
 | [Cuentas, listas compartidas y modo compra](funciones/listas-compartidas.md) | `/perfil` | ✅ Publicado |
 | [Compras internacionales](funciones/compras-internacionales.md) | `/` | ✅ Publicada |
-| [Categorías](funciones/categorias.md) | `/categoria` | 🟡 Publicadas; falta encender el catálogo propio |
+| [Categorías](funciones/categorias.md) | `/categoria` | ✅ Publicadas, con el catálogo propio encendido |
 | [Búsquedas guardadas y colecciones](funciones/busquedas-guardadas.md) | `/collection` | ✅ Activas |
 | [Alertas de ofertas por correo](funciones/alertas-por-correo.md) | `/alertas` | ✅ Activas |
 | [Avísame si baja](funciones/avisame-si-baja.md) | Botón en productos | ✅ Activo |

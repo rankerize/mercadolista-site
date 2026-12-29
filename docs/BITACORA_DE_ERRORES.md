@@ -244,4 +244,114 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Causa Raíz (Root Cause):** el veredicto compara el mismo producto entre tiendas y el recuadro lo rotulaba como el menor precio de toda la lista.
 * **Solución Aplicada o Workaround:** `src/lib/verdictCard.ts` elige el rótulo según haya o no algo más barato.
 * **Regla Preventiva:** un rótulo de «menor precio» tiene que comprobarse contra lo que se muestra al lado.
-* **Estado:** corregido en la rama `fix/recuadro-precio`.
+* **Estado:** resuelto. Publicado en `main` el 2026-12-28 (`f7f9d58`).
+
+---
+
+### ERR-021: La página de Tecnología se quedaba sin productos
+* **Fecha:** 2026-12-27 (en local; no llegó a producción)
+* **Componente:** Categorías / Reglas de coincidencia
+* **Síntoma / Mensaje Exacto:** Tecnología mostraba 0 productos, y Salud, Iluminación o Mascotas perdían la mayoría.
+* **Causa Raíz (Root Cause):** La regla que exige el nombre del producto al principio del título (`03b92f3`) también se aplicaba a los departamentos, cuyo nombre no aparece en los títulos.
+* **Solución Aplicada o Workaround:** Se corrigió al unir la rama con `main` (`41f0d98`), antes de publicar.
+* **Regla Preventiva:** Al cambiar una regla de coincidencia, medir también los departamentos y no solo las categorías finales.
+* **Estado:** resuelto.
+
+---
+
+### ERR-022: El VPS siguió guardando con las reglas viejas después de publicar
+* **Fecha:** 2026-12-27
+* **Componente:** Búsquedas guardadas / VPS
+* **Síntoma / Mensaje Exacto:** 13 categorías mostraban 256 productos guardados y 376 al consultarlas en vivo. «Accesorios deportivos» tenía 1 en vez de 28.
+* **Causa Raíz (Root Cause):** Publicar en `main` actualiza la web, pero no el proceso de las 4 a. m. del VPS. Además se había informado a César que los precios guardados aún no estaban activos, y sí lo estaban.
+* **Solución Aplicada o Workaround:** Se instaló el proceso nuevo y se lanzó una pasada: 389 guardados y 389 en vivo.
+* **Regla Preventiva:** Si cambia una regla de búsqueda, un guion o una función SQL, instalarlo también en el servidor el mismo día.
+* **Estado:** resuelto.
+
+---
+
+### ERR-023: Diez visitas a la vez a Moda fallaban
+* **Fecha:** 2026-12-27 (en pruebas; no llegó a producción)
+* **Componente:** Catálogo / Supabase
+* **Síntoma / Mensaje Exacto:** Las 10 consultas simultáneas a la sección más grande pasaron de 3 segundos y Supabase las cortó.
+* **Causa Raíz (Root Cause):** El VPS tiene dos núcleos y todas las consultas competían por ellos.
+* **Solución Aplicada o Workaround:** La web manda máximo dos consultas a la vez, guarda cada página 10 minutos y une las visitas iguales (`d4d3c81`). Diez páginas distintas de Moda salieron bien en 1,8 s.
+* **Regla Preventiva:** Medir con varias visitas a la vez y en el servidor real, no solo con una visita en local.
+* **Estado:** resuelto.
+
+---
+
+### ERR-024: El primer «celular» era una botella para salsas
+* **Fecha:** 2026-12-28 (en pruebas; no llegó a producción)
+* **Componente:** Catálogo / Datos de las tiendas
+* **Síntoma / Mensaje Exacto:** Al ordenar por precio, Celulares empezaba con una botella. En Televisores salían garantías y en Neveras, neveras de camping.
+* **Causa Raíz (Root Cause):** Jumbo tiene esos productos en esas secciones, y los más baratos quedan de primeros.
+* **Solución Aplicada o Workaround:** `colados` en `scripts/catalogo/reparto.mjs` saca de los aparatos lo muy barato que no empieza por el nombre del aparato. Fueron 74 productos (`3b47365`).
+* **Regla Preventiva:** No confiar a ciegas en la categoría de la tienda. Revisar siempre los primeros resultados por precio.
+* **Estado:** mitigado; todavía se cuela alguno, como un proyector en Portátiles.
+
+---
+
+### ERR-025: El catálogo dejaba casi vacías algunas categorías
+* **Fecha:** 2026-12-28 (en pruebas; no llegó a producción)
+* **Componente:** Catálogo / Categorías
+* **Síntoma / Mensaje Exacto:** Música pasaba de 48 productos a 2 accesorios de licuadora.
+* **Causa Raíz (Root Cause):** Esa categoría casi no tiene productos en las cuatro tiendas copiadas, y el catálogo reemplazaba a la búsqueda.
+* **Solución Aplicada o Workaround:** Con menos de 12 ofertas copiadas, la categoría sigue como sin catálogo (`d622b6b`).
+* **Regla Preventiva:** Antes de cambiar de dónde salen los datos, comparar una muestra al azar con lo publicado.
+* **Estado:** resuelto.
+
+---
+
+### ERR-026: La web mostraba ofertas agotadas
+* **Fecha:** 2026-12-29 (en producción)
+* **Componente:** Catálogo
+* **Síntoma / Mensaje Exacto:** 789 de unas 175.000 ofertas (0,45 %) ya no salían en la última copia. De 283 revisadas en las tiendas, 260 no se vendían.
+* **Causa Raíz (Root Cause):** Se conservaban tres días por si volvían.
+* **Solución Aplicada o Workaround:** Solo se muestra lo que salió en la última copia completa de cada tienda (`a92b5b8`).
+* **Regla Preventiva:** Conservar un dato viejo solo si la copia falló, no si la copia dice que ya no está.
+* **Estado:** resuelto.
+
+---
+
+### ERR-027: La copia nocturna daba por buena una carga fallida
+* **Fecha:** 2026-12-27 (en pruebas; no llegó a producción)
+* **Componente:** Copia diaria / VPS
+* **Síntoma / Mensaje Exacto:** Con la base rechazando la carga, el proceso terminaba como correcto.
+* **Causa Raíz (Root Cause):** El guion no comprobaba el resultado de ese paso.
+* **Solución Aplicada o Workaround:** Ahora conserva los datos anteriores y la pasada queda marcada como fallida (`91b83b5`).
+* **Regla Preventiva:** Probar una tarea automática provocando cada fallo antes de programarla.
+* **Estado:** resuelto. Sigue sin enviar avisos: hay que mirar el registro.
+
+---
+
+### ERR-028: Se probó un cambio con Astro 5 cuando la web ya usaba Astro 7
+* **Fecha:** 2026-12-29
+* **Componente:** Entorno local / Trabajo entre varias sesiones
+* **Síntoma / Mensaje Exacto:** La paginación se dio por lista con Astro 5.18.2, y el commit de base ya pedía Astro 7.5.4.
+* **Causa Raíz (Root Cause):** Se enlazó el `node_modules` de la carpeta principal, que no se había actualizado. Astro 7 lo había publicado otra sesión.
+* **Solución Aplicada o Workaround:** Se repitieron las pruebas, la compilación y la revisión en el navegador con Astro 7.5.4 antes de publicar.
+* **Regla Preventiva:** Antes de probar, comparar la versión instalada de Astro con la de `package.json`. Si no coinciden, correr `npm ci`.
+* **Estado:** resuelto en la paginación. La carpeta principal sigue con Astro 5 instalado.
+
+---
+
+### ERR-029: El botón «Ingresar» no hace nada fuera de la portada
+* **Fecha:** 2026-12-29 (detectado por otra sesión)
+* **Componente:** Menú superior / Sesión
+* **Síntoma / Mensaje Exacto:** En categorías, productos y las demás páginas, pulsar «Ingresar» no abre el inicio de sesión.
+* **Causa Raíz (Root Cause):** El botón está en `Nav.astro`, pero su acción está en `src/scripts/app.ts`, que solo carga la portada. Comprobado en el código, no en el navegador.
+* **Solución Aplicada o Workaround:** Ninguna todavía. Mientras tanto, se puede entrar desde `/perfil`.
+* **Regla Preventiva:** La acción de un botón del menú va con el menú, no en el código de una página.
+* **Estado:** **abierto.**
+
+---
+
+### ERR-030: Las etiquetas de los filtros activos salen sin diseño
+* **Fecha:** 2026-12-29 (detectado)
+* **Componente:** Categorías / Estilos
+* **Síntoma / Mensaje Exacto:** `'global' is not recognized as a valid pseudo-class` al compilar.
+* **Causa Raíz (Root Cause):** `PlpView.astro` usa `:global(...)` dentro de un bloque que ya es global. Ahí Astro no lo convierte y el navegador ignora la regla.
+* **Solución Aplicada o Workaround:** Ninguna todavía. Basta con quitar `:global(...)` en las reglas de `.active-filter-chip` y `.btn-reset-chips`.
+* **Regla Preventiva:** Dentro de `<style is:global>` no se escribe `:global()`. Leer los avisos de la compilación.
+* **Estado:** **abierto**; no afecta el funcionamiento.

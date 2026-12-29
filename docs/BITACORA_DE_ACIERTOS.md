@@ -84,6 +84,46 @@ Lo que funcionó y conviene repetir. Cada entrada dice qué se hizo, con qué da
 
 ---
 
+### OK-011: Un catálogo propio para completar las categorías
+* **Fecha:** 2026-12-29
+* **Qué se hizo:** el VPS copia cada noche Éxito, Carulla, Jumbo y Olímpica, y ubica cada producto en nuestro árbol de categorías. La web lee esa copia y suma las demás tiendas en vivo.
+* **Resultado:** Tecnología pasó de 29 a 5.388 productos, Moda de 32 a 25.096 y Belleza de 1 a 10.548. Las páginas tardan más en abrir: de 2 a 3 segundos, cuando con precios guardados bajaban de 1.
+* **Cuándo repetirlo:** cuando buscar por texto no alcance porque las tiendas no nombran así sus productos.
+
+---
+
+### OK-012: Encender con un interruptor y volver solo a lo anterior
+* **Fecha:** 2026-12-29
+* **Qué se hizo:** el catálogo se publicó apagado y se encendió después con la variable `CATALOGO`. Si la base falla o los datos tienen más de tres días, la web vuelve sola a los precios guardados o a la consulta en vivo.
+* **Resultado:** se encendió sin publicar código ese día y sin errores en la base. Una caída simulada no tumbó las páginas.
+* **Cuándo repetirlo:** en todo cambio grande de dónde salen los datos.
+
+---
+
+### OK-013: Provocar los fallos antes de programar una tarea
+* **Fecha:** 2026-12-27
+* **Qué se hizo:** la copia nocturna se probó con tiendas simuladas que bloqueaban, fallaban o respondían casi vacías, y con la base rechazando la carga.
+* **Resultado:** apareció el ERR-027 antes de programarla. La primera copia automática, el 29 de diciembre, terminó completa en las cuatro tiendas y sin bloqueos.
+* **Cuándo repetirlo:** en cualquier proceso que corra sin que nadie lo mire.
+
+---
+
+### OK-014: Comparar la web antes y después de publicar
+* **Fecha:** 2026-12-29
+* **Qué se hizo:** un guion abre las mismas páginas antes y después de cada publicación, y compara estado y cantidad de productos.
+* **Resultado:** en las publicaciones del 28 y 29 de diciembre se confirmó en minutos que lo demás seguía igual.
+* **Cuándo repetirlo:** en cada publicación, junto con OK-006.
+
+---
+
+### OK-015: Abrir más páginas a Google sin cargar a las tiendas
+* **Fecha:** 2026-12-29
+* **Qué se hizo:** cada página de una categoría tiene su dirección y enlaces normales, con un tope de 50 por categoría. Desde el servidor, las páginas 2 en adelante no consultan a las tiendas. El sitemap de productos lista solo los que venden dos o más cadenas.
+* **Resultado:** en Celulares, la primera página enlaza 12 productos propios y las 30 siguientes, 507. En local, esas 30 páginas tardaron 2,2 segundos en total. Falta ver el efecto en Search Console.
+* **Cuándo repetirlo:** al abrir muchas direcciones nuevas: poner un tope, medir y después ampliar.
+
+---
+
 ## Plantilla
 
 ```

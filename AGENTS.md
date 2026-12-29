@@ -13,7 +13,7 @@ Este documento contiene la arquitectura, convenciones y decisiones de diseño cl
 
 **Mercado Lista** es un comparador de precios en tiempo real para Colombia (tiendas locales como Éxito, Carulla, Jumbo, Olímpica, D1, Alkosto, Ktronix, Falabella, Easy) y tiendas internacionales (Amazon, eBay, AliExpress).
 
-- **Stack**: Astro 5 (modo `output: "server"` con `@astrojs/node` standalone), TypeScript y Node.js.
+- **Stack**: Astro 7 (Node 22.23.4 o más nuevo; modo `output: "server"` con `@astrojs/node` standalone), TypeScript y Node.js.
 - **Puerto de desarrollo**: `3001` (configurado en el script `dev` de `package.json`; sin él, `astro.config.mjs` usa 8765) para evitar colisiones con el puerto estándar `4321` de otros proyectos locales.
 - **URL local**: `http://localhost:3001`
 
