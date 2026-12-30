@@ -139,3 +139,4 @@ Para repetirla no conviene rastrear las categorías en producción: podría prov
 | 2026-12-29 | Publicado en `main` (`d5ddd3e`): `/tiendas` y una página por cada una de las 9 tiendas, con datos del día, texto y preguntas propias, sitemap y enlace en el menú. |
 | 2026-12-29 | Propuesta, sin cambios en la web: unir las 156 páginas de los 7 departamentos antiguos de mercado con la estructura nueva. Tabla en [union-categorias.xlsx](union-categorias.xlsx), pendiente de que César la apruebe. |
 | 2026-12-29 | Publicado en `main` (`b148a25`): unión de las categorías antiguas de mercado. Las 161 redirecciones y sus 77 destinos se comprobaron en la web. El Excel ya no lleva las 156 páginas unidas; sus visitas anteriores quedan en `union-categorias.xlsx`. |
+| 2026-12-29 | Listo, sin publicar: «Gasfitería» pasa a «Plomería» (49 páginas, con su ruta) y las 3 páginas de freidora de aire de Tecnología llevan a Electrohogar. Todas con 301. |

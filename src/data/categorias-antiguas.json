@@ -103,6 +103,7 @@
   "despensa/pasta-espagueti": "/collection/pasta",
   "despensa/sal": "/collection/sal",
   "despensa/sal-marina-refinada": "/collection/sal",
+  "electrohogar/freidora-de-aire-air-fryer": "/categoria/electrohogar/electrodomesticos-cocina/freidoras/freidoras-de-aire",
   "frutas": "/categoria/alimentos-y-bebidas/frutas-y-verduras",
   "frutas/aguacate": "/collection/aguacate",
   "frutas/aguacate-hass": "/collection/aguacate",
@@ -159,5 +160,9 @@
   "lacteos/quesos/mozzarella": "/collection/queso-mozzarella",
   "lacteos/quesos/parmesano": "/collection/queso-parmesano",
   "lacteos/yogurt": "/collection/yogur",
-  "lacteos/yogurt-griego": "/collection/yogurt-griego"
+  "lacteos/yogurt-griego": "/collection/yogurt-griego",
+  "servicios-e-intangibles/servicios/armado-e-instalacion/instalacion-de-plomeria-gasfiteria": "/categoria/servicios-e-intangibles/servicios/armado-e-instalacion/instalacion-de-plomeria",
+  "tecnologia/freidora-de-aire-air-fryer": "/categoria/electrohogar/electrodomesticos-cocina/freidoras/freidoras-de-aire",
+  "tecnologia/freidoras-de-aire": "/categoria/electrohogar/electrodomesticos-cocina/freidoras/freidoras-de-aire",
+  "tecnologia/freidoras-de-aire/oster": "/categoria/electrohogar/electrodomesticos-cocina/freidoras/freidoras-de-aire"
 }

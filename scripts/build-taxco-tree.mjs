@@ -58,7 +58,7 @@ const ROOT_ICONS = {
   'electricidad': '⚡',
   'electrohogar': '🔌',
   'ferreteria': '🔩',
-  'gasfiteria': '🔧',
+  'plomeria': '🔧',
   'herramientas-y-maquinas': '🛠️',
   'jardin-y-terraza': '🪴',
   'libros-papeleria-y-celebraciones': '📚',

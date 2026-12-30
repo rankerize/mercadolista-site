@@ -1463,7 +1463,7 @@ function setupQueryAutocomplete() {
           <span class="autocomplete-item-icon">${m.icono}</span>
           <span class="autocomplete-item-text">${highlightMatch(m.nombre, q)}</span>
         </div>
-        <span class="autocomplete-item-cat">${catInfo ? catInfo.nombre : m.categoria}</span>
+        <span class="autocomplete-item-cat">${catInfo ? catInfo.nombre : 'Electrohogar'}</span>
       `;
       itemEl.addEventListener('mousedown', (e) => {
         e.preventDefault();

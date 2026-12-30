@@ -467,7 +467,7 @@ export const GUIAS = {
       ['¿Puedo pintar sobre una pared con humedad?', 'No conviene: la pintura se vuelve a soplar. Encuentra y corrige la causa, deja secar y luego pinta.'],
     ],
   ),
-  gasfiteria: guia(
+  plomeria: guia(
     'plomería y gas',
     'En tuberías, válvulas y bombas, lo primero es la compatibilidad. Confirma diámetro, material, presión y si el producto es para agua o para gas.',
     [
@@ -744,8 +744,6 @@ const RUTAS: Record<string, ClaveGuia> = {
   'tecnologia/audifonos-inalambricos-bluetooth': 'audio',
   'tecnologia/celulares/audifonos': 'audio',
   'tecnologia/zona-gamer': 'gamer',
-  'tecnologia/freidora-de-aire-air-fryer': 'cocinaElectrica',
-  'tecnologia/freidoras-de-aire': 'cocinaElectrica',
   'tecnologia/licuadoras': 'cocinaElectrica',
   'tecnologia/licuadora-con-vaso-de-vidrio': 'cocinaElectrica',
   electrohogar: 'electrohogar',
@@ -763,7 +761,7 @@ const RUTAS: Record<string, ClaveGuia> = {
   'cerraduras-y-herrajes': 'ferreteria',
   'herramientas-y-maquinas': 'herramientas',
   pinturas: 'pinturas',
-  gasfiteria: 'gasfiteria',
+  plomeria: 'plomeria',
   electricidad: 'electricidad',
   'jardin-y-terraza': 'jardin',
   'deportes-y-aire-libre': 'deportes',
