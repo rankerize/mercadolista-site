@@ -30,3 +30,5 @@ También se añaden productos desde los resultados y las categorías, con `src/c
 - No usa los precios guardados de madrugada.
 
 **Pruebas:** `tests/comparador.test.ts`. La cotización completa en el navegador no se probó en la sesión del 27 de diciembre.
+
+La vista por tienda separa las completas (de la más barata a la más cara) de las incompletas, y compara los dos extremos de las completas producto por producto.

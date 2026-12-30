@@ -1019,8 +1019,10 @@ function renderList(report: any) {
 
   const stores = el('section', 'panel');
   stores.append(el('h3', null, 'Toda la lista en una sola tienda'));
-  const compare = el('div', 'compare');
-  for (const store of report.single_store) {
+  // Primero las tiendas que tienen toda la lista, de la más barata a la más cara.
+  const completas = report.single_store.filter((s: any) => !s.missing.length).sort((a: any, b: any) => a.total - b.total);
+  const incompletas = report.single_store.filter((s: any) => s.missing.length);
+  const storeRow = (store: any): HTMLElement => {
     const row = el('div', 'compare-row');
     row.append(storeMark(store.store_id, store.store_name));
     const right = el('div', 'money');
@@ -1034,10 +1036,7 @@ function renderList(report: any) {
     }
     if (store.approx?.length) right.append(el('span', null, `Tamaño parecido en: ${store.approx.join(', ')}`));
     row.append(right);
-    if (!store.items?.length) {
-      compare.append(row);
-      continue;
-    }
+    if (!store.items?.length) return row;
     // Al tocar la tienda se ve qué se compraría allí y cuánto vale cada cosa.
     const details = el('details', 'store-detail');
     const summary = el('summary');
@@ -1057,12 +1056,52 @@ function renderList(report: any) {
       products.append(line);
     }
     details.append(summary, products);
-    compare.append(details);
-  }
-  stores.append(compare);
+    return details;
+  };
+  const storeGroup = (title: string, group: any[]) => {
+    if (!group.length) return;
+    const compare = el('div', 'compare');
+    compare.append(...group.map(storeRow));
+    stores.append(el('h4', 'compare-title', `${title} (${group.length})`), compare);
+  };
+  storeGroup('Con la lista completa', completas);
+  if (completas.length > 1) stores.append(extremesComparison(completas[0], completas[completas.length - 1]));
+  if (!completas.length) stores.append(el('p', 'detail', 'Ninguna tienda tiene todos los productos de la lista.'));
+  storeGroup('Incompletas', incompletas);
   results.append(stores);
 
   renderStores(report.stores.map((store: any) => ({ ...store, listTotal: report.count })));
+}
+
+// La tienda completa más barata frente a la más cara, total y producto por producto.
+function extremesComparison(cheap: any, costly: any): HTMLElement {
+  const box = el('div', 'compare-extremes');
+  const diff = costly.total - cheap.total;
+  if (diff <= 0.5) {
+    box.append(el('p', 'compare-saving', `${cheap.store_name} y ${costly.store_name} cuestan lo mismo.`));
+    return box;
+  }
+  const percent = Math.round((diff / costly.total) * 100);
+  box.append(el('p', 'compare-saving', `En ${cheap.store_name} ahorra ${money(diff)} (${percent} %) frente a ${costly.store_name}, la más cara.`));
+  const table = el('table');
+  const head = el('tr');
+  head.append(el('th', null, 'Producto'), el('th', null, cheap.store_name), el('th', null, costly.store_name));
+  table.append(head);
+  // En las tiendas completas los productos vienen en el mismo orden de la lista.
+  cheap.items.forEach((product: any, index: number) => {
+    const other = costly.items[index];
+    const line = el('tr');
+    line.append(el('td', null, product.item));
+    for (const [mine, theirs] of [[product, other], [other, product]]) {
+      const cell = el('td', mine.total < theirs.total ? 'is-cheaper' : null, money(mine.total));
+      cell.append(el('span', 'store-detail-asked', mine.name));
+      if (mine.approx) cell.append(el('span', 'store-detail-asked', `Tamaño parecido: ${mine.pack_quantity_label}`));
+      line.append(cell);
+    }
+    table.append(line);
+  });
+  box.append(table);
+  return box;
 }
 
 function setMode(next: ModeKey) {
