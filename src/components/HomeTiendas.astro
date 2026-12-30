@@ -1,0 +1,109 @@
+---
+// Carrusel de tiendas de la ciudad, en dos filas que van en sentidos contrarios.
+// Aquí viven también las reglas comunes de los dos carruseles de la portada (.carrusel).
+import SelloTienda from './SelloTienda.astro';
+import type { Tienda } from '../lib/tiendas';
+
+interface Props {
+  tiendas: Tienda[];
+  ciudad: string;
+}
+const { tiendas, ciudad } = Astro.props;
+const filas = [0, 1].map((f) => tiendas.filter((_, i) => i % 2 === f)).filter((f) => f.length > 0);
+// Un botón mide al menos 90 px: con esto cada fila cubre el ancho aunque la ciudad tenga pocas tiendas.
+const copiasDe = (n: number) => 1 + Math.ceil(1168 / (n * 90));
+---
+
+<nav class="tiendas" aria-label={`Tiendas que comparamos en ${ciudad}`}>
+  {filas.map((fila, f) => (
+    <div class="carrusel">
+      <div class:list={['carrusel-pista', { 'carrusel-pista--derecha': f === 1 }]} style={`--copias:${copiasDe(fila.length)};--vuelta:70s`}>
+        {Array.from({ length: copiasDe(fila.length) }, (_, copia) => (
+          <ul aria-hidden={copia ? 'true' : undefined}>
+            {fila.map((t) => (
+              <li>
+                <a href={`/tiendas/${t.id}`} tabindex={copia ? -1 : undefined}>
+                  <SelloTienda tienda={t.id} lado={28} />
+                  <span>{t.nombre}{t.soloSocios && <small>Solo socios</small>}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  ))}
+</nav>
+
+<script>
+  // Con el teclado se puede llegar a un enlace que va fuera de la vista: la pista se mueve hasta él.
+  document.querySelectorAll<HTMLElement>('.carrusel').forEach((ventana) => {
+    ventana.addEventListener('focusin', (e) => {
+      const enlace = e.target as HTMLElement;
+      const pista = ventana.querySelector<HTMLElement>('.carrusel-pista')!;
+      const giro = pista.getAnimations()[0];
+      if (!giro || !enlace.matches(':focus-visible')) return;
+      const ancho = pista.firstElementChild!.getBoundingClientRect().width;
+      const x = enlace.getBoundingClientRect().left - pista.getBoundingClientRect().left;
+      const parte = Math.min(Math.max((x - 60) / ancho, 0), 0.999);
+      const { duration } = giro.effect!.getComputedTiming();
+      giro.currentTime = Number(duration) * (pista.classList.contains('carrusel-pista--derecha') ? 1 - parte : parte);
+    });
+  });
+</script>
+
+<style is:global>
+  .carrusel {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+  .carrusel-pista { display: flex; width: max-content; animation: carrusel var(--vuelta) linear infinite; will-change: transform; }
+  .carrusel-pista--derecha { animation-direction: reverse; }
+  .carrusel ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+  /* Al avanzar una copia entera todo queda igual que al empezar: la vuelta no se nota. */
+  @keyframes carrusel { to { transform: translateX(calc(-100% / var(--copias))); } }
+  /* Siempre se mueve, salvo mientras alguien lo recorre con el teclado. */
+  .carrusel:has(:focus-visible) .carrusel-pista { animation-play-state: paused; }
+  /* Sin movimiento: una sola copia que se desliza a mano. */
+  @media (prefers-reduced-motion: reduce) {
+    .carrusel { overflow-x: auto; scrollbar-width: thin; -webkit-mask-image: none; mask-image: none; }
+    .carrusel-pista { animation: none; will-change: auto; }
+    .carrusel ul[aria-hidden] { display: none; }
+  }
+  /* Celular: los productos se pasan con el dedo. */
+  @media (max-width: 680px) {
+    .ofertas-ventana { margin-inline: -1rem; padding-inline: 1rem; overflow-x: auto; scroll-padding: 1rem; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+    .ofertas-ventana::-webkit-scrollbar { display: none; }
+    .ofertas-ventana .carrusel-pista { animation: none; will-change: auto; }
+    .ofertas-ventana ul[aria-hidden] { display: none; }
+    .ofertas-ventana li { scroll-snap-align: start; }
+  }
+</style>
+
+<style>
+  .tiendas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tiendas li { flex: none; margin-right: 10px; }
+  .tiendas a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    box-sizing: border-box;
+    height: 46px;
+    padding: 0 1.1rem 0 0.6rem;
+    background: #fff;
+    border: 1px solid #d5e6dc;
+    border-radius: 99px;
+    color: inherit;
+    font-size: var(--t-base);
+    font-weight: 500;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .tiendas a:hover { border-color: #11694a; }
+  .tiendas a:focus-visible { outline: 3px solid #11694a; outline-offset: -3px; }
+  .tiendas small { display: block; color: var(--muted); font-size: 0.6875rem; font-weight: 400; }
+</style>

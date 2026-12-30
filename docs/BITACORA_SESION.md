@@ -376,3 +376,6 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Tope por búsqueda:** de 600 a 1000 ofertas (`MAX_STORED`), porque «portátil» y otras tres perdían los productos más caros.
 - **Poco en lo guardado:** la tienda con menos de 5 productos guardados usa su muestra (Tugó).
 - **Decisión de César:** las droguerías entran en aseo, cabello y bebé, y no en alimentos (`src/lib/mercado.ts`).
+- **Páginas de producto:** todos los productos del buscador abren en Mercado Lista, tengan o no código de barras (ERR-034).
+- **Portada nueva (rama `feat/inicio-carruseles`):** productos en movimiento arriba, título y buscador centrados y tiendas en doble fila. Salió el módulo con un producto y sus tiendas (`HomeDuelo.astro`). Decisión de César: los carruseles no llevan botón de pausa y siempre se mueven; el de productos pasó de 16 a 57.
+- **Marca «LG» falsa:** salía en todo lo que decía «pulgadas». Ahora se busca la palabra completa.

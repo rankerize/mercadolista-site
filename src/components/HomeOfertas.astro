@@ -1,0 +1,94 @@
+---
+// Carrusel de la portada: productos con la tienda más barata y cuánto menos cuestan que en la más cara.
+// Se mueve solo con CSS. Las reglas comunes y el foco del teclado están en HomeTiendas.astro.
+import SelloTienda from './SelloTienda.astro';
+import { enlaceProducto } from '../lib/enlaceProducto';
+import { pesos, tiendasEn } from '../lib/homePrecios';
+import type { OfertaHome } from '../lib/ofertasHome';
+
+interface Props {
+  productos: OfertaHome[];
+  fecha: string;
+  ciudad: string;
+  ciudadId: string;
+}
+const { productos, fecha, ciudad, ciudadId } = Astro.props;
+const SEGUNDOS_POR_TARJETA = 6;
+// Cada copia mide n tarjetas: hacen falta las que cubran el ancho más una, para que la vuelta no deje hueco.
+const copias = 1 + Math.ceil(1168 / (productos.length * 332));
+const mini = (url: string) => url.replace(/(\/ids\/\d+)(-\d+-\d+)?/, '$1-200-200');
+---
+
+<section class="ofertas" aria-labelledby="ofertas-titulo">
+  <div class="ofertas-cabeza">
+    <p><strong id="ofertas-titulo">Hoy cuesta menos en…</strong> <span>Precios de {ciudad}, {fecha}</span></p>
+  </div>
+  <div class="carrusel ofertas-ventana">
+    <div class="carrusel-pista" style={`--copias:${copias};--vuelta:${productos.length * SEGUNDOS_POR_TARJETA}s`}>
+      {Array.from({ length: copias }, (_, copia) => (
+        <ul aria-hidden={copia ? 'true' : undefined}>
+          {productos.map((p, i) => {
+            const min = p.precios[0].precio;
+            const max = p.precios.at(-1)!.precio;
+            return (
+              <li>
+                <a href={enlaceProducto(p.ean, p.nombre, ciudadId, p.precios[0])} tabindex={copia ? -1 : undefined}>
+                  <img src={mini(p.imagen)} alt="" width="76" height="76" decoding="async" loading={copia || i > 5 ? 'lazy' : 'eager'} />
+                  <span class="ofertas-datos">
+                    <span class="ofertas-nombre">{p.nombre}</span>
+                    <span class="ofertas-precio">
+                      {pesos(min)}
+                      {p.precios.filter((o) => o.precio === min).slice(0, 4).map((o) => <SelloTienda tienda={o.tienda} lado={22} />)}
+                      <span class="ofertas-oculto">en {tiendasEn(p.precios, min)}</span>
+                    </span>
+                    <span class="ofertas-menos">{pesos(max - min)} menos que en {tiendasEn(p.precios, max)}</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Las demás fotos se piden cuando ya cargó la página: si esperaran a asomarse, la tarjeta entraría vacía.
+  addEventListener('load', () => {
+    document.querySelectorAll<HTMLImageElement>('.ofertas ul:first-child img[loading=lazy]').forEach((img) => { img.loading = 'eager'; });
+  });
+</script>
+
+<style>
+  .ofertas { min-width: 0; }
+  .ofertas-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.25rem; margin-bottom: 0.5rem; }
+  .ofertas-cabeza p { margin: 0; line-height: 1.3; }
+  .ofertas-cabeza strong { margin-right: 0.5rem; font-size: 1.0625rem; font-weight: 600; }
+  .ofertas-cabeza span { color: var(--muted); font-size: var(--t-chica); }
+  .ofertas li { flex: none; width: 320px; margin-right: 12px; }
+  .ofertas a {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    box-sizing: border-box;
+    height: 120px;
+    padding: 0 14px;
+    background: #fff;
+    border: 1px solid #d5e6dc;
+    border-radius: 16px;
+    color: inherit;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .ofertas a:hover { border-color: #11694a; }
+  .ofertas a:focus-visible { outline: 3px solid #11694a; outline-offset: -3px; }
+  .ofertas img { width: 76px; height: 76px; object-fit: contain; }
+  .ofertas-datos { display: grid; gap: 3px; min-width: 0; }
+  .ofertas-nombre { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 0.875rem; line-height: 1.25; }
+  .ofertas-precio { display: flex; align-items: center; gap: 5px; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .ofertas-menos { color: #11694a; font-size: 0.75rem; font-weight: 500; line-height: 1.25; }
+  .ofertas-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 680px) { .ofertas-cabeza span { display: block; } }
+</style>

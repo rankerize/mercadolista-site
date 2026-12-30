@@ -8,7 +8,9 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 
 | Sección | Qué muestra | Componente |
 |---|---|---|
-| Portada | Buscador con cuatro pestañas, las tiendas que venden en la ciudad elegida (salen de las [fichas](../tecnica/agregar-una-tienda.md)) y un producto con su precio en cada una | `src/components/HomeDuelo.astro` |
+| Productos en movimiento | Todo lo que el inicio ya compara con 2 % o más de diferencia, uno de cada categoría por turno (`src/lib/ofertasHome.ts`), con la tienda más barata y cuánto menos cuestan. En celular van debajo del buscador y se pasan con el dedo | `src/components/HomeOfertas.astro` |
+| Portada | Título y buscador con cuatro pestañas, centrados | `src/pages/index.astro` |
+| Tiendas | Dos filas en sentidos contrarios con las tiendas de la ciudad elegida (salen de las [fichas](../tecnica/agregar-una-tienda.md)) | `src/components/HomeTiendas.astro` |
 | Mercado básico | 14 básicos (leche, huevos, pan…): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
 | Categorías | Accesos con foto | `src/components/HomeCategorias.astro` |
 | iPhone 18 y por categoría | Celulares, televisores, televisores de 32", portátiles, neveras y lavadoras | `src/components/HomeFichas.astro` |
@@ -44,6 +46,10 @@ Las cuatro renovaciones van **una tras otra**. Todas a la vez hacían que las ti
 - No se copian banners ni porcentajes de descuento de las tiendas.
 - Quedan fuera licores, bolsas, domicilios y combos.
 - «Destacado» es la oferta en Alkosto y Ktronix, la colección de portada en Falabella y lo más vendido en las demás.
+
+## Carruseles de la portada
+
+Se mueven solo con `transform` en CSS; las reglas comunes están en `HomeTiendas.astro` (`.carrusel`). Siempre se mueven, por decisión de César: sin botón de pausa y sin detenerse con el ratón. Solo paran mientras se recorren con el teclado. Con «reducir movimiento» quedan quietos y se deslizan. Las copias que cierran la vuelta llevan `aria-hidden` y `tabindex="-1"`.
 
 ## Distintivos de tienda
 
