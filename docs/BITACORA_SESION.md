@@ -6,6 +6,10 @@
 
 ---
 
+## 2026-12-30 — Ofertas y peluditos antes de las categorías
+
+- «Ofertas de la semana» y «Para mis Peluditos» pasan a ir antes de «Explora por categoría».
+
 ## 2026-12-30 — «Ofertas de la semana» en el inicio
 
 - Carrusel lento de 10 ofertas antes de «Para mis Peluditos»: la mejor de cada tienda con datos para comparar.

@@ -327,6 +327,9 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
       {portales.length > 0 && <HomePortales portales={portales} ciudad={ciudad} />}
       {datos && vitrina.length > 0 && <HomeVitrina grupos={vitrina} fecha={datos.fecha} ciudad={ciudad} />}
 
+      {semana.length > 3 && <HomeSemana ofertas={semana} ciudad={ciudad} ciudadId={conPrecios} />}
+      {peluditos.length > 3 && <HomePeluditos productos={peluditos} />}
+
       <HomeCategorias />
 
       <section class="home-dos">
@@ -342,8 +345,6 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
         </div>
       </section>
 
-      {semana.length > 3 && <HomeSemana ofertas={semana} ciudad={ciudad} ciudadId={conPrecios} />}
-      {peluditos.length > 3 && <HomePeluditos productos={peluditos} />}
       <ShareModal />
       <AddToListModal />
       <SeguirModal />
