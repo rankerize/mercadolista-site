@@ -12,7 +12,8 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 | Portada | Título y buscador con cuatro pestañas, centrados | `src/pages/index.astro` |
 | Tiendas | Dos filas en sentidos contrarios con las tiendas de la ciudad elegida (salen de las [fichas](../tecnica/agregar-una-tienda.md)) | `src/components/HomeTiendas.astro` |
 | Mercado básico | 14 básicos (leche, huevos, pan…): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
-| Categorías | Accesos con foto | `src/components/HomeCategorias.astro` |
+| Categorías | Un carrusel por departamento con sus subcategorías, que avanza solo. Se eligen en `src/lib/categoriasHome.ts`; la foto se guarda con `node scripts/foto-categoria.mjs <departamento/ruta> <foto>` | `src/components/HomeCategorias.astro` |
+| Filas deslizables | Básicos, iPhone, celulares y destacados de cada tienda van en una sola fila, con flechas o con el dedo | `src/components/Fila.astro` |
 | iPhone 18 y por categoría | Celulares, televisores, televisores de 32", portátiles, neveras y lavadoras | `src/components/HomeFichas.astro` |
 | Un mismo mercado | Total de 8 productos en cada tienda; se pueden quitar y poner | `src/components/HomeCanasta.astro` |
 | Destacados | Hasta 8 productos de cada una de las 9 tiendas | `src/components/HomePortales.astro` |

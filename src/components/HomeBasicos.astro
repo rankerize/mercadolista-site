@@ -1,5 +1,6 @@
 ---
 // Franja del mercado básico: la opción más barata de cada tienda en el mismo tamaño.
+import Fila from './Fila.astro';
 import SelloTienda from './SelloTienda.astro';
 import type { Basico, OpcionBasico } from '../lib/basicosHome';
 import { enlaceProducto } from '../lib/enlaceProducto';
@@ -11,7 +12,6 @@ interface Props {
   ciudad: string;
 }
 const { basicos, fecha, ciudad } = Astro.props;
-const VISIBLES = 8;
 const destino = (o: OpcionBasico) => {
   const href = enlaceProducto(o.ean, o.producto);
   return href ? { href } : { href: o.url, target: '_blank', rel: 'noopener nofollow' };
@@ -21,12 +21,13 @@ const destino = (o: OpcionBasico) => {
 <section class="home-seccion basicos" aria-labelledby="basicos-title">
   <h2 id="basicos-title">Leche, huevos y pan: dónde están más baratos</h2>
   <p class="home-nota">La opción más barata que encontramos en cada tienda, en el mismo tamaño. Puede cambiar la marca. {ciudad}, {fecha}.</p>
+  <Fila nombre="Mercado básico">
   <ul class="basicos-lista">
     {basicos.map((b, i) => {
       const mejor = b.opciones[0];
       const otras = b.opciones.filter((o) => o.precio > mejor.precio);
       return (
-        <li hidden={i >= VISIBLES}>
+        <li>
           <a class="basicos-mejor" {...destino(mejor)}>
             <span class="basicos-foto"><img src={mejor.imagen} alt="" width="200" height="150" loading={i < 4 ? 'eager' : 'lazy'} /></span>
             <span class="basicos-nombre">{b.nombre} <span>{b.medida}</span></span>
@@ -46,19 +47,11 @@ const destino = (o: OpcionBasico) => {
       );
     })}
   </ul>
-  {basicos.length > VISIBLES && <button type="button" class="basicos-todos">Ver los {basicos.length} básicos</button>}
+  </Fila>
 </section>
 
-<script>
-  document.querySelector<HTMLElement>('.basicos-todos')?.addEventListener('click', (e) => {
-    document.querySelectorAll<HTMLElement>('.basicos-lista > li').forEach((li) => { li.hidden = false; });
-    (e.currentTarget as HTMLElement).hidden = true;
-  });
-</script>
-
 <style>
-  .basicos ul { list-style: none; margin: 0; padding: 0; }
-  .basicos .basicos-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  .basicos li ul { list-style: none; margin: 0; padding: 0; }
   .basicos-lista > li { display: flex; flex-direction: column; padding: 1.1rem; background: #fff; border-radius: 16px; box-shadow: var(--relieve); font-variant-numeric: tabular-nums; }
   .basicos-mejor { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
   .basicos-foto { display: block; margin-bottom: 1rem; }
@@ -74,11 +67,7 @@ const destino = (o: OpcionBasico) => {
   .basicos li li a:hover { color: var(--ink); }
   .basicos-mas { margin-top: auto; padding: 0.7rem 0 0; border-top: 1px solid var(--raya); color: var(--pine); font-size: var(--t-chica); font-weight: 500; text-decoration: none; }
   .basicos-mas:hover { text-decoration: underline; }
-  .basicos-todos { display: block; min-height: 2.75rem; margin: 1.5rem auto 0; padding: 0.5rem 1.4rem; background: #fff; border: 1px solid #cdd6d0; border-radius: 99px; color: inherit; font: inherit; font-size: var(--t-base); font-weight: 500; cursor: pointer; }
-  .basicos-todos:hover { border-color: var(--pine); color: var(--pine); }
-  @media (max-width: 1000px) { .basicos .basicos-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 720px) {
-    .basicos .basicos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
     .basicos-lista > li { padding: 0.8rem; }
     .basicos-foto img { height: 100px; }
     .basicos li li a { min-height: 2.75rem; font-size: var(--t-chica); }

@@ -1,0 +1,71 @@
+---
+// Una sola fila que se desliza: con el dedo, con dos dedos en el panel táctil o con las flechas.
+// El contenido es una <ul>; cada <li> es una tarjeta de ancho --tarjeta.
+interface Props { nombre: string; tarjeta?: string }
+const { nombre, tarjeta = 'clamp(205px, 23%, 270px)' } = Astro.props;
+---
+
+<div class="fila" style={`--tarjeta:${tarjeta}`}>
+  <slot />
+  <button type="button" class="fila-atras" data-paso="-1" aria-label={`${nombre}: anteriores`} hidden>‹</button>
+  <button type="button" class="fila-sigue" data-paso="1" aria-label={`${nombre}: siguientes`} hidden>›</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.fila').forEach((fila) => {
+    const lista = fila.querySelector<HTMLElement>(':scope > ul')!;
+    const [atras, sigue] = fila.querySelectorAll<HTMLButtonElement>(':scope > [data-paso]');
+    // Cada flecha sale solo si queda algo por ver hacia ese lado.
+    const revisar = () => {
+      atras.hidden = lista.scrollLeft < 8;
+      sigue.hidden = lista.scrollLeft + lista.clientWidth > lista.scrollWidth - 8;
+    };
+    [atras, sigue].forEach((b) => b.addEventListener('click', () => {
+      const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      lista.scrollBy({ left: Number(b.dataset.paso) * lista.clientWidth * 0.8, behavior: suave ? 'smooth' : 'auto' });
+    }));
+    lista.addEventListener('scroll', revisar, { passive: true });
+    new ResizeObserver(revisar).observe(lista); // también avisa cuando se abre una pestaña escondida
+  });
+</script>
+
+<style is:global>
+  .fila { position: relative; margin-inline: -1rem; }
+  .fila > ul {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.5rem 1rem 1.4rem;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding: 1rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .fila > ul::-webkit-scrollbar { display: none; }
+  .fila > ul > li { flex: 0 0 var(--tarjeta); min-width: 0; scroll-snap-align: start; }
+  .fila > button {
+    position: absolute;
+    top: calc(50% - 1.9rem);
+    z-index: 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0 0.2rem;
+    background: #fff;
+    border: 1px solid #cdd6d0;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgb(15 23 20 / 0.18);
+    color: var(--pine);
+    font: inherit;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .fila > button[hidden] { display: none; }
+  .fila > button:hover { background: var(--pine); color: #fff; }
+  .fila-atras { left: 0.2rem; }
+  .fila-sigue { right: 0.2rem; }
+  /* En pantallas táctiles se pasa con el dedo: se asoma la tarjeta siguiente. */
+  @media (hover: none), (max-width: 680px) { .fila > button { display: none; } }
+</style>

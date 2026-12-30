@@ -1,6 +1,6 @@
 ---
 // Carrusel de tiendas de la ciudad, en dos filas que van en sentidos contrarios.
-// Aquí viven también las reglas comunes de los dos carruseles de la portada (.carrusel).
+// Aquí viven también las reglas comunes de los carruseles que se mueven solos (.carrusel).
 import SelloTienda from './SelloTienda.astro';
 import type { Tienda } from '../lib/tiendas';
 
@@ -107,6 +107,9 @@ const copiasDe = (n: number) => 1 + Math.ceil(1168 / (n * 90));
       mover(-e.deltaX);
     }, { passive: false });
 
+    // Fuera de la pantalla no hace falta que se mueva.
+    new IntersectionObserver(([e]) => ventana.classList.toggle('carrusel--fuera', !e.isIntersecting), { rootMargin: '100px' }).observe(ventana);
+
     // Con el teclado se puede llegar a un enlace que va fuera de la vista: la pista se mueve hasta él.
     ventana.addEventListener('focusin', (e) => {
       const enlace = e.target as HTMLElement;
@@ -139,6 +142,7 @@ const copiasDe = (n: number) => 1 + Math.ceil(1168 / (n * 90));
   @keyframes carrusel { to { transform: translateX(calc(-100% / var(--copias))); } }
   /* Siempre se mueve, salvo mientras alguien lo arrastra o lo recorre con el teclado. */
   .carrusel--agarrado .carrusel-pista,
+  .carrusel--fuera .carrusel-pista,
   .carrusel:has(:focus-visible) .carrusel-pista { animation-play-state: paused; }
   /* Sin movimiento: una sola copia que se desliza a mano. */
   @media (prefers-reduced-motion: reduce) {
