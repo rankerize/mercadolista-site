@@ -5,6 +5,7 @@ import { contenidoCategoria, type ContenidoSeo } from '../lib/guiasDepartamentos
 import SeguirModal from './SeguirModal.astro';
 import { findCity } from '../lib/cities';
 import { cop } from '../lib/normalize';
+import { detectBrand } from '../lib/marcas';
 import { estiloSello, SELLOS } from '../lib/sellosTienda';
 import { enlaceProducto } from '../lib/enlaceProducto';
 import { verdictCard } from '../lib/verdictCard';
@@ -74,27 +75,6 @@ const updatedLabel = updatedAt
 
 const BASE = 'https://mercadolista.com';
 const topOffers = offers;
-
-// Detección de marca auxiliar
-function detectBrand(name: string): string {
-  const n = (name || '').toLowerCase();
-  if (n.includes('iphone') || n.includes('apple')) return 'Apple';
-  if (n.includes('samsung') || n.includes('galaxy')) return 'Samsung';
-  if (n.includes('xiaomi') || n.includes('redmi') || n.includes('poco')) return 'Xiaomi';
-  if (n.includes('motorola') || n.includes('moto ')) return 'Motorola';
-  if (n.includes('honor')) return 'Honor';
-  if (n.includes('huawei')) return 'Huawei';
-  if (n.includes('oppo')) return 'Oppo';
-  if (n.includes('realme')) return 'Realme';
-  if (n.includes('infinix')) return 'Infinix';
-  if (n.includes('tecno')) return 'Tecno';
-  if (n.includes('lg')) return 'LG';
-  if (n.includes('sony')) return 'Sony';
-  if (n.includes('hp')) return 'HP';
-  if (n.includes('lenovo')) return 'Lenovo';
-  if (n.includes('asus')) return 'Asus';
-  return 'Otras marcas';
-}
 
 // Estadísticas para los filtros de la izquierda
 const storeCounts: Record<string, number> = {};
@@ -624,6 +604,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
     <SeguirModal />
 
 <script>
+  import { detectBrand } from '../lib/marcas';
       import { openCatAddModal } from '../scripts/catAddToList';
       import { ciudadGuardada, guardarCiudad } from '../scripts/ciudad';
       import { escapeHtml } from '../lib/normalize';
@@ -714,26 +695,6 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
           image:      btn.dataset.image || undefined,
         });
       });
-
-      function detectBrand(name: string): string {
-        const n = (name || '').toLowerCase();
-        if (n.includes('iphone') || n.includes('apple')) return 'Apple';
-        if (n.includes('samsung') || n.includes('galaxy')) return 'Samsung';
-        if (n.includes('xiaomi') || n.includes('redmi') || n.includes('poco')) return 'Xiaomi';
-        if (n.includes('motorola') || n.includes('moto ')) return 'Motorola';
-        if (n.includes('honor')) return 'Honor';
-        if (n.includes('huawei')) return 'Huawei';
-        if (n.includes('oppo')) return 'Oppo';
-        if (n.includes('realme')) return 'Realme';
-        if (n.includes('infinix')) return 'Infinix';
-        if (n.includes('tecno')) return 'Tecno';
-        if (n.includes('lg')) return 'LG';
-        if (n.includes('sony')) return 'Sony';
-        if (n.includes('hp')) return 'HP';
-        if (n.includes('lenovo')) return 'Lenovo';
-        if (n.includes('asus')) return 'Asus';
-        return 'Otras marcas';
-      }
 
       function formatCop(val: number): string {
         return '$ ' + Math.round(val).toLocaleString('es-CO');

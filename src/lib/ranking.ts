@@ -1,5 +1,6 @@
 import type { Offer, StoreOutcome } from './types';
 import { categoryMatches, cop, nombraProducto, normalize, relevance, requiredMatchRatio, tokenMatches, tokens, unitPrice } from './normalize';
+import { pertinente } from './pertinencia';
 import { findBestCategoryHelp } from './collectionTaxonomy';
 import { alternatesFor, isAccessoryHead } from './categorySynonyms';
 
@@ -213,7 +214,7 @@ export function sinMarcaHomonima(query: string, offers: Offer[]): Offer[] {
 
 export function buildReport(query: string, outcomes: StoreOutcome[], mode: MatchMode = 'search'): Record<string, any> {
   const allOffers = outcomes.flatMap((o) => o.offers);
-  const collected = sinMarcaHomonima(query, dedupe(allOffers));
+  const collected = sinMarcaHomonima(query, dedupe(allOffers)).filter((offer) => pertinente(query, offer));
 
   const alternates = alternatesFor(query);
   const threshold = mode === 'category' ? CATEGORY_MATCH_RATIO : requiredMatchRatio(query);
