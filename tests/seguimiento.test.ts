@@ -252,6 +252,14 @@ describe('mis alertas', () => {
     expect(docs.size).toBe(0);
   });
 
+  it('da el precio deseado y el de hoy', async () => {
+    await pedir('leche', { ...sesion, porcentaje: 10 });
+    const [alerta] = (await ver()).productos;
+    expect(alerta.deseado).toBe(Math.floor(alerta.base * 0.9));
+    const { hoy } = await ver({ precioDe: alerta.id });
+    expect(hoy.precio).toBe(alerta.base);
+  });
+
   it('sin sesión no muestra nada', async () => {
     await pedir('leche', sesion);
     expect((await llamar(mias, {})).body.ok).toBe(false);

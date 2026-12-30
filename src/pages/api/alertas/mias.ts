@@ -2,14 +2,33 @@ import type { APIRoute } from 'astro';
 import { checkRateLimit, rateLimitResponse } from '../../../lib/rateLimit';
 import { correoDeSesion, getAdminDb } from '../../../lib/firebaseAdmin';
 import { idSuscriptor } from '../../../lib/alertas';
-import { COLECCION_SEGUIMIENTOS, textoCondicion, type Seguidos } from '../../../lib/seguimiento';
+import { BAJADA_PORCENTAJE } from '../../../lib/alertasLimites';
+import { findCity } from '../../../lib/cities';
+import { masBaratoEntreTiendas } from '../../../lib/producto';
+import { precioActual } from '../../../lib/productoTienda';
+import { COLECCION_SEGUIMIENTOS, type Seguido, type Seguidos } from '../../../lib/seguimiento';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
+/** Lo que cuesta hoy; null si la tienda no responde o ya no lo vende. */
+async function precioDeHoy(p: Seguido): Promise<{ precio: number; tienda: string; url: string } | null> {
+  const ciudad = findCity(p.city);
+  try {
+    if (p.general) {
+      const entre = await masBaratoEntreTiendas(p.ean!, ciudad, { tienda: p.store_id, url: p.url }, p.name);
+      return entre && { precio: entre.mejor.precio, tienda: entre.mejor.nombre, url: entre.mejor.url };
+    }
+    const hallado = await precioActual(p, ciudad);
+    return hallado && { precio: hallado.price, tienda: hallado.store_name, url: hallado.url };
+  } catch {
+    return null;
+  }
+}
+
 /** Los productos que sigue quien tiene la sesión de Google; con `quitar`, deja de seguir uno. */
 export const POST: APIRoute = async ({ request }) => {
-  const limit = checkRateLimit(request, { prefix: 'api-mis-alertas', windowMs: 60_000, max: 30 });
+  const limit = checkRateLimit(request, { prefix: 'api-mis-alertas', windowMs: 60_000, max: 60 });
   if (!limit.allowed) return rateLimitResponse(limit);
 
   const body = await request.json().catch(() => null);
@@ -20,6 +39,12 @@ export const POST: APIRoute = async ({ request }) => {
     const ref = getAdminDb().collection(COLECCION_SEGUIMIENTOS).doc(idSuscriptor(email));
     const previo = await ref.get();
     let productos: Seguidos = previo.get('productos') ?? {};
+
+    // El precio de hoy se pide de a uno: la lista no espera a las tiendas.
+    if (typeof body.precioDe === 'string') {
+      const seguido = productos[body.precioDe];
+      return json({ ok: true, hoy: seguido ? await precioDeHoy(seguido) : null });
+    }
 
     const quitar = typeof body.quitar === 'string' ? body.quitar : null;
     if (quitar && productos[quitar]) {
@@ -40,7 +65,9 @@ export const POST: APIRoute = async ({ request }) => {
         tienda: p.general ? 'Cualquier tienda' : p.store_name,
         url: p.url,
         base: p.base,
-        condicion: textoCondicion({ porcentaje: p.porcentaje, meta: p.meta }),
+        // El precio más alto con el que ya se avisa.
+        deseado: p.meta || Math.floor((p.base * (100 - (p.porcentaje || BAJADA_PORCENTAJE))) / 100),
+        condicion: p.meta ? 'El que elegiste' : `${p.porcentaje || BAJADA_PORCENTAJE} % menos`,
       })),
     });
   } catch (error) {

@@ -16,6 +16,7 @@ Todas están en `src/pages/api/`. El límite es por IP y por minuto; al pasarlo 
 | `/api/buscar-barcode` | GET | Producto por código de barras | 40 |
 | `/api/alertas` | POST | [Suscribirse a ofertas](../funciones/alertas-por-correo.md) | 5 |
 | `/api/alertas/seguir` | POST | [Seguir un producto](../funciones/avisame-si-baja.md) | 8 |
+| `/api/alertas/mias` | POST | [Ver y eliminar mis alertas](../funciones/avisame-si-baja.md) | 60; exige sesión de Google |
 | `/api/alertas/confirmar`, `/api/alertas/baja` | POST | Confirmar o darse de baja | Sin límite; exigen un token |
 | `/api/alertas/enviar`, `/api/alertas/seguimientos` | POST | Tareas diarias del VPS | Exigen `CRON_SECRET` |
 | `/api/ciudades`, `/api/tiendas` | GET | Listas fijas | Sin límite |
