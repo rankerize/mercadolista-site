@@ -398,7 +398,8 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Ofertas del día en pantallas pequeñas:** título centrado y movimiento automático también en celular, pedido por César. Antes solo se pasaban con el dedo. Las categorías pasan a círculos de 72 px y las tarjetas de producto, de 205 a unos 170 px de ancho, siempre con la siguiente asomada; con ratón se pasan con flechas o arrastrando. «Un mismo mercado, cuatro totales» se compactó para verlo completo en una pantalla.
 - **Fotos en las páginas de categoría:** la cinta de subcategorías mostraba emojis; ahora, un producto de adentro. Buscar por parecido de nombre traía productos equivocados, hasta juguetes sexuales en «BB cream»: solo se usa en las categorías revisadas a la vista.
 - **Se reunió el trabajo de los demás chats (rama `feat/inicio-orden`):** palabras mal escritas en el buscador (`e41b707`), 16 categorías que salían vacías (`4d5a1df`), Gasfitería pasa a Plomería y las freidoras de aire a Electrohogar (`eff540b`) y la nota de alertas (`ce8e405`). También entraron los cambios de Ramón en las alertas (`c8fd037`, `95aaaab`).
-- **Falta en el VPS:** instalar las reglas nuevas de esas 16 categorías en el proceso de las 4 a. m. Hasta entonces pueden mostrar pocos productos.
+- **VPS:** instaladas las reglas nuevas de esas 16 categorías en el proceso de las 4 a. m.; respaldo del programa y de los datos en `/opt/busquedas/respaldo-2026-12-30`. La pasada guardó 592 páginas. Nueve de las 16 quedaron por fuera del tope de 600 y se actualizaron aparte.
+- **Por decidir:** hay 913 búsquedas en la cola y el tope es 600 por pasada; lo que no entra se consulta en vivo cuando su copia pasa de 30 horas (tarda más en abrir).
 
 **Pendientes**
 1. César: probar el inicio en un teléfono real, sobre todo la velocidad de los carruseles.

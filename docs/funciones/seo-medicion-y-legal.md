@@ -33,7 +33,7 @@ Las [páginas 2, 3, 4… de las categorías](categorias.md#páginas-2-3-4) no va
 ## Medición y anuncios
 
 - Google Analytics 4: `src/components/GoogleAnalytics.astro`.
-- Google AdSense: `src/components/GoogleAdSense.astro`.
+- Google AdSense: `src/components/GoogleAdSense.astro`. César confirmó el 2026-12-29 que su cuenta es `ca-pub-4690263255376670`. La metaetiqueta que verifica el sitio sale en todas las páginas, sin esperar el permiso de cookies.
 - Las vistas de confirmación y baja de alertas no los cargan, para no exponer el enlace privado.
 
 ## Páginas legales
@@ -60,4 +60,4 @@ Para añadir otro código que necesite permiso, márcalo con `is:inline type="te
 
 ## Por corregir
 
-**El código de AdSense no coincide.** El sitio usa uno terminado en `6670` y la bitácora de octubre anotó otro terminado en `2415`. César debe confirmar cuál es el de su cuenta. Además, `/ads.txt` no existe (404).
+`/ads.txt` no existe (404). AdSense lo recomienda para poder mostrar anuncios.

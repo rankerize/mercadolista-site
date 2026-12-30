@@ -428,4 +428,14 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Causa Raíz (Root Cause):** la categoría se busca con su nombre completo y exige la mitad de las palabras en el título. Ningún producto se llama «diluyente solvente», y las tiendas de Colombia no dicen «rodados» ni «pastelones».
 * **Solución Aplicada o Workaround:** grupos de términos en `src/lib/categorySynonyms.ts` para 16 de ellas. «Jiu jitsu» sigue vacía: ninguna tienda consultada vende esos productos.
 * **Regla Preventiva:** al agregar categorías, comprobar que muestren productos. Si el nombre junta varias cosas, darle un grupo.
-* **Estado:** corregido en el código; falta publicarlo e instalar las reglas nuevas en el proceso del VPS.
+* **Estado:** resuelto. Publicado e instalado en el VPS el 2026-12-29. Al cambiar reglas, comprobar que la pasada renovó esas páginas: el tope de 600 puede dejarlas por fuera.
+
+---
+
+### ERR-038: Todas las páginas de producto respondían 500
+* **Fecha:** 2026-12-29 (en producción, desde las 20:33)
+* **Síntoma / Mensaje Exacto:** `ReferenceError: producto is not defined` al abrir cualquier `/producto/…`.
+* **Causa Raíz (Root Cause):** el botón «Avísame si baja» usaba `producto.ean` y en esa página la variable se llama `p` (`6e4e7b9`). Las pruebas y la compilación no arman la página, así que no lo notaron; la revisión en línea después de publicar tampoco abrió un producto.
+* **Solución Aplicada o Workaround:** `data-ean={p.ean}` y `tests/paginaProducto.test.ts`, que arma la página completa. `vitest.config.ts` usa la configuración de Astro para permitirlo.
+* **Regla Preventiva:** después de publicar, abrir siempre un producto. Al cambiar una página `.astro`, abrirla o tener una prueba que la arme.
+* **Estado:** corregido en el código.
