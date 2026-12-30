@@ -50,7 +50,7 @@ export const POST: APIRoute = async ({ request }) => {
     const pendientes = snap.docs.flatMap((doc) => {
       const bajadas: Bajada[] = productosDe(doc).flatMap(([id, producto]) => {
         const actual = precios.get(llave(id, producto));
-        return actual && bajoLoSuficiente(producto.base, actual) ? [{ id, producto, actual }] : [];
+        return actual && bajoLoSuficiente(producto.base, actual, producto) ? [{ id, producto, actual }] : [];
       });
       if (bajadas.length === 0) return [];
       const urlBaja = `${siteUrl()}/alertas?baja=${doc.get('tokenBaja')}`;

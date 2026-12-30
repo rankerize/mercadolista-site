@@ -171,6 +171,47 @@ describe('seguir un producto', () => {
   });
 });
 
+describe('con sesión de Google', () => {
+  it('activa el aviso sin correo de confirmación', async () => {
+    const { body } = await pedir('leche', { idToken: 'sesion:ana@example.com' });
+    expect(body.clave).toBe(claveCorreo('ana@example.com'));
+    expect(correos).toHaveLength(0);
+    expect([...docs.values()][0].estado).toBe('activa');
+  });
+
+  it('pide confirmar si la sesión es de otro correo', async () => {
+    await pedir('leche', { idToken: 'sesion:otra@example.com' });
+    expect(correos).toHaveLength(1);
+  });
+});
+
+describe('condición elegida', () => {
+  const sesion = { idToken: 'sesion:ana@example.com' };
+  const guardado = () => Object.values<any>([...docs.values()][0].productos)[0];
+
+  it('guarda el porcentaje y permite cambiar a un precio sin mover el de partida', async () => {
+    await pedir('leche', { ...sesion, porcentaje: 10 });
+    const antes = guardado().base;
+    expect(guardado().porcentaje).toBe(10);
+    const { body } = await pedir('leche', { ...sesion, meta: antes - 1 });
+    expect(body.mensaje).toContain('cuando esté en');
+    expect(guardado()).toMatchObject({ base: antes, meta: antes - 1, porcentaje: null });
+  });
+
+  it('rechaza un precio que ya se cumple', async () => {
+    const { body } = await pedir('leche', { ...sesion, meta: 99_999_999 });
+    expect(body.ok).toBe(false);
+  });
+
+  it('aplica cada regla', () => {
+    expect(bajoLoSuficiente(10_000, 9_000, { porcentaje: 10 })).toBe(true);
+    expect(bajoLoSuficiente(10_000, 9_001, { porcentaje: 10 })).toBe(false);
+    expect(bajoLoSuficiente(10_000, 9_500, { meta: 9_500 })).toBe(true);
+    expect(bajoLoSuficiente(10_000, 9_501, { meta: 9_500 })).toBe(false);
+    expect(bajoLoSuficiente(9_500, 9_500, { meta: 9_500 })).toBe(false);
+  });
+});
+
 describe('reglas', () => {
   it('compara sin errores de redondeo', () => {
     expect(bajoLoSuficiente(3490, 2792)).toBe(true);

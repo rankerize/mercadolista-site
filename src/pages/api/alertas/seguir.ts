@@ -1,16 +1,18 @@
 import type { APIRoute } from 'astro';
 import { checkRateLimit, rateLimitResponse } from '../../../lib/rateLimit';
 import { findCity } from '../../../lib/cities';
-import { getAdminDb } from '../../../lib/firebaseAdmin';
+import { correoDeSesion, getAdminDb } from '../../../lib/firebaseAdmin';
 import { enviarCorreo, siteUrl } from '../../../lib/email';
 import { correoValido, hashToken, idSuscriptor, nuevoToken } from '../../../lib/alertas';
-import { BAJADA_PORCENTAJE, MAX_SEGUIDOS } from '../../../lib/alertasLimites';
+import { BAJADA_PORCENTAJE, MAX_SEGUIDOS, PORCENTAJES } from '../../../lib/alertasLimites';
 import { precioActual, rutaProducto, type ProductoTienda } from '../../../lib/productoTienda';
 import {
   COLECCION_SEGUIMIENTOS,
   armarCorreoSeguir,
+  claveCorreo,
   claveValida,
   idProducto,
+  textoCondicion,
   unirProductos,
   type Seguido,
   type Seguidos,
@@ -24,6 +26,7 @@ const json = (body: unknown, status = 200) =>
 /**
  * Seguir un producto. El precio de partida se lee en la tienda, nunca se toma del navegador.
  * La primera vez hay que confirmar el correo; después, el navegador que lo confirmó envía su clave.
+ * Con sesión de Google no hay que confirmar: el correo ya está verificado.
  */
 export const POST: APIRoute = async ({ request }) => {
   const limit = checkRateLimit(request, { prefix: 'api-seguir', windowMs: 60_000, max: 8 });
@@ -35,6 +38,12 @@ export const POST: APIRoute = async ({ request }) => {
   if (body.consentimiento !== true) {
     return json({ ok: false, error: 'Necesitamos tu permiso para enviarte el aviso.' }, 422);
   }
+  const meta = body.meta === undefined || body.meta === null ? null : Number(body.meta);
+  if (meta !== null && !(Number.isInteger(meta) && meta > 0)) {
+    return json({ ok: false, error: 'Escribe el precio que quieres pagar.' }, 422);
+  }
+  const elegido = Number(body.porcentaje);
+  const porcentaje = meta ? null : PORCENTAJES.includes(elegido) ? elegido : BAJADA_PORCENTAJE;
   const store_id = String(body.store_id ?? '');
   const url = String(body.url ?? '');
   const name = String(body.name ?? '').slice(0, 200);
@@ -52,7 +61,11 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const { price, ...datos } = hallado;
-  const producto: Seguido = { ...datos, city: ciudad.id, base: price };
+  if (meta && meta >= price) {
+    const hoy = price.toLocaleString('es-CO');
+    return json({ ok: false, error: `Hoy cuesta $ ${hoy}. Escribe un precio menor.` }, 422);
+  }
+  const producto: Seguido = { ...datos, city: ciudad.id, base: price, porcentaje, meta };
   const nuevo: Seguidos = { [idProducto(producto)]: producto };
 
   try {
@@ -66,13 +79,16 @@ export const POST: APIRoute = async ({ request }) => {
       updatedAt: ahora,
     };
 
-    if (claveValida(email, body.clave)) {
+    const conSesion = typeof body.idToken === 'string' && (await correoDeSesion(body.idToken)) === email;
+    if (conSesion || claveValida(email, body.clave)) {
       const productos = unirProductos(previo.get('productos'), nuevo);
       if (!productos[idProducto(producto)]) {
         return json({ ok: false, error: `Puedes seguir hasta ${MAX_SEGUIDOS} productos. Deja de seguir alguno primero.` }, 409);
       }
       await ref.set({ ...base, estado: 'activa', productos }, { merge: true });
-      return json({ ok: true, mensaje: `Listo. Te escribimos si baja ${BAJADA_PORCENTAJE} % o más.` });
+      // Con la clave, el navegador no vuelve a pedir el permiso en el siguiente producto.
+      const clave = conSesion ? claveCorreo(email) : null;
+      return json({ ok: true, mensaje: `Listo. Te escribimos ${textoCondicion(producto)}.`, ...(clave && { email, clave }) });
     }
 
     // Siempre el mismo mensaje, para no revelar qué correos siguen productos.

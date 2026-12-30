@@ -11,18 +11,30 @@ export interface Seguido extends Omit<ProductoTienda, 'price'> {
   city: string;
   /** Precio al empezar a seguirlo, o el del último aviso. Las subidas no lo cambian. */
   base: number;
+  /** La condición elegida: un porcentaje de bajada, o el precio que se quiere pagar. */
+  porcentaje?: number | null;
+  meta?: number | null;
 }
+export type Condicion = Pick<Seguido, 'porcentaje' | 'meta'>;
 export type Seguidos = Record<string, Seguido>;
 
 export const idProducto = (p: { store_id: string; url: string }) =>
   createHash('sha256').update(`${p.store_id}|${p.url}`).digest('hex').slice(0, 16);
 
-export const bajoLoSuficiente = (base: number, actual: number) =>
-  actual > 0 && actual * 100 <= base * (100 - BAJADA_PORCENTAJE);
+// Con precio deseado también tiene que ser menor que el de partida: así no se repite el mismo aviso.
+export const bajoLoSuficiente = (base: number, actual: number, { porcentaje, meta }: Condicion = {}) =>
+  actual > 0 && (meta
+    ? actual <= meta && actual < base
+    : actual * 100 <= base * (100 - (porcentaje || BAJADA_PORCENTAJE)));
 
 export function unirProductos(actuales: Seguidos | null | undefined, nuevos: Seguidos | null | undefined): Seguidos {
-  // Los que ya estaban van primero, y volver a seguir algo no cambia su precio de partida.
-  return Object.fromEntries(Object.entries({ ...actuales, ...nuevos, ...actuales }).slice(0, MAX_SEGUIDOS));
+  // Los que ya estaban van primero, y volver a seguir algo no cambia su precio de partida,
+  // solo la condición.
+  const unidos = Object.entries({ ...actuales, ...nuevos, ...actuales }).map(([id, producto]) => {
+    const nuevo = nuevos?.[id];
+    return [id, nuevo ? { ...producto, porcentaje: nuevo.porcentaje ?? null, meta: nuevo.meta ?? null } : producto];
+  });
+  return Object.fromEntries(unidos.slice(0, MAX_SEGUIDOS));
 }
 
 /** Prueba de que un navegador ya confirmó este correo. */
@@ -39,6 +51,9 @@ export function claveValida(email: string, clave: unknown): boolean {
 const cop = (n: number) =>
   new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(n);
 
+export const textoCondicion = ({ porcentaje, meta }: Condicion) =>
+  meta ? `cuando esté en ${cop(meta)} o menos` : `si baja ${porcentaje || BAJADA_PORCENTAJE} % o más`;
+
 const pagina = (cuerpo: string) => `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="font-family:Arial,sans-serif;color:#1a1a1a;max-width:640px;margin:0 auto;padding:16px;">
 ${cuerpo}
@@ -52,11 +67,11 @@ export function armarCorreoSeguir(url: string, producto: Seguido) {
   return {
     subject: 'Confirma el aviso de precio · Mercado Lista',
     html: pagina(`  <h1 style="font-size:22px;">Confirma el aviso de precio</h1>
-  <p>Te escribiremos solo si baja ${BAJADA_PORCENTAJE} % o más:</p>
+  <p>Te escribiremos solo ${textoCondicion(producto)}:</p>
   <p><strong>${escapeHtml(detalle)}</strong></p>
   <p>${boton(url, 'Confirmar aviso')}</p>
   <p style="font-size:12px;color:#666;">Si no fuiste tú, ignora este correo: no te enviaremos nada más.</p>`),
-    text: `Confirma el aviso de precio. Te escribiremos solo si baja ${BAJADA_PORCENTAJE} % o más.\n\n${detalle}\n${url}\n\nSi no fuiste tú, ignora este correo.`,
+    text: `Confirma el aviso de precio. Te escribiremos solo ${textoCondicion(producto)}.\n\n${detalle}\n${url}\n\nSi no fuiste tú, ignora este correo.`,
   };
 }
 

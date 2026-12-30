@@ -4,6 +4,7 @@
 // FIREBASE_SERVICE_ACCOUNT_JSON (contenido del JSON, tal cual o en base64) o
 // FIREBASE_SERVICE_ACCOUNT_PATH (ruta al archivo JSON).
 import { readFileSync } from 'node:fs';
+import { getAuth } from 'firebase-admin/auth';
 import { cert, getApp, getApps, initializeApp, type AppOptions } from 'firebase-admin/app';
 import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 
@@ -25,6 +26,17 @@ function leerCredenciales(): AppOptions {
   throw new Error(
     'Falta FIREBASE_SERVICE_ACCOUNT_JSON o FIREBASE_SERVICE_ACCOUNT_PATH en el entorno'
   );
+}
+
+/** El correo de la sesión de Google, solo si el proveedor ya lo verificó. */
+export async function correoDeSesion(idToken: string): Promise<string | null> {
+  getAdminDb();
+  try {
+    const sesion = await getAuth(getApp()).verifyIdToken(idToken);
+    return sesion.email_verified && sesion.email ? sesion.email.toLowerCase() : null;
+  } catch {
+    return null;
+  }
 }
 
 export function getAdminDb(): Firestore {
