@@ -27,10 +27,6 @@ const mini = (url: string) => url.replace(/(\/ids\/\d+)(-\d+-\d+)?/, '$1-200-200
     </h2>
     <p>Lo que hoy cuesta menos de una tienda a otra. {ciudad}, {fecha}</p>
   </div>
-  <div class="ofertas-flechas">
-    <button type="button" data-mover="1" aria-label="Devolver las ofertas" title="Devolver">‹</button>
-    <button type="button" data-mover="-1" aria-label="Adelantar las ofertas" title="Adelantar">›</button>
-  </div>
   <div class="carrusel ofertas-ventana">
     <div class="carrusel-pista" style={`--copias:${copias};--vuelta:${productos.length * SEGUNDOS_POR_TARJETA}s`}>
       {Array.from({ length: copias }, (_, copia) => (
@@ -77,15 +73,10 @@ const mini = (url: string) => url.replace(/(\/ids\/\d+)(-\d+-\d+)?/, '$1-200-200
   /* Franja de lado a lado: es lo primero que se ve. */
   .ofertas { position: relative; min-width: 0; padding-block: 0.75rem 1.1rem; }
   .ofertas::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(100deg, #063d2a, #0e6a45 60%, #11805a); }
-  .ofertas-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; min-height: 2.5rem; margin-bottom: 0.6rem; padding-right: 6rem; color: #fff; }
+  .ofertas-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; min-height: 2.5rem; margin-bottom: 0.6rem; color: #fff; }
   .ofertas-cabeza h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0; color: #ffd84d; font-family: inherit; font-size: 1.625rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
-  .ofertas-flechas { position: absolute; top: 0.75rem; right: 0; display: flex; gap: 0.5rem; }
-  .ofertas-flechas button { width: 2.5rem; height: 2.5rem; padding: 0 0 0.2rem; background: #ffd84d; border: 0; border-radius: 50%; color: #063d2a; font: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
-  .ofertas-flechas button:hover { background: #fff; }
-  .ofertas-flechas button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .ofertas-cabeza p { margin: 0; color: #d9efe4; font-size: var(--t-chica); line-height: 1.3; }
-  @media (max-width: 900px) { .ofertas-cabeza { flex-direction: column; justify-content: center; padding-inline: 6rem; text-align: center; } }
-  @media (max-width: 680px) { .ofertas-flechas { display: none; } .ofertas-cabeza { padding-inline: 0; } }
+  @media (max-width: 900px) { .ofertas-cabeza { flex-direction: column; justify-content: center; text-align: center; } }
   .ofertas li { flex: none; width: 320px; margin-right: 12px; }
   .ofertas a {
     display: grid;

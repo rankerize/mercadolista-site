@@ -51,7 +51,7 @@ Las cuatro renovaciones van **una tras otra**. Todas a la vez hacían que las ti
 
 ## Carruseles de la portada
 
-Se mueven solo con `transform` en CSS; las reglas comunes están en `HomeTiendas.astro` (`.carrusel`). Siempre se mueven, por decisión de César: sin botón de pausa y sin detenerse con el ratón. Solo paran mientras se arrastran o se recorren con el teclado. Las ofertas se devuelven o adelantan con las flechas, arrastrando o con dos dedos en el panel táctil; al soltar siguen solas. Con «reducir movimiento» quedan quietos y se deslizan. Las copias que cierran la vuelta llevan `aria-hidden` y `tabindex="-1"`.
+Se mueven solo con `transform` en CSS; las reglas comunes están en `HomeTiendas.astro` (`.carrusel`). Siempre se mueven, por decisión de César: sin botón de pausa y sin detenerse con el ratón. Solo paran mientras se arrastran o se recorren con el teclado. Las ofertas se devuelven o adelantan arrastrando o con dos dedos en el panel táctil; al soltar siguen solas. No llevan flechas, por decisión de César (2026-12-30); las categorías sí. Con «reducir movimiento» quedan quietos y se deslizan. Las copias que cierran la vuelta llevan `aria-hidden` y `tabindex="-1"`.
 
 ## Distintivos de tienda
 
