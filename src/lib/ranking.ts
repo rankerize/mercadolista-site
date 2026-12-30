@@ -3,7 +3,7 @@ import { categoryMatches, cop, nombraProducto, normalize, relevance, requiredMat
 import { buscaTelevisor, pertinente } from './pertinencia';
 import { grupos, type Grupo } from './orden';
 import { findBestCategoryHelp } from './collectionTaxonomy';
-import { alternatesFor, isAccessoryHead } from './categorySynonyms';
+import { alternatesFor, cumpleTitulo, isAccessoryHead } from './categorySynonyms';
 
 function offerPayload(offer: Offer, score: number, categoryHit: boolean, grupo: Grupo = 0): Record<string, any> {
   const measured = unitPrice(offer.name, offer.price);
@@ -178,6 +178,7 @@ export function paymentNote(offers: Offer[]): string | null {
 // Puntaje de coincidencia. Si la consulta principal no alcanza su umbral, un sinónimo
 // de categoría que sí lo alcance cuenta como coincidencia completa (1).
 function matchScore(query: string, alternates: string[], offer: Offer): number {
+  if (!cumpleTitulo(query, offer.name)) return 0;
   const score = relevance(query, offer.name, offer.brand);
   if (alternates.length === 0) return score;
   if (score > 0 && score + 1e-9 >= requiredMatchRatio(query)) return score;

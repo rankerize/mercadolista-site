@@ -398,3 +398,14 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Solución Aplicada o Workaround:** página propia con la tienda y la ruta en la dirección, las tiendas que faltaban conectadas a la comparación y consultas a Cruz Verde de hasta 50 letras.
 * **Regla Preventiva:** al agregar una tienda, abrir dos de sus productos desde el buscador, no solo comprobar que aparecen.
 * **Estado:** resuelto.
+
+---
+
+### ERR-035: Categorías sin ningún producto por su nombre
+* **Fecha:** 2026-12-29 (en producción)
+* **Componente:** Categorías / Búsqueda
+* **Síntoma / Mensaje Exacto:** «No encontramos resultados con los filtros actuales» en 17 de las 574 categorías con búsqueda guardada, como «Diluyentes, Solventes y Limpiadores» o «Rodados para niños».
+* **Causa Raíz (Root Cause):** la categoría se busca con su nombre completo y exige la mitad de las palabras en el título. Ningún producto se llama «diluyente solvente», y las tiendas de Colombia no dicen «rodados» ni «pastelones».
+* **Solución Aplicada o Workaround:** grupos de términos en `src/lib/categorySynonyms.ts` para 16 de ellas. «Jiu jitsu» sigue vacía: ninguna tienda consultada vende esos productos.
+* **Regla Preventiva:** al agregar categorías, comprobar que muestren productos. Si el nombre junta varias cosas, darle un grupo.
+* **Estado:** corregido en el código; falta publicarlo e instalar las reglas nuevas en el proceso del VPS.
