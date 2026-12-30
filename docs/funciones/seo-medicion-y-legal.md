@@ -33,7 +33,7 @@ Las [páginas 2, 3, 4… de las categorías](categorias.md#páginas-2-3-4) no va
 ## Medición y anuncios
 
 - Google Analytics 4: `src/components/GoogleAnalytics.astro`.
-- Google AdSense: `src/components/GoogleAdSense.astro`. César confirmó el 2026-12-29 que su cuenta es `ca-pub-4690263255376670`. La metaetiqueta que verifica el sitio sale en todas las páginas, sin esperar el permiso de cookies.
+- Google AdSense: `src/components/GoogleAdSense.astro`. César confirmó el 2026-12-29 que su cuenta es `ca-pub-4690263255376670`. La metaetiqueta que verifica el sitio sale en todas las páginas, sin esperar el permiso de cookies. `public/ads.txt` autoriza esa misma cuenta; si se suma otra red de anuncios, va en una línea nueva.
 - Las vistas de confirmación y baja de alertas no los cargan, para no exponer el enlace privado.
 
 ## Páginas legales
@@ -57,7 +57,3 @@ Para añadir otro código que necesite permiso, márcalo con `is:inline type="te
 **Efecto en la medición:** Analytics solo cuenta a quien acepta. Las visitas bajarán en el informe aunque el tráfico sea el mismo.
 
 **Prueba:** `tests/cookies.test.ts`.
-
-## Por corregir
-
-`/ads.txt` no existe (404). AdSense lo recomienda para poder mostrar anuncios.

@@ -22,7 +22,7 @@ Un documento por función, más la parte técnica y las bitácoras. Revisada el 
 | [Recetas con presupuesto](funciones/recetas-con-presupuesto.md) | `/asistente` | 🟡 Precios de noviembre |
 | [Foto y código de barras](funciones/camara-y-codigo-de-barras.md) | Botón de cámara | 🔴 La foto no funciona en producción |
 | [Black Friday](funciones/black-friday.md) | `/page/black-friday` | 🟡 Campaña terminada |
-| [SEO, medición y legal](funciones/seo-medicion-y-legal.md) | Todo el sitio | 🟡 Falta `ads.txt` |
+| [SEO, medición y legal](funciones/seo-medicion-y-legal.md) | Todo el sitio | ✅ |
 
 ## SEO
 
