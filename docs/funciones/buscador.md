@@ -26,6 +26,25 @@ El botón «Actualizar precios» salta lo guardado y consulta en vivo (`vivo=1`)
 - Hay equivalencias como televisor y TV, en `src/lib/normalize.ts`.
 - En televisores manda el tamaño escrito en pulgadas, no el modelo: «32S55» es de 32 (`src/lib/pertinencia.ts`).
 
+### Palabras mal escritas
+
+`src/lib/ortografia.ts` propone una corrección («detergnte» → «detergente», «cocacola» → «coca cola», «serveza» → «cerveza») y `src/lib/busquedaCorregida.ts` decide si se usa:
+
+1. Se buscan a la vez lo escrito y lo corregido.
+2. Si lo escrito encuentra al menos 3 ofertas en 2 tiendas, se respeta. La excepción es la misma palabra escrita de otra forma: gana la corregida si trae 5 veces más.
+3. Si no, se muestra lo corregido con el aviso «Mostrando resultados de…» y un enlace para buscar tal cual (`literal=1`).
+
+Con lo corregido listo, a lo escrito se le esperan 1,2 segundos más como máximo. Las sugerencias también corrigen, pero no mientras la palabra esté a medio escribir.
+
+El diccionario (`src/data/vocabulario.json`) sale de los títulos de las tiendas, así que conoce las marcas. Las palabras del árbol de categorías se dan por buenas y no se proponen. Se rehace de vez en cuando; no es automático:
+
+```bash
+ssh vps-fala 'docker exec -i supabase-db psql -U postgres -XAtc "select distinct nombre from catalogo.vitrina"' > /tmp/titulos.txt
+node scripts/busquedas/vocabulario.mjs /tmp/titulos.txt
+```
+
+Tiene pocos medicamentos, porque las droguerías no están en el catálogo propio.
+
 ### Qué sale primero
 
 Ordenar solo por precio ponía accesorios de primeros: una jarra en «nevera», una funda en «iPhone 15». En búsquedas y colecciones, `src/lib/orden.ts` da un grupo a cada oferta y el precio ordena dentro de cada uno:
@@ -62,7 +81,7 @@ Las categorías de contenido sexual (sex shop, eróticos) no se sugieren, salvo 
 
 ### Enter sin elegir sugerencia
 
-Se abre la primera categoría sugerida (`categoriaPorDefecto` en `src/lib/collectionTaxonomy.ts`): «pan» lleva a Pan empacado. Si lo escrito no corresponde a ninguna categoría (búsquedas detalladas), se buscan precios como siempre. La opción «Buscar …» de la lista sigue disponible.
+Se abre la primera categoría sugerida (`categoriaPorDefecto` en `src/lib/collectionTaxonomy.ts`): «pan» lleva a Pan empacado. Si lo escrito no corresponde a ninguna categoría (búsquedas detalladas), se buscan precios como siempre. La opción «Buscar …» de la lista sigue disponible. Los atajos escritos a mano deben apuntar a categorías que existan (`tests/atajosCategoria.test.ts`).
 
 ## Archivos
 
@@ -70,11 +89,12 @@ Se abre la primera categoría sugerida (`categoriaPorDefecto` en `src/lib/collec
 |---|---|
 | Página de resultados | `src/pages/search/index.astro`, `src/components/PlpView.astro` |
 | Rutas | `src/pages/api/buscar.ts`, `src/pages/api/sugerencias.ts` |
+| Palabras mal escritas | `src/lib/ortografia.ts`, `src/lib/busquedaCorregida.ts`, `src/data/vocabulario.json`, `scripts/busquedas/vocabulario.mjs` |
 | Qué sale primero | `src/lib/orden.ts` (servidor), `src/lib/grupo.ts` (también en el navegador) |
 | Sugerencias | `src/lib/suggestions.ts`, `src/scripts/navSuggest.ts` |
 | Precios con tarjeta de la tienda | `src/lib/payments.ts` |
 
-**Pruebas:** `tests/comparador.test.ts`, `tests/searchCache.test.ts`, `tests/categoriaPorDefecto.test.ts`, `tests/orden.test.ts` y `tests/verdictCard.test.ts`.
+**Pruebas:** `tests/comparador.test.ts`, `tests/searchCache.test.ts`, `tests/categoriaPorDefecto.test.ts`, `tests/orden.test.ts`, `tests/ortografia.test.ts`, `tests/atajosCategoria.test.ts` y `tests/verdictCard.test.ts`.
 
 ## Límites
 

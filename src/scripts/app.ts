@@ -381,6 +381,9 @@ function render(report: any) {
   results.replaceChildren();
   results.hidden = false;
   results.append(cityNote(report));
+  if (report.correccion) {
+    results.append(el('p', 'note', `Mostrando resultados de «${report.correccion.usada}» en lugar de «${report.correccion.escrita}».`));
+  }
 
   if (report.category_suggestion) {
     const sug = report.category_suggestion;

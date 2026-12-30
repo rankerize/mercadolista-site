@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { findCity } from '../../lib/cities';
-import { getResults, logSearch } from '../../lib/searchCache';
+import { buscarCorregido } from '../../lib/busquedaCorregida';
+import { logSearch } from '../../lib/searchCache';
 import { checkRateLimit, rateLimitResponse } from '../../lib/rateLimit';
 
 // Máximo de productos que se piden a cada tienda (VTEX admite hasta 50 por consulta).
@@ -35,13 +36,15 @@ export const GET: APIRoute = async ({ request, url }) => {
     const city = findCity(ciudadParam);
     const category = url.searchParams.get('modo') === 'categoria';
     // «vivo=1» es el botón «Actualizar precios»: ignora lo guardado.
-    const result = await getResults(query, city, {
+    const result = await buscarCorregido(query, city, {
       live: url.searchParams.get('vivo') === '1',
       limit: RESULTADOS_POR_TIENDA,
       mode: category ? 'category' : 'search',
+      literal: url.searchParams.get('literal') === '1',
     });
-    const report = { ...result.report, updated_at: result.updatedAt };
-    logSearch(query, city.id, report.offers.length, category ? 'categoria' : 'busqueda', request.headers.get('user-agent'));
+    const report = { ...result.report, updated_at: result.updatedAt, correccion: result.correccion };
+    // Se anota lo corregido: es lo que conviene guardar de madrugada.
+    logSearch(result.correccion?.usada ?? query, city.id, report.offers.length, category ? 'categoria' : 'busqueda', request.headers.get('user-agent'));
 
     return new Response(JSON.stringify(report), {
       status: 200,
