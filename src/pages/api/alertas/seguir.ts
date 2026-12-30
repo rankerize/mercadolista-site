@@ -4,7 +4,7 @@ import { findCity } from '../../../lib/cities';
 import { correoDeSesion, getAdminDb } from '../../../lib/firebaseAdmin';
 import { enviarCorreo, siteUrl } from '../../../lib/email';
 import { correoValido, hashToken, idSuscriptor, nuevoToken } from '../../../lib/alertas';
-import { BAJADA_PORCENTAJE, MAX_SEGUIDOS } from '../../../lib/alertasLimites';
+import { BAJADA_PORCENTAJE, MAX_SEGUIDOS, PORCENTAJES } from '../../../lib/alertasLimites';
 import { precioActual, rutaProducto, type ProductoTienda } from '../../../lib/productoTienda';
 import {
   COLECCION_SEGUIMIENTOS,
@@ -12,6 +12,7 @@ import {
   claveCorreo,
   claveValida,
   idProducto,
+  textoCondicion,
   unirProductos,
   type Seguido,
   type Seguidos,
@@ -37,6 +38,12 @@ export const POST: APIRoute = async ({ request }) => {
   if (body.consentimiento !== true) {
     return json({ ok: false, error: 'Necesitamos tu permiso para enviarte el aviso.' }, 422);
   }
+  const meta = body.meta === undefined || body.meta === null ? null : Number(body.meta);
+  if (meta !== null && !(Number.isInteger(meta) && meta > 0)) {
+    return json({ ok: false, error: 'Escribe el precio que quieres pagar.' }, 422);
+  }
+  const elegido = Number(body.porcentaje);
+  const porcentaje = meta ? null : PORCENTAJES.includes(elegido) ? elegido : BAJADA_PORCENTAJE;
   const store_id = String(body.store_id ?? '');
   const url = String(body.url ?? '');
   const name = String(body.name ?? '').slice(0, 200);
@@ -54,7 +61,11 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const { price, ...datos } = hallado;
-  const producto: Seguido = { ...datos, city: ciudad.id, base: price };
+  if (meta && meta >= price) {
+    const hoy = price.toLocaleString('es-CO');
+    return json({ ok: false, error: `Hoy cuesta $ ${hoy}. Escribe un precio menor.` }, 422);
+  }
+  const producto: Seguido = { ...datos, city: ciudad.id, base: price, porcentaje, meta };
   const nuevo: Seguidos = { [idProducto(producto)]: producto };
 
   try {
@@ -77,7 +88,7 @@ export const POST: APIRoute = async ({ request }) => {
       await ref.set({ ...base, estado: 'activa', productos }, { merge: true });
       // Con la clave, el navegador no vuelve a pedir el permiso en el siguiente producto.
       const clave = conSesion ? claveCorreo(email) : null;
-      return json({ ok: true, mensaje: `Listo. Te escribimos si baja ${BAJADA_PORCENTAJE} % o más.`, ...(clave && { email, clave }) });
+      return json({ ok: true, mensaje: `Listo. Te escribimos ${textoCondicion(producto)}.`, ...(clave && { email, clave }) });
     }
 
     // Siempre el mismo mensaje, para no revelar qué correos siguen productos.
