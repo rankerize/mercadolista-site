@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { checkRateLimit, rateLimitResponse } from '../../../lib/rateLimit';
 import { findCity } from '../../../lib/cities';
-import { getAdminDb } from '../../../lib/firebaseAdmin';
+import { correoDeSesion, getAdminDb } from '../../../lib/firebaseAdmin';
 import { enviarCorreo, siteUrl } from '../../../lib/email';
 import { correoValido, hashToken, idSuscriptor, nuevoToken } from '../../../lib/alertas';
 import { BAJADA_PORCENTAJE, MAX_SEGUIDOS } from '../../../lib/alertasLimites';
@@ -9,6 +9,7 @@ import { precioActual, rutaProducto, type ProductoTienda } from '../../../lib/pr
 import {
   COLECCION_SEGUIMIENTOS,
   armarCorreoSeguir,
+  claveCorreo,
   claveValida,
   idProducto,
   unirProductos,
@@ -24,6 +25,7 @@ const json = (body: unknown, status = 200) =>
 /**
  * Seguir un producto. El precio de partida se lee en la tienda, nunca se toma del navegador.
  * La primera vez hay que confirmar el correo; después, el navegador que lo confirmó envía su clave.
+ * Con sesión de Google no hay que confirmar: el correo ya está verificado.
  */
 export const POST: APIRoute = async ({ request }) => {
   const limit = checkRateLimit(request, { prefix: 'api-seguir', windowMs: 60_000, max: 8 });
@@ -66,13 +68,16 @@ export const POST: APIRoute = async ({ request }) => {
       updatedAt: ahora,
     };
 
-    if (claveValida(email, body.clave)) {
+    const conSesion = typeof body.idToken === 'string' && (await correoDeSesion(body.idToken)) === email;
+    if (conSesion || claveValida(email, body.clave)) {
       const productos = unirProductos(previo.get('productos'), nuevo);
       if (!productos[idProducto(producto)]) {
         return json({ ok: false, error: `Puedes seguir hasta ${MAX_SEGUIDOS} productos. Deja de seguir alguno primero.` }, 409);
       }
       await ref.set({ ...base, estado: 'activa', productos }, { merge: true });
-      return json({ ok: true, mensaje: `Listo. Te escribimos si baja ${BAJADA_PORCENTAJE} % o más.` });
+      // Con la clave, el navegador no vuelve a pedir el permiso en el siguiente producto.
+      const clave = conSesion ? claveCorreo(email) : null;
+      return json({ ok: true, mensaje: `Listo. Te escribimos si baja ${BAJADA_PORCENTAJE} % o más.`, ...(clave && { email, clave }) });
     }
 
     // Siempre el mismo mensaje, para no revelar qué correos siguen productos.

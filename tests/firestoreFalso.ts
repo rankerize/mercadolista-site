@@ -38,3 +38,6 @@ const coleccion = (docs: Map<string, Datos>) => {
 };
 
 export const getAdminDb = () => ({ collection: (nombre: string) => coleccion(colecciones[nombre]) });
+
+// En las pruebas la sesión es «sesion:correo».
+export const correoDeSesion = async (token: string) => token.startsWith('sesion:') ? token.slice(7) : null;

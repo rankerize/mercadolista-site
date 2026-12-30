@@ -171,6 +171,20 @@ describe('seguir un producto', () => {
   });
 });
 
+describe('con sesión de Google', () => {
+  it('activa el aviso sin correo de confirmación', async () => {
+    const { body } = await pedir('leche', { idToken: 'sesion:ana@example.com' });
+    expect(body.clave).toBe(claveCorreo('ana@example.com'));
+    expect(correos).toHaveLength(0);
+    expect([...docs.values()][0].estado).toBe('activa');
+  });
+
+  it('pide confirmar si la sesión es de otro correo', async () => {
+    await pedir('leche', { idToken: 'sesion:otra@example.com' });
+    expect(correos).toHaveLength(1);
+  });
+});
+
 describe('reglas', () => {
   it('compara sin errores de redondeo', () => {
     expect(bajoLoSuficiente(3490, 2792)).toBe(true);
