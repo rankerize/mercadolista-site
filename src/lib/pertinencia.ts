@@ -15,6 +15,12 @@ const MARCAS = [
   'motorola', 'huawei', 'honor', 'lenovo', 'asus', 'acer',
 ];
 
+/** La búsqueda pide el televisor, no algo para él. */
+export function buscaTelevisor(query: string): boolean {
+  const q = normalize(query);
+  return PIDE_TV.test(q) && !COSA_PARA_TV.test(q);
+}
+
 export function pertinente(query: string, offer: Pick<Offer, 'name' | 'brand'>): boolean {
   const q = normalize(query);
   const name = normalize(offer.name);
@@ -24,7 +30,7 @@ export function pertinente(query: string, offer: Pick<Offer, 'name' | 'brand'>):
   const marcas = MARCAS.filter((marca) => new RegExp(`\\b${marca}\\b`).test(q));
   if (marcas.length && !marcas.some((marca) => new RegExp(`\\b${marca}\\b`).test(texto))) return false;
 
-  if (!PIDE_TV.test(q) || COSA_PARA_TV.test(q)) return true;
+  if (!buscaTelevisor(query)) return true;
   if (!EMPIEZA_COMO_TV.test(name) && COSA_PARA_TV.test(name)) return false;
   // «televisor 55»: el número son las pulgadas, y uno de 50 no sirve.
   const pulgadas = q.match(/(?<![\w.,])(2[4-9]|[3-9]\d)(?![\w.,])/)?.[1];

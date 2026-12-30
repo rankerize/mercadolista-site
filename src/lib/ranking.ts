@@ -1,6 +1,6 @@
 import type { Offer, StoreOutcome } from './types';
 import { categoryMatches, cop, nombraProducto, normalize, relevance, requiredMatchRatio, tokenMatches, tokens, unitPrice } from './normalize';
-import { pertinente } from './pertinencia';
+import { buscaTelevisor, pertinente } from './pertinencia';
 import { findBestCategoryHelp } from './collectionTaxonomy';
 import { alternatesFor, isAccessoryHead } from './categorySynonyms';
 
@@ -38,7 +38,7 @@ export function dedupe(offers: Offer[]): Offer[] {
   return Array.from(best.values());
 }
 
-function sameProduct(scored: [Offer, number, boolean][]): [Offer, number, boolean][] | null {
+function sameProduct(scored: [Offer, number, boolean][], masBarato = false): [Offer, number, boolean][] | null {
   const groups = new Map<string, [Offer, number, boolean][]>();
   for (const item of scored) {
     const ean = item[0].ean;
@@ -70,6 +70,8 @@ function sameProduct(scored: [Offer, number, boolean][]): [Offer, number, boolea
 
   candidates.sort((a, b) => {
     if (a.score !== b.score) return b.score - a.score;
+    // Entre televisores que están en varias tiendas gana el más barato, no el que está en más.
+    if (masBarato) return Math.min(...a.unique.map((i) => i[0].price)) - Math.min(...b.unique.map((i) => i[0].price));
     if (a.categoryHits !== b.categoryHits) return b.categoryHits - a.categoryHits;
     return b.count - a.count;
   });
@@ -246,7 +248,7 @@ export function buildReport(query: string, outcomes: StoreOutcome[], mode: Match
     if (strict.length === 0) strict = scored.filter((item) => item[1] > 0);
   }
 
-  const same = strict.length > 0 ? sameProduct(strict) : null;
+  const same = strict.length > 0 ? sameProduct(strict, buscaTelevisor(query)) : null;
   const winnerItem = same ? same[0] : (strict.length > 0 ? pickSingle(strict) : null);
 
   const offersSorted = [...strict].sort((a, b) => {
