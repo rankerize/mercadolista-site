@@ -49,6 +49,19 @@ describe('mismo producto en televisores', () => {
   });
 });
 
+describe('precio con tarjeta', () => {
+  it('lo guarda aparte del precio normal', () => {
+    const offer = {
+      store_id: 'a', store_name: 'A', kind: 'retail', name: 'Televisor 55', brand: null, price: 1_649_900,
+      list_price: null, url: 'https://a.test', image: null, ean: null, categories: [],
+      payment_label: 'Tarjeta A', payment_price: 1_449_767,
+    };
+    const { verdict } = buildReport('televisor 55', [{ store_id: 'a', store_name: 'A', kind: 'retail', offers: [offer] }] as any);
+    expect(verdict.price).toBe(1_649_900);
+    expect(verdict.card_offer).toMatchObject({ price: 1_449_767, label: 'Tarjeta A' });
+  });
+});
+
 describe('detectBrand', () => {
   it('no confunde «pulgadas» con LG', () => {
     expect(detectBrand('Mueble 55 Pulgadas')).toBe('Otras marcas');
