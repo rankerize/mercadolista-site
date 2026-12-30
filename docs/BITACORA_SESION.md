@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-12-30 — «Para mis Peluditos» en el inicio
+
+- Bloque nuevo al final del inicio con mascotas del catálogo propio comparadas entre cadenas (`src/lib/peluditosHome.ts`).
+- Carulla y Éxito cuentan como una cadena; se descartan diferencias menores de 5 % o de más del triple.
+- Probado en local con una copia de solo lectura de los datos de mascotas del VPS. Sin publicar.
+
 ## 1. Objetivos y Tareas Realizadas
 
 En esta jornada se realizaron optimizaciones críticas de UX móvil, monetización, SEO y seguridad:

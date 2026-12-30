@@ -1,0 +1,69 @@
+---
+// «Para mis Peluditos»: mascotas, con la tienda más barata y cuánto cuesta en la más cara.
+import Fila from './Fila.astro';
+import { enlaceProducto } from '../lib/enlaceProducto';
+import { pesos } from '../lib/homePrecios';
+import type { Peludito } from '../lib/peluditosHome';
+
+interface Props { productos: Peludito[] }
+const { productos } = Astro.props;
+
+const destino = (p: Peludito) => {
+  const href = enlaceProducto(p.ean, p.nombre, 'bogota', { tienda: p.tienda_id, url: p.url });
+  return href ? { href } : { href: p.url, target: '_blank', rel: 'noopener nofollow' };
+};
+---
+
+<section class="home-seccion peluditos" aria-labelledby="peluditos-title">
+  <h2 id="peluditos-title">Para mis Peluditos</h2>
+  <p class="peluditos-nota">Lo que venden varias tiendas, con la mayor diferencia de precio. Precios de Bogotá. <a href="/categoria/mascotas">Ver todo en Mascotas</a></p>
+  <Fila nombre="Para mis Peluditos">
+    <ul class="peluditos-lista">
+      {productos.map((p) => (
+        <li>
+          <a {...destino(p)}>
+            <img src={p.imagen} alt="" width="220" height="150" loading="lazy" />
+            <span class="peluditos-nombre">{p.nombre}</span>
+            <span class="peluditos-precio">{pesos(p.precio)}</span>
+            <span class="peluditos-donde">en {p.tienda}</span>
+            <span class="peluditos-otra">En {p.otraTienda} cuesta {pesos(p.otroPrecio)}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Fila>
+</section>
+
+<style>
+  h2 { text-align: center; }
+  .peluditos-nota { max-width: 70ch; margin: 0.6rem auto 1rem; color: var(--muted); font-size: var(--t-base); text-align: center; }
+  .peluditos-nota a { color: var(--pine); font-weight: 500; text-underline-offset: 3px; }
+  .peluditos-lista li {
+    display: flex;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: var(--relieve);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+  .peluditos-lista a { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 1rem; color: inherit; text-decoration: none; }
+  .peluditos-lista a:hover .peluditos-nombre { text-decoration: underline; }
+  img { width: 100%; height: 150px; object-fit: contain; }
+  .peluditos-nombre {
+    display: -webkit-box;
+    min-height: 2.7em;
+    margin-top: 0.7rem;
+    overflow: hidden;
+    font-size: var(--t-base);
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .peluditos-precio { margin-top: 0.5rem; font-size: var(--t-precio); font-weight: 600; }
+  .peluditos-donde, .peluditos-otra { color: var(--muted); font-size: var(--t-chica); }
+  .peluditos-otra { margin-top: 0.4rem; }
+  @media (max-width: 680px) {
+    img { height: 110px; }
+    .peluditos-lista a { padding: 0.75rem; }
+  }
+</style>

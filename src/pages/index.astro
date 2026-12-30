@@ -19,6 +19,8 @@ import HomeVitrina from '../components/HomeVitrina.astro';
 import HomePortales from '../components/HomePortales.astro';
 import HomeBasicos from '../components/HomeBasicos.astro';
 import HomeFichas from '../components/HomeFichas.astro';
+import HomePeluditos from '../components/HomePeluditos.astro';
+import { peluditosHome } from '../lib/peluditosHome';
 import { basicosHome } from '../lib/basicosHome';
 import { fechaCorta } from '../lib/copiaDiaria';
 import { tiendasEn } from '../lib/tiendas';
@@ -45,6 +47,7 @@ Astro.response.headers.set('Vary', 'Cookie');
 Astro.response.headers.set('Cache-Control', 'private, no-cache');
 
 const [datos, portales, vitrinas, basicos] = await Promise.all([preciosHome(conPrecios), portalesHome(conPrecios), vitrinasHome(conPrecios), basicosHome(conPrecios)]);
+const peluditos = await peluditosHome();
 const tiendasCiudad = tiendasEn(elegida.id);
 const fechaVitrinas = vitrinas && fechaCorta(vitrinas.medido_en);
 const elegir = (eans: string[]) => eans.map((ean) => datos?.productos.get(ean)).filter(comparable);
@@ -328,6 +331,8 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
           <button type="button" class="home-boton" data-open="tab-list">Crear una lista</button>
         </div>
       </section>
+
+      {peluditos.length > 3 && <HomePeluditos productos={peluditos} />}
       <ShareModal />
       <AddToListModal />
       <SeguirModal />

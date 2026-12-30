@@ -14,6 +14,7 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 | El desayuno perfecto (mercado básico) | 14 básicos, primero los del desayuno (`desayunoPrimero`): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
 | Fila de categorías | Las 17 categorías grandes en una sola fila, después de los básicos | `src/components/HomeDepartamentos.astro` |
 | Categorías | Un carrusel por departamento con sus subcategorías, que avanza solo. Va al final: se ven 5 y un botón muestra los demás. Se eligen en `src/lib/categoriasHome.ts`; la foto se guarda con `node scripts/foto-categoria.mjs <departamento/ruta> <foto>` | `src/components/HomeCategorias.astro` |
+| Para mis Peluditos | Al final: hasta 16 productos de mascotas que venden dos o más cadenas, con la mayor diferencia primero y turnando perros, gatos y lo demás. Sale del [catálogo propio](../CATALOGO_PROPIO.md), solo precios de Bogotá; sin catálogo no aparece | `src/components/HomePeluditos.astro`, `src/lib/peluditosHome.ts` |
 | Filas deslizables | Básicos, iPhone, celulares y destacados de cada tienda van en una sola fila, con flechas, arrastrando o con el dedo | `src/components/Fila.astro` |
 | iPhone 18 y «Explora tecnología y electrodomésticos» | El título del iPhone lleva a `/collection/iphone-18`. Seis categorías con foto que cambian los productos, y un botón hacia la categoría completa | `src/components/HomeFichas.astro` |
 | Un mismo mercado | Total de 8 productos en cada tienda; se pueden quitar y poner | `src/components/HomeCanasta.astro` |
@@ -24,7 +25,7 @@ La página es `src/pages/index.astro` y su comportamiento está en `src/scripts/
 
 ## Cómo se actualizan los precios
 
-No usa base de datos ni tarea programada. `src/lib/copiaDiaria.ts` hace lo siguiente:
+Salvo «Para mis Peluditos», que lee el catálogo propio y guarda la respuesta 6 horas, no usa base de datos ni tarea programada. `src/lib/copiaDiaria.ts` hace lo siguiente:
 
 1. El servidor arranca con las copias guardadas en `src/data/home-*.json`: cuatro archivos para Bogotá y uno por cada ciudad adicional.
 2. Si la copia **no es de hoy** (hora de Bogotá), consulta las tiendas y la reemplaza en memoria. Lo hace al empezar el día en las ciudades visitadas en los últimos dos días, o con la primera visita. Una vez al día por ciudad.
@@ -102,7 +103,7 @@ Una sola escala para las secciones de productos, definida en `src/pages/index.as
 - **Renovar las copias iniciales:** `npx vite-node scripts/build-home-precios.ts`, o con el nombre de una ciudad para renovar solo esa.
 - **Una ciudad nueva:** su código en `CIUDADES_HOME` de `src/lib/ciudadesHome.ts` y su archivo `src/data/home-<ciudad>.json`. Antes, comprueba que las tiendas la atienden.
 
-**Pruebas:** `tests/homePrecios.test.ts`, `tests/portalesHome.test.ts`, `tests/ciudadesHome.test.ts` y `tests/vitrinasHome.test.ts`.
+**Pruebas:** `tests/homePrecios.test.ts`, `tests/portalesHome.test.ts`, `tests/ciudadesHome.test.ts`, `tests/peluditosHome.test.ts` y `tests/vitrinasHome.test.ts`.
 
 ## Límites
 
