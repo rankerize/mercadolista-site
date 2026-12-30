@@ -44,6 +44,10 @@ interface Props {
   updatedAt?: string | null;
   /** Presentaciones y búsquedas relacionadas: «Leche 1 litro», «Leche six pack». */
   related?: { slug: string; title: string }[];
+  /** Se escribió mal y se buscó lo corregido. */
+  correccion?: { escrita: string; usada: string } | null;
+  /** Buscar tal cual, sin corregir. */
+  literal?: boolean;
 }
 
 const {
@@ -65,6 +69,8 @@ const {
   catalogo = null,
   updatedAt = null,
   related = [],
+  correccion = null,
+  literal = false,
 } = Astro.props;
 
 const updatedLabel = updatedAt
@@ -118,7 +124,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
 {/* El color de cada tienda sale de su ficha. */}
 <style is:inline set:html={Object.keys(SELLOS).map((id) => `.store-pill.store-pill--${id}{${estiloSello(id)}}`).join('')}></style>
 
-    <main class="cat-page-container" id="cat-page-container" data-query={query} data-modo={esCategoria ? 'categoria' : undefined} data-city={city.id} data-initial-count={topOffers.length} data-api={esTienda ? '/api/tienda' : '/api/categoria'} data-orden={ordenInicial} data-seccion={catalogo && 'seccion' in catalogo ? catalogo.seccion : undefined} data-catalogo={catalogo?.id} data-total={total} data-pagina={paginaActual} data-ruta={catalogo?.ruta} data-vivo-pendiente={catalogo && !catalogo.vivoListo ? '1' : undefined}>
+    <main class="cat-page-container" id="cat-page-container" data-query={query} data-modo={esCategoria ? 'categoria' : undefined} data-literal={literal ? '1' : undefined} data-city={city.id} data-initial-count={topOffers.length} data-api={esTienda ? '/api/tienda' : '/api/categoria'} data-orden={ordenInicial} data-seccion={catalogo && 'seccion' in catalogo ? catalogo.seccion : undefined} data-catalogo={catalogo?.id} data-total={total} data-pagina={paginaActual} data-ruta={catalogo?.ruta} data-vivo-pendiente={catalogo && !catalogo.vivoListo ? '1' : undefined}>
       {/* ── Miga de pan (Breadcrumb) ─────────────────────────────────── */}
       <nav class="breadcrumb-nav" aria-label="Navegación de miga de pan">
         <ol class="breadcrumb-list">
@@ -160,6 +166,11 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
           ))}
         </nav>
       )}
+
+      <p class="correccion-note" id="cat-correccion" role="status" hidden={!correccion}>
+        Mostrando resultados de <strong id="cat-correccion-usada">{correccion?.usada}</strong>.{' '}
+        <a id="cat-correccion-tal" rel="nofollow" href={correccion ? `/search/?query=${encodeURIComponent(correccion.escrita)}&literal=1` : undefined}>Buscar «<span id="cat-correccion-escrita">{correccion?.escrita}</span>» tal cual</a>
+      </p>
 
       <p class="updated-note" id="cat-updated" hidden={!updatedLabel}>
         <span id="cat-updated-text">{updatedLabel && `Precios guardados: ${updatedLabel}`}</span>
@@ -732,6 +743,16 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         }
       }
 
+      // Solo cuando corrige el navegador; si ya corrigió el servidor, su aviso se queda.
+      function showCorreccion(correccion: { escrita: string; usada: string } | null | undefined) {
+        const note = document.getElementById('cat-correccion');
+        if (!note || !correccion) return;
+        document.getElementById('cat-correccion-usada')!.textContent = correccion.usada;
+        document.getElementById('cat-correccion-escrita')!.textContent = correccion.escrita;
+        (document.getElementById('cat-correccion-tal') as HTMLAnchorElement).href = `/search/?query=${encodeURIComponent(correccion.escrita)}&literal=1`;
+        note.hidden = false;
+      }
+
       function renderOffers(report: any) {
         showUpdated(report.updated_at);
         if (!grid) return;
@@ -1074,10 +1095,11 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         if (noResultsBox) noResultsBox.style.display = 'none';
 
         try {
-          const params = new URLSearchParams({ q, ciudad: c, ...(modoBusqueda ? { modo: modoBusqueda } : {}), ...(live ? { vivo: '1' } : {}) });
+          const params = new URLSearchParams({ q, ciudad: c, ...(modoBusqueda ? { modo: modoBusqueda } : {}), ...(live ? { vivo: '1' } : {}), ...(pageContainer?.dataset.literal ? { literal: '1' } : {}) });
           const res = await fetch(`/api/buscar?${params}`);
           if (!res.ok) throw new Error('Error al consultar precios en vivo');
           const report = await res.json();
+          showCorreccion(report.correccion);
           renderOffers(report);
         } catch (err) {
           console.warn('Error fetching live offers:', err);
@@ -1416,6 +1438,9 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       .filter-cat-link:hover, .filter-cat-link.is-actual { color: #0e6a45; }
       .filter-cat-link.is-actual { font-weight: 700; }
       .related-chip:hover, .related-chip:focus-visible { background: #eef7f2; }
+      .correccion-note { margin: 0 0 0.75rem; padding: 0.6rem 0.9rem; border-radius: 10px; background: #fef9e7; color: #44403c; font-size: 0.92rem; }
+      .correccion-note[hidden] { display: none; }
+      .correccion-note a { color: #0e6a45; font-weight: 600; }
       .updated-note { margin: 0 0 0.75rem; font-size: 0.82rem; color: #64748b; }
       .updated-note[hidden] { display: none; }
       .btn-live-now {

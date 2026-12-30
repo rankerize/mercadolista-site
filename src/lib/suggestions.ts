@@ -1,6 +1,7 @@
 import { categoriaPorDefecto, searchCollections } from './collectionTaxonomy';
 import { KEYWORD_COLLECTIONS } from './keywordCollections';
 import { stripAccents } from './normalize';
+import { aMedias, corregir } from './ortografia';
 
 export type SuggestionType = 'buscar' | 'coleccion' | 'categoria' | 'pagina';
 
@@ -29,6 +30,21 @@ function norm(text: string): string {
 export function getSuggestions(rawQuery: string): Suggestion[] {
   const query = rawQuery.trim().replace(/\s+/g, ' ');
   if (query.length < 2) return [];
+
+  // Con un error de escritura se sugiere lo corregido, y lo escrito queda de último por si estaba bien.
+  const corregida = aMedias(query) ? null : corregir(query);
+  if (corregida) {
+    const [buscar, ...resto] = sugerir(corregida);
+    return [
+      { ...buscar, sublabel: `¿Quisiste decir «${corregida}»?` },
+      ...resto.slice(0, MAX_SUGGESTIONS - 2),
+      { ...sugerir(query)[0], sublabel: 'Buscar tal cual', url: `/search/?query=${encodeURIComponent(query)}&literal=1` },
+    ];
+  }
+  return sugerir(query);
+}
+
+function sugerir(query: string): Suggestion[] {
 
   const q = norm(query);
   const suggestions: Suggestion[] = [

@@ -1,6 +1,7 @@
 ---
 import '../../styles/styles.css';
-import { getResults, logSearch } from '../../lib/searchCache';
+import { buscarCorregido, type Correccion } from '../../lib/busquedaCorregida';
+import { logSearch } from '../../lib/searchCache';
 import { searchKey } from '../../lib/searchKeys';
 import { findCity } from '../../lib/cities';
 import { porLoPedido } from '../../lib/grupo';
@@ -14,9 +15,10 @@ import PieSitio from '../../components/PieSitio.astro';
 const BASE = 'https://mercadolista.com';
 
 const rawQuery = Astro.url.searchParams.get('query') ?? Astro.url.searchParams.get('q') ?? '';
-const query = rawQuery.trim().replace(/\s+/g, ' ');
+const escrita = rawQuery.trim().replace(/\s+/g, ' ');
+const literal = Astro.url.searchParams.get('literal') === '1';
 
-if (query.length < 2) {
+if (escrita.length < 2) {
   return Astro.redirect('/', 302);
 }
 
@@ -27,8 +29,12 @@ let report: Record<string, any> | null = null;
 let updatedAt: string | null = null;
 let related: { slug: string; title: string }[] = [];
 let canonicalCollection: string | null = null;
+let correccion: Correccion | null = null;
+let query = escrita;
 try {
-  const result = await getResults(query, city, { timeoutMs: 4000 });
+  const result = await buscarCorregido(escrita, city, { timeoutMs: 4000, literal });
+  correccion = result.correccion;
+  query = correccion?.usada ?? escrita;
   report = result.report;
   updatedAt = result.updatedAt;
   related = result.variants;
@@ -81,6 +87,8 @@ const crumbs = [
       verdict={verdict}
       updatedAt={updatedAt}
       related={related}
+      correccion={correccion}
+      literal={literal}
     />
 
     <AddToListModal />

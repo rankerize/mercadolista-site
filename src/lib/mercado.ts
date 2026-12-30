@@ -8,7 +8,7 @@ import { normalize } from './normalize';
 const deClase = (...clases: string[]) => new Set(STORES.filter((s) => clases.includes(s.kind)).map((s) => s.id));
 
 const CATEGORIAS_DE_MERCADO =
-  /^\/categoria\/(alimentos-y-bebidas|aseo-y-limpieza|belleza-higiene-y-salud\/cuidado-del-cabello|mundo-bebe\/higiene-y-salud)(\/|$)/;
+  /^\/categoria\/(alimentos-y-bebidas|aseo-y-limpieza|belleza-higiene-y-salud\/cuidado-capilar\/shampoo-y-acondicionador|mundo-bebe\/higiene-y-salud)(\/|$)/;
 
 // Básicos que por sí solos no tienen una categoría sugerida.
 const BASICOS = new Set(['leche', 'aceite', 'tomate', 'cebolla', 'papa', 'fruta', 'verdura', 'jabon', 'yogur', 'yogurt']);
