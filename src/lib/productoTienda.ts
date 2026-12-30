@@ -28,6 +28,16 @@ export function rutaProducto(storeId: string, url: string): string | null {
   }
 }
 
+/** Con qué buscar un producto en su tienda, en orden: el nombre completo a veces no lo trae. */
+export function consultasDe(tipo: string, ruta: string, name: string): string[] {
+  // PriceSmart encuentra por el número del producto (último tramo de la ruta), no por el nombre.
+  if (tipo === 'pricesmart') return [ruta.split('/').pop()!];
+  const numero = tipo === 'homecenter' ? /\/product\/(\d+)/.exec(ruta)?.[1] : undefined;
+  // Sin números ni trozos sueltos («0 01», «L'Oréal»), que confunden al buscador de la tienda.
+  const palabras = name.split(/\s+/).filter((p) => /^\p{L}{4,}$/u.test(p));
+  return [...new Set([name, numero, palabras.slice(0, 3).join(' '), palabras[0]])].filter((q): q is string => !!q?.trim());
+}
+
 /**
  * Null si la tienda ya no lo vende o está agotado. Lanza error si la tienda no responde.
  * El nombre solo hace falta en Alkosto y Ktronix, que no se pueden consultar por dirección.
@@ -48,11 +58,12 @@ export async function precioActual(
   } else if (store.type === 'falabella') {
     hallado = parseFalabellaProduct(await fetchFalabella(limpia));
   } else {
-    // PriceSmart encuentra por el número del producto (último tramo de la ruta), no por el nombre.
-    const consulta = store.type === 'pricesmart' ? ruta.split('/').pop()! : name;
-    const [resultado] = await searchStores(consulta, city, 24, (id) => id === store_id);
-    if (resultado.error) throw new Error(resultado.error);
-    hallado = resultado.offers.find((o) => rutaProducto(store_id, o.url) === ruta);
+    for (const consulta of consultasDe(store.type, ruta, name)) {
+      const [resultado] = await searchStores(consulta, city, 24, (id) => id === store_id);
+      if (resultado.error) throw new Error(resultado.error);
+      hallado = resultado.offers.find((o) => rutaProducto(store_id, o.url) === ruta);
+      if (hallado) break;
+    }
   }
   return hallado
     ? { store_id, store_name: store.name, name: hallado.name, url: limpia, price: hallado.price }

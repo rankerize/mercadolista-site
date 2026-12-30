@@ -245,7 +245,9 @@ export async function searchCruzverde(
   city?: City,
   limit = 8
 ): Promise<Offer[]> {
-  const cleanQuery = query.trim().slice(0, 80);
+  // Responde error 400 a las consultas de más de 50 letras: se corta en una palabra completa.
+  const entera = query.trim();
+  const cleanQuery = entera.length > 50 ? entera.slice(0, 51).replace(/\s+\S*$/, '').slice(0, 50) : entera;
   if (!cleanQuery) return [];
 
   const deadline = Date.now() + TIMEOUT_MS;

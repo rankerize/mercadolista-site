@@ -388,3 +388,13 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Solución Aplicada o Workaround:** Ejecutar `npx vitest run --exclude ".claude/**"` para validar solo las pruebas del repositorio actual.
 * **Regla Preventiva:** Añadir `.claude/**` a `test.exclude` en la configuración de Vitest cuando se toque la configuración de pruebas, y limpiar worktrees que ya no se usen.
 * **Estado:** **abierto** (solo afecta entorno local cuando hay worktrees en `.claude/worktrees/`).
+
+---
+
+### ERR-034: Productos que no abrían en Mercado Lista
+* **Fecha:** 2026-12-29
+* **Síntoma / Mensaje Exacto:** las tarjetas de Homecenter, Falabella, Cruz Verde y PriceSmart no abrían nada, y 3 de 6 productos de Makro daban 404. En Cruz Verde, algunos avisos fallaban con «Cruz Verde: HTTP 400».
+* **Causa Raíz (Root Cause):** la página exigía código de barras, que esas tiendas no publican. Además, al sumar las tiendas nuevas al buscador no se sumaron a `src/lib/producto.ts`. Cruz Verde rechaza consultas de más de 50 letras.
+* **Solución Aplicada o Workaround:** página propia con la tienda y la ruta en la dirección, las tiendas que faltaban conectadas a la comparación y consultas a Cruz Verde de hasta 50 letras.
+* **Regla Preventiva:** al agregar una tienda, abrir dos de sus productos desde el buscador, no solo comprobar que aparecen.
+* **Estado:** resuelto.

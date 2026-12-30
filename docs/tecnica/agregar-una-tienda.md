@@ -38,6 +38,7 @@ Todo lo que el sitio dice de una tienda está en su ficha: `src/lib/fichasTienda
 
 ## Qué sigue siendo manual
 
+- **Comparación por código de barras,** si no usa VTEX ni Algolia: agregar su `id` a `POR_CODIGO` (`src/lib/producto.ts`) si su buscador encuentra por código, o a `SOLO_POR_NOMBRE` (`src/lib/enlaceProducto.ts`) si no. Luego, abrir dos de sus productos desde el buscador.
 - **Proceso diario del VPS:** hay que volver a compilarlo e instalarlo ([búsquedas guardadas](../BUSQUEDAS.md)). Mientras tanto, y siempre para una tienda que no vende en Bogotá, su página usa una muestra: unas 14 búsquedas, una vez al día (`leerMuestra` en `src/lib/tiendas.ts`). La primera visita después de publicar puede salir sin productos.
 - **Destacados del inicio:** la lista es fija (`EN_HOME` en `src/lib/tiendasHome.ts`).
 - **Catálogo propio:** copiarla y unir sus categorías ([catálogo](../CATALOGO_PROPIO.md)).

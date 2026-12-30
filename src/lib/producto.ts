@@ -1,20 +1,27 @@
 // Página de producto: un código de barras buscado en todas las tiendas que lo publican.
-// Falabella no publica el código, así que no entra. Ver docs/funciones/pagina-de-producto.md
+// Lo que no tiene código se lee solo en su tienda. Ver docs/funciones/pagina-de-producto.md
 import { claveEan } from './homePrecios';
 import type { City } from './types';
 import { ALGOLIA, algoliaEn, articulosVtex, limpiarNombre, VTEX, vtexEn, type Articulo } from './tiendasHome';
 import { parseAlgolia, queryAlgolia } from './providers/algolia';
 import { vtexHeaders } from './providers/vtex';
+import { atiende, searchStores, STORES } from './providers';
+import { SOLO_POR_NOMBRE, type Origen } from './enlaceProducto';
+import { consultasDe, precioActual, rutaProducto } from './productoTienda';
+import type { Offer } from './types';
 
 export interface PrecioProducto {
   tienda: string;
   nombre: string;
   precio: number;
   url: string;
+  /** Como lo llama esa tienda: varias solo se pueden volver a consultar por su nombre. */
+  titulo: string;
   /** Quien lo vende, si no es la propia tienda. */
   vendedor: string | null;
 }
 export interface Producto {
+  /** Vacío si la tienda no lo publica: entonces solo hay un precio. */
   ean: string;
   nombre: string;
   marca: string | null;
@@ -150,7 +157,7 @@ export function armarProducto(ean: string, halladas: EnUnaTienda[], fallaron: st
     seccion: enOrden.find((h) => h.seccion && !/^marcas?$/i.test(h.seccion))?.seccion ?? null,
     mercado: halladas.some((h) => h.mercado),
     precios: halladas
-      .flatMap((h) => (h.precio === null ? [] : [{ tienda: h.tienda, nombre: h.nombreTienda, precio: h.precio, url: h.url, vendedor: h.vendedor }]))
+      .flatMap((h) => (h.precio === null ? [] : [{ tienda: h.tienda, nombre: h.nombreTienda, precio: h.precio, url: h.url, titulo: h.nombre, vendedor: h.vendedor }]))
       .sort((a, b) => Number(!!a.vendedor) - Number(!!b.vendedor) || a.precio - b.precio),
     agotadas: halladas.filter((h) => h.precio === null).map((h) => h.nombreTienda),
     fallaron,
@@ -179,22 +186,104 @@ async function buscarSimilares(ean: string, halladas: EnUnaTienda[], city: City)
   return productos.length >= 3 ? { tienda: store.name, productos } : null;
 }
 
-async function consultar(ean: string, city: City): Promise<Producto | null> {
+// Publican el código y su buscador encuentra por él.
+const POR_CODIGO = ['farmatodo', 'lavaquita', 'elsuper'];
+const activas = (ids: string[], city: City) => STORES.filter((s) => ids.includes(s.id) && atiende(s, city.id));
+
+const deOferta = (o: Offer): EnUnaTienda => ({
+  tienda: o.store_id, nombreTienda: o.store_name, nombre: o.name.trim(), marca: o.brand, imagenes: o.image ? [o.image] : [],
+  datos: [], seccion: null, mercado: false, categoria: null, precio: o.price, url: o.url, vendedor: null,
+});
+
+async function ofertasDe(tienda: string, consulta: string, city: City): Promise<Offer[]> {
+  const [r] = await searchStores(consulta, city, 24, (id) => id === tienda);
+  if (r?.error) throw new Error(r.error);
+  return r?.offers ?? [];
+}
+
+async function enBuscador(tienda: string, consulta: string, ean: string, city: City): Promise<EnUnaTienda | null> {
+  const o = (await ofertasDe(tienda, consulta, city)).find((x) => claveEan(x.ean) === ean);
+  return o ? deOferta(o) : null;
+}
+
+/** El producto en la tienda de donde viene, y lo que esa tienda ofrece parecido. */
+async function enOrigen({ tienda, url }: Origen, nombre: string, city: City): Promise<{ hallado: EnUnaTienda | null; parecidos: Offer[] }> {
+  const store = STORES.find((s) => s.id === tienda);
+  const ruta = rutaProducto(tienda, url);
+  if (!store || !ruta || !atiende(store, city.id)) return { hallado: null, parecidos: [] };
+  let falla: unknown;
+  const ofertas = await ofertasDe(tienda, nombre, city).catch((e) => { falla = e; return [] as Offer[]; });
+  const esEl = (o: Offer) => rutaProducto(tienda, o.url) === ruta;
+  let oferta = ofertas.find(esEl);
+  const parecidos = ofertas.filter((o) => !esEl(o));
+  if (oferta) return { hallado: deOferta(oferta), parecidos };
+  // Estas se pueden leer por su dirección, aunque la búsqueda no lo haya traído.
+  if (['vtex', 'falabella', 'pricesmart'].includes(store.type)) {
+    const p = await precioActual({ store_id: tienda, url, name: nombre }, city);
+    if (p) {
+      return {
+        hallado: { ...deOferta({ store_id: tienda, store_name: store.name, name: p.name, brand: null, image: null, price: p.price, url: p.url } as Offer) },
+        parecidos,
+      };
+    }
+  } else {
+    if (falla) throw falla;
+    for (const consulta of consultasDe(store.type, ruta, nombre).slice(1)) {
+      const otras = await ofertasDe(tienda, consulta, city);
+      oferta = otras.find(esEl);
+      if (oferta) return { hallado: deOferta(oferta), parecidos: parecidos.length >= 3 ? parecidos : otras.filter((o) => !esEl(o)) };
+    }
+  }
+  return { hallado: null, parecidos };
+}
+
+async function consultarSinCodigo(origen: Origen, nombre: string, city: City): Promise<Producto | null> {
+  const { hallado, parecidos } = await conTope(enOrigen(origen, nombre, city), 2 * ESPERA_MS);
+  const producto = hallado && armarProducto('', [hallado], [], new Date());
+  if (!producto) return null;
+  const productos = parecidos
+    .filter((o) => o.image)
+    .slice(0, 8)
+    .map((o) => ({ ean: o.ean ?? '', nombre: o.name, marca: o.brand, imagen: o.image!, precio: o.price, url: o.url, categoria: '' }));
+  return { ...producto, similares: productos.length >= 3 ? { tienda: hallado.nombreTienda, productos } : null };
+}
+
+async function consultar(ean: string, city: City, origen: Origen | null, nombre: string): Promise<Producto | null> {
   const tiendas = [
-    ...vtexEn(city.id).map((s) => ({ s, leer: () => enVtex(s, ean, city) })),
+    ...vtexEn(city.id).filter((s) => !SOLO_POR_NOMBRE.includes(s.id)).map((s) => ({ s, leer: () => enVtex(s, ean, city) })),
     ...algoliaEn(city.id).map((s) => ({ s, leer: () => enAlgolia(s, ean) })),
+    ...activas(POR_CODIGO, city).map((s) => ({ s, leer: () => enBuscador(s.id, ean, ean, city) })),
+    ...activas(origen ? [origen.tienda] : [], city)
+      .filter((s) => SOLO_POR_NOMBRE.includes(s.id))
+      .map((s) => ({
+        s,
+        leer: async () => {
+          const { hallado } = await enOrigen(origen!, nombre, city);
+          return hallado;
+        },
+      })),
   ];
   const respuestas = await Promise.allSettled(tiendas.map((t) => conTope(t.leer(), ESPERA_MS)));
   const halladas = respuestas.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
   const fallaron = tiendas.filter((_, i) => respuestas[i].status === 'rejected').map((t) => t.s.name);
-  const producto = armarProducto(ean, halladas, fallaron, new Date());
-  if (!producto) {
+  if (!halladas.length) {
     // Si alguna no respondió, no se sabe si existe: no es lo mismo que «no está».
     if (fallaron.length) throw new Error(`sin respuesta de ${fallaron.join(', ')}`);
     return null;
   }
-  const similares = await conTope(buscarSimilares(ean, halladas, city), SIMILARES_MS).catch(() => null);
-  return { ...producto, similares };
+  // A estas solo se les puede preguntar cuando ya se sabe cómo se llama.
+  const faltan = activas(SOLO_POR_NOMBRE, city).filter((s) => !halladas.some((h) => h.tienda === s.id));
+  const [similares, ...porNombre] = await Promise.all([
+    conTope(buscarSimilares(ean, halladas, city), SIMILARES_MS).catch(() => null),
+    ...faltan.map((s) =>
+      conTope(enBuscador(s.id, halladas[0].nombre, ean, city), SIMILARES_MS).catch(() => {
+        if (!fallaron.includes(s.name)) fallaron.push(s.name);
+        return null;
+      })
+    ),
+  ]);
+  halladas.push(...porNombre.filter((h) => h !== null));
+  return { ...armarProducto(ean, halladas, fallaron, new Date())!, similares };
 }
 
 const GUARDAR_MS = 15 * 60_000;
@@ -202,7 +291,7 @@ const GUARDAR_CON_FALLAS_MS = 2 * 60_000;
 const MAX_GUARDADOS = 500;
 const guardados = new Map<string, { vence: number; datos: Promise<Producto | null> }>();
 
-// Cada página nueva consulta ocho tiendas. Los robots pueden recorrer miles: con este tope no hacen
+// Cada página nueva consulta muchas tiendas. Los robots pueden recorrer miles: con este tope no hacen
 // que las tiendas bloqueen al servidor y dejen sin precios a las personas.
 const POR_MINUTO = { robot: 10, persona: 60 };
 const ventana = { robot: { desde: 0, van: 0 }, persona: { desde: 0, van: 0 } };
@@ -218,12 +307,20 @@ export function hayCupo(quien: 'robot' | 'persona', ahora = Date.now()): boolean
 export const esRobot = (agente: string | null) => !agente || /bot|crawl|spider|slurp|externalhit|preview|curl|python|headless/i.test(agente);
 
 /** null: ninguna tienda lo publica. Lanza Ocupado si no hay cupo y Error si las tiendas no responden. */
-export async function buscarProducto(ean: string, city: City, agente: string | null): Promise<Producto | null> {
-  const key = `${city.id}:${ean}`;
+export async function buscarProducto(
+  ean: string | null,
+  city: City,
+  agente: string | null,
+  origen: Origen | null = null,
+  nombre = ''
+): Promise<Producto | null> {
+  if (!ean && !origen) return null;
+  const deDonde = origen && (!ean || SOLO_POR_NOMBRE.includes(origen.tienda)) ? origen : null;
+  const key = `${city.id}:${ean ?? ''}:${deDonde ? `${deDonde.tienda}${deDonde.url}` : ''}`;
   const hit = guardados.get(key);
   if (hit && hit.vence > Date.now()) return hit.datos;
   if (!hayCupo(esRobot(agente) ? 'robot' : 'persona')) throw new Ocupado();
-  const entrada = { vence: Date.now() + GUARDAR_MS, datos: consultar(ean, city) };
+  const entrada = { vence: Date.now() + GUARDAR_MS, datos: ean ? consultar(ean, city, deDonde, nombre) : consultarSinCodigo(deDonde!, nombre, city) };
   guardados.delete(key);
   guardados.set(key, entrada);
   while (guardados.size > MAX_GUARDADOS) guardados.delete(guardados.keys().next().value!);

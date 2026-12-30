@@ -24,11 +24,32 @@ export function slugNombre(nombre: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-/** null si no hay un código con el cual buscarlo en las demás tiendas. */
-export function enlaceProducto(codigo: unknown, nombre: string, ciudad = 'bogota'): string | null {
+/** De qué tienda viene el producto: permite abrirlo aunque ella no publique el código de barras. */
+export interface Origen {
+  tienda: string;
+  url: string;
+}
+
+/** Publican el código, pero su buscador no encuentra por él: hay que decir de dónde viene el producto. */
+export const SOLO_POR_NOMBRE = ['makro', 'canaveral', 'mercamio', 'pepeganga'];
+
+/** null si no hay código de barras ni tienda de origen con la cual encontrarlo. */
+export function enlaceProducto(codigo: unknown, nombre: string, ciudad = 'bogota', origen?: Origen | null): string | null {
   const ean = eanValido(codigo);
-  if (!ean) return null;
-  return `/producto/${[slugNombre(nombre), ean].filter(Boolean).join('-')}${ciudad === 'bogota' ? '' : `?ciudad=${encodeURIComponent(ciudad)}`}`;
+  const slug = slugNombre(nombre);
+  const datos = new URLSearchParams();
+  if (origen?.tienda && (!ean || SOLO_POR_NOMBRE.includes(origen.tienda))) {
+    try {
+      const { pathname } = new URL(origen.url);
+      if (pathname.length > 1) {
+        datos.set('tienda', origen.tienda);
+        datos.set('ruta', pathname);
+      }
+    } catch { /* sin dirección válida no hay origen */ }
+  }
+  if (!ean && !(slug && datos.has('ruta'))) return null;
+  if (ciudad !== 'bogota') datos.set('ciudad', ciudad);
+  return `/producto/${[slug, ean].filter(Boolean).join('-')}${datos.size ? `?${datos}` : ''}`;
 }
 
 export function eanDeRuta(ruta: string | undefined): string | null {

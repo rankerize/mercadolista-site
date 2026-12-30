@@ -12,6 +12,7 @@ import { eanDeRuta, enlaceProducto } from '../../lib/enlaceProducto';
 import { pesos, tiendasEn } from '../../lib/homePrecios';
 import { unitPrice } from '../../lib/normalize';
 import { STORES } from '../../lib/providers';
+import { rutaProducto } from '../../lib/productoTienda';
 import { buscarProducto, Ocupado, type Producto } from '../../lib/producto';
 import PieSitio from '../../components/PieSitio.astro';
 
@@ -19,15 +20,20 @@ const BASE = 'https://mercadolista.com';
 const ean = eanDeRuta(Astro.params.slug);
 const city = findCity(Astro.url.searchParams.get('ciudad'));
 const enBogota = city.id === 'bogota';
+// De qué tienda viene. Solo se acepta una ruta dentro del sitio de una tienda nuestra.
+const tiendaOrigen = STORES.find((s) => s.id === Astro.url.searchParams.get('tienda'));
+const urlOrigen = `${tiendaOrigen?.site}${Astro.url.searchParams.get('ruta') ?? ''}`;
+const origen = tiendaOrigen && rutaProducto(tiendaOrigen.id, urlOrigen) ? { tienda: tiendaOrigen.id, url: urlOrigen } : null;
+const nombreRuta = (Astro.params.slug ?? '').replace(ean ? /-?\d{8,14}$/ : /$^/, '').replaceAll('-', ' ');
 
 let p: Producto | null = null;
 let falla = false;
-if (ean) {
+if (ean || origen) {
   try {
-    p = await buscarProducto(ean, city, Astro.request.headers.get('user-agent'));
+    p = await buscarProducto(ean, city, Astro.request.headers.get('user-agent'), origen, nombreRuta);
   } catch (err) {
     falla = true;
-    if (!(err instanceof Ocupado)) console.error(`[producto] ${ean}:`, err instanceof Error ? err.message : err);
+    if (!(err instanceof Ocupado)) console.error(`[producto] ${ean ?? urlOrigen}:`, err instanceof Error ? err.message : err);
   }
 }
 if (falla) {
@@ -37,7 +43,9 @@ if (falla) {
 
 // Un enlace viejo o escrito a mano sirve igual, pero para los buscadores hay una sola dirección.
 // Si faltó una tienda, el nombre puede salir de otra: ahí se conserva la dirección visitada.
-const ruta = p && !p.fallaron.length ? enlaceProducto(p.ean, p.nombre)! : Astro.url.pathname;
+const ruta = p && !p.ean
+  ? enlaceProducto(null, p.nombre, 'bogota', origen)!
+  : p && !p.fallaron.length ? enlaceProducto(p.ean, p.nombre)! : Astro.url.pathname;
 const canonical = `${BASE}${ruta}`;
 
 const precios = p?.precios ?? [];
@@ -67,7 +75,7 @@ const oferta = (o: (typeof precios)[number]) => ({
 const schemas = p && mejor
   ? [
       {
-        '@context': 'https://schema.org', '@type': 'Product', name: p.nombre, image: p.imagenes, gtin: p.ean.padStart(13, '0'),
+        '@context': 'https://schema.org', '@type': 'Product', name: p.nombre, image: p.imagenes, ...(p.ean && { gtin: p.ean.padStart(13, '0') }),
         ...(p.marca ? { brand: { '@type': 'Brand', name: p.marca } } : {}),
         offers: {
           '@type': 'AggregateOffer', priceCurrency: 'COP', offerCount: precios.length,
@@ -168,7 +176,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
                   <p class="pdp-precio">{pesos(mejor.precio)}</p>
                   <p class="pdp-donde">
                     {comparables.length < 2
-                      ? `Solo lo encontramos en ${mejor.nombre}`
+                      ? p.ean ? `Solo lo encontramos en ${mejor.nombre}` : `Precio en ${mejor.nombre}`
                       : ahorro > 0
                         ? `El precio más bajo${p.fallaron.length ? ' que encontramos' : ''} está en ${empatadas}`
                         : `Mismo precio en ${empatadas}`}
@@ -181,7 +189,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
                     <button type="button" class="pdp-boton pdp-boton--claro" id="pdp-lista" data-name={p.nombre} data-store={mejor.nombre} data-price={mejor.precio} data-image={p.imagenes[0] ?? ''}>
                       Agregar a mi lista
                     </button>
-                    <button type="button" class="pdp-boton pdp-boton--claro btn-seguir" data-store-id={mejor.tienda} data-url={mejor.url} data-name={p.nombre} data-detalle={`${mejor.nombre} · ${pesos(mejor.precio)}`} data-ciudad={city.id}>
+                    <button type="button" class="pdp-boton pdp-boton--claro btn-seguir" data-store-id={mejor.tienda} data-url={mejor.url} data-name={mejor.titulo} data-detalle={`${mejor.nombre} · ${pesos(mejor.precio)}`} data-ciudad={city.id}>
                       Avísame si baja
                     </button>
                   </div>
@@ -224,8 +232,15 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
                 {!hora!.endsWith('.') && '.'}
                 {p.agotadas.length > 0 && ` Agotado en ${lista(p.agotadas)}.`}
                 {p.fallaron.length > 0 && ` No respondió: ${lista(p.fallaron)}.`}
-                {' '}Falabella no publica el código de barras, así que no la podemos comparar aquí.
+                {p.ean
+                  ? ' Falabella, Homecenter, Cruz Verde y PriceSmart no publican el código de barras, así que no las podemos comparar aquí.'
+                  : ` ${mejor!.nombre} no publica el código de barras de este producto, así que no podemos asegurar cuál es el mismo en otras tiendas.`}
               </p>
+              {!p.ean && (
+                <a class="pdp-boton pdp-boton--claro" style="margin-top:0.9rem" href={`/search/?query=${encodeURIComponent(p.nombre.split(/\s+/).slice(0, 4).join(' '))}`}>
+                  Buscar parecidos en otras tiendas
+                </a>
+              )}
             </section>
           </div>
 
@@ -244,7 +259,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
               <h2 id="pdp-similares">Otras opciones parecidas</h2>
               <ul class="pdp-parecidos">
                 {p.similares.productos.map((a) => {
-                  const interno = enlaceProducto(a.ean, a.nombre, city.id);
+                  const interno = enlaceProducto(a.ean, a.nombre, city.id, idSimilares ? { tienda: idSimilares, url: a.url } : null);
                   return (
                     <li>
                       <a href={interno ?? a.url} {...(interno ? {} : { target: '_blank', rel: 'noopener nofollow' })}>

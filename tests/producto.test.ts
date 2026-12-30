@@ -1,6 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { eanDeRuta, eanValido, enlaceProducto } from '../src/lib/enlaceProducto';
-import { armarProducto, esRobot, fichaTecnica, hayCupo, leerVtex } from '../src/lib/producto';
+import { armarProducto, buscarProducto, esRobot, fichaTecnica, hayCupo, leerVtex } from '../src/lib/producto';
+import { consultasDe } from '../src/lib/productoTienda';
+import { findCity } from '../src/lib/cities';
+import { searchCruzverde } from '../src/lib/providers/cruzverde';
+import { STORES } from '../src/lib/providers';
 
 const EAN = '7707284458406';
 const store = { id: 'jumbo', name: 'Jumbo', site: 'https://j.co' } as any;
@@ -46,4 +50,47 @@ it('los robots tienen un tope que no gasta el de las personas', () => {
   expect(hayCupo('persona', t)).toBe(true);
   expect(hayCupo('robot', t + 60_000)).toBe(true);
   expect([esRobot('Googlebot/2.1'), esRobot(null), esRobot('Mozilla/5.0 (iPhone)')]).toEqual([true, true, false]);
+});
+
+describe('productos sin código de barras', () => {
+  const url = 'https://www.homecenter.com.co/homecenter-co/product/582657/panel-tv/582657/';
+  it('la dirección dice de qué tienda viene', () => {
+    const href = enlaceProducto(null, 'Panel TV 55', 'cali', { tienda: 'homecenter', url })!;
+    const u = new URL(href, 'https://x.co');
+    expect(u.pathname).toBe('/producto/panel-tv-55');
+    expect(Object.fromEntries(u.searchParams)).toEqual({ tienda: 'homecenter', ruta: new URL(url).pathname, ciudad: 'cali' });
+    expect(enlaceProducto(null, 'Panel', 'bogota', { tienda: 'homecenter', url: 'nada' })).toBeNull();
+  });
+  it('con código solo la añade si la tienda no se puede consultar por él', () => {
+    expect(enlaceProducto(EAN, 'Café', 'bogota', { tienda: 'exito', url: 'https://www.exito.com/cafe/p' })).toBe(`/producto/cafe-${EAN}`);
+    expect(enlaceProducto(EAN, 'Café', 'bogota', { tienda: 'makro', url: 'https://www.makro.com.co/p/cafe' })).toContain('tienda=makro');
+  });
+  it('lee el producto en su tienda y rechaza direcciones de otro sitio', async () => {
+    const item = (id: string, n: string) => ({ productId: id, skuId: id, displayName: n, mediaUrls: ['https://m.co/a'], prices: [{ type: 'INTERNET', priceWithoutFormatting: 249900 }], url: `https://www.homecenter.com.co/homecenter-co/product/${id}/x/${id}/` });
+    const red = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(JSON.stringify({ data: { results: ['1', '2', '3', '4'].map((i) => item(i, `Panel ${i}`)) } })));
+    const bogota = findCity('bogota');
+    const p = await buscarProducto(null, bogota, 'Mozilla', { tienda: 'homecenter', url: item('2', '').url }, 'panel 2');
+    expect(p).toMatchObject({ ean: '', nombre: 'Panel 2', precios: [{ tienda: 'homecenter', precio: 249900 }] });
+    expect(p!.similares!.productos).toHaveLength(3);
+    red.mockClear();
+    expect(await buscarProducto(null, bogota, 'Mozilla', { tienda: 'homecenter', url: 'https://otro.co/a' }, 'panel')).toBeNull();
+    expect(red).not.toHaveBeenCalled();
+    red.mockRestore();
+  });
+  it('insiste con búsquedas más cortas', () => {
+    expect(consultasDe('cruzverde', '/x/COCV_1.html', 'gamabenceno 0 01 shampoo frasco x 60ml')).toEqual(['gamabenceno 0 01 shampoo frasco x 60ml', 'gamabenceno shampoo frasco', 'gamabenceno']);
+    expect(consultasDe('homecenter', '/homecenter-co/product/582657/panel/582657/', 'panel tv')).toContain('582657');
+    expect(consultasDe('pricesmart', '/es-co/producto/arroz/123', 'arroz')).toEqual(['123']);
+  });
+  it('Cruz Verde no recibe consultas de más de 50 letras', async () => {
+    const pedidas: string[] = [];
+    const red = vi.spyOn(globalThis, 'fetch').mockImplementation(async (u) => {
+      pedidas.push(String(u));
+      return new Response(JSON.stringify({ hits: [] }), { headers: { 'set-cookie': 'connect.sid=x; Path=/' } });
+    });
+    await searchCruzverde(STORES.find((s) => s.id === 'cruzverde') as any, 'Shampoo Anticaspa Laorem Limpieza Profunda Fco 400Ml').catch(() => {});
+    red.mockRestore();
+    const q = pedidas.map((u) => new URL(u).searchParams.get('q')).find(Boolean)!;
+    expect(q).toBe('Shampoo Anticaspa Laorem Limpieza Profunda Fco');
+  });
 });

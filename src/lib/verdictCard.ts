@@ -9,6 +9,7 @@ export interface CardOffer {
   store_name: string;
   url?: string;
   ean?: string | null;
+  store_id?: string;
 }
 
 export interface CardVerdict {

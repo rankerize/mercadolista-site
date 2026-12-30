@@ -12,10 +12,14 @@ Las fotos se pasan deslizando, arrastrando con el ratón, con las flechas o con 
 ## Cómo funciona
 
 1. Toma el código de barras del final de la dirección. El nombre es solo para leerla: si cambia, la página abre igual.
-2. Pregunta por ese código en Éxito, Carulla, Jumbo, Olímpica, D1, Easy, Alkosto y Ktronix a la vez.
+2. Pregunta por ese código a la vez en las tiendas de la ciudad que lo publican. Makro, Cañaveral, Mercamío y Pepe Ganga no se dejan buscar por código: se les pregunta por el nombre y se confirma que el código coincida.
 3. De cada tienda queda una oferta. Primero va lo que vende la propia tienda; lo de un vendedor externo se muestra al final, con su nombre, y no cuenta para «el precio más bajo».
 4. Las fotos y las características salen de la tienda que más publique. No se copian las descripciones: son texto de las tiendas.
 5. «Otras opciones parecidas» es lo más vendido de la misma sección en una de las tiendas.
+
+### Productos sin código de barras
+
+Falabella, Homecenter, Cruz Verde, PriceSmart y casi todo Tugó y Pepe Ganga no lo publican. Su página existe igual, con el precio de esa sola tienda, «Avísame si baja» y un botón para buscar parecidos en las demás. La dirección lleva la tienda y la ruta: `/producto/<nombre>?tienda=homecenter&ruta=/homecenter-co/product/…`. Solo se aceptan rutas del sitio de una tienda nuestra (`rutaProducto`). Si el nombre completo no lo encuentra, se prueba con búsquedas más cortas (`consultasDe`).
 
 La respuesta se guarda 15 minutos en memoria, o 2 si faltó algo.
 
@@ -32,9 +36,9 @@ El home, las categorías, la búsqueda y las colecciones, por la foto o el nombr
 
 ## Límites
 
-- **Falabella no publica el código de barras**, así que no entra en la comparación. Sus productos llevan directo a la tienda.
-- Los códigos internos de una tienda (empiezan por 2 o no pasan el dígito de control) no tienen página: el mismo número es otra cosa en cada una.
-- **Tope de consultas:** cada página nueva pregunta a ocho tiendas. Para que los buscadores no hagan que nos bloqueen, hay 10 páginas nuevas por minuto para robots y 60 para personas. Lo ya guardado no cuenta.
+- **Sin código de barras no hay comparación:** no se puede asegurar que sea el mismo producto en otra tienda.
+- Los códigos internos de una tienda (empiezan por 2 o no pasan el dígito de control) no sirven para comparar: el mismo número es otra cosa en cada una. Se tratan como productos sin código.
+- **Tope de consultas:** cada página nueva pregunta a muchas tiendas. Para que los buscadores no hagan que nos bloqueen, hay 10 páginas nuevas por minuto para robots y 60 para personas. Lo ya guardado no cuenta.
 - **Mapa del sitio:** `sitemap-productos.xml` solo lleva lo que venden dos o más cadenas distintas. Las demás páginas también se pueden indexar; los buscadores llegan a ellas por los enlaces. Ver [SEO](seo-medicion-y-legal.md).
 
 ## Archivos
