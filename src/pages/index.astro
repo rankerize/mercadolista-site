@@ -289,9 +289,10 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
       {vitrinas && vitrinas.iphone.length > 0 && (
         <HomeFichas
           id="iphone-18"
-          titulo="iPhone 18: cuánto cuesta en cada tienda"
-          nota={`Equipos nuevos vendidos por la propia tienda, en el color más barato. ${ciudad}, ${fechaVitrinas}.`}
-          grupos={[{ nombre: 'iPhone 18', fichas: vitrinas.iphone, verTodos: { texto: 'Buscar más iPhone 18', url: '/search/?query=iphone%2018' } }]}
+          titulo="iPhone 18"
+          enlace="/collection/iphone-18"
+          nota={`Nuevos, en el color más barato. ${ciudad}, ${fechaVitrinas}.`}
+          grupos={[{ nombre: 'iPhone 18', fichas: vitrinas.iphone, verTodos: { texto: 'Ver todos los iPhone 18', url: '/collection/iphone-18' } }]}
         />
       )}
       {vitrinas && (

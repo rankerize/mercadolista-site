@@ -9,10 +9,12 @@ import type { Ficha } from '../lib/vitrinasHome';
 interface Props {
   id: string;
   titulo: string;
+  /** Página a la que lleva el título. */
+  enlace?: string;
   nota: string;
   grupos: { nombre: string; verTodos: { texto: string; url: string }; fichas: Ficha[] }[];
 }
-const { id, titulo, nota, grupos } = Astro.props;
+const { id, titulo, enlace, nota, grupos } = Astro.props;
 const destino = (f: Ficha) => {
   const href = enlaceProducto(f.ean, f.nombre);
   return href ? { href } : { href: f.precios[0].url, target: '_blank', rel: 'noopener nofollow' };
@@ -20,7 +22,7 @@ const destino = (f: Ficha) => {
 ---
 
 <section class:list={['home-seccion', 'fichas']} id={id} aria-labelledby={`${id}-title`}>
-  <h2 id={`${id}-title`}>{titulo}</h2>
+  <h2 id={`${id}-title`}>{enlace ? <a href={enlace}>{titulo} <span aria-hidden="true">›</span></a> : titulo}</h2>
   <p class="home-nota">{nota}</p>
   {grupos.length > 1 && (
     <div class="fichas-filtros" role="group" aria-label="Elegir producto">
@@ -72,6 +74,9 @@ const destino = (f: Ficha) => {
 </script>
 
 <style>
+  .fichas h2 a { color: inherit; text-decoration: none; }
+  .fichas h2 a span { color: var(--pine); }
+  .fichas h2 a:hover { color: var(--pine); text-decoration: underline; text-underline-offset: 4px; }
   .fichas .fichas-tiendas { list-style: none; margin: 0; }
   .fichas-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
   .fichas-filtros button {
