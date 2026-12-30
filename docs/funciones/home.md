@@ -18,7 +18,7 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 | iPhone 18 y por categoría | Celulares, televisores, televisores de 32", portátiles, neveras y lavadoras | `src/components/HomeFichas.astro` |
 | Un mismo mercado | Total de 8 productos en cada tienda; se pueden quitar y poner | `src/components/HomeCanasta.astro` |
 | Destacados | Hasta 8 productos de cada una de las 9 tiendas | `src/components/HomePortales.astro` |
-| Productos por sección | El mismo producto en varias tiendas | `src/components/HomeVitrina.astro` |
+| El mismo producto, distinto precio | La tienda más barata, la más cara y el ahorro en pesos. Reemplazó la línea de puntos, que no se entendía | `src/components/HomeVitrina.astro` |
 
 La página es `src/pages/index.astro` y su comportamiento está en `src/scripts/app.ts`.
 
