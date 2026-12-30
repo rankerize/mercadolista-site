@@ -10,6 +10,12 @@ import { BAJADA_PORCENTAJE, PORCENTAJES } from '../lib/alertasLimites';
     <p class="modal-lead">Revisamos el precio cada mañana y te escribimos solo cuando se cumpla lo que elijas.</p>
     <p class="seguir-producto"><strong></strong><span></span></p>
     <div class="seguir-campos">
+      <fieldset class="seguir-condicion seguir-donde">
+        <legend class="modal-label">¿Dónde?</legend>
+        <label><input type="radio" name="donde" value="tienda" checked /><span>Solo en <strong class="seguir-tienda">esta tienda</strong></span></label>
+        <label><input type="radio" name="donde" value="todas" /><span>En cualquier tienda</span></label>
+        <small class="seguir-sin-codigo" hidden>Esta oferta no trae código de barras: solo se puede seguir en su tienda.</small>
+      </fieldset>
       <fieldset class="seguir-condicion">
         <legend class="modal-label">¿Cuándo te avisamos?</legend>
         <label>
@@ -52,6 +58,8 @@ import { BAJADA_PORCENTAJE, PORCENTAJES } from '../lib/alertasLimites';
   }
   .seguir-condicion input[type='text'] { width: 9rem; }
   .seguir-condicion small { color: var(--muted); }
+  /* Con tantas opciones no cabe en un celular: se desplaza por dentro. */
+  #seguir-modal .modal-card { max-height: calc(100dvh - 2rem); overflow-y: auto; }
   .seguir-producto { display: grid; gap: 0.2rem; margin: 0 0 1.25rem; }
   .seguir-producto span { color: var(--muted); font-size: 0.9rem; }
   .seguir-campos[hidden], .seguir-campos [hidden] { display: none; }
@@ -87,6 +95,8 @@ import { BAJADA_PORCENTAJE, PORCENTAJES } from '../lib/alertasLimites';
   const meta = form.querySelector<HTMLInputElement>('input[name="meta"]')!;
   const modoMeta = form.querySelector<HTMLInputElement>('input[value="meta"]')!;
   const modoPorcentaje = form.querySelector<HTMLInputElement>('input[value="porcentaje"]')!;
+  const enTienda = form.querySelector<HTMLInputElement>('input[value="tienda"]')!;
+  const enTodas = form.querySelector<HTMLInputElement>('input[value="todas"]')!;
   // Tocar un control elige su opción.
   porcentaje.addEventListener('change', () => { modoPorcentaje.checked = true; });
   meta.addEventListener('focus', () => { modoMeta.checked = true; });
@@ -136,6 +146,10 @@ import { BAJADA_PORCENTAJE, PORCENTAJES } from '../lib/alertasLimites';
     campos.hidden = false;
     modoPorcentaje.checked = true;
     meta.value = '';
+    enTienda.checked = true;
+    enTodas.disabled = !boton.dataset.ean;
+    form.querySelector<HTMLElement>('.seguir-sin-codigo')!.hidden = Boolean(boton.dataset.ean);
+    form.querySelector('.seguir-tienda')!.textContent = boton.dataset.detalle?.split(' · ')[0] || 'esta tienda';
     aplicarSesion();
     modal.classList.add('is-open');
     (correo.hidden ? enviar : correo).focus();
@@ -165,6 +179,8 @@ import { BAJADA_PORCENTAJE, PORCENTAJES } from '../lib/alertasLimites';
           email: correo.value,
           clave,
           idToken,
+          general: enTodas.checked,
+          ean: boton.dataset.ean,
           porcentaje: Number(porcentaje.value),
           meta: modoMeta.checked ? Number(meta.value.replace(/\D/g, '')) : null,
           consentimiento: Boolean(clave) || casilla.checked,
