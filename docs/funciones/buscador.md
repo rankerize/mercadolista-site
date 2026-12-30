@@ -57,6 +57,8 @@ Ordenar solo por precio ponía accesorios de primeros: una jarra en «nevera», 
 
 - Cuenta cómo **empieza** el título, saltando la marca y palabras como «combo» o «mini». Lo que va después de «para», «con» o «en» no dice qué es el producto.
 - «iPhone 15», «etapa 3» y «talla 4» exigen ese número pegado a la palabra. El 16e no es el 16.
+- «12 kilos» y «12 Kg» son lo mismo; una lavadora de otra capacidad pasa al grupo 1. Si no hay la pedida, el recuadro destaca la más cercana.
+- En «lavadora», la lavadora secadora va al grupo 2, salvo que se pida.
 - `OTRO_USO` manda atrás lo que se llama igual y es otra cosa (nevera de icopor, champú para alfombras), salvo que la búsqueda lo pida.
 - En aparatos de más de $300.000, lo que cuesta menos de la décima parte del precio típico pasa al grupo 1. En mercado no aplica.
 - Si lo escrito es una marca («Coca-Cola», «Apple»), el comienzo del título no cuenta.
@@ -72,7 +74,7 @@ El veredicto compara **un mismo producto** entre tiendas (mismo código de barra
 | Caso | Rótulo | Además |
 |---|---|---|
 | Nada en la lista cuesta menos | «Menor precio hoy» | |
-| Hay algo más barato y el producto está en varias tiendas | «Mismo producto, mejor precio» | Nombra el producto y enlaza el más barato |
+| Hay algo más barato y el producto está en varias tiendas | «Mejor producto, mejor precio» | Nombra el producto y enlaza el más barato |
 | Hay algo más barato y el producto es de una sola tienda | «Oferta destacada» | Igual |
 
 El recuadro se dibuja dos veces (en el servidor y en el navegador, al actualizar); las dos usan esa función.

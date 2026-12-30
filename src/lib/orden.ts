@@ -66,7 +66,8 @@ const CLASE: Record<string, string[]> = {
 // Se llaman igual pero son otra cosa. Van después, salvo que la búsqueda diga alguna de estas palabras.
 const OTRO_USO: Record<string, RegExp> = {
   nevera: /\b(portatil(es)?|icopor|thermopor|camping|playa|cava|cooler|plegable|medicamentos|maquillaje|juguete|termo|qty|qt|estra|igloo|coleman|tolybrands)\b/,
-  lavadora: /\b(brochas?|maquillaje|juguete|portatil(es)?|autos?|carros?)\b/,
+  // La lavadora secadora es otro aparato: cuesta más y no es lo que pide «lavadora».
+  lavadora: /\b(brochas?|maquillaje|juguete|portatil(es)?|autos?|carros?|secadora|lavasecadora|lava seca)\b/,
   microonda: /\b(juguete|sonido|ninos?|ninas?)\b/,
   celular: /\b(kids|juguete|infantil)\b/,
   aspiradora: /\b(infantil|juguete|carros?|autos?)\b/,
@@ -180,12 +181,41 @@ function otroNumero({ todas }: Pedido, titulo: string): boolean {
   });
 }
 
+const UNIDAD_KILO = /^(kg|kgs|kilos?)$/;
+
+const kilosPedidos = (todas: string[]) =>
+  todas.find((palabra, i) => /^\d+$/.test(palabra) && UNIDAD_KILO.test(todas[i + 1] ?? ''));
+
+const kilosDichos = (texto: string) =>
+  [...texto.matchAll(/(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:kg|kgs|kilos?)(?![a-z])/g)].map((m) => m[1]);
+
+/** «12 kilos» y «12 Kg» son lo mismo. null si no se pidieron kilos o el título no los dice. */
+function mismosKilos(todas: string[], texto: string): boolean | null {
+  const pedidos = kilosPedidos(todas);
+  if (!pedidos) return null;
+  const dichos = kilosDichos(texto);
+  return dichos.length ? dichos.includes(pedidos) : null;
+}
+
+/** De estas ofertas, las de capacidad más cercana a la pedida; todas si no se pidieron kilos. */
+export function deCapacidadCercana<T>(query: string, items: T[], nombre: (item: T) => string): T[] {
+  const pedidos = kilosPedidos(pedido(query).todas);
+  if (!pedidos) return items;
+  const lejos = items.map((item) =>
+    Math.min(...kilosDichos(normalize(nombre(item))).map((k) => Math.abs(Number(k.replace(',', '.')) - Number(pedidos)))));
+  const menor = Math.min(...lejos);
+  return Number.isFinite(menor) ? items.filter((_, i) => lejos[i] === menor) : items;
+}
+
 function completo(buscado: Pedido, offer: Nombre): boolean {
   const { todas } = buscado;
   const texto = normalize(`${offer.name} ${offer.brand || ''}`);
   if (otroNumero(buscado, texto)) return false;
   const titulo = new Set(palabras(texto).map(raiz));
+  const kilos = mismosKilos(todas, texto);
+  if (kilos === false) return false;
   return todas.every((palabra) => {
+    if (kilos && UNIDAD_KILO.test(palabra)) return true;
     if (/^\d+$/.test(palabra)) return new RegExp(`(?<![0-9])${palabra}(?![0-9])`).test(texto);
     return equivalentes(palabra).some((igual) => titulo.has(igual)) || (palabra.length >= 5 && texto.includes(raiz(palabra)));
   });

@@ -50,5 +50,5 @@ export function verdictCard(verdict: CardVerdict, offers: CardOffer[] = [], inco
     return { tag: 'MENOR PRECIO HOY', title: (!best && verdict.headline) || verdict.name, ...(best && { best }), cheaper: null };
   }
   // «El mejor precio está en…» sería falso aquí: se nombra el producto que se está comparando.
-  return { tag: verdict.same_product ? 'MISMO PRODUCTO, MEJOR PRECIO' : 'OFERTA DESTACADA', title: verdict.name, ...(best && { best }), cheaper };
+  return { tag: verdict.same_product ? 'MEJOR PRODUCTO, MEJOR PRECIO' : 'OFERTA DESTACADA', title: verdict.name, ...(best && { best }), cheaper };
 }

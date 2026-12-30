@@ -46,5 +46,5 @@ it('en la página 2 el recuadro no se anuncia como el menor precio', () => {
   const v = { price: 100, name: 'Arroz', same_product: true };
   const lista = [{ price: 150, name: 'Otro', store_name: 'Jumbo' }];
   expect(verdictCard(v, lista).tag).toBe('MENOR PRECIO HOY');
-  expect(verdictCard(v, lista, true)).toEqual({ tag: 'MISMO PRODUCTO, MEJOR PRECIO', title: 'Arroz', cheaper: null });
+  expect(verdictCard(v, lista, true)).toEqual({ tag: 'MEJOR PRODUCTO, MEJOR PRECIO', title: 'Arroz', cheaper: null });
 });

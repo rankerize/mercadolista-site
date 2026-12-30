@@ -1,7 +1,7 @@
 import type { Offer, StoreOutcome } from './types';
 import { categoryMatches, cop, nombraProducto, normalize, relevance, requiredMatchRatio, tokenMatches, tokens, unitPrice } from './normalize';
 import { buscaTelevisor, pertinente } from './pertinencia';
-import { grupos, type Grupo } from './orden';
+import { deCapacidadCercana, grupos, type Grupo } from './orden';
 import { findBestCategoryHelp } from './collectionTaxonomy';
 import { alternatesFor, cumpleTitulo, isAccessoryHead } from './categorySynonyms';
 
@@ -267,7 +267,9 @@ export function buildReport(query: string, outcomes: StoreOutcome[], mode: Match
   const grupoDe = new Map(strict.map((item, i) => [item, lugares[i]]));
   // El producto destacado sale de lo que se pidió, no de lo que solo lo menciona.
   const mejorGrupo = lugares.length > 0 ? Math.min(...lugares) : 0;
-  const pedidas = strict.filter((item) => grupoDe.get(item) === mejorGrupo);
+  const delGrupo = strict.filter((item) => grupoDe.get(item) === mejorGrupo);
+  // Sin la capacidad exacta, se destaca la más cercana y no la que esté en más tiendas.
+  const pedidas = deCapacidadCercana(query, delGrupo, (item) => item[0].name);
 
   const same = pedidas.length > 0 ? sameProduct(pedidas, buscaTelevisor(query)) : null;
   const winnerItem = same ? same[0] : (pedidas.length > 0 ? pickSingle([...pedidas]) : null);

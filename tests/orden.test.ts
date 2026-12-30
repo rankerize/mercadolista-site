@@ -160,3 +160,33 @@ describe('el resultado', () => {
     expect(soloLoPedido([])).toEqual([]);
   });
 });
+
+describe('lavadora con kilos', () => {
+  const titulos = [
+    'Lavadora/Secadora SAMSUNG Carga Frontal 12 Kilos WD12FG5B34BECO Blanca',
+    'Lavadora Samsung Carga Superior 13 Kilos Wa70f13e4cco Gris',
+    'Lavadora Samsung Carga Superior 12 Kg Gris',
+    'Lavadora Samsung Carga Superior 17 Kilos Gris',
+  ];
+  const ofertas = titulos.map((name) => ({ name, brand: 'Samsung', price: 1_500_000 }));
+
+  it('deja la secadora al final y reconoce «12 Kg» como 12 kilos', () => {
+    expect(grupos('lavadora samsung 12 kilos', ofertas)).toEqual([2, 1, 0, 1]);
+  });
+
+  it('sin 12 kilos exactos destaca la capacidad más cercana', () => {
+    const filas: Offer[] = ([['13', 1_400_000, 'a'], ['17', 1_600_000, 'exito'], ['17', 1_600_000, 'carulla']] as const)
+      .map(([kilos, price, store], i) => ({
+        ...oferta([`Lavadora Samsung Carga Superior ${kilos} Kilos`, price, 'Samsung'], i, store),
+        ean: kilos === '17' ? '8806095000017' : '8806095000013',
+      }));
+    const informe = buildReport('lavadora samsung 12 kilos', filas.map((o) => ({
+      store_id: o.store_id, store_name: o.store_name, offers: [o], ok: true,
+    })) as any);
+    expect(informe.verdict.name).toContain('13 Kilos');
+  });
+
+  it('si se pide lavadora secadora, sí es lo buscado', () => {
+    expect(grupos('lavadora secadora samsung 12 kg', ofertas)[0]).toBe(0);
+  });
+});

@@ -12,7 +12,7 @@ describe('verdictCard', () => {
 
   it('si hay algo más barato, nombra el producto comparado y señala el otro', () => {
     const card = verdictCard(verdict, [offer(4000, 'Arroz Carulla'), offer(3410), offer(4550)]);
-    expect(card.tag).toBe('MISMO PRODUCTO, MEJOR PRECIO');
+    expect(card.tag).toBe('MEJOR PRODUCTO, MEJOR PRECIO');
     expect(card.title).toBe(verdict.name);
     expect(card.cheaper).toEqual(offer(3410));
   });
