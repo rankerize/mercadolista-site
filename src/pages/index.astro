@@ -289,23 +289,24 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
       {vitrinas && vitrinas.iphone.length > 0 && (
         <HomeFichas
           id="iphone-18"
-          titulo="iPhone 18: cuánto cuesta en cada tienda"
-          nota={`Equipos nuevos vendidos por la propia tienda, en el color más barato. ${ciudad}, ${fechaVitrinas}.`}
-          grupos={[{ nombre: 'iPhone 18', fichas: vitrinas.iphone, verTodos: { texto: 'Buscar más iPhone 18', url: '/search/?query=iphone%2018' } }]}
+          titulo="iPhone 18"
+          enlace="/collection/iphone-18"
+          nota={`Nuevos, en el color más barato. ${ciudad}, ${fechaVitrinas}.`}
+          grupos={[{ nombre: 'iPhone 18', fichas: vitrinas.iphone, verTodos: { texto: 'Ver todos los iPhone 18', url: '/collection/iphone-18' } }]}
         />
       )}
       {vitrinas && (
         <HomeFichas
           id="por-categoria"
-          titulo="Celulares, televisores y más: entra directo al producto"
-          nota={`Toca una tienda para ir directo al producto. Precios de ${ciudad}, ${fechaVitrinas}.`}
+          titulo="Explora tecnología y electrodomésticos"
+          nota={`Elige una categoría y mira en qué tienda cuesta menos. ${ciudad}, ${fechaVitrinas}.`}
           grupos={[
             { nombre: 'Celulares', fichas: vitrinas.celulares, verTodos: { texto: 'Ver todos los celulares', url: '/categoria/tecnologia/telefonia/celulares-y-telefonos' } },
             { nombre: 'Televisores', fichas: vitrinas.televisores, verTodos: { texto: 'Ver todos los televisores', url: '/categoria/tecnologia/televisores-y-video' } },
-            { nombre: 'Televisores 32"', fichas: vitrinas.tv32, verTodos: { texto: 'Buscar más televisores de 32"', url: '/search/?query=televisor%2032%20pulgadas' } },
+            { nombre: 'Televisores 32"', fichas: vitrinas.tv32, verTodos: { texto: 'Ver todos los de 32"', url: '/search/?query=televisor%2032%20pulgadas' } },
             { nombre: 'Portátiles', fichas: vitrinas.portatiles, verTodos: { texto: 'Ver todos los computadores', url: '/categoria/tecnologia/computadores' } },
-            { nombre: 'Neveras', fichas: vitrinas.neveras, verTodos: { texto: 'Buscar más neveras', url: '/search/?query=nevera' } },
-            { nombre: 'Lavadoras', fichas: vitrinas.lavadoras, verTodos: { texto: 'Buscar más lavadoras', url: '/search/?query=lavadora' } },
+            { nombre: 'Neveras', fichas: vitrinas.neveras, verTodos: { texto: 'Ver todas las neveras', url: '/categoria/electrohogar/linea-blanca/refrigeracion/neveras' } },
+            { nombre: 'Lavadoras', fichas: vitrinas.lavadoras, verTodos: { texto: 'Ver todas las lavadoras', url: '/categoria/electrohogar/linea-blanca/lavado/lavadoras' } },
           ].filter((g) => g.fichas.length > 0)}
         />
       )}

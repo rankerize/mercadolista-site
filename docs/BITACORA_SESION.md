@@ -406,3 +406,14 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 2. Claude: revisar la actualización diaria del VPS del 2026-12-30, la primera automática con las 31 tiendas.
 3. César: `GEMINI_API_KEY` en Hostinger, cambiar la clave de Resend, confirmar el código de AdSense y decir si el permiso de las tiendas incluye los logos.
 4. Pocos productos todavía: juguetes para perros, peces y aceites para carro.
+
+## 2026-12-30 — Textos del inicio más claros y AdSense
+
+- **Inicio:** «El desayuno perfecto al mejor precio», con lo del desayuno primero; «Ofertas del día» sin flechas (se arrastran); «El mismo producto, distinto precio» dice el ahorro en pesos en vez de una línea de puntos; «iPhone 18» lleva a `/collection/iphone-18`; «Explora tecnología y electrodomésticos» con categorías en foto y botón a cada una.
+- **Celular:** los títulos nuevos van en una sola línea.
+- **Precios:** se compararon 54 productos de tecnología con las tiendas; 52 iguales y 2 con un cambio de Olímpica posterior a la lectura del día.
+- **AdSense:** la metaetiqueta y `ads.txt` están en línea. César solicita la revisión.
+
+**Pendientes**
+1. César: solicitar la revisión en AdSense y mirar el inicio en un teléfono real.
+2. Revisar la pasada de las 4 a. m. del VPS y decidir si el tope sube de 600 a 1.000 páginas.

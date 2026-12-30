@@ -11,14 +11,14 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 | Ofertas del día | Franja con lo que el inicio ya compara y cuesta al menos 5 % menos que en la tienda más cara, primero las mayores rebajas (`src/lib/ofertasHome.ts`). El porcentaje es entre tiendas, no un descuento de la tienda. Con la tienda más barata y cuánto menos cuestan. En celular van debajo del buscador, con el título centrado, y también se mueven solas; se devuelven arrastrando con el dedo | `src/components/HomeOfertas.astro` |
 | Portada | Título y buscador con cuatro pestañas, centrados | `src/pages/index.astro` |
 | Tiendas | Dos filas en sentidos contrarios con las tiendas de la ciudad elegida (salen de las [fichas](../tecnica/agregar-una-tienda.md)) | `src/components/HomeTiendas.astro` |
-| Mercado básico | 14 básicos (leche, huevos, pan…): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
+| El desayuno perfecto (mercado básico) | 14 básicos, primero los del desayuno (`desayunoPrimero`): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
 | Fila de categorías | Las 17 categorías grandes en una sola fila, después de los básicos | `src/components/HomeDepartamentos.astro` |
 | Categorías | Un carrusel por departamento con sus subcategorías, que avanza solo. Va al final: se ven 5 y un botón muestra los demás. Se eligen en `src/lib/categoriasHome.ts`; la foto se guarda con `node scripts/foto-categoria.mjs <departamento/ruta> <foto>` | `src/components/HomeCategorias.astro` |
 | Filas deslizables | Básicos, iPhone, celulares y destacados de cada tienda van en una sola fila, con flechas, arrastrando o con el dedo | `src/components/Fila.astro` |
-| iPhone 18 y por categoría | Celulares, televisores, televisores de 32", portátiles, neveras y lavadoras | `src/components/HomeFichas.astro` |
+| iPhone 18 y «Explora tecnología y electrodomésticos» | El título del iPhone lleva a `/collection/iphone-18`. Seis categorías con foto que cambian los productos, y un botón hacia la categoría completa | `src/components/HomeFichas.astro` |
 | Un mismo mercado | Total de 8 productos en cada tienda; se pueden quitar y poner | `src/components/HomeCanasta.astro` |
 | Destacados | Hasta 8 productos de cada una de las 9 tiendas | `src/components/HomePortales.astro` |
-| Productos por sección | El mismo producto en varias tiendas | `src/components/HomeVitrina.astro` |
+| El mismo producto, distinto precio | La tienda más barata, la más cara y el ahorro en pesos. Reemplazó la línea de puntos, que no se entendía | `src/components/HomeVitrina.astro` |
 
 La página es `src/pages/index.astro` y su comportamiento está en `src/scripts/app.ts`.
 
@@ -51,7 +51,7 @@ Las cuatro renovaciones van **una tras otra**. Todas a la vez hacían que las ti
 
 ## Carruseles de la portada
 
-Se mueven solo con `transform` en CSS; las reglas comunes están en `HomeTiendas.astro` (`.carrusel`). Siempre se mueven, por decisión de César: sin botón de pausa y sin detenerse con el ratón. Solo paran mientras se arrastran o se recorren con el teclado. Las ofertas se devuelven o adelantan con las flechas, arrastrando o con dos dedos en el panel táctil; al soltar siguen solas. Con «reducir movimiento» quedan quietos y se deslizan. Las copias que cierran la vuelta llevan `aria-hidden` y `tabindex="-1"`.
+Se mueven solo con `transform` en CSS; las reglas comunes están en `HomeTiendas.astro` (`.carrusel`). Siempre se mueven, por decisión de César: sin botón de pausa y sin detenerse con el ratón. Solo paran mientras se arrastran o se recorren con el teclado. Las ofertas se devuelven o adelantan arrastrando o con dos dedos en el panel táctil; al soltar siguen solas. No llevan flechas, por decisión de César (2026-12-30); las categorías sí. Con «reducir movimiento» quedan quietos y se deslizan. Las copias que cierran la vuelta llevan `aria-hidden` y `tabindex="-1"`.
 
 ## Distintivos de tienda
 
