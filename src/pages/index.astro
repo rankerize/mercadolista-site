@@ -19,6 +19,7 @@ import HomeVitrina from '../components/HomeVitrina.astro';
 import HomePortales from '../components/HomePortales.astro';
 import HomeBasicos from '../components/HomeBasicos.astro';
 import HomeFichas from '../components/HomeFichas.astro';
+import HomeSemana from '../components/HomeSemana.astro';
 import HomePeluditos from '../components/HomePeluditos.astro';
 import { peluditosHome } from '../lib/peluditosHome';
 import { basicosHome } from '../lib/basicosHome';
@@ -27,7 +28,7 @@ import { tiendasEn } from '../lib/tiendas';
 import { SELLOS } from '../lib/sellosTienda';
 import { portalesHome } from '../lib/portalesHome';
 import { VITRINAS, vitrinasHome } from '../lib/vitrinasHome';
-import { mezclarOfertas } from '../lib/ofertasHome';
+import { mejoresPorTienda, mezclarOfertas } from '../lib/ofertasHome';
 import { comparable, preciosHome, TIENDAS_HOME } from '../lib/homePrecios';
 import PieSitio from '../components/PieSitio.astro';
 
@@ -59,6 +60,15 @@ const ofertas = mezclarOfertas([
   ...vitrina.map((g) => g.productos),
   [...(datos?.productos.values() ?? [])].filter((p) => !enVitrina.has(p.ean) && !(vitrinas?.iphone.length && /^iPhone 18/.test(p.nombre))),
   ...(vitrinas ? VITRINAS.map((id) => vitrinas[id]) : []),
+]);
+// Ofertas de la semana: suma los destacados de cada tienda que otra también vende.
+const semana = mejoresPorTienda([
+  ...(datos?.productos.values() ?? []),
+  ...(vitrinas ? VITRINAS.flatMap((id) => vitrinas[id]) : []),
+  ...portales.flatMap((portal) => portal.productos.filter((d) => d.otras?.length).map((d) => ({
+    ean: d.ean, nombre: d.nombre, imagen: d.imagen,
+    precios: [{ tienda: portal.id, nombre: portal.nombre, precio: d.precio, url: d.url }, ...d.otras!].sort((a, b) => a.precio - b.precio),
+  }))),
 ]);
 const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))].join(' y ');
 ---
@@ -332,6 +342,7 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
         </div>
       </section>
 
+      {semana.length > 3 && <HomeSemana ofertas={semana} ciudad={ciudad} ciudadId={conPrecios} />}
       {peluditos.length > 3 && <HomePeluditos productos={peluditos} />}
       <ShareModal />
       <AddToListModal />

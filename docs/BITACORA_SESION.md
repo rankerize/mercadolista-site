@@ -6,6 +6,11 @@
 
 ---
 
+## 2026-12-30 — «Ofertas de la semana» en el inicio
+
+- Carrusel lento de 10 ofertas antes de «Para mis Peluditos»: la mejor de cada tienda con datos para comparar.
+- Sin consultas nuevas a las tiendas. Probado en local antes de publicar.
+
 ## 2026-12-30 — «Para mis Peluditos» en el inicio
 
 - Bloque nuevo al final del inicio con mascotas del catálogo propio comparadas entre cadenas (`src/lib/peluditosHome.ts`).
