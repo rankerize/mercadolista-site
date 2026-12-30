@@ -5,6 +5,8 @@ import { correoDeSesion, getAdminDb } from '../../../lib/firebaseAdmin';
 import { enviarCorreo, siteUrl } from '../../../lib/email';
 import { correoValido, hashToken, idSuscriptor, nuevoToken } from '../../../lib/alertas';
 import { BAJADA_PORCENTAJE, MAX_SEGUIDOS, PORCENTAJES } from '../../../lib/alertasLimites';
+import { claveEan } from '../../../lib/homePrecios';
+import { masBaratoEntreTiendas } from '../../../lib/producto';
 import { precioActual, rutaProducto, type ProductoTienda } from '../../../lib/productoTienda';
 import {
   COLECCION_SEGUIMIENTOS,
@@ -61,11 +63,24 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const { price, ...datos } = hallado;
-  if (meta && meta >= price) {
-    const hoy = price.toLocaleString('es-CO');
-    return json({ ok: false, error: `Hoy cuesta $ ${hoy}. Escribe un precio menor.` }, 422);
+  const general = body.general === true;
+  const ean = general ? claveEan(body.ean) : '';
+  let base = price;
+  let donde = '';
+  if (general) {
+    const sinCodigo = 'No pudimos confirmar que sea el mismo producto en otras tiendas. Síguelo solo en esta.';
+    if (ean.length < 8) return json({ ok: false, error: sinCodigo }, 422);
+    const entre = await masBaratoEntreTiendas(ean, ciudad, { tienda: store_id, url }, name).catch(() => null);
+    // El código llega del navegador: solo sirve si esta tienda también lo tiene con ese código.
+    if (!entre?.precios.some((p) => p.tienda === store_id)) return json({ ok: false, error: sinCodigo }, 422);
+    base = entre.mejor.precio;
+    donde = ` en ${entre.mejor.nombre}`;
   }
-  const producto: Seguido = { ...datos, city: ciudad.id, base: price, porcentaje, meta };
+  if (meta && meta >= base) {
+    const hoy = base.toLocaleString('es-CO');
+    return json({ ok: false, error: `Hoy está a $ ${hoy}${donde}. Escribe un precio menor.` }, 422);
+  }
+  const producto: Seguido = { ...datos, city: ciudad.id, base, porcentaje, meta, general, ean: ean || null };
   const nuevo: Seguidos = { [idProducto(producto)]: producto };
 
   try {

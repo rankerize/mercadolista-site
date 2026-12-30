@@ -7,6 +7,8 @@ vi.mock('../src/lib/productoTienda', async (original) => ({
   precioActual: (...a: unknown[]) => precioActual(...a),
 }));
 
+const masBarato = vi.fn();
+vi.mock('../src/lib/producto', () => ({ masBaratoEntreTiendas: (...a: unknown[]) => masBarato(...a) }));
 import { colecciones } from './firestoreFalso';
 import { rutaProducto } from '../src/lib/productoTienda';
 import { bajoLoSuficiente, claveCorreo } from '../src/lib/seguimiento';
@@ -209,6 +211,29 @@ describe('condición elegida', () => {
     expect(bajoLoSuficiente(10_000, 9_500, { meta: 9_500 })).toBe(true);
     expect(bajoLoSuficiente(10_000, 9_501, { meta: 9_500 })).toBe(false);
     expect(bajoLoSuficiente(9_500, 9_500, { meta: 9_500 })).toBe(false);
+  });
+});
+
+describe('en cualquier tienda', () => {
+  const sesion = { idToken: 'sesion:ana@example.com', general: true, ean: '7701234567890' };
+  const en = (tienda: string, precio: number) => ({ tienda, nombre: tienda.toUpperCase(), precio, url: `https://${tienda}.test/p` });
+  const hay = (...precios: ReturnType<typeof en>[]) => masBarato.mockResolvedValue({ mejor: precios[0], precios });
+
+  it('parte del precio más bajo y avisa nombrando la tienda donde bajó', async () => {
+    hay(en('jumbo', 9000), en('d1', 10000));
+    await pedir('leche', sesion);
+    expect(Object.values<any>([...docs.values()][0].productos)[0]).toMatchObject({ base: 9000, general: true });
+    hay(en('exito', 6000), en('d1', 10000));
+    await correr();
+    expect(correos).toHaveLength(1);
+    expect(correos[0].text).toContain('EXITO');
+    expect(correos[0].text).toContain('https://exito.test/p');
+  });
+
+  it('no acepta un código que la tienda elegida no tiene', async () => {
+    hay(en('jumbo', 9000));
+    const { body } = await pedir('leche', sesion);
+    expect(body.ok).toBe(false);
   });
 });
 

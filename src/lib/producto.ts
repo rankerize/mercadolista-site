@@ -286,6 +286,19 @@ async function consultar(ean: string, city: City, origen: Origen | null, nombre:
   return { ...armarProducto(ean, halladas, fallaron, new Date())!, similares };
 }
 
+/** El precio más bajo del mismo código entre las tiendas. Primero lo que vende la propia tienda. */
+export async function masBaratoEntreTiendas(
+  ean: string,
+  city: City,
+  origen: Origen,
+  nombre: string,
+): Promise<{ mejor: PrecioProducto; precios: PrecioProducto[] } | null> {
+  const producto = await consultar(ean, city, SOLO_POR_NOMBRE.includes(origen.tienda) ? origen : null, nombre);
+  const precios = producto?.precios ?? [];
+  // Vienen ordenados: lo propio de menor a mayor y luego lo de otros vendedores.
+  return precios.length ? { mejor: precios[0], precios } : null;
+}
+
 const GUARDAR_MS = 15 * 60_000;
 const GUARDAR_CON_FALLAS_MS = 2 * 60_000;
 const MAX_GUARDADOS = 500;

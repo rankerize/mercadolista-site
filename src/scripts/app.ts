@@ -369,6 +369,7 @@ function followButton(offer: any): HTMLButtonElement {
   btn.type = 'button';
   Object.assign(btn.dataset, {
     storeId: offer.store_id,
+    ean: offer.ean ?? '',
     url: offer.url,
     name: offer.name,
     detalle: `${offer.store_name} · ${money(offer.price)}`,

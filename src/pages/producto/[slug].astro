@@ -189,7 +189,7 @@ const json = (s: unknown) => JSON.stringify(s).replace(/</g, '\\u003c');
                     <button type="button" class="pdp-boton pdp-boton--claro" id="pdp-lista" data-name={p.nombre} data-store={mejor.nombre} data-price={mejor.precio} data-image={p.imagenes[0] ?? ''}>
                       Agregar a mi lista
                     </button>
-                    <button type="button" class="pdp-boton pdp-boton--claro btn-seguir" data-store-id={mejor.tienda} data-url={mejor.url} data-name={mejor.titulo} data-detalle={`${mejor.nombre} · ${pesos(mejor.precio)}`} data-ciudad={city.id}>
+                    <button type="button" class="pdp-boton pdp-boton--claro btn-seguir" data-store-id={mejor.tienda} data-ean={producto.ean} data-url={mejor.url} data-name={mejor.titulo} data-detalle={`${mejor.nombre} · ${pesos(mejor.precio)}`} data-ciudad={city.id}>
                       Avísame si baja
                     </button>
                   </div>

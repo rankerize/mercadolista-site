@@ -3,6 +3,7 @@ import { findCity } from '../../../lib/cities';
 import { getAdminDb } from '../../../lib/firebaseAdmin';
 import { MAX_POR_LOTE, enviarLote, siteUrl } from '../../../lib/email';
 import { tokensIguales } from '../../../lib/alertas';
+import { masBaratoEntreTiendas } from '../../../lib/producto';
 import { precioActual } from '../../../lib/productoTienda';
 import {
   COLECCION_SEGUIMIENTOS,
@@ -32,16 +33,22 @@ export const POST: APIRoute = async ({ request }) => {
     const productosDe = (d: (typeof snap.docs)[number]) => Object.entries((d.get('productos') ?? {}) as Seguidos);
 
     // Cada producto se consulta una sola vez por ciudad aunque lo sigan muchas personas.
-    const llave = (id: string, p: Seguido) => `${id}|${p.city}`;
+    const llave = (id: string, p: Seguido) => `${p.general ? `todas|${p.ean}` : id}|${p.city}`;
     const unicos = [...new Map(snap.docs.flatMap(productosDe).map(([id, p]) => [llave(id, p), p]))];
-    const precios = new Map<string, number>();
+    const precios = new Map<string, { precio: number; donde?: Bajada['donde'] }>();
     let sinPrecio = 0;
     for (let i = 0; i < unicos.length; i += PRODUCTOS_A_LA_VEZ) {
       await Promise.all(
         unicos.slice(i, i + PRODUCTOS_A_LA_VEZ).map(async ([k, p]) => {
-          const hallado = await precioActual(p, findCity(p.city)).catch(() => null);
+          const ciudad = findCity(p.city);
+          const hallado = await (p.general
+            ? masBaratoEntreTiendas(p.ean!, ciudad, { tienda: p.store_id, url: p.url }, p.name).then(
+                (r) => r && { precio: r.mejor.precio, donde: { store_name: r.mejor.nombre, url: r.mejor.url } },
+              )
+            : precioActual(p, ciudad).then((r) => r && { precio: r.price })
+          ).catch(() => null);
           // Agotado o tienda caída: se sigue y se revisa mañana.
-          if (hallado) precios.set(k, hallado.price);
+          if (hallado) precios.set(k, hallado);
           else sinPrecio++;
         })
       );
@@ -49,8 +56,10 @@ export const POST: APIRoute = async ({ request }) => {
 
     const pendientes = snap.docs.flatMap((doc) => {
       const bajadas: Bajada[] = productosDe(doc).flatMap(([id, producto]) => {
-        const actual = precios.get(llave(id, producto));
-        return actual && bajoLoSuficiente(producto.base, actual, producto) ? [{ id, producto, actual }] : [];
+        const hoy = precios.get(llave(id, producto));
+        return hoy && bajoLoSuficiente(producto.base, hoy.precio, producto)
+          ? [{ id, producto, actual: hoy.precio, donde: hoy.donde }]
+          : [];
       });
       if (bajadas.length === 0) return [];
       const urlBaja = `${siteUrl()}/alertas?baja=${doc.get('tokenBaja')}`;
