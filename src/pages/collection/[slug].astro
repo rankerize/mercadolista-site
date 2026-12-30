@@ -3,6 +3,7 @@ import '../../styles/styles.css';
 import { getResults, findCached, logSearch, FRESH_HOURS } from '../../lib/searchCache';
 import { searchKey, slugToQuery } from '../../lib/searchKeys';
 import { findCity } from '../../lib/cities';
+import { porLoPedido } from '../../lib/grupo';
 import { contenidoColeccion } from '../../lib/guiasColecciones';
 import { getKeywordCollection } from '../../lib/keywordCollections';
 import Nav from '../../components/Nav.astro';
@@ -60,7 +61,7 @@ if (collection) {
 }
 
 const verdict = report?.verdict ?? null;
-const offers = [...(report?.offers ?? [])].sort((a, b) => (a.price || 0) - (b.price || 0));
+const offers = [...(report?.offers ?? [])].sort(porLoPedido);
 
 const crumbs = [
   { name: 'Inicio', item: BASE },

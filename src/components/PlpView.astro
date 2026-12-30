@@ -103,7 +103,9 @@ const fechaPrecios = catalogo?.fecha
   : null;
 
 const storeNames = Object.keys(storeCounts).sort();
-const ordenInicial = esTienda ? 'ahorro' : 'price-asc';
+// En una búsqueda lo más barato suele ser un accesorio: va primero lo que se pidió.
+const porPedido = !esTienda && !esCategoria && !catalogo;
+const ordenInicial = esTienda ? 'ahorro' : porPedido ? 'pedido' : 'price-asc';
 const textoSeo = contenidoSeo ?? (rutaGuia ? contenidoCategoria(rutaGuia, nombre, storeNames) : null);
 const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - brandCounts[a]);
 
@@ -200,7 +202,8 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         <div class="mobile-chip-select-wrap">
           <select id="mobile-sort-select" class="mobile-chip-select" aria-label="Ordenar productos">
             {esTienda && <option value="ahorro" selected>Donde más ahorras</option>}
-            <option value="price-asc" selected={!esTienda}>⚡ Más baratos</option>
+            {porPedido && <option value="pedido" selected>⚡ Lo que buscaste</option>}
+            <option value="price-asc" selected={ordenInicial === 'price-asc'}>{porPedido ? 'Más baratos' : '⚡ Más baratos'}</option>
             <option value="price-desc">Mayor precio</option>
             <option value="discount-desc">Mayor descuento %</option>
             <option value="name-asc">Nombre A-Z</option>
@@ -442,7 +445,8 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
               <label for="sort-select" class="sort-label">Ordenar:</label>
               <select id="sort-select" class="sort-select">
                 {esTienda && <option value="ahorro" selected>Donde más ahorras</option>}
-                <option value="price-asc" selected={!esTienda}>Precio: Menor a Mayor{!esTienda && ' (Recomendado)'}</option>
+                {porPedido && <option value="pedido" selected>Lo que buscaste, más barato primero</option>}
+                <option value="price-asc" selected={ordenInicial === 'price-asc'}>Precio: Menor a Mayor{ordenInicial === 'price-asc' && ' (Recomendado)'}</option>
                 <option value="price-desc">Precio: Mayor a Menor</option>
                 <option value="discount-desc">Mayor Descuento %</option>
                 <option value="name-asc">Nombre: A - Z</option>
@@ -489,6 +493,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
                   data-brand={brand}
                   data-price={o.price}
                   data-discount={discountPct}
+                  data-grupo={o.grupo || undefined}
                   data-name={o.name}
                   role="listitem"
                 >
@@ -502,6 +507,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
                     {isWinner && (
                       <span class="winner-mini-badge">★ Menor precio</span>
                     )}
+                    {o.grupo === 2 && <span class="related-pill">Relacionado</span>}
                   </div>
 
                   <div class="card-thumb-wrap">
@@ -610,6 +616,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       import { escapeHtml } from '../lib/normalize';
       import { enlaceProducto } from '../lib/enlaceProducto';
       import { verdictCard } from '../lib/verdictCard';
+      import { porLoPedido } from '../lib/grupo';
       import { leerPagina, pagerHtml, tituloPagina } from '../lib/paginacion';
 
       // Contenedor principal con metadatos
@@ -725,7 +732,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         showUpdated(report.updated_at);
         if (!grid) return;
         const rawOffers = report.offers || [];
-        const sorted = [...rawOffers].sort((a: any, b: any) => (a.price || 0) - (b.price || 0));
+        const sorted = [...rawOffers].sort(porLoPedido);
         const topOffers = sorted.slice(0, 200);
 
         // Actualizar contadores
@@ -890,6 +897,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
             data-brand="${escapeHtml(brand)}"
             data-price="${o.price}"
             data-discount="${discountPct}"
+            data-grupo="${Number(o.grupo) || 0}"
             data-name="${escapeHtml(o.name)}"
             role="listitem"
           >
@@ -897,6 +905,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
               <span class="${storePillClass}">${escapeHtml(o.store_name)}</span>
               ${hasDiscount && discountPct > 0 ? `<span class="discount-pill">-${discountPct}%</span>` : ''}
               ${isWinner ? `<span class="winner-mini-badge">★ Menor precio</span>` : ''}
+              ${o.grupo === 2 ? `<span class="related-pill">Relacionado</span>` : ''}
             </div>
 
             <div class="card-thumb-wrap">
@@ -1162,6 +1171,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
           const nameA = (a.dataset.name || '').toLowerCase();
           const nameB = (b.dataset.name || '').toLowerCase();
 
+          if (sortVal === 'pedido') return porLoPedido({ grupo: Number(a.dataset.grupo || 0), price: priceA }, { grupo: Number(b.dataset.grupo || 0), price: priceB });
           if (sortVal === 'price-asc') return priceA - priceB;
           if (sortVal === 'price-desc') return priceB - priceA;
           if (sortVal === 'discount-desc') return discB - discA;
@@ -2165,6 +2175,15 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         font-weight: 700;
         color: #0e6a45;
         background: #d1fae5;
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+      }
+
+      .related-pill {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #57534e;
+        background: #f5f0e6;
         padding: 0.2rem 0.5rem;
         border-radius: 999px;
       }

@@ -276,6 +276,15 @@ export function reportFromOffers(
     error: store.error,
   }));
   // Primero la regla y después el recorte, para no gastar el cupo en ofertas que no van.
-  const offers = all.length > MAX_SHOWN ? spreadByStore(relevantOffers(query, byStore(all), mode)) : all;
-  return buildReport(query, byStore(offers), mode);
+  if (all.length <= MAX_SHOWN) return buildReport(query, byStore(all), mode);
+  const previo = buildReport(query, byStore(all), mode);
+  const grupoDe = new Map<string, number>(previo.offers.map((offer: any) => [offerKey(offer), offer.grupo]));
+  const pertinentes = reportOffers(previo, byStore(all));
+  // Lo que se pidió ocupa el cupo primero: las fundas, por baratas, dejaban fuera a los celulares.
+  const elegidas: Offer[] = [];
+  for (const grupo of [0, 1, 2]) {
+    const suyas = pertinentes.filter((offer) => grupoDe.get(offerKey(offer)) === grupo);
+    elegidas.push(...spreadByStore(suyas, MAX_SHOWN - elegidas.length));
+  }
+  return buildReport(query, byStore(elegidas), mode);
 }

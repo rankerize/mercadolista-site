@@ -24,6 +24,27 @@ El botón «Actualizar precios» salta lo guardado y consulta en vivo (`vivo=1`)
 - Se descarta la marca que se llama como lo buscado («pan» no trae harina P.A.N.) si otras marcas venden productos que empiezan así (`sinMarcaHomonima`).
 - Se descartan accesorios («funda para iPhone» no es un iPhone).
 - Hay equivalencias como televisor y TV, en `src/lib/normalize.ts`.
+- En televisores manda el tamaño escrito en pulgadas, no el modelo: «32S55» es de 32 (`src/lib/pertinencia.ts`).
+
+### Qué sale primero
+
+Ordenar solo por precio ponía accesorios de primeros: una jarra en «nevera», una funda en «iPhone 15». En búsquedas y colecciones, `src/lib/orden.ts` da un grupo a cada oferta y el precio ordena dentro de cada uno:
+
+| Grupo | Qué es | Ejemplo en «iPhone 15» |
+|---|---|---|
+| 0 | Lo que se pidió | iPhone 15 128 GB |
+| 1 | El producto, pero le falta algo de lo escrito o cuesta demasiado poco | iPhone 14 |
+| 2 | Solo lo menciona; la tarjeta dice «Relacionado» | Funda para iPhone 15 |
+
+- Cuenta cómo **empieza** el título, saltando la marca y palabras como «combo» o «mini». Lo que va después de «para», «con» o «en» no dice qué es el producto.
+- «iPhone 15», «etapa 3» y «talla 4» exigen ese número pegado a la palabra. El 16e no es el 16.
+- `OTRO_USO` manda atrás lo que se llama igual y es otra cosa (nevera de icopor, champú para alfombras), salvo que la búsqueda lo pida.
+- En aparatos de más de $300.000, lo que cuesta menos de la décima parte del precio típico pasa al grupo 1. En mercado no aplica.
+- Si lo escrito es una marca («Coca-Cola», «Apple»), el comienzo del título no cuenta.
+- Nada se borra. Quien elija «Precio: Menor a Mayor» ve el orden de antes.
+- El recuadro destacado y el cupo de 120 ofertas usan primero el grupo 0.
+
+Las páginas de categoría y de tienda no cambian: tienen sus propias reglas. Para agregar un caso, añádalo a `tests/orden.test.ts` y ajuste las listas de `orden.ts`.
 
 ### El recuadro lateral de las PLP
 
@@ -49,10 +70,11 @@ Se abre la primera categoría sugerida (`categoriaPorDefecto` en `src/lib/collec
 |---|---|
 | Página de resultados | `src/pages/search/index.astro`, `src/components/PlpView.astro` |
 | Rutas | `src/pages/api/buscar.ts`, `src/pages/api/sugerencias.ts` |
+| Qué sale primero | `src/lib/orden.ts` (servidor), `src/lib/grupo.ts` (también en el navegador) |
 | Sugerencias | `src/lib/suggestions.ts`, `src/scripts/navSuggest.ts` |
 | Precios con tarjeta de la tienda | `src/lib/payments.ts` |
 
-**Pruebas:** `tests/comparador.test.ts`, `tests/searchCache.test.ts`, `tests/categoriaPorDefecto.test.ts` y `tests/verdictCard.test.ts`.
+**Pruebas:** `tests/comparador.test.ts`, `tests/searchCache.test.ts`, `tests/categoriaPorDefecto.test.ts`, `tests/orden.test.ts` y `tests/verdictCard.test.ts`.
 
 ## Límites
 

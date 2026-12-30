@@ -3,6 +3,7 @@ import '../../styles/styles.css';
 import { getResults, logSearch } from '../../lib/searchCache';
 import { searchKey } from '../../lib/searchKeys';
 import { findCity } from '../../lib/cities';
+import { porLoPedido } from '../../lib/grupo';
 import Nav from '../../components/Nav.astro';
 import AddToListModal from '../../components/AddToListModal.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
@@ -39,7 +40,7 @@ try {
 logSearch(query, city.id, report?.offers?.length ?? 0, 'busqueda', Astro.request.headers.get('user-agent'));
 
 const verdict = report?.verdict ?? null;
-const offers = [...(report?.offers ?? [])].sort((a, b) => (a.price || 0) - (b.price || 0));
+const offers = [...(report?.offers ?? [])].sort(porLoPedido);
 
 const searchUrl = `${BASE}/search/?query=${encodeURIComponent(query)}`;
 const crumbs = [

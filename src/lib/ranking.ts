@@ -1,10 +1,11 @@
 import type { Offer, StoreOutcome } from './types';
 import { categoryMatches, cop, nombraProducto, normalize, relevance, requiredMatchRatio, tokenMatches, tokens, unitPrice } from './normalize';
 import { buscaTelevisor, pertinente } from './pertinencia';
+import { grupos, type Grupo } from './orden';
 import { findBestCategoryHelp } from './collectionTaxonomy';
 import { alternatesFor, isAccessoryHead } from './categorySynonyms';
 
-function offerPayload(offer: Offer, score: number, categoryHit: boolean): Record<string, any> {
+function offerPayload(offer: Offer, score: number, categoryHit: boolean, grupo: Grupo = 0): Record<string, any> {
   const measured = unitPrice(offer.name, offer.price);
   return {
     store_id: offer.store_id,
@@ -19,6 +20,8 @@ function offerPayload(offer: Offer, score: number, categoryHit: boolean): Record
     ean: offer.ean,
     relevance: Number(score.toFixed(2)),
     category_match: categoryHit,
+    // 0 es lo que se pidió; lo demás va después aunque cueste menos (`orden.ts`).
+    grupo,
     unit_price: measured ? measured.amount : null,
     unit_label: measured ? measured.per : null,
     payment_label: offer.payment_label,
@@ -248,10 +251,18 @@ export function buildReport(query: string, outcomes: StoreOutcome[], mode: Match
     if (strict.length === 0) strict = scored.filter((item) => item[1] > 0);
   }
 
-  const same = strict.length > 0 ? sameProduct(strict, buscaTelevisor(query)) : null;
-  const winnerItem = same ? same[0] : (strict.length > 0 ? pickSingle(strict) : null);
+  // Las páginas de categoría ya filtran con sus propias reglas y no se reordenan.
+  const lugares = mode === 'search' ? grupos(query, strict.map((item) => item[0])) : strict.map((): Grupo => 0);
+  const grupoDe = new Map(strict.map((item, i) => [item, lugares[i]]));
+  // El producto destacado sale de lo que se pidió, no de lo que solo lo menciona.
+  const mejorGrupo = lugares.length > 0 ? Math.min(...lugares) : 0;
+  const pedidas = strict.filter((item) => grupoDe.get(item) === mejorGrupo);
+
+  const same = pedidas.length > 0 ? sameProduct(pedidas, buscaTelevisor(query)) : null;
+  const winnerItem = same ? same[0] : (pedidas.length > 0 ? pickSingle([...pedidas]) : null);
 
   const offersSorted = [...strict].sort((a, b) => {
+    if (grupoDe.get(a) !== grupoDe.get(b)) return grupoDe.get(a)! - grupoDe.get(b)!;
     if (a[0].price !== b[0].price) return a[0].price - b[0].price;
     return b[1] - a[1];
   });
@@ -263,7 +274,7 @@ export function buildReport(query: string, outcomes: StoreOutcome[], mode: Match
       ? [...same].sort((a, b) => b[0].name.length - a[0].name.length)[0][0]
       : winner;
 
-    const [headline, detail] = verdictCopy(winner, same, strict);
+    const [headline, detail] = verdictCopy(winner, same, pedidas);
     verdict = {
       store_id: winner.store_id,
       store_name: winner.store_name,
@@ -301,7 +312,7 @@ export function buildReport(query: string, outcomes: StoreOutcome[], mode: Match
     verdict,
     same_product: samePayload,
     category_suggestion: categoryHelp,
-    offers: offersSorted.map(([offer, score, categoryHit]) => offerPayload(offer, score, categoryHit)),
+    offers: offersSorted.map((item) => offerPayload(...item, grupoDe.get(item))),
     stores: outcomes.map((outcome) => ({
       id: outcome.store_id,
       name: outcome.store_name,

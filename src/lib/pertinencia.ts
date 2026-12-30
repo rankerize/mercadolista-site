@@ -34,5 +34,9 @@ export function pertinente(query: string, offer: Pick<Offer, 'name' | 'brand'>):
   if (!EMPIEZA_COMO_TV.test(name) && COSA_PARA_TV.test(name)) return false;
   // «televisor 55»: el número son las pulgadas, y uno de 50 no sirve.
   const pulgadas = q.match(/(?<![\w.,])(2[4-9]|[3-9]\d)(?![\w.,])/)?.[1];
-  return !pulgadas || new RegExp(`(?<![0-9])${pulgadas}(?![0-9])`).test(name);
+  if (!pulgadas) return true;
+  // «iFFALCON 32 Pulgadas … 32S55» es de 32: si el título dice el tamaño, manda sobre el modelo.
+  const dichas = [...name.matchAll(/(?<![\w.,])(\d{2})\s*(?:"|''|”|″|pulgadas?\b|pulg\b)/g)].map((hallado) => hallado[1]);
+  if (dichas.length) return dichas.includes(pulgadas);
+  return new RegExp(`(?<![0-9])${pulgadas}(?![0-9])`).test(name);
 }
