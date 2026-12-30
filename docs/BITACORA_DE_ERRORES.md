@@ -417,4 +417,15 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Causa Raíz (Root Cause):** la categoría busca por su nombre completo, y los nombres dobles casi no aparecen en los títulos de las tiendas.
 * **Solución Aplicada o Workaround:** término corto en `QUERY_OVERRIDES` para cinco categorías; en otras, el inicio enlaza a una subcategoría con más productos.
 * **Regla Preventiva:** antes de enlazar una categoría desde el inicio, abrirla y contar sus productos. Que responda 200 no basta.
-* **Estado:** mitigado. Se corrigieron las del inicio; las demás categorías con nombre doble no se revisaron.
+* **Estado:** mitigado. Las del inicio se corrigieron aquí; otras 16, en ERR-037.
+
+---
+
+### ERR-037: Categorías sin ningún producto por su nombre
+* **Fecha:** 2026-12-29 (en producción)
+* **Componente:** Categorías / Búsqueda
+* **Síntoma / Mensaje Exacto:** «No encontramos resultados con los filtros actuales» en 17 de las 574 categorías con búsqueda guardada, como «Diluyentes, Solventes y Limpiadores» o «Rodados para niños».
+* **Causa Raíz (Root Cause):** la categoría se busca con su nombre completo y exige la mitad de las palabras en el título. Ningún producto se llama «diluyente solvente», y las tiendas de Colombia no dicen «rodados» ni «pastelones».
+* **Solución Aplicada o Workaround:** grupos de términos en `src/lib/categorySynonyms.ts` para 16 de ellas. «Jiu jitsu» sigue vacía: ninguna tienda consultada vende esos productos.
+* **Regla Preventiva:** al agregar categorías, comprobar que muestren productos. Si el nombre junta varias cosas, darle un grupo.
+* **Estado:** corregido en el código; falta publicarlo e instalar las reglas nuevas en el proceso del VPS.

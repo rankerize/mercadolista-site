@@ -18,6 +18,15 @@ En este orden:
 
 Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el sustantivo principal: en «zapatos para tenis», «zapatos». Los sinónimos están en `src/lib/categorySynonyms.ts`.
 
+### Grupos de términos
+
+Algunas categorías juntan varias cosas («Diluyentes, solventes y limpiadores») o usan un nombre que las tiendas no usan («Rodados para niños»). Buscadas tal cual, quedan vacías. Para esas, `categorySynonyms.ts` tiene un `grupo` con dos partes:
+
+1. **Los términos que se buscan:** thinner, varsol, disolvente… Cada uno es una consulta más a todas las tiendas, así que van seis como máximo.
+2. **Cómo debe llamarse el producto:** deja fuera lo que las tiendas devuelven de más. «Adoquín» es también un corte de carne, y «correa smartwatch» trae relojes.
+
+Al agregar un grupo, sumar su caso a `tests/gruposCategoria.test.ts`. El proceso de las 4 a. m. usa las mismas reglas, pero lleva su propia copia: hay que recompilarlo e instalarlo en el VPS ([Búsquedas guardadas](busquedas-guardadas.md)). Mientras no se haga, la página muestra solo lo guardado que cumpla la regla nueva, que puede ser un producto.
+
 ## Título, texto y preguntas frecuentes
 
 - Cada página tiene un solo H1, el del encabezado móvil de `PlpView.astro`. En escritorio se oculta a la vista y el título visible es un párrafo de la barra lateral. Lleva solo el nombre («Consolas Nintendo»): «Precios de» y «en Colombia» van en el título y la meta para Google.
