@@ -207,8 +207,11 @@ const drawerDepartments = getDrawerDepartments();
 <script>
   import { initCameraSearch } from '../scripts/cameraSearch';
   import { initNavSuggest } from '../scripts/navSuggest';
+  import { initNavCuenta } from '../scripts/navCuenta';
 
   initNavSuggest();
+  // En el inicio la cuenta la maneja app.ts.
+  if (window.location.pathname !== '/') initNavCuenta();
 
   const camModal = initCameraSearch({
     onSearchSelected: (query) => {
