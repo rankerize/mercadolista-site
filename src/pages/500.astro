@@ -1,0 +1,31 @@
+---
+// Página para cuando algo falla. Sin ella la respuesta sale vacía y los celulares la ofrecen como descarga.
+// No usa el menú ni otros componentes: si el error está en uno de ellos, esta debe abrir igual.
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Algo falló · Mercado Lista</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f7f4; color: #1c1917; font-family: Outfit, system-ui, sans-serif; }
+      main { max-width: 26rem; padding: 2rem 1.25rem; text-align: center; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.6rem; }
+      p { margin: 0 0 1.5rem; line-height: 1.5; }
+      a { display: inline-block; margin: 0.25rem; padding: 0.8rem 1.4rem; border: 1px solid #0e6a45; border-radius: 999px; background: #0e6a45; color: #fff; font-weight: 600; text-decoration: none; }
+      a.claro { background: #fff; color: #0e6a45; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>No pudimos abrir esta página</h1>
+      <p>El problema es nuestro. Intenta de nuevo en un momento o busca otro producto.</p>
+      <a href="">Intentar de nuevo</a>
+      <a class="claro" href="/">Ir al inicio</a>
+    </main>
+  </body>
+</html>
