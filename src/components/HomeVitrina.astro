@@ -106,4 +106,14 @@ const { grupos, fecha, ciudad } = Astro.props;
   }
   .vitrina-linea i:last-child { background: var(--pine); }
   .vitrina-hasta { color: var(--muted); font-size: var(--t-chica); line-height: 1.35; }
+  @media (max-width: 680px) {
+    .vitrina-lista a { padding: 0.7rem 0.6rem; border-radius: 14px; }
+    .vitrina-lista img { height: 92px; }
+    .vitrina-nombre { margin: 0.5rem 0 0.3rem; font-size: var(--t-chica); line-height: 1.3; }
+    .vitrina-precio { font-size: 1.0625rem; }
+    .vitrina-tienda { gap: 0.25rem; margin-top: 0.35rem; font-size: 0.75rem; }
+    .vitrina-lista :global(.sello) { --lado: 18px !important; }
+    .vitrina-linea { margin-top: 0.5rem; }
+    .vitrina-hasta { font-size: 0.75rem; }
+  }
 </style>

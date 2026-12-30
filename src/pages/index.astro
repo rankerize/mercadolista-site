@@ -13,6 +13,7 @@ import AssistantChatWidget from '../components/AssistantChatWidget.astro';
 import HomeOfertas from '../components/HomeOfertas.astro';
 import HomeTiendas from '../components/HomeTiendas.astro';
 import HomeCategorias from '../components/HomeCategorias.astro';
+import HomeDepartamentos from '../components/HomeDepartamentos.astro';
 import HomeCanasta from '../components/HomeCanasta.astro';
 import HomeVitrina from '../components/HomeVitrina.astro';
 import HomePortales from '../components/HomePortales.astro';
@@ -284,7 +285,7 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
         <p class="home-aviso">Los precios destacados del inicio son de {ciudad}. Aún no los tenemos para {elegida.name}, pero el buscador sí consulta tu ciudad.</p>
       )}
       {basicos && <HomeBasicos basicos={basicos.basicos} fecha={fechaCorta(basicos.medido_en)} ciudad={ciudad} />}
-      <HomeCategorias />
+      <HomeDepartamentos />
       {vitrinas && vitrinas.iphone.length > 0 && (
         <HomeFichas
           id="iphone-18"
@@ -311,6 +312,8 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
       {datos && canasta.length > 3 && <HomeCanasta productos={canasta} fecha={datos.fecha} ciudad={ciudad} />}
       {portales.length > 0 && <HomePortales portales={portales} ciudad={ciudad} />}
       {datos && vitrina.length > 0 && <HomeVitrina grupos={vitrina} fecha={datos.fecha} ciudad={ciudad} />}
+
+      <HomeCategorias />
 
       <section class="home-dos">
         <div>

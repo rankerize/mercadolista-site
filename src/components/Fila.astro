@@ -1,5 +1,5 @@
 ---
-// Una sola fila que se desliza: con el dedo, con dos dedos en el panel táctil o con las flechas.
+// Una sola fila que se desliza: con el dedo, arrastrando con el ratón, con dos dedos en el panel táctil o con las flechas.
 // El contenido es una <ul>; cada <li> es una tarjeta de ancho --tarjeta.
 interface Props { nombre: string; tarjeta?: string }
 const { nombre, tarjeta = 'clamp(205px, 23%, 270px)' } = Astro.props;
@@ -24,6 +24,31 @@ const { nombre, tarjeta = 'clamp(205px, 23%, 270px)' } = Astro.props;
       const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       lista.scrollBy({ left: Number(b.dataset.paso) * lista.clientWidth * 0.8, behavior: suave ? 'smooth' : 'auto' });
     }));
+    // Arrastre con el ratón; el dedo ya la desliza sin ayuda.
+    let desde: { x: number; scroll: number } | null = null;
+    let arrastro = false;
+    lista.addEventListener('dragstart', (e) => e.preventDefault());
+    lista.addEventListener('pointerdown', (e) => {
+      arrastro = false;
+      if (e.pointerType === 'mouse' && e.button === 0) desde = { x: e.clientX, scroll: lista.scrollLeft };
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!desde) return;
+      const px = e.clientX - desde.x;
+      if (!arrastro && Math.abs(px) < 6) return;
+      arrastro = true;
+      lista.classList.add('fila-agarrada');
+      lista.scrollLeft = desde.scroll - px;
+    });
+    const soltar = () => { desde = null; lista.classList.remove('fila-agarrada'); };
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+    // Soltar después de arrastrar no debe abrir el producto.
+    lista.addEventListener('click', (e) => {
+      if (!arrastro) return;
+      e.preventDefault();
+      arrastro = false;
+    }, true);
     lista.addEventListener('scroll', revisar, { passive: true });
     new ResizeObserver(revisar).observe(lista); // también avisa cuando se abre una pestaña escondida
   });
@@ -64,8 +89,16 @@ const { nombre, tarjeta = 'clamp(205px, 23%, 270px)' } = Astro.props;
   }
   .fila > button[hidden] { display: none; }
   .fila > button:hover { background: var(--pine); color: #fff; }
+  .fila > ul.fila-agarrada { cursor: grabbing; scroll-snap-type: none; user-select: none; -webkit-user-select: none; }
+  /* Pantallas pequeñas: tarjetas angostas y siempre asomada la siguiente, para que se note que hay más. */
+  @media (max-width: 680px) {
+    .fila > ul { gap: 0.7rem; padding-bottom: 1.1rem; }
+    .fila > ul > li { flex-basis: 27vw; }
+  }
+  @media (max-width: 559px) { .fila > ul > li { flex-basis: 34vw; } }
+  @media (max-width: 479px) { .fila > ul > li { flex-basis: clamp(154px, 41vw, 190px); } }
   .fila-atras { left: 0.2rem; }
   .fila-sigue { right: 0.2rem; }
   /* En pantallas táctiles se pasa con el dedo: se asoma la tarjeta siguiente. */
-  @media (hover: none), (max-width: 680px) { .fila > button { display: none; } }
+  @media (hover: none) { .fila > button { display: none; } }
 </style>

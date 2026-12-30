@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { armarCopia, comparable, leerTienda, pesos, tiendasEn, type PrecioTienda } from '../src/lib/homePrecios';
-import { totales } from '../src/lib/canastaHome';
+import { textoAhorro, totales } from '../src/lib/canastaHome';
 
 const CAFE = '7707284458406';
 const MOTO = '0840493602639';
@@ -51,6 +51,14 @@ it('suma la canasta por tienda y con lo más barato de cada una', () => {
   expect(t.primera).toMatchObject({ id: 'y', total: 25 });
   expect(t.ultima.total).toBe(40);
   expect(t.mezcla).toBe(15);
+});
+
+it('dice cuánto se ahorra sin anunciar «$0 menos»', () => {
+  const tiendas = [{ id: 'x', nombre: 'X' }, { id: 'y', nombre: 'Y' }];
+  const texto = (...p: [number, number][]) => textoAhorro(totales(p.map(([x, y], i) => ({ ean: String(i), p: { x, y } })), tiendas), pesos);
+  expect(texto([10, 20], [30, 5])).toBe('$10 menos que todo en Y y $25 menos que todo en X.');
+  expect(texto([10, 20], [5, 30])).toBe('Hoy todo está más barato en X: $35 menos que en Y.');
+  expect(texto([10, 10])).toBe('Este mercado cuesta lo mismo en las cuatro tiendas.');
 });
 
 describe('preciosHome', () => {

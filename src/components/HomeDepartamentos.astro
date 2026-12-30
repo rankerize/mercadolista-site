@@ -1,0 +1,17 @@
+---
+// Fila corta del inicio con las categorías grandes. El detalle va más abajo, en HomeCategorias.
+import CarruselCategorias from './CarruselCategorias.astro';
+import { DEPARTAMENTOS, fotoDe } from '../lib/categoriasHome';
+---
+
+<section class="home-seccion" aria-labelledby="home-deptos-title">
+  <h2 id="home-deptos-title">¿Qué vas a comprar?</h2>
+  <CarruselCategorias
+    nombre="Categorías"
+    categorias={DEPARTAMENTOS.map((d) => ({ nombre: d.nombre, url: `/categoria/${d.ruta}`, foto: fotoDe(d.ruta, d.hijas[0][0]) }))}
+  />
+</section>
+
+<style>
+  h2 { margin-bottom: 1rem; text-align: center; }
+</style>

@@ -1,6 +1,6 @@
 ---
-// Un carrusel por departamento, con sus subcategorías. Avanza solo; el movimiento, las flechas
-// y el arrastre son los de .carrusel (HomeTiendas.astro).
+// Las categorías con sus subcategorías, un carrusel por departamento. Se ven los primeros y un botón muestra los demás.
+import CarruselCategorias from './CarruselCategorias.astro';
 import { DEPARTAMENTOS, fotoDe } from '../lib/categoriasHome';
 
 const OTRAS: [string, string][] = [
@@ -14,100 +14,50 @@ const OTRAS: [string, string][] = [
   ['Pinturas', '/categoria/pinturas'],
   ['Todas las categorías', '/categoria'],
 ];
-const SEGUNDOS_POR_TARJETA = 5;
-// Cada tarjeta ocupa al menos 142 px: con estas copias la fila siempre cubre el ancho.
-const copiasDe = (n: number) => 1 + Math.ceil(1200 / (n * 142));
+const VISIBLES = 5;
 ---
 
 <section class="home-seccion hcats" aria-labelledby="home-cats-title">
-  <h2 id="home-cats-title">¿Qué vas a comprar?</h2>
-  {DEPARTAMENTOS.map((d) => (
-    <div class="hcats-grupo">
+  <h2 id="home-cats-title">Explora por categoría</h2>
+  {DEPARTAMENTOS.map((d, i) => (
+    <div class="hcats-grupo" hidden={i >= VISIBLES}>
       <div class="hcats-cabeza">
         <h3>{d.nombre}</h3>
         <a href={`/categoria/${d.ruta}`} aria-label={`Ver todo en ${d.nombre}`}>Ver todo</a>
       </div>
-      <div class="hcats-fila">
-        <div class="carrusel">
-          <div class="carrusel-pista" style={`--copias:${copiasDe(d.hijas.length)};--vuelta:${d.hijas.length * SEGUNDOS_POR_TARJETA}s`}>
-            {Array.from({ length: copiasDe(d.hijas.length) }, (_, copia) => (
-              <ul aria-hidden={copia ? 'true' : undefined}>
-                {d.hijas.map(([ruta, nombre]) => (
-                  <li>
-                    <a href={`/categoria/${d.ruta}/${ruta}`} tabindex={copia ? -1 : undefined}>
-                      <span><img src={fotoDe(d.ruta, ruta)} alt="" width="130" height="110" loading="lazy" decoding="async" /></span>
-                      {nombre}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-        <button type="button" class="hcats-atras" data-mover="1" aria-label={`${d.nombre}: anteriores`}>‹</button>
-        <button type="button" class="hcats-sigue" data-mover="-1" aria-label={`${d.nombre}: siguientes`}>›</button>
-      </div>
+      <CarruselCategorias
+        nombre={d.nombre}
+        categorias={d.hijas.map(([ruta, nombre]) => ({ nombre, url: `/categoria/${d.ruta}/${ruta}`, foto: fotoDe(d.ruta, ruta) }))}
+      />
     </div>
   ))}
+  <button type="button" class="hcats-todas">Ver las {DEPARTAMENTOS.length} categorías</button>
   <h3 class="hcats-mas">Más categorías</h3>
   <ul class="hcats-otras">
     {OTRAS.map(([nombre, url]) => <li><a href={url}>{nombre}</a></li>)}
   </ul>
 </section>
 
+<script>
+  document.querySelector<HTMLElement>('.hcats-todas')?.addEventListener('click', (e) => {
+    const ocultas = [...document.querySelectorAll<HTMLElement>('.hcats-grupo[hidden]')];
+    ocultas.forEach((g) => { g.hidden = false; });
+    (e.currentTarget as HTMLElement).hidden = true;
+    ocultas[0]?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+  });
+</script>
+
 <style>
   h2 { text-align: center; }
-  .hcats-fila { position: relative; }
-  .hcats-fila .carrusel { padding: 0.4rem 0 0.6rem; }
-  .hcats-fila li { flex: none; width: 156px; margin-right: 16px; }
-  .hcats-fila button {
-    position: absolute;
-    top: calc(50% - 2.3rem);
-    z-index: 2;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0 0 0.2rem;
-    background: #fff;
-    border: 1px solid #cdd6d0;
-    border-radius: 50%;
-    box-shadow: 0 4px 14px rgb(15 23 20 / 0.18);
-    color: var(--pine);
-    font: inherit;
-    font-size: 1.8rem;
-    line-height: 1;
-    cursor: pointer;
-  }
-  .hcats-fila button:hover { background: var(--pine); color: #fff; }
-  .hcats-atras { left: -0.6rem; }
-  .hcats-sigue { right: -0.6rem; }
   .hcats-grupo { margin-top: 1.3rem; }
   .hcats-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
   h3 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
   .hcats-cabeza a { flex: none; padding: 0.5rem 0; color: var(--pine); font-size: var(--t-base); font-weight: 500; text-underline-offset: 3px; }
-  li a { display: block; color: inherit; font-size: var(--t-base); line-height: 1.3; text-align: center; text-decoration: none; }
-  li span {
-    display: block;
-    aspect-ratio: 1.15;
-    box-sizing: border-box;
-    margin-bottom: 0.9rem;
-    padding: 9%;
-    background: #fff;
-    border-radius: 16px;
-    border: 1px solid #e3ebe6;
-    box-shadow: 0 10px 16px -8px rgb(15 40 28 / 0.28);
-    transition: transform 0.2s;
-  }
-  .carrusel a:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; border-radius: 16px; }
-  li a:hover span { transform: translateY(-3px); }
-  img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .hcats-todas { display: block; min-height: 2.75rem; margin: 1.6rem auto 0; padding: 0.5rem 1.4rem; background: #fff; border: 1px solid #cdd6d0; border-radius: 99px; color: inherit; font: inherit; font-size: var(--t-base); font-weight: 500; cursor: pointer; }
+  .hcats-todas:hover { border-color: var(--pine); color: var(--pine); }
+  .hcats-todas[hidden] { display: none; }
   .hcats-mas { margin-top: 1.2rem; }
   .hcats-otras { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin: 0.3rem 0 0; padding: 0; list-style: none; }
-  .hcats-otras a { padding: 0.5rem 0; color: var(--muted); }
+  .hcats-otras a { display: block; padding: 0.5rem 0; color: var(--muted); font-size: var(--t-base); text-decoration: none; }
   .hcats-otras a:hover { color: var(--pine); text-decoration: underline; }
-  @media (hover: none), (max-width: 680px) {
-    .hcats-fila button { display: none; }
-    .hcats-fila .carrusel { margin-inline: -1rem; }
-    .hcats-fila li { width: 130px; margin-right: 12px; }
-  }
-  @media (prefers-reduced-motion: reduce) { li span { transition: none; } }
 </style>

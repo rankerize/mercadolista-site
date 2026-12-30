@@ -14,6 +14,7 @@ import { getResults, logSearch } from '../../lib/searchCache';
 import { findCity } from '../../lib/cities';
 import { leerPagina, MAX_INDEXABLE, rutaPagina, tituloPagina } from '../../lib/paginacion';
 import { cop } from '../../lib/normalize';
+import { conFotos } from '../../lib/fotosCategorias';
 import Nav from '../../components/Nav.astro';
 import GoogleAnalytics from '../../components/GoogleAnalytics.astro';
 import GoogleAdSense from '../../components/GoogleAdSense.astro';
@@ -86,7 +87,7 @@ const canonicalUrl = `${BASE}${rutaPagina(ruta, pagina)}`;
 
 // Huincha dinámica con subcategorías de nivel 2 y movimiento suave
 const huinchaNav = collNode ? getHuinchaNavigation(collNode) : null;
-const huinchaItems: HuinchaItem[] = huinchaNav ? huinchaNav.items : getTaxChildren(cat.id).map(({ path, node: child }, idx) => ({
+const huinchaItems: HuinchaItem[] = huinchaNav ? conFotos(huinchaNav.items) : getTaxChildren(cat.id).map(({ path, node: child }, idx) => ({
   id: path,
   name: child.nombre,
   url: `/categoria/${path}`,

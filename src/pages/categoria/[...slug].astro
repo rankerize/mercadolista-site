@@ -15,6 +15,7 @@ import { paginaCatalogo, PLP_POR_PAGINA } from '../../lib/catalogoPlp';
 import { findCity } from '../../lib/cities';
 import { leerPagina, MAX_INDEXABLE, rutaPagina, tituloPagina } from '../../lib/paginacion';
 import { cop } from '../../lib/normalize';
+import { conFotos } from '../../lib/fotosCategorias';
 import Nav from '../../components/Nav.astro';
 import AddToListModal from '../../components/AddToListModal.astro';
 import PlpView from '../../components/PlpView.astro';
@@ -200,7 +201,7 @@ const isCelularesCat = taxPath.startsWith('tecnologia/celulares');
 let huinchaItems: HuinchaItem[] = [];
 
 if (huinchaNav && huinchaNav.items.length > 0) {
-  huinchaItems = huinchaNav.items;
+  huinchaItems = conFotos(huinchaNav.items);
 } else if (isCelularesCat) {
   huinchaItems = [
     {

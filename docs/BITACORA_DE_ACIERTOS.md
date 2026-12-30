@@ -22,7 +22,7 @@ Lo que funcionó y conviene repetir. Cada entrada dice qué se hizo, con qué da
 
 ### OK-003: Renovar los precios del home sin base de datos
 * **Fecha:** 2026-12-27
-* **Qué se hizo:** el servidor guarda una copia y la renueva cuando tiene más de 24 horas y alguien visita el home.
+* **Qué se hizo:** el servidor guarda una copia y la renueva cuando tiene más de 24 horas y alguien visita el home. Desde el 2026-12-29 la renueva al cambiar el día (ERR-035).
 * **Resultado:** funciona en Hostinger sin otro servicio. El 28 de diciembre los bloques del home ya mostraban la fecha de ese día.
 * **Cuándo repetirlo:** en bloques pequeños de datos. Para miles de productos, usar la base de datos.
 
@@ -136,6 +136,14 @@ Lo que funcionó y conviene repetir. Cada entrada dice qué se hizo, con qué da
 * **Resultado:** ese día se leyeron el dominio (vence el 18 de octubre de 2027), los DNS y el registro de compilación (Node v22.24.0; el tablero solo dice `22.x`).
 * **Lo que no funcionó:** el conector MCP del plugin de Hostinger siguió en `needs_auth` después de iniciar sesión, y el navegador integrado de la app quedó en la verificación de Cloudflare.
 * **Cuándo repetirlo:** para consultar el estado de producción cuando el conector no esté disponible. Solo consulta: cualquier cambio en hPanel (DNS, variables, redistribuir) requiere el visto bueno de César antes.
+
+---
+
+### OK-017: Guardar las fotos de las categorías en el sitio
+* **Fecha:** 2026-12-29
+* **Qué se hizo:** cada foto se eligió a la vista entre varias de las tiendas y se guardó reducida en `public/categorias`, en vez de enlazar la de la tienda.
+* **Resultado:** 157 fotos pesan 876 KB en total y no se rompen si la tienda cambia la suya, como pasó con el Motorola G06. Mirarlas evitó errores: al buscar «moto eléctrica» salían juguetes.
+* **Cuándo repetirlo:** en fotos fijas de la portada. Las de producto siguen viniendo de la tienda, porque cambian con el precio.
 
 ---
 

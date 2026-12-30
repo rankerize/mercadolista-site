@@ -376,11 +376,30 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Tope por búsqueda:** de 600 a 1000 ofertas (`MAX_STORED`), porque «portátil» y otras tres perdían los productos más caros.
 - **Poco en lo guardado:** la tienda con menos de 5 productos guardados usa su muestra (Tugó).
 - **Decisión de César:** las droguerías entran en aseo, cabello y bebé, y no en alimentos (`src/lib/mercado.ts`).
-- **Páginas de producto:** todos los productos del buscador abren en Mercado Lista, tengan o no código de barras (ERR-034).
-- **Portada nueva (rama `feat/inicio-carruseles`):** productos en movimiento arriba, título y buscador centrados y tiendas en doble fila. Salió el módulo con un producto y sus tiendas (`HomeDuelo.astro`). Decisión de César: los carruseles no llevan botón de pausa y siempre se mueven; el de productos pasó de 16 a 57.
+
+---
+
+## 2026-12-29 (noche) — El inicio nuevo
+
+- **Páginas de producto:** todos los productos del buscador abren en Mercado Lista, tengan o no código de barras (`6ba65bc`, ERR-034).
+- **Portada nueva (`3936409`):** productos en movimiento arriba, título y buscador centrados y tiendas en doble fila. Salió el módulo con un producto y sus tiendas (`HomeDuelo.astro`). Decisión de César: los carruseles no llevan botón de pausa y siempre se mueven; el de productos pasó de 16 a 57.
 - **Marca «LG» falsa:** salía en todo lo que decía «pulgadas». Ahora se busca la palabra completa.
-- **Ofertas del día (rama `feat/ofertas-del-dia`):** el carrusel de la portada pasó a ser una franja verde con el porcentaje de rebaja frente a la tienda más cara, desde 5 %. Es la diferencia entre tiendas, no un descuento anunciado por ellas.
+- **Ofertas del día (`8ddeb15`):** el carrusel de la portada pasó a ser una franja verde con el porcentaje de rebaja frente a la tienda más cara, desde 5 %. Es la diferencia entre tiendas, no un descuento anunciado por ellas.
 - **Precios del inicio, del día en curso (decisión de César, reemplaza las 24 horas exactas):** se renuevan al cambiar el día en Bogotá. Después de publicar, el servidor arranca con la copia del código y tarda alrededor de un minuto en traer la de hoy.
-- **Carruseles de categorías (rama `feat/inicio-categorias`):** 17 departamentos con 157 subcategorías, cada una con foto propia en `public/categorias`, para que no se rompan si la tienda cambia la suya. Las secciones de productos del inicio quedaron en una sola fila. Sin carrusel: motos y audio para carro, porque las tiendas solo devolvieron juguetes.
+- **Carruseles de categorías (`1320e65`):** 17 departamentos con 157 subcategorías, cada una con foto propia en `public/categorias`, para que no se rompan si la tienda cambia la suya. Las secciones de productos del inicio quedaron en una sola fila. Sin carrusel: motos y audio para carro, porque las tiendas solo devolvieron juguetes.
 - **Categorías con pocos productos:** lavaloza, champú de bebé, neveras portátiles, orden de baño y arroceras hallaban casi nada por su nombre largo; ahora buscan con un término corto (`QUERY_OVERRIDES`). Las 157 enlazadas se abrieron en local.
 - **Ajustes de César a esos carruseles:** título centrado, sombra debajo de cada tarjeta y avance automático (5 s por tarjeta), con flechas y arrastre. Fuera de la pantalla se detienen.
+- **Título del inicio:** «Comparador de precios: encuentra dónde cuesta menos», pedido por César.
+- **Archivos:** `HomeOfertas`, `HomeTiendas`, `HomeCategorias` y `Fila` en `src/components/`; `ofertasHome.ts`, `categoriasHome.ts` y `copiaDiaria.ts` en `src/lib/`; `scripts/foto-categoria.mjs`.
+- **Lo que no se tocó:** la base de datos, el VPS, las cuentas de usuarios y las listas.
+- **Estado:** todo publicado en `main` y revisado en línea en tamaño de computador; el tamaño de celular se revisó en local. Las 483 pruebas pasaban al subir `8288566`.
+- **De otras sesiones, esa misma noche:** orden del buscador (`ebbc2e3`) y, de Ramón, precio con tarjeta en el recuadro (`4d5b432`) y cuenta en todas las páginas (`7a170a0`).
+- **Categorías, abajo y recortadas (sin publicar, rama `feat/inicio-orden`):** el módulo medía 4.270 px, casi la mitad del inicio. Arriba queda una fila con las 17 categorías grandes (`HomeDepartamentos`); los carruseles van al final, con 5 a la vista y un botón para los demás, que siguen en el HTML.
+- **Ofertas del día en pantallas pequeñas (sin publicar):** título centrado y movimiento automático también en celular, pedido por César. Antes solo se pasaban con el dedo. Las categorías pasan a círculos de 72 px y las tarjetas de producto, de 205 a unos 170 px de ancho, siempre con la siguiente asomada; con ratón se pasan con flechas o arrastrando. «Un mismo mercado, cuatro totales» se compactó para verlo completo en una pantalla.
+- **Fotos en las páginas de categoría (sin publicar):** la cinta de subcategorías mostraba emojis; ahora, un producto de adentro. Buscar por parecido de nombre traía productos equivocados, hasta juguetes sexuales en «BB cream»: solo se usa en las categorías revisadas a la vista.
+
+**Pendientes**
+1. César: probar el inicio en un teléfono real, sobre todo la velocidad de los carruseles.
+2. Claude: revisar la actualización diaria del VPS del 2026-12-30, la primera automática con las 31 tiendas.
+3. César: `GEMINI_API_KEY` en Hostinger, cambiar la clave de Resend, confirmar el código de AdSense y decir si el permiso de las tiendas incluye los logos.
+4. Pocos productos todavía: juguetes para perros, peces y aceites para carro.

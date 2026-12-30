@@ -5,6 +5,14 @@ export interface ItemCanasta {
   p: Record<string, number>;
 }
 
+/** Qué se ahorra comprando cada producto donde está más barato. */
+export function textoAhorro(t: ReturnType<typeof totales>, pesos: (n: number) => string) {
+  const contraUltima = pesos(t.ultima.total - t.mezcla);
+  if (t.ultima.total === t.mezcla) return 'Este mercado cuesta lo mismo en las cuatro tiendas.';
+  if (t.primera.total === t.mezcla) return `Hoy todo está más barato en ${t.primera.nombre}: ${contraUltima} menos que en ${t.ultima.nombre}.`;
+  return `${pesos(t.primera.total - t.mezcla)} menos que todo en ${t.primera.nombre} y ${contraUltima} menos que todo en ${t.ultima.nombre}.`;
+}
+
 export function totales(items: ItemCanasta[], tiendas: { id: string; nombre: string }[]) {
   const filas = tiendas
     .map((t) => ({ ...t, total: items.reduce((s, i) => s + i.p[t.id], 0) }))

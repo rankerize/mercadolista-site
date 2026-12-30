@@ -150,13 +150,9 @@ const copiasDe = (n: number) => 1 + Math.ceil(1168 / (n * 90));
     .carrusel-pista { animation: none; will-change: auto; }
     .carrusel ul[aria-hidden] { display: none; }
   }
-  /* Celular: los productos se pasan con el dedo. */
+  /* Celular: las ofertas van de borde a borde. */
   @media (max-width: 680px) {
-    .ofertas-ventana { touch-action: auto; margin-inline: -1rem; padding-inline: 1rem; overflow-x: auto; scroll-padding: 1rem; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
-    .ofertas-ventana::-webkit-scrollbar { display: none; }
-    .ofertas-ventana .carrusel-pista { animation: none; will-change: auto; }
-    .ofertas-ventana ul[aria-hidden] { display: none; }
-    .ofertas-ventana li { scroll-snap-align: start; }
+    .ofertas-ventana { margin-inline: -1rem; -webkit-mask-image: none; mask-image: none; }
   }
 </style>
 

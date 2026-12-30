@@ -8,6 +8,8 @@ export interface HuinchaItem {
   url: string;
   countStr?: string;
   emoji?: string;
+  /** Foto de un producto de la categoría; si falta o no carga, se ve el emoji. */
+  foto?: string;
   iconType?: string;
   isActive?: boolean;
   rel?: string;
@@ -52,7 +54,7 @@ const {
       </button>
 
       <div class="huincha-track" role="list">
-        {items.map((item) => (
+        {items.map((item, i) => (
           <a
             href={item.url}
             rel={item.rel}
@@ -61,6 +63,7 @@ const {
             title={`Ver ofertas en ${item.name}`}
           >
             <div class="huincha-card-visual">
+              {item.foto && <img class="huincha-card-foto" src={item.foto} alt="" width="76" height="76" loading={i < 8 ? 'eager' : 'lazy'} decoding="async" onerror="this.remove()" />}
               {item.emoji ? (
                 <span class="huincha-card-emoji" aria-hidden="true">{item.emoji}</span>
               ) : (
@@ -445,6 +448,17 @@ const {
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
+  .huincha-card-foto {
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: inherit;
+    object-fit: contain;
+  }
+
+  .huincha-card-foto + .huincha-card-emoji { display: none; }
+
   .huincha-card:hover .huincha-card-emoji {
     transform: scale(1.15);
   }
@@ -559,6 +573,16 @@ const {
       margin-bottom: 0;
       color: inherit;
     }
+
+    .huincha-card-visual:has(.huincha-card-foto) {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      background: #ffffff;
+      border-radius: 8px;
+    }
+
+    .huincha-card-foto { padding: 2px; }
 
     .huincha-card-visual svg {
       width: 18px;

@@ -398,3 +398,23 @@ Este documento recopila las incidencias técnicas, bloqueos de compilación, fal
 * **Solución Aplicada o Workaround:** página propia con la tienda y la ruta en la dirección, las tiendas que faltaban conectadas a la comparación y consultas a Cruz Verde de hasta 50 letras.
 * **Regla Preventiva:** al agregar una tienda, abrir dos de sus productos desde el buscador, no solo comprobar que aparecen.
 * **Estado:** resuelto.
+
+---
+
+### ERR-035: «Ofertas del día» mostraba la fecha de ayer
+* **Fecha:** 2026-12-29
+* **Síntoma / Mensaje Exacto:** a las 7 p. m. del 29, el inicio decía «Bogotá, 28 de diciembre».
+* **Causa Raíz (Root Cause):** la copia de precios se renovaba al cumplir 24 horas exactas, no al cambiar el día. Además, cada publicación reinicia el servidor, que vuelve a la copia guardada en el código.
+* **Solución Aplicada o Workaround:** `copiaDiaria.ts` compara el día en Bogotá y renueva al empezar el nuevo; si falla, reintenta a los diez minutos.
+* **Regla Preventiva:** lo que se anuncia como «del día» se renueva por fecha, no por horas. Nunca cambiar solo el letrero.
+* **Estado:** resuelto. Tras publicar puede verse la fecha anterior alrededor de un minuto.
+
+---
+
+### ERR-036: Categorías que abrían casi vacías
+* **Fecha:** 2026-12-29
+* **Síntoma / Mensaje Exacto:** en local, «Lavalozas y lava vajillas» mostraba 3 resultados y «Organización de baño», 1.
+* **Causa Raíz (Root Cause):** la categoría busca por su nombre completo, y los nombres dobles casi no aparecen en los títulos de las tiendas.
+* **Solución Aplicada o Workaround:** término corto en `QUERY_OVERRIDES` para cinco categorías; en otras, el inicio enlaza a una subcategoría con más productos.
+* **Regla Preventiva:** antes de enlazar una categoría desde el inicio, abrirla y contar sus productos. Que responda 200 no basta.
+* **Estado:** mitigado. Se corrigieron las del inicio; las demás categorías con nombre doble no se revisaron.

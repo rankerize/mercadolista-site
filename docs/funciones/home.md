@@ -8,12 +8,13 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 
 | Sección | Qué muestra | Componente |
 |---|---|---|
-| Ofertas del día | Franja con lo que el inicio ya compara y cuesta al menos 5 % menos que en la tienda más cara, primero las mayores rebajas (`src/lib/ofertasHome.ts`). El porcentaje es entre tiendas, no un descuento de la tienda. Con la tienda más barata y cuánto menos cuestan. En celular van debajo del buscador y se pasan con el dedo | `src/components/HomeOfertas.astro` |
+| Ofertas del día | Franja con lo que el inicio ya compara y cuesta al menos 5 % menos que en la tienda más cara, primero las mayores rebajas (`src/lib/ofertasHome.ts`). El porcentaje es entre tiendas, no un descuento de la tienda. Con la tienda más barata y cuánto menos cuestan. En celular van debajo del buscador, con el título centrado, y también se mueven solas; se devuelven arrastrando con el dedo | `src/components/HomeOfertas.astro` |
 | Portada | Título y buscador con cuatro pestañas, centrados | `src/pages/index.astro` |
 | Tiendas | Dos filas en sentidos contrarios con las tiendas de la ciudad elegida (salen de las [fichas](../tecnica/agregar-una-tienda.md)) | `src/components/HomeTiendas.astro` |
 | Mercado básico | 14 básicos (leche, huevos, pan…): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
-| Categorías | Un carrusel por departamento con sus subcategorías, que avanza solo. Se eligen en `src/lib/categoriasHome.ts`; la foto se guarda con `node scripts/foto-categoria.mjs <departamento/ruta> <foto>` | `src/components/HomeCategorias.astro` |
-| Filas deslizables | Básicos, iPhone, celulares y destacados de cada tienda van en una sola fila, con flechas o con el dedo | `src/components/Fila.astro` |
+| Fila de categorías | Las 17 categorías grandes en una sola fila, después de los básicos | `src/components/HomeDepartamentos.astro` |
+| Categorías | Un carrusel por departamento con sus subcategorías, que avanza solo. Va al final: se ven 5 y un botón muestra los demás. Se eligen en `src/lib/categoriasHome.ts`; la foto se guarda con `node scripts/foto-categoria.mjs <departamento/ruta> <foto>` | `src/components/HomeCategorias.astro` |
+| Filas deslizables | Básicos, iPhone, celulares y destacados de cada tienda van en una sola fila, con flechas, arrastrando o con el dedo | `src/components/Fila.astro` |
 | iPhone 18 y por categoría | Celulares, televisores, televisores de 32", portátiles, neveras y lavadoras | `src/components/HomeFichas.astro` |
 | Un mismo mercado | Total de 8 productos en cada tienda; se pueden quitar y poner | `src/components/HomeCanasta.astro` |
 | Destacados | Hasta 8 productos de cada una de las 9 tiendas | `src/components/HomePortales.astro` |
@@ -79,6 +80,9 @@ Hasta 680 px de ancho hay un solo buscador y el ahorro se ve sin bajar:
 - La ciudad se elige en el menú y el buscador del menú se oculta; vuelve a salir, flotando, al bajar más allá del principal.
 - Dos pestañas: «Un producto» y «Lista de compras». «Por unidad» e «Internacional» se abren desde los atajos y aparecen como pestaña solo mientras se usan.
 - La tarjeta de comparación muestra los precios de todas las tiendas en una fila.
+- «Un mismo mercado, cuatro totales» cabe en una pantalla: productos en dos filas, cada tienda en una línea con su barra y el ahorro al lado del botón.
+- Las tarjetas de producto miden entre 154 y 190 px de ancho, según la pantalla, y siempre se asoma la siguiente.
+- Las categorías se ven como círculos de 72 px, en la fila corta y en los carruseles del final.
 
 ## Letra y espacio
 

@@ -68,10 +68,17 @@ const destino = (o: OpcionBasico) => {
   .basicos-mas { margin-top: auto; padding: 0.7rem 0 0; border-top: 1px solid var(--raya); color: var(--pine); font-size: var(--t-chica); font-weight: 500; text-decoration: none; }
   .basicos-mas:hover { text-decoration: underline; }
   @media (max-width: 720px) {
-    .basicos-lista > li { padding: 0.8rem; }
-    .basicos-foto img { height: 100px; }
-    .basicos li li a { min-height: 2.75rem; font-size: var(--t-chica); }
-    .con-sello { gap: 0.35rem; }
+    .basicos-lista > li { padding: 0.7rem 0.6rem; border-radius: 14px; }
+    .basicos-foto { margin-bottom: 0.5rem; }
+    .basicos-foto img { height: 84px; }
+    .basicos-nombre { font-size: var(--t-chica); line-height: 1.3; }
+    .basicos-producto { font-size: 0.75rem; }
+    .basicos-precio { margin-top: 0.3rem; font-size: 1.0625rem; }
+    .basicos-tienda { gap: 0.25rem; margin: 0.35rem 0 0.5rem; font-size: 0.75rem; }
+    .basicos li li a { gap: 0.3rem; min-height: 2.2rem; font-size: 0.75rem; }
+    .basicos-lista :global(.sello) { --lado: 18px !important; }
+    .con-sello { gap: 0.3rem; min-width: 0; }
+    .basicos-mas { padding-top: 0.5rem; }
   }
   @media (prefers-reduced-motion: reduce) { .basicos-foto img { transition: none; } }
 </style>

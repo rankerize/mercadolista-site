@@ -21,6 +21,7 @@ Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el s
 ## Título, texto y preguntas frecuentes
 
 - Cada página tiene un solo H1, el del encabezado móvil de `PlpView.astro`. En escritorio se oculta a la vista y el título visible es un párrafo de la barra lateral. Lleva solo el nombre («Consolas Nintendo»): «Precios de» y «en Colombia» van en el título y la meta para Google.
+- La cinta de subcategorías muestra la foto de un producto de cada una: `src/lib/fotosCategorias.ts` usa las 157 del inicio y, si no hay, las de `src/data/fotos-categorias.json`. Ese archivo se regenera con `node scripts/catalogo/fotos-categorias.mjs <contenedor>`, que solo lee la base. Sin foto, o si la tienda la borra, se ve el emoji. Las que quedaron mal se corrigen en `BUSCAR` y `SIN_FOTO` del mismo programa.
 - Cada departamento tiene su guía y sus preguntas en `src/lib/guiasDepartamentos.ts`; los más variados, como tecnología o electrohogar, tienen una por subcategoría. Son 47 en total. `RUTAS` dice qué guía usa cada categoría y gana la ruta más larga.
 - La guía de celulares solo sale en las rutas de `src/lib/paginasCelulares.ts`.
 - El texto no lleva precios, porcentajes de ahorro ni modelos, porque caducan, y debe valer para todas las subcategorías donde sale.

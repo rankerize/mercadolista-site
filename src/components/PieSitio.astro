@@ -46,4 +46,6 @@ import { porFila, porFilaAncha, TIENDAS } from '../lib/tiendas';
   .pie-enlaces a { display: inline-block; padding: 0.55rem 0; }
   .pie-legal { margin: 0.8rem 0 0; font-size: 0.85rem; }
   @media (max-width: 720px) { .pie .pie-tiendas { grid-template-columns: repeat(var(--movil), minmax(0, 1fr)); } .pie-tiendas a { font-size: 0.8rem; } }
+  /* En pantallas muy angostas un nombre largo se parte, para no ensanchar la página. */
+  @media (max-width: 360px) { .pie-tiendas a { min-width: 0; font-size: 0.6875rem; overflow-wrap: anywhere; } }
 </style>
