@@ -199,5 +199,11 @@ import { BAJADA_PORCENTAJE, PORCENTAJES } from '../lib/alertasLimites';
     if (boton !== origen) return; // ya se abrió otro producto
     campos.hidden = listo;
     resultado.textContent = texto;
+    if (listo && usuario) {
+      const enlace = document.createElement('a');
+      enlace.href = '/perfil?tab=alertas';
+      enlace.textContent = 'Ver mis alertas';
+      resultado.append(' ', enlace);
+    }
   });
 </script>

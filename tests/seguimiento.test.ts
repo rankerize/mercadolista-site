@@ -12,6 +12,7 @@ vi.mock('../src/lib/producto', () => ({ masBaratoEntreTiendas: (...a: unknown[])
 import { colecciones } from './firestoreFalso';
 import { rutaProducto } from '../src/lib/productoTienda';
 import { bajoLoSuficiente, claveCorreo } from '../src/lib/seguimiento';
+import { POST as mias } from '../src/pages/api/alertas/mias';
 import { POST as seguir } from '../src/pages/api/alertas/seguir';
 import { POST as confirmar } from '../src/pages/api/alertas/confirmar';
 import { POST as baja } from '../src/pages/api/alertas/baja';
@@ -234,6 +235,27 @@ describe('en cualquier tienda', () => {
     hay(en('jumbo', 9000));
     const { body } = await pedir('leche', sesion);
     expect(body.ok).toBe(false);
+  });
+});
+
+describe('mis alertas', () => {
+  const sesion = { idToken: 'sesion:ana@example.com' };
+  const ver = async (extra = {}) => (await llamar(mias, { ...sesion, ...extra })).body;
+
+  it('lista lo que sigue la sesión y al quitar lo último borra el correo', async () => {
+    await pedir('leche', sesion);
+    await pedir('arroz', sesion);
+    const { productos } = await ver();
+    expect(productos.map((p: any) => p.name).sort()).toHaveLength(2);
+    expect((await ver({ quitar: productos[0].id })).productos).toHaveLength(1);
+    expect((await ver({ quitar: productos[1].id })).productos).toHaveLength(0);
+    expect(docs.size).toBe(0);
+  });
+
+  it('sin sesión no muestra nada', async () => {
+    await pedir('leche', sesion);
+    expect((await llamar(mias, {})).body.ok).toBe(false);
+    expect((await ver({ idToken: 'sesion:otra@example.com' })).productos).toEqual([]);
   });
 });
 

@@ -115,6 +115,9 @@ import PieSitio from '../components/PieSitio.astro';
         <button type="button" id="tab-btn-shopping" class="profile-tab-btn">
           🛒 Modo Compra (En el Súper)
         </button>
+        <button type="button" id="tab-btn-alerts" class="profile-tab-btn">
+          🔔 Mis alertas de precio
+        </button>
         <button type="button" id="tab-btn-data" class="profile-tab-btn">
           📍 Mis Direcciones y Contacto
         </button>
@@ -168,6 +171,14 @@ import PieSitio from '../components/PieSitio.astro';
         </div>
 
         <div id="shopping-items-container" class="shopping-items-list"></div>
+      </section>
+
+      <!-- Alertas de precio -->
+      <section id="alerts-section" class="profile-card" hidden>
+        <h2 style="margin: 0 0 0.35rem; font-size: 1.35rem; color: var(--pine-deep);">🔔 Mis alertas de precio</h2>
+        <p style="margin: 0 0 0.5rem; color: var(--muted); font-size: 0.9rem;">Los productos en los que pulsaste «Avísame si baja». Revisamos sus precios cada mañana.</p>
+        <p id="alerts-status" class="status" role="status"></p>
+        <ul id="alerts-list" class="alertas-lista"></ul>
       </section>
 
       <!-- Vista 3: Mis Direcciones y Datos de Contacto -->
@@ -286,6 +297,14 @@ import PieSitio from '../components/PieSitio.astro';
         </form>
       </section>
 
+      <style is:global>
+        .alertas-lista { list-style: none; margin: 0; padding: 0; }
+        .alerta-fila { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+        .alerta-nombre { display: block; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+        .alerta-detalle { display: block; font-size: 0.85rem; color: var(--muted); }
+        .alerta-quitar { font: inherit; font-size: 0.85rem; font-weight: 600; color: #b42318; background: #fff; border: 1px solid #f3c1bc; border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; }
+        .alerta-quitar:disabled { opacity: 0.6; cursor: wait; }
+      </style>
       <ShareModal />
       <AssistantChatWidget />
     </main>
@@ -293,6 +312,7 @@ import PieSitio from '../components/PieSitio.astro';
     <PieSitio><p id="footnote">Comparador de precios · Tus datos están protegidos y sincronizados con Firebase.</p></PieSitio>
 
     <script>
+      import { cargarMisAlertas } from '../scripts/misAlertas';
       import {
         loginWithGoogle,
         logoutUser,
@@ -323,6 +343,8 @@ import PieSitio from '../components/PieSitio.astro';
       const tabBtnLists = document.querySelector<HTMLButtonElement>('#tab-btn-lists')!;
       const tabBtnShopping = document.querySelector<HTMLButtonElement>('#tab-btn-shopping')!;
       const tabBtnData = document.querySelector<HTMLButtonElement>('#tab-btn-data')!;
+      const tabBtnAlerts = document.querySelector<HTMLButtonElement>('#tab-btn-alerts')!;
+      const alertsSection = document.querySelector<HTMLElement>('#alerts-section')!;
 
       const listsSection = document.querySelector<HTMLElement>('#lists-section')!;
       const listsGrid = document.querySelector<HTMLElement>('#lists-grid')!;
@@ -366,7 +388,10 @@ import PieSitio from '../components/PieSitio.astro';
         profileSelectCity.append(opt);
       });
 
-      function setProfileTab(tab: 'lists' | 'shopping' | 'data') {
+      function setProfileTab(tab: 'lists' | 'shopping' | 'data' | 'alerts') {
+        tabBtnAlerts.classList.toggle('is-active', tab === 'alerts');
+        alertsSection.hidden = tab !== 'alerts';
+        if (tab === 'alerts') void cargarMisAlertas();
         tabBtnLists.classList.toggle('is-active', tab === 'lists');
         tabBtnShopping.classList.toggle('is-active', tab === 'shopping');
         tabBtnData.classList.toggle('is-active', tab === 'data');
@@ -382,6 +407,7 @@ import PieSitio from '../components/PieSitio.astro';
       tabBtnLists.addEventListener('click', () => setProfileTab('lists'));
       tabBtnShopping.addEventListener('click', () => setProfileTab('shopping'));
       tabBtnData.addEventListener('click', () => setProfileTab('data'));
+      tabBtnAlerts.addEventListener('click', () => setProfileTab('alerts'));
 
       let currentListFilter: 'all' | 'mercado' | 'receta' = 'all';
 
@@ -854,7 +880,9 @@ import PieSitio from '../components/PieSitio.astro';
           const isShoppingMode = urlParams.get('modo') === 'compra' || !!paramListId;
           const paramTab = urlParams.get('tab');
 
-          if (paramTab === 'datos' || paramTab === 'direcciones') {
+          if (paramTab === 'alertas') {
+            setProfileTab('alerts');
+          } else if (paramTab === 'datos' || paramTab === 'direcciones') {
             setProfileTab('data');
           } else if (isShoppingMode && lists.length > 0) {
             const targetId = paramListId && lists.some((l) => l.id === paramListId) ? paramListId : lists[0].id;
@@ -923,6 +951,8 @@ import PieSitio from '../components/PieSitio.astro';
           listsSection.hidden = true;
           shoppingSection.hidden = true;
           dataSection.hidden = true;
+          alertsSection.hidden = true;
+          document.querySelector('#alerts-list')!.replaceChildren();
         }
       });
     </script>
