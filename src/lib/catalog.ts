@@ -108,7 +108,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   // Tecnología
   { nombre: 'Televisor 55 pulgadas 4K', categoria: 'tecnologia', icono: '📺', formato: 'unidades', cantidad: 1, keywords: ['televisor', 'tv', 'smart', 'samsung', 'lg', '55'] },
   { nombre: 'Televisor 43 pulgadas Smart', categoria: 'tecnologia', icono: '📺', formato: 'unidades', cantidad: 1, keywords: ['televisor', 'tv', '43', 'smart', 'fhd'] },
-  { nombre: 'Freidora de aire air fryer', categoria: 'tecnologia', icono: '🍟', formato: 'unidades', cantidad: 1, keywords: ['freidora', 'aire', 'airfryer', 'oster', 'black decker'] },
+  { nombre: 'Freidora de aire air fryer', categoria: 'electrohogar', icono: '🍟', formato: 'unidades', cantidad: 1, keywords: ['freidora', 'aire', 'airfryer', 'oster', 'black decker'] },
   { nombre: 'Portátil laptop 15 pulgadas', categoria: 'tecnologia', icono: '💻', formato: 'unidades', cantidad: 1, keywords: ['portatil', 'laptop', 'computador', 'hp', 'lenovo', 'asus'] },
   { nombre: 'Audífonos inalámbricos bluetooth', categoria: 'tecnologia', icono: '🎧', formato: 'unidades', cantidad: 1, keywords: ['audifonos', 'inalambricos', 'bluetooth', 'tws', 'airpods'] },
   { nombre: 'Celular smartphone 128GB', categoria: 'tecnologia', icono: '📱', formato: 'unidades', cantidad: 1, keywords: ['celular', 'smartphone', 'samsung', 'xiaomi', 'motorola'] },

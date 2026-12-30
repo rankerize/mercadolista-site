@@ -35,6 +35,11 @@ Una categoría acepta la mitad de las palabras, pero el nombre debe incluir el s
 - El destino nunca es una colección por tamaño, porque puede desaparecer con los precios del día.
 - `src/lib/taxonomy.ts` y `src/lib/catalog.ts` siguen en uso: los necesitan las alertas y el buscador.
 
+## Categorías que cambiaron de nombre o de sitio
+
+- **Gasfitería es Plomería.** `/categoria/gasfiteria/…` lleva con un 301 a `/categoria/plomeria/…` y conserva el resto de la ruta (`RENOMBRADOS` en `src/lib/categoriasAntiguas.ts`). El nombre sale de `taxonomia/Bitacora de Collections - TaxCo.csv`; los `mapeo-*.csv` usan la ruta nueva. El identificador no cambió, así que el catálogo guardado sigue igual.
+- **La freidora de aire está en Electrohogar.** Sus páginas dentro de Tecnología llevan a `electrohogar/electrodomesticos-cocina/freidoras/freidoras-de-aire`. Las alertas conservan la clave `tecnologia/freidoras-de-aire` para no perder a quienes ya están suscritos.
+
 ## Páginas 2, 3, 4…
 
 Con el [catálogo](../CATALOGO_PROPIO.md) encendido, cada página de una categoría tiene su dirección: `/categoria/moda?pagina=3`.

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES, CATALOG_ITEMS } from '../src/lib/catalog';
 import { CATEGORIAS_ANTIGUAS, destinoAntiguo } from '../src/lib/categoriasAntiguas';
-import { getCollectionNode } from '../src/lib/collectionTaxonomy';
+import { getAllCollections, getCollectionNode } from '../src/lib/collectionTaxonomy';
 import { getKeywordCollection } from '../src/lib/keywordCollections';
 import { seedSlug } from '../src/lib/searchKeys';
 import { SEEDS } from '../src/lib/searchSeeds';
@@ -38,8 +38,23 @@ describe('categorías antiguas de mercado', () => {
     for (const r of ['tecnologia', 'aseo-y-limpieza/papeles', 'alimentos-y-bebidas/carnes', '']) expect(destinoAntiguo(r)).toBeNull();
   });
 
+  it('Gasfitería es Plomería, con las mismas subcategorías', () => {
+    expect(destinoAntiguo('gasfiteria')).toBe('/categoria/plomeria');
+    expect(destinoAntiguo('gasfiteria/bombas-de-agua-y-motobombas')).toBe('/categoria/plomeria/bombas-de-agua-y-motobombas');
+    expect(getCollectionNode('plomeria')?.childIds).toHaveLength(11);
+    expect(getAllCollections().filter((n) => /gasfiter/i.test(n.slugPath + n.name + n.query + n.breadcrumb.join()))).toEqual([]);
+  });
+
+  it('la freidora de aire está en Electrohogar y no en Tecnología', () => {
+    const freidora = CATALOG_ITEMS.find((i) => i.nombre.startsWith('Freidora'))!;
+    expect(getProductUrl(freidora)).toBe('/categoria/electrohogar/electrodomesticos-cocina/freidoras/freidoras-de-aire');
+    expect(Object.keys(TAX).filter((r) => r.startsWith('tecnologia/freidora') && !destinoAntiguo(r))).toEqual([]);
+  });
+
   it('el sitemap no las lleva', () => {
     const xml = readFileSync('public/sitemap-categoria.xml', 'utf8');
+    expect(xml).not.toContain('gasfiteria');
+    expect(xml).toContain('/categoria/plomeria<');
     expect(Object.keys(CATEGORIAS_ANTIGUAS).filter((r) => xml.includes(`/categoria/${r}<`))).toEqual([]);
   });
 });

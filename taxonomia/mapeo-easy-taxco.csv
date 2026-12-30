@@ -231,7 +231,7 @@ easy_id,easy_ruta,taxco_slugPath,confianza,origen,score
 569,Ferretería > Cintas > Cintas de Empaque,ferreteria/mudanza/cintas-de-embalaje,revisado_ok,directo,0.769
 570,Ferretería > Cintas > Cintas Doble Faz,ferreteria/tornillos-clavos-y-fijaciones/fijaciones-adhesivas/cintas-doble-contacto,revisado_ok,directo,1.000
 142,Ferretería > Fijaciones y Tornillería,ferreteria/tornillos-clavos-y-fijaciones,revisado_ok,heredado,0.714
-572,Ferretería > Fijaciones y Tornillería > Abrazaderas,gasfiteria/llaves-y-valvulas-de-agua-y-gas/abrazaderas,revisado_ok,directo,0.775
+572,Ferretería > Fijaciones y Tornillería > Abrazaderas,plomeria/llaves-y-valvulas-de-agua-y-gas/abrazaderas,revisado_ok,directo,0.775
 574,Ferretería > Fijaciones y Tornillería > Arandelas,ferreteria/tornillos-clavos-y-fijaciones/arandelas,revisado_ok,directo,1.000
 573,Ferretería > Fijaciones y Tornillería > Chazos y Anclajes,ferreteria/tornillos-clavos-y-fijaciones,revisado_ok,heredado,1.000
 579,Ferretería > Fijaciones y Tornillería > Clavos y Puntillas,ferreteria/tornillos-clavos-y-fijaciones/clavos,revisado_ok,heredado,0.979
@@ -322,7 +322,7 @@ easy_id,easy_ruta,taxco_slugPath,confianza,origen,score
 494,Herramientas > Herramientas para Madera > Ruteadoras,herramientas-y-maquinas/herramientas-electricas-e-inalambricas,revisado_ok,heredado,0.800
 495,Herramientas > Herramientas para Madera > Sierra Caladora,herramientas-y-maquinas/herramientas-electricas-e-inalambricas/sierras/sierra-caladora,revisado_ok,directo,0.833
 1027,Herramientas > Maquinaria Especializada > Aspiradoras Industriales,electrohogar/aspirado-y-limpieza/aspiradoras/aspiradoras-industriales,revisado_ok,directo,0.820
-1028,Herramientas > Maquinaria Especializada > Bombas y Motobombas,gasfiteria/bombas-de-agua-y-motobombas,revisado_ok,heredado,0.617
+1028,Herramientas > Maquinaria Especializada > Bombas y Motobombas,plomeria/bombas-de-agua-y-motobombas,revisado_ok,heredado,0.617
 111,Herramientas > Maquinaria Especializada > Compresores,herramientas-y-maquinas/maquinarias-y-complementos/compresores-de-aire-y-complementos,revisado_ok,directo,1.000
 1026,Herramientas > Maquinaria Especializada > Generadores de Energía,herramientas-y-maquinas/maquinarias-y-complementos/generadores-electricos-y-complementos,revisado_ok,heredado,
 478,Herramientas > Maquinaria Especializada > Herramientas Neumáticas,herramientas-y-maquinas/maquinarias-y-complementos/herramientas-neumaticas,revisado_ok,directo,0.700
@@ -506,43 +506,43 @@ easy_id,easy_ruta,taxco_slugPath,confianza,origen,score
 164,Pisos y Paredes > Pisos Laminados,construccion/pisos-y-revestimientos/piso-laminado,revisado_ok,directo,0.824
 165,Pisos y Paredes > Pisos Vinílicos,construccion/pisos-y-revestimientos/pisos-vinilicos,revisado_ok,directo,0.833
 977,Pisos y Paredes > Porcelanatos,construccion/pisos-y-revestimientos/porcelanatos,revisado_ok,directo,0.900
-151,Plomería > Accesorios de Plomería > Destapacañerías,gasfiteria/destapes-y-drenajes,revisado_ok,heredado,
+151,Plomería > Accesorios de Plomería > Destapacañerías,plomeria/destapes-y-drenajes,revisado_ok,heredado,
 623,Plomería > Accesorios de Plomería > Limpiador PVC,construccion/adhesivos/adhesivos-para-pvc,revisado_ok,directo,1.000
 624,Plomería > Accesorios de Plomería > Soldadura,construccion/adhesivos/adhesivos-para-pvc,revisado_ok,directo,1.000
-625,Plomería > Bombas de Agua > Accesorios para Bombas,gasfiteria/bombas-de-agua-y-motobombas/accesorios-de-bombas,revisado_ok,directo,1.000
-626,Plomería > Bombas de Agua > Bombas Centrífugas,gasfiteria/bombas-de-agua-y-motobombas,revisado_ok,heredado,
-629,Plomería > Bombas de Agua > Bombas de Alta Presión,gasfiteria/bombas-de-agua-y-motobombas,revisado_ok,heredado,
-630,Plomería > Bombas de Agua > Bombas Periféricas,gasfiteria/bombas-de-agua-y-motobombas/bombas-perifericas,revisado_ok,directo,0.925
-631,Plomería > Bombas de Agua > Bombas Sumergibles,gasfiteria/bombas-de-agua-y-motobombas/bombas-de-inmersion,revisado_ok,directo,
+625,Plomería > Bombas de Agua > Accesorios para Bombas,plomeria/bombas-de-agua-y-motobombas/accesorios-de-bombas,revisado_ok,directo,1.000
+626,Plomería > Bombas de Agua > Bombas Centrífugas,plomeria/bombas-de-agua-y-motobombas,revisado_ok,heredado,
+629,Plomería > Bombas de Agua > Bombas de Alta Presión,plomeria/bombas-de-agua-y-motobombas,revisado_ok,heredado,
+630,Plomería > Bombas de Agua > Bombas Periféricas,plomeria/bombas-de-agua-y-motobombas/bombas-perifericas,revisado_ok,directo,0.925
+631,Plomería > Bombas de Agua > Bombas Sumergibles,plomeria/bombas-de-agua-y-motobombas/bombas-de-inmersion,revisado_ok,directo,
 636,Plomería > Canales y Bajantes > Accesorios para Canales,construccion/techos-y-aislantes/techumbre/canaletas-y-accesorios,revisado_ok,directo,1.000
 634,Plomería > Canales y Bajantes > Canales y Bajantes PVC,construccion/techos-y-aislantes/techumbre/canaletas-y-accesorios,revisado_ok,directo,
-619,Plomería > Conexiones y Accesorios > Accesorios de Cobre,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,
-621,Plomería > Conexiones y Accesorios > Accesorios Galvanizados,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
-616,Plomería > Conexiones y Accesorios > Conectores para Gas,gasfiteria,revisado_ok,heredado,0.909
-622,Plomería > Conexiones y Accesorios > Conexiones CPVC,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
-618,Plomería > Conexiones y Accesorios > Conexiones PVC,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
-617,Plomería > Conexiones y Accesorios > Reguladores de Gas,gasfiteria/llaves-y-valvulas-de-agua-y-gas/regulador-de-gas,revisado_ok,directo,0.750
-667,Plomería > Drenaje y Desagüe > Accesorios de Drenaje,gasfiteria,revisado_ok,heredado,1.000
-666,Plomería > Drenaje y Desagüe > Rejillas de Desagüe,gasfiteria/articulos-de-alcantarillado/rejillas-de-drenaje,revisado_ok,directo,1.000
-635,Plomería > Drenaje y Desagüe > Rejillas de Ventilación,gasfiteria,revisado_ok,heredado,1.000
-665,Plomería > Drenaje y Desagüe > Sifones,gasfiteria,revisado_ok,heredado,1.000
-637,Plomería > Filtros de Agua > Repuestos y Accesorios para Filtros,gasfiteria/filtros-y-purificadores-de-agua,revisado_ok,heredado,1.000
+619,Plomería > Conexiones y Accesorios > Accesorios de Cobre,plomeria/canerias-tubos-y-fitting,revisado_ok,heredado,
+621,Plomería > Conexiones y Accesorios > Accesorios Galvanizados,plomeria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
+616,Plomería > Conexiones y Accesorios > Conectores para Gas,plomeria,revisado_ok,heredado,0.909
+622,Plomería > Conexiones y Accesorios > Conexiones CPVC,plomeria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
+618,Plomería > Conexiones y Accesorios > Conexiones PVC,plomeria/canerias-tubos-y-fitting,revisado_ok,heredado,1.000
+617,Plomería > Conexiones y Accesorios > Reguladores de Gas,plomeria/llaves-y-valvulas-de-agua-y-gas/regulador-de-gas,revisado_ok,directo,0.750
+667,Plomería > Drenaje y Desagüe > Accesorios de Drenaje,plomeria,revisado_ok,heredado,1.000
+666,Plomería > Drenaje y Desagüe > Rejillas de Desagüe,plomeria/articulos-de-alcantarillado/rejillas-de-drenaje,revisado_ok,directo,1.000
+635,Plomería > Drenaje y Desagüe > Rejillas de Ventilación,plomeria,revisado_ok,heredado,1.000
+665,Plomería > Drenaje y Desagüe > Sifones,plomeria,revisado_ok,heredado,1.000
+637,Plomería > Filtros de Agua > Repuestos y Accesorios para Filtros,plomeria/filtros-y-purificadores-de-agua,revisado_ok,heredado,1.000
 641,Plomería > Repuestos Plomería > Repuestos Ducha,cocina-y-bano,revisado_ok,heredado,1.000
 640,Plomería > Repuestos Plomería > Repuestos Grifería Baño,cocina-y-bano/griferias,revisado_ok,heredado,0.981
 644,Plomería > Repuestos Plomería > Repuestos Grifería Cocina,cocina-y-bano/griferias,revisado_ok,heredado,0.857
-648,Plomería > Tanques y Pozos > Accesorios para Tanques,gasfiteria/fosas-y-estanques,revisado_ok,heredado,
-649,Plomería > Tanques y Pozos > Sistemas Sépticos,gasfiteria/fosas-y-estanques,revisado_ok,heredado,
-650,Plomería > Tanques y Pozos > Tanques de Almacenamiento,gasfiteria/fosas-y-estanques,revisado_ok,heredado,1.000
-651,Plomería > Tanques y Pozos > Tratamiento para Tanques,gasfiteria/fosas-y-estanques,revisado_ok,heredado,
-652,Plomería > Tuberías > Tuberías CPVC,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,
-620,Plomería > Tuberías > Tuberías de Cobre,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,
-663,Plomería > Tuberías > Tuberías PE-AL-PE,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,
-653,Plomería > Tuberías > Tuberías PVC,gasfiteria/canerias-tubos-y-fitting,revisado_ok,heredado,0.906
-157,Plomería > Válvulas y Llaves de Paso,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,
-1112,Plomería > Válvulas y Llaves de Paso > Llaves de Paso,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,0.933
-1113,Plomería > Válvulas y Llaves de Paso > Válvulas Check,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,
-1110,Plomería > Válvulas y Llaves de Paso > Válvulas de Agua,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,0.862
-1111,Plomería > Válvulas y Llaves de Paso > Válvulas para Gas,gasfiteria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,1.000
+648,Plomería > Tanques y Pozos > Accesorios para Tanques,plomeria/fosas-y-estanques,revisado_ok,heredado,
+649,Plomería > Tanques y Pozos > Sistemas Sépticos,plomeria/fosas-y-estanques,revisado_ok,heredado,
+650,Plomería > Tanques y Pozos > Tanques de Almacenamiento,plomeria/fosas-y-estanques,revisado_ok,heredado,1.000
+651,Plomería > Tanques y Pozos > Tratamiento para Tanques,plomeria/fosas-y-estanques,revisado_ok,heredado,
+652,Plomería > Tuberías > Tuberías CPVC,plomeria/canerias-tubos-y-fitting,revisado_ok,heredado,
+620,Plomería > Tuberías > Tuberías de Cobre,plomeria/canerias-tubos-y-fitting,revisado_ok,heredado,
+663,Plomería > Tuberías > Tuberías PE-AL-PE,plomeria/canerias-tubos-y-fitting,revisado_ok,heredado,
+653,Plomería > Tuberías > Tuberías PVC,plomeria/canerias-tubos-y-fitting,revisado_ok,heredado,0.906
+157,Plomería > Válvulas y Llaves de Paso,plomeria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,
+1112,Plomería > Válvulas y Llaves de Paso > Llaves de Paso,plomeria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,0.933
+1113,Plomería > Válvulas y Llaves de Paso > Válvulas Check,plomeria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,
+1110,Plomería > Válvulas y Llaves de Paso > Válvulas de Agua,plomeria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,0.862
+1111,Plomería > Válvulas y Llaves de Paso > Válvulas para Gas,plomeria/llaves-y-valvulas-de-agua-y-gas,revisado_ok,heredado,1.000
 718,Puertas y Ventanas > Perfiles y Molduras > Bocel,construccion/pisos-y-revestimientos/molduras-para-pisos-y-techos,revisado_ok,heredado,1.000
 719,Puertas y Ventanas > Perfiles y Molduras > Esquineros,construccion/pisos-y-revestimientos/molduras-para-pisos-y-techos,revisado_ok,heredado,1.000
 561,Puertas y Ventanas > Perfiles y Molduras > Molduras,construccion/pisos-y-revestimientos/molduras-para-pisos-y-techos,revisado_ok,heredado,
