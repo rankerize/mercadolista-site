@@ -111,6 +111,7 @@ const brandNames = Object.keys(brandCounts).sort((a, b) => brandCounts[b] - bran
 
 
 const card = verdict ? verdictCard(verdict, offers, paginaActual > 1) : null;
+const best = card?.best ?? { price: verdict?.price, store_name: verdict?.store_name, url: verdict?.url, label: null };
 const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheaper.name, city.id, { tienda: card.cheaper.store_id ?? '', url: card.cheaper.url ?? '' }) || card.cheaper.url : null;
 ---
 
@@ -245,10 +246,13 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
                   <div class="sidebar-verdict-details">
                     <h2 class="sidebar-verdict-name" title={verdict.name}>{card.title}</h2>
                     <div class="sidebar-verdict-pricing">
-                      <strong class="sidebar-verdict-price">{cop(verdict.price)}</strong>
-                      <span class="sidebar-verdict-store">en {verdict.store_name}</span>
+                      <strong class="sidebar-verdict-price">{cop(best.price)}</strong>
+                      <span class="sidebar-verdict-store">en {best.store_name}{best.label && ` con ${best.label}`}</span>
                     </div>
-                    {verdict.payment_note && (
+                    {best.label && (
+                      <span class="sidebar-verdict-other">Con otros medios de pago: {cop(verdict.price)} en {verdict.store_name}</span>
+                    )}
+                    {!best.label && verdict.payment_note && (
                       <span class="sidebar-verdict-payment">💳 {verdict.payment_note}</span>
                     )}
                   </div>
@@ -262,8 +266,8 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
                 )}
 
                 <div class="sidebar-verdict-actions">
-                  <a href={verdict.url} target="_blank" rel="noopener noreferrer" class="btn-verdict-buy">
-                    Ver en {verdict.store_name} →
+                  <a href={best.url} target="_blank" rel="noopener noreferrer" class="btn-verdict-buy">
+                    Ver en {best.store_name} →
                   </a>
                   <button
                     type="button"
@@ -774,6 +778,7 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
         if (verdictSlot) {
           if (v) {
             const card = verdictCard(v, offers, incompleta);
+            const best = card.best ?? { price: v.price, store_name: v.store_name, url: v.url, label: null };
             const cheaper = card.cheaper;
             const cheaperHref = cheaper ? enlaceProducto(cheaper.ean, cheaper.name, currentCity, { tienda: cheaper.store_id ?? '', url: cheaper.url ?? '' }) || cheaper.url || '' : '';
             verdictSlot.innerHTML = `
@@ -790,16 +795,17 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
                   <div class="sidebar-verdict-details">
                     <h2 class="sidebar-verdict-name" title="${escapeHtml(v.name)}">${escapeHtml(card.title)}</h2>
                     <div class="sidebar-verdict-pricing">
-                      <strong class="sidebar-verdict-price">${formatCop(v.price)}</strong>
-                      <span class="sidebar-verdict-store">en ${escapeHtml(v.store_name)}</span>
+                      <strong class="sidebar-verdict-price">${formatCop(best.price)}</strong>
+                      <span class="sidebar-verdict-store">en ${escapeHtml(best.store_name)}${best.label ? ` con ${escapeHtml(best.label)}` : ''}</span>
                     </div>
-                    ${v.payment_note ? `<span class="sidebar-verdict-payment">💳 ${escapeHtml(v.payment_note)}</span>` : ''}
+                    ${best.label ? `<span class="sidebar-verdict-other">Con otros medios de pago: ${formatCop(v.price)} en ${escapeHtml(v.store_name)}</span>` : ''}
+                    ${!best.label && v.payment_note ? `<span class="sidebar-verdict-payment">💳 ${escapeHtml(v.payment_note)}</span>` : ''}
                   </div>
                 </div>
                 ${cheaper ? `<p class="sidebar-verdict-cheaper">Hay otro producto más barato: <a href="${escapeHtml(cheaperHref)}">${escapeHtml(cheaper.name)}</a>, ${formatCop(cheaper.price)} en ${escapeHtml(cheaper.store_name)}.</p>` : ''}
                 <div class="sidebar-verdict-actions">
-                  <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn-verdict-buy">
-                    Ver en ${escapeHtml(v.store_name)} →
+                  <a href="${escapeHtml(best.url)}" target="_blank" rel="noopener noreferrer" class="btn-verdict-buy">
+                    Ver en ${escapeHtml(best.store_name)} →
                   </a>
                   <button
                     type="button"
@@ -1621,15 +1627,17 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       }
 
       .verdict-pill-header {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 0.35rem;
+        justify-content: center;
+        text-align: center;
+        gap: 0.45rem;
         background: #0e6a45;
         color: #ffffff;
         border-radius: 999px;
-        padding: 0.22rem 0.65rem;
-        font-size: 0.68rem;
-        font-weight: 700;
+        padding: 0.55rem 0.75rem;
+        font-size: 1rem;
+        font-weight: 800;
         letter-spacing: 0.04em;
         margin-bottom: 0.85rem;
       }
@@ -1693,6 +1701,12 @@ const cheaperHref = card?.cheaper ? enlaceProducto(card.cheaper.ean, card.cheape
       .sidebar-verdict-store {
         font-size: 0.82rem;
         font-weight: 600;
+        color: #475569;
+      }
+
+      .sidebar-verdict-other {
+        display: block;
+        font-size: 0.75rem;
         color: #475569;
       }
 

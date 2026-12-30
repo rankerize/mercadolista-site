@@ -141,6 +141,12 @@ describe('el resultado', () => {
     expect(verdictCard(report.verdict, report.offers)).toMatchObject({ tag: 'MENOR PRECIO HOY', cheaper: null });
   });
 
+  it('con precio de tarjeta tampoco compara contra una funda', () => {
+    const conTarjeta = celulares.map((o) => ({ ...o, payment_label: 'Tarjeta Cencosud', payment_price: 2800000 }));
+    const report = reportFromOffers('iphone 15', [...fundas, ...conTarjeta], tiendas);
+    expect(verdictCard(report.verdict, report.offers)).toMatchObject({ best: { price: 2800000 }, cheaper: null });
+  });
+
   it('las páginas de categoría no se reordenan', () => {
     const outcomes = [{ store_id: 'exito', store_name: 'exito', kind: 'vtex', error: null, offers: [
       oferta(['Nevera portátil 10L Thermopor', 21000], 1), oferta(['Nevera MABE 250 L', 1500000], 2),

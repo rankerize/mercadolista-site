@@ -1,7 +1,13 @@
 {
-  "medido_en": "2026-12-29T01:55:21.441Z",
+  "medido_en": "2026-12-30T00:44:38.361Z",
   "precios": {
     "7707284458406": [
+      {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 44520,
+        "url": "https://www.olimpica.com/cafe-juan-valdez-cumbre-molido-454g-7707284458406-2206453/p"
+      },
       {
         "tienda": "exito",
         "nombre": "Éxito",
@@ -19,12 +25,6 @@
         "nombre": "Carulla",
         "precio": 53100,
         "url": "https://www.carulla.com/cafe-molido-cumbre-juan-valdez-454-gr-3027175/p"
-      },
-      {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 55650,
-        "url": "https://www.olimpica.com/cafe-juan-valdez-cumbre-molido-454g-7707284458406-2206453/p"
       }
     ],
     "7704353489859": [
@@ -57,7 +57,7 @@
       {
         "tienda": "olimpica",
         "nombre": "Olímpica",
-        "precio": 42990,
+        "precio": 34392,
         "url": "https://www.olimpica.com/detergente-liquido-ariel-limpieza-profunda-1-8l-jabon-3-en-1/p"
       },
       {
@@ -133,6 +133,12 @@
     ],
     "7702367001029": [
       {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 12792,
+        "url": "https://www.olimpica.com/atun-van-camp-s-aceite-3x80g/p"
+      },
+      {
         "tienda": "exito",
         "nombre": "Éxito",
         "precio": 15500,
@@ -149,12 +155,6 @@
         "nombre": "Jumbo",
         "precio": 15990,
         "url": "https://www.jumbocolombia.com/atun-van-camps-aceite-lomito-3und-52g-c-u-drenado-21359/p"
-      },
-      {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 15990,
-        "url": "https://www.olimpica.com/atun-van-camp-s-aceite-3x80g/p"
       }
     ],
     "7701018076430": [
@@ -185,16 +185,16 @@
     ],
     "7702001163083": [
       {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 9032,
+        "url": "https://www.olimpica.com/beb-alpina-avena-original-natural-1000g/p"
+      },
+      {
         "tienda": "jumbo",
         "nombre": "Jumbo",
         "precio": 11290,
         "url": "https://www.jumbocolombia.com/avena-original-natural-1000g-3524498/p"
-      },
-      {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 11290,
-        "url": "https://www.olimpica.com/beb-alpina-avena-original-natural-1000g/p"
       },
       {
         "tienda": "exito",
@@ -243,6 +243,12 @@
         "url": "https://www.olimpica.com/queso-parmesano-rallado-alpina-500-g-7702001012138-2007747/p"
       },
       {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 64200,
+        "url": "https://www.jumbocolombia.com/queso-parmesano-rallado-alpina-500g-0008218/p"
+      },
+      {
         "tienda": "exito",
         "nombre": "Éxito",
         "precio": 65500,
@@ -253,12 +259,6 @@
         "nombre": "Carulla",
         "precio": 65500,
         "url": "https://www.carulla.com/queso-parmesano-x-500-gr-755094/p"
-      },
-      {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 66410,
-        "url": "https://www.jumbocolombia.com/queso-parmesano-rallado-alpina-500g-0008218/p"
       }
     ],
     "8806099025175": [
@@ -373,22 +373,22 @@
         "url": "https://www.alkosto.com/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris/p/7704353446654"
       },
       {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 1631296,
+        "url": "https://www.olimpica.com/lavadora-haceb-ivy-18-kg/p"
+      },
+      {
         "tienda": "exito",
         "nombre": "Éxito",
-        "precio": 1624285,
+        "precio": 1649274,
         "url": "https://www.exito.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
       },
       {
         "tienda": "carulla",
         "nombre": "Carulla",
-        "precio": 1624285,
+        "precio": 1649274,
         "url": "https://www.carulla.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
-      },
-      {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 1631296,
-        "url": "https://www.olimpica.com/lavadora-haceb-ivy-18-kg/p"
       },
       {
         "tienda": "jumbo",
@@ -451,10 +451,10 @@
     ],
     "7501007528434": [
       {
-        "tienda": "jumbo",
-        "nombre": "Jumbo",
-        "precio": 67800,
-        "url": "https://www.jumbocolombia.com/crema-corporal-lubriderm-reparacion-intensiva-946-ml-3399165/p"
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 61867,
+        "url": "https://www.olimpica.com/crem-lubriderm-repar-intensiva-946ml/p"
       },
       {
         "tienda": "carulla",
@@ -463,16 +463,16 @@
         "url": "https://www.carulla.com/cr-corporal-reparacion-intensi-869499/p"
       },
       {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 82490,
-        "url": "https://www.olimpica.com/crem-lubriderm-repar-intensiva-946ml/p"
-      },
-      {
         "tienda": "exito",
         "nombre": "Éxito",
         "precio": 82900,
         "url": "https://www.exito.com/cr-corporal-reparacion-intensi-869499/p"
+      },
+      {
+        "tienda": "jumbo",
+        "nombre": "Jumbo",
+        "precio": 82900,
+        "url": "https://www.jumbocolombia.com/crema-corporal-lubriderm-reparacion-intensiva-946-ml-3399165/p"
       }
     ],
     "7500435116886": [
@@ -529,28 +529,28 @@
     ],
     "7701021147585": [
       {
-        "tienda": "exito",
-        "nombre": "Éxito",
-        "precio": 75600,
-        "url": "https://www.exito.com/panal-winny-et4-ultratri-x-50-u-560837/p"
-      },
-      {
-        "tienda": "carulla",
-        "nombre": "Carulla",
-        "precio": 76950,
-        "url": "https://www.carulla.com/panal-winny-et4-ultratri-x-50-u-560837/p"
-      },
-      {
         "tienda": "olimpica",
         "nombre": "Olímpica",
-        "precio": 82790,
+        "precio": 66232,
         "url": "https://www.olimpica.com/panal-winny-sec-etapa-4-x-50-unidades-7701021147585--910823/p"
+      },
+      {
+        "tienda": "exito",
+        "nombre": "Éxito",
+        "precio": 84000,
+        "url": "https://www.exito.com/panal-winny-et4-ultratri-x-50-u-560837/p"
       },
       {
         "tienda": "jumbo",
         "nombre": "Jumbo",
         "precio": 85290,
         "url": "https://www.jumbocolombia.com/panal-winny-ult-sec-etapa-4-x-50-uni/p"
+      },
+      {
+        "tienda": "carulla",
+        "nombre": "Carulla",
+        "precio": 85500,
+        "url": "https://www.carulla.com/panal-winny-et4-ultratri-x-50-u-560837/p"
       }
     ],
     "0194735178285": [
@@ -581,16 +581,16 @@
     ],
     "7702521104825": [
       {
+        "tienda": "olimpica",
+        "nombre": "Olímpica",
+        "precio": 31462,
+        "url": "https://www.olimpica.com/alimento-gato-cat-chow-adulto-hog-fortde-1-5kg-7702521104825-1156561/p"
+      },
+      {
         "tienda": "jumbo",
         "nombre": "Jumbo",
         "precio": 34872,
         "url": "https://www.jumbocolombia.com/cat-chow-hogarenos-forty-defense-x-1-5-kg-purina/p"
-      },
-      {
-        "tienda": "olimpica",
-        "nombre": "Olímpica",
-        "precio": 41950,
-        "url": "https://www.olimpica.com/alimento-gato-cat-chow-adulto-hog-fortde-1-5kg-7702521104825-1156561/p"
       },
       {
         "tienda": "exito",
@@ -636,7 +636,7 @@
         "tienda": "alkosto",
         "nombre": "Alkosto",
         "precio": 499050,
-        "url": "https://www.alkosto.com/celular-motorola-g06-128gb-4g-azul-ram-4gb-bateria-5200mah/p/840493602639"
+        "url": "https://www.alkosto.com/celular-motorola-g06-128gb-4g-verde-ram-4gb-bateria/p/840493602639"
       },
       {
         "tienda": "olimpica",

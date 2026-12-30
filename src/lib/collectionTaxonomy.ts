@@ -51,6 +51,12 @@ const QUERY_OVERRIDES: Record<string, string> = {
   'electrohogar/linea-blanca/lavado/lavadoras': 'lavadoras',
   'electrohogar/linea-blanca/refrigeracion/neveras': 'neveras',
   'electrohogar/linea-blanca/refrigeracion/neveras/nevecones': 'nevecones',
+  // Los nombres dobles («lavalozas y lava vajillas») solo hallaban un par de productos.
+  'aseo-y-limpieza/lavalozas-y-limpiadores/lavalozas-y-lava-vajillas': 'lavaloza',
+  'mundo-bebe/higiene-y-salud/cremas-shampoo-y-jabon': 'shampoo bebe',
+  'deportes-y-aire-libre/camping/coolers': 'nevera portatil',
+  'muebles-y-organizacion/organizacion/organizacion-de-bano': 'organizador baño',
+  'electrohogar/electrodomesticos-cocina/ollas-multiuso-y-arroceras': 'olla arrocera',
   // «tutos» no aparece en ningún título de las tiendas; «tetinas» sí (25 ofertas precisas).
   'mundo-bebe/lactancia-y-alimentacion/accesorios-de-lactancia/tutos-de-bebe': 'tetinas',
 };

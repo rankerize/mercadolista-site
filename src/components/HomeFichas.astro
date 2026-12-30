@@ -1,5 +1,6 @@
 ---
 // Productos con su precio en cada tienda; cada fila abre el producto en esa tienda.
+import Fila from './Fila.astro';
 import SelloTienda from './SelloTienda.astro';
 import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos, tiendasEn } from '../lib/homePrecios';
@@ -30,6 +31,7 @@ const destino = (f: Ficha) => {
   )}
   {grupos.map((g, i) => (
     <div data-ficha-panel={g.nombre} hidden={i > 0}>
+      <Fila nombre={g.nombre}>
       <ul class="fichas-lista">
         {g.fichas.map((f) => (
           <li>
@@ -52,6 +54,7 @@ const destino = (f: Ficha) => {
           </li>
         ))}
       </ul>
+      </Fila>
       <a class="fichas-todos" href={g.verTodos.url}>{g.verTodos.texto}</a>
     </div>
   ))}
@@ -69,7 +72,7 @@ const destino = (f: Ficha) => {
 </script>
 
 <style>
-  .fichas ul { list-style: none; margin: 0; padding: 0; }
+  .fichas .fichas-tiendas { list-style: none; margin: 0; }
   .fichas-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
   .fichas-filtros button {
     min-height: 2.75rem;
@@ -84,7 +87,7 @@ const destino = (f: Ficha) => {
     cursor: pointer;
   }
   .fichas-filtros button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .fichas .fichas-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.1rem; }
+  .fichas [data-ficha-panel] { margin-top: 0.7rem; }
   .fichas-lista > li { display: flex; flex-direction: column; background: #fff; border-radius: 18px; box-shadow: var(--relieve); font-variant-numeric: tabular-nums; }
   .fichas-producto { padding: 1rem 1rem 0.7rem; color: inherit; font-size: var(--t-base); font-weight: 500; line-height: 1.35; text-decoration: none; }
   .fichas-producto:hover > span { text-decoration: underline; }
@@ -107,8 +110,4 @@ const destino = (f: Ficha) => {
   .fichas-tiendas a:hover { color: var(--ink); }
   .con-sello { display: flex; align-items: center; gap: 0.5rem; }
   .fichas-todos { display: inline-block; margin-top: 0.6rem; padding: 0.5rem 0; color: var(--pine); font-size: var(--t-base); font-weight: 500; text-underline-offset: 3px; }
-  @media (max-width: 820px) {
-    .fichas .fichas-lista { display: flex; margin-inline: -1rem; padding: 0.3rem 1rem 1.6rem; overflow-x: auto; scroll-padding: 1rem; scroll-snap-type: x mandatory; }
-    .fichas-lista > li { flex: 0 0 min(74%, 280px); scroll-snap-align: start; }
-  }
 </style>

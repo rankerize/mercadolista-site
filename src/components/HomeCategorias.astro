@@ -1,75 +1,113 @@
 ---
-// Categorías del home con foto real de un producto.
-import productos from '../data/home-productos.json';
+// Un carrusel por departamento, con sus subcategorías. Avanza solo; el movimiento, las flechas
+// y el arrastre son los de .carrusel (HomeTiendas.astro).
+import { DEPARTAMENTOS, fotoDe } from '../lib/categoriasHome';
 
-const CON_FOTO: [string, string, string][] = [
-  ['Mercado', '7702511000038', '/categoria/alimentos-y-bebidas'],
-  ['Aseo', '7500435160544', '/categoria/aseo-y-limpieza'],
-  ['Celulares', '0195951409382', '/categoria/tecnologia/telefonia/celulares-y-telefonos'],
-  ['Televisores', '6942351427744', '/categoria/tecnologia/televisores-y-video'],
-  ['Electrohogar', '7704353446654', '/categoria/electrohogar'],
-  ['Cocina', '7702073030535', '/categoria/cocina-y-bano'],
-  ['Belleza y salud', '7501007528434', '/categoria/belleza-higiene-y-salud'],
-  ['Bebé', '7701021147585', '/categoria/mundo-bebe'],
-  ['Juguetes', '0194735178285', '/categoria/ninos-y-jugueteria'],
-  ['Mascotas', '7702521104825', '/categoria/mascotas'],
-  ['Audio', '1200130019463', '/categoria/tecnologia/audio'],
-  ['Morrales y viaje', '7500569086055', '/categoria/maleteria-y-viajes'],
-];
 const OTRAS: [string, string][] = [
-  ['Computadores', '/categoria/tecnologia/computadores'],
-  ['Videojuegos', '/categoria/tecnologia/zona-gamer'],
-  ['Audífonos', '/categoria/tecnologia/audio/audifonos'],
-  ['Muebles', '/categoria/muebles-y-organizacion'],
-  ['Colchones', '/categoria/dormitorio/colchones'],
-  ['Hogar', '/categoria/decohogar'],
-  ['Deportes', '/categoria/deportes-y-aire-libre'],
-  ['Llantas', '/categoria/automotriz/rines-y-llantas/llantas'],
-  ['Navidad', '/categoria/decohogar/decoracion/navidad'],
+  ['Moda', '/categoria/moda'],
+  ['Calzado', '/categoria/calzado-y-tenis'],
+  ['Accesorios de moda', '/categoria/accesorios-moda'],
+  ['Libros y papelería', '/categoria/libros-papeleria-y-celebraciones'],
+  ['Música y pasatiempos', '/categoria/musica-y-pasatiempos'],
+  ['Construcción', '/categoria/construccion'],
+  ['Ferretería', '/categoria/ferreteria'],
+  ['Pinturas', '/categoria/pinturas'],
   ['Todas las categorías', '/categoria'],
 ];
-const foto = (ean: string) => productos.find((p) => p.ean === ean)?.imagen;
+const SEGUNDOS_POR_TARJETA = 5;
+// Cada tarjeta ocupa al menos 142 px: con estas copias la fila siempre cubre el ancho.
+const copiasDe = (n: number) => 1 + Math.ceil(1200 / (n * 142));
 ---
 
-<section class="home-seccion" aria-labelledby="home-cats-title">
+<section class="home-seccion hcats" aria-labelledby="home-cats-title">
   <h2 id="home-cats-title">¿Qué vas a comprar?</h2>
-  <ul class="hcats">
-    {CON_FOTO.map(([nombre, ean, url]) => (
-      <li>
-        <a href={url}>
-          <span><img src={foto(ean)} alt="" width="120" height="104" loading="lazy" /></span>
-          {nombre}
-        </a>
-      </li>
-    ))}
-  </ul>
+  {DEPARTAMENTOS.map((d) => (
+    <div class="hcats-grupo">
+      <div class="hcats-cabeza">
+        <h3>{d.nombre}</h3>
+        <a href={`/categoria/${d.ruta}`} aria-label={`Ver todo en ${d.nombre}`}>Ver todo</a>
+      </div>
+      <div class="hcats-fila">
+        <div class="carrusel">
+          <div class="carrusel-pista" style={`--copias:${copiasDe(d.hijas.length)};--vuelta:${d.hijas.length * SEGUNDOS_POR_TARJETA}s`}>
+            {Array.from({ length: copiasDe(d.hijas.length) }, (_, copia) => (
+              <ul aria-hidden={copia ? 'true' : undefined}>
+                {d.hijas.map(([ruta, nombre]) => (
+                  <li>
+                    <a href={`/categoria/${d.ruta}/${ruta}`} tabindex={copia ? -1 : undefined}>
+                      <span><img src={fotoDe(d.ruta, ruta)} alt="" width="130" height="110" loading="lazy" decoding="async" /></span>
+                      {nombre}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+        <button type="button" class="hcats-atras" data-mover="1" aria-label={`${d.nombre}: anteriores`}>‹</button>
+        <button type="button" class="hcats-sigue" data-mover="-1" aria-label={`${d.nombre}: siguientes`}>›</button>
+      </div>
+    </div>
+  ))}
+  <h3 class="hcats-mas">Más categorías</h3>
   <ul class="hcats-otras">
     {OTRAS.map(([nombre, url]) => <li><a href={url}>{nombre}</a></li>)}
   </ul>
 </section>
 
 <style>
-  ul { list-style: none; margin: 1.2rem 0 0; padding: 0; }
-  .hcats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.9rem; }
-  .hcats a { display: block; color: inherit; font-size: var(--t-base); line-height: 1.3; text-align: center; text-decoration: none; }
-  .hcats span {
+  h2 { text-align: center; }
+  .hcats-fila { position: relative; }
+  .hcats-fila .carrusel { padding: 0.4rem 0 0.6rem; }
+  .hcats-fila li { flex: none; width: 156px; margin-right: 16px; }
+  .hcats-fila button {
+    position: absolute;
+    top: calc(50% - 2.3rem);
+    z-index: 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0 0.2rem;
+    background: #fff;
+    border: 1px solid #cdd6d0;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgb(15 23 20 / 0.18);
+    color: var(--pine);
+    font: inherit;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .hcats-fila button:hover { background: var(--pine); color: #fff; }
+  .hcats-atras { left: -0.6rem; }
+  .hcats-sigue { right: -0.6rem; }
+  .hcats-grupo { margin-top: 1.3rem; }
+  .hcats-cabeza { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  h3 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; }
+  .hcats-cabeza a { flex: none; padding: 0.5rem 0; color: var(--pine); font-size: var(--t-base); font-weight: 500; text-underline-offset: 3px; }
+  li a { display: block; color: inherit; font-size: var(--t-base); line-height: 1.3; text-align: center; text-decoration: none; }
+  li span {
     display: block;
     aspect-ratio: 1.15;
-    margin-bottom: 0.5rem;
+    box-sizing: border-box;
+    margin-bottom: 0.9rem;
     padding: 9%;
     background: #fff;
     border-radius: 16px;
-    box-shadow: var(--relieve);
-    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e3ebe6;
+    box-shadow: 0 10px 16px -8px rgb(15 40 28 / 0.28);
+    transition: transform 0.2s;
   }
-  .hcats a:hover span { transform: translateY(-3px); }
-  @media (prefers-reduced-motion: reduce) { .hcats span { transition: none; } }
-  .hcats img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-  .hcats-otras { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
-  .hcats-otras a { display: inline-block; padding: 0.4rem 0; color: var(--muted); font-size: var(--t-base); text-decoration: none; }
+  .carrusel a:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; border-radius: 16px; }
+  li a:hover span { transform: translateY(-3px); }
+  img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .hcats-mas { margin-top: 1.2rem; }
+  .hcats-otras { display: flex; flex-wrap: wrap; gap: 0 1.3rem; margin: 0.3rem 0 0; padding: 0; list-style: none; }
+  .hcats-otras a { padding: 0.5rem 0; color: var(--muted); }
   .hcats-otras a:hover { color: var(--pine); text-decoration: underline; }
-  @media (max-width: 720px) {
-    .hcats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem 0.6rem; }
-    .hcats a { font-size: var(--t-chica); }
+  @media (hover: none), (max-width: 680px) {
+    .hcats-fila button { display: none; }
+    .hcats-fila .carrusel { margin-inline: -1rem; }
+    .hcats-fila li { width: 130px; margin-right: 12px; }
   }
+  @media (prefers-reduced-motion: reduce) { li span { transition: none; } }
 </style>

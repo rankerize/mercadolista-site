@@ -134,6 +134,16 @@ function verdictCopy(
   return [headline, detail];
 }
 
+/** La oferta que, pagando con la tarjeta de la tienda, baja del precio normal más barato. */
+function cardOffer(offers: Offer[], shelf: number) {
+  const [best] = offers
+    .filter((o) => o.payment_label && o.payment_price && o.payment_price + 0.5 < shelf)
+    .sort((a, b) => a.payment_price! - b.payment_price!);
+  return best
+    ? { price: best.payment_price!, label: best.payment_label!, store_name: best.store_name, url: best.url }
+    : null;
+}
+
 export function paymentNote(offers: Offer[]): string | null {
   const priced = offers.filter((o) => o.payment_label && o.payment_price);
   if (priced.length === 0) return null;
@@ -287,6 +297,7 @@ export function buildReport(query: string, outcomes: StoreOutcome[], mode: Match
       detail,
       same_product: same !== null,
       payment_note: paymentNote(same ? same.map((i) => i[0]) : [winner]),
+      card_offer: cardOffer(same ? same.map((i) => i[0]) : [winner], winner.price),
     };
   }
 
