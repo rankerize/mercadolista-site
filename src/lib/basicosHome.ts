@@ -58,6 +58,14 @@ export const REGLAS: Regla[] = [
 
 const plano = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+const DESAYUNO = ['leche-litro', 'huevos-aa', 'pan', 'cafe', 'mantequilla', 'panela', 'huevos-aaa', 'leche-900', 'azucar', 'huevos-a'];
+
+/** La franja se titula «El desayuno perfecto»: lo del desayuno va antes que el arroz o las lentejas. */
+export function desayunoPrimero<T extends { id: string }>(basicos: T[]): T[] {
+  const turno = (id: string) => (DESAYUNO.indexOf(id) + 1 || DESAYUNO.length + 1);
+  return [...basicos].sort((a, b) => turno(a.id) - turno(b.id));
+}
+
 /** Cantidad del título. null si no la dice o si es un paquete de varios. */
 export function cantidadDe(nombre: string): { unidad: Unidad; valor: number } | null {
   const n = plano(nombre).replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/(\d),(\d)/g, '$1.$2');

@@ -2,7 +2,7 @@
 // Franja del mercado básico: la opción más barata de cada tienda en el mismo tamaño.
 import Fila from './Fila.astro';
 import SelloTienda from './SelloTienda.astro';
-import type { Basico, OpcionBasico } from '../lib/basicosHome';
+import { desayunoPrimero, type Basico, type OpcionBasico } from '../lib/basicosHome';
 import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos, tiendasEn } from '../lib/homePrecios';
 
@@ -11,7 +11,8 @@ interface Props {
   fecha: string;
   ciudad: string;
 }
-const { basicos, fecha, ciudad } = Astro.props;
+const { fecha, ciudad } = Astro.props;
+const basicos = desayunoPrimero(Astro.props.basicos);
 const destino = (o: OpcionBasico) => {
   const href = enlaceProducto(o.ean, o.producto);
   return href ? { href } : { href: o.url, target: '_blank', rel: 'noopener nofollow' };
@@ -19,8 +20,8 @@ const destino = (o: OpcionBasico) => {
 ---
 
 <section class="home-seccion basicos" aria-labelledby="basicos-title">
-  <h2 id="basicos-title">Leche, huevos y pan: dónde están más baratos</h2>
-  <p class="home-nota">La opción más barata que encontramos en cada tienda, en el mismo tamaño. Puede cambiar la marca. {ciudad}, {fecha}.</p>
+  <h2 id="basicos-title">El desayuno perfecto al mejor precio</h2>
+  <p class="home-nota">Leche, huevos, pan, café y otros básicos del mismo tamaño. Puede cambiar la marca. {ciudad}, {fecha}.</p>
   <Fila nombre="Mercado básico">
   <ul class="basicos-lista">
     {basicos.map((b, i) => {
@@ -51,6 +52,7 @@ const destino = (o: OpcionBasico) => {
 </section>
 
 <style>
+  #basicos-title { text-wrap: balance; }
   .basicos li ul { list-style: none; margin: 0; padding: 0; }
   .basicos-lista > li { display: flex; flex-direction: column; padding: 1.1rem; background: #fff; border-radius: 16px; box-shadow: var(--relieve); font-variant-numeric: tabular-nums; }
   .basicos-mejor { display: flex; flex-direction: column; color: inherit; text-decoration: none; }

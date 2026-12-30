@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { armarBasico, cantidadDe, cumple, REGLAS } from '../src/lib/basicosHome';
+import { armarBasico, cantidadDe, cumple, desayunoPrimero, REGLAS } from '../src/lib/basicosHome';
 import { armarFichas, candidatos, es32, esCelular, esTvGrande, fichasIphone, modeloIphone } from '../src/lib/vitrinasHome';
 import type { EnTienda } from '../src/lib/homePrecios';
 import type { Articulo } from '../src/lib/tiendasHome';
@@ -76,4 +76,11 @@ describe('iPhone 18', () => {
     const o = (tienda: string, precio: number) => ({ tienda, nombreTienda: tienda, nombre: 'iPhone 18 Pro 256GB', imagen: 'i', precio, url: 'u' });
     expect(fichasIphone([o('a', 5), o('a', 4), o('b', 6)])[0].precios.map((p) => p.precio)).toEqual([4, 6]);
   });
+});
+
+it('en los básicos va primero el desayuno y no se pierde ninguno', () => {
+  const ids = desayunoPrimero(REGLAS).map((r) => r.id);
+  expect(ids.slice(0, 4)).toEqual(['leche-litro', 'huevos-aa', 'pan', 'cafe']);
+  expect(ids.slice(-4).sort()).toEqual(['aceite', 'arroz', 'lentejas', 'spaghetti']);
+  expect(ids).toHaveLength(REGLAS.length);
 });

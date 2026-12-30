@@ -11,7 +11,7 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 | Ofertas del día | Franja con lo que el inicio ya compara y cuesta al menos 5 % menos que en la tienda más cara, primero las mayores rebajas (`src/lib/ofertasHome.ts`). El porcentaje es entre tiendas, no un descuento de la tienda. Con la tienda más barata y cuánto menos cuestan. En celular van debajo del buscador, con el título centrado, y también se mueven solas; se devuelven arrastrando con el dedo | `src/components/HomeOfertas.astro` |
 | Portada | Título y buscador con cuatro pestañas, centrados | `src/pages/index.astro` |
 | Tiendas | Dos filas en sentidos contrarios con las tiendas de la ciudad elegida (salen de las [fichas](../tecnica/agregar-una-tienda.md)) | `src/components/HomeTiendas.astro` |
-| Mercado básico | 14 básicos (leche, huevos, pan…): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
+| El desayuno perfecto (mercado básico) | 14 básicos, primero los del desayuno (`desayunoPrimero`): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
 | Fila de categorías | Las 17 categorías grandes en una sola fila, después de los básicos | `src/components/HomeDepartamentos.astro` |
 | Categorías | Un carrusel por departamento con sus subcategorías, que avanza solo. Va al final: se ven 5 y un botón muestra los demás. Se eligen en `src/lib/categoriasHome.ts`; la foto se guarda con `node scripts/foto-categoria.mjs <departamento/ruta> <foto>` | `src/components/HomeCategorias.astro` |
 | Filas deslizables | Básicos, iPhone, celulares y destacados de cada tienda van en una sola fila, con flechas, arrastrando o con el dedo | `src/components/Fila.astro` |
