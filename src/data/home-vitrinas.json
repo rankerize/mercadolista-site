@@ -1,5 +1,5 @@
 {
-  "medido_en": "2026-12-29T01:55:29.910Z",
+  "medido_en": "2026-12-30T00:44:42.075Z",
   "celulares": [
     {
       "ean": "840493626635",
@@ -23,43 +23,6 @@
           "nombre": "Olímpica",
           "precio": 2299900,
           "url": "https://www.olimpica.com/celular-motorola-edge-60-fusion-azul-128gb/p"
-        }
-      ]
-    },
-    {
-      "ean": "6932554400705",
-      "nombre": "Celular REDMI Note 17 256 4G Negro",
-      "imagen": "https://cdn.dam.alkosto.com/products/6932554400705/6932554400705-001.webp/celular-redmi-note-17-256-4g-negro?w=310",
-      "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 899050,
-          "url": "https://www.alkosto.com/celular-redmi-note-17-256-4g-negro/p/6932554400705"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 899050,
-          "url": "https://www.ktronix.com/celular-redmi-note-17-256-4g-negro/p/6932554400705"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 899900,
-          "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-note-17-6gb-256gb-black-459626/p"
-        },
-        {
-          "tienda": "exito",
-          "nombre": "Éxito",
-          "precio": 949900,
-          "url": "https://www.exito.com/celular-xiaomi-redmi-note-17-6256-ng-256-gb-6-gb-ram-negro-3264504/p"
-        },
-        {
-          "tienda": "carulla",
-          "nombre": "Carulla",
-          "precio": 949900,
-          "url": "https://www.carulla.com/celular-xiaomi-redmi-note-17-6256-ng-256-gb-6-gb-ram-negro-3264504/p"
         }
       ]
     },
@@ -126,33 +89,27 @@
       ]
     },
     {
-      "ean": "840493616766",
-      "nombre": "Celular MOTOROLA G17 Power, 256GB, 4G, Celeste, RAM 4GB, Batería 6000mAh, Cámara 50Mpx",
-      "imagen": "https://cdn.dam.alkosto.com/products/840493616766/840493616766-001.webp/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb-bateria-6000mah-camara-50mpx?w=310",
+      "ean": "840493628448",
+      "nombre": "Celular MOTOROLA Edge 70 Fusion 256 GB 12 GB RAM Verde",
+      "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/37330651-400-400/Celular-MOTOROLA-Edge-70-Fusion-256-GB-12-GB-RAM-Verde-3909268_a.jpg?v=639332795458770000",
       "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 719050,
-          "url": "https://www.alkosto.com/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb/p/840493616766"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 719050,
-          "url": "https://www.ktronix.com/celular-motorola-g17-power-256gb-4g-celeste-ram-4gb/p/840493616766"
-        },
         {
           "tienda": "jumbo",
           "nombre": "Jumbo",
-          "precio": 719900,
-          "url": "https://www.jumbocolombia.com/celular-motorola-g17-power-4gb-256gb-celeste-3743780/p"
+          "precio": 1499900,
+          "url": "https://www.jumbocolombia.com/celular-motorola-edge-70-fusion-5g-12gb256gb-verde-457235/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 3499900,
+          "url": "https://www.exito.com/celular-motorola-edge-70-fusion-256-gb-12-gb-ram-verde-3269726/p"
         },
         {
           "tienda": "olimpica",
           "nombre": "Olímpica",
-          "precio": 1599900,
-          "url": "https://www.olimpica.com/celular-motorola-g17-power-celeste-256gb/p"
+          "precio": 3499900,
+          "url": "https://www.olimpica.com/celular-motorola-edge-70-fusion-verde-256gb/p"
         }
       ]
     },
@@ -184,6 +141,43 @@
           "nombre": "Carulla",
           "precio": 949900,
           "url": "https://www.carulla.com/celular-xiaomi-redmi-note-17-6256-mr-256-gb-6-gb-ram-morado-3264503/p"
+        }
+      ]
+    },
+    {
+      "ean": "6932554400705",
+      "nombre": "Celular REDMI Note 17 256 4G Negro",
+      "imagen": "https://cdn.dam.alkosto.com/products/6932554400705/6932554400705-001.webp/celular-redmi-note-17-256-4g-negro?w=310",
+      "precios": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 899050,
+          "url": "https://www.alkosto.com/celular-redmi-note-17-256-4g-negro/p/6932554400705"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 899050,
+          "url": "https://www.ktronix.com/celular-redmi-note-17-256-4g-negro/p/6932554400705"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 899900,
+          "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-note-17-6gb-256gb-black-459626/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 949900,
+          "url": "https://www.exito.com/celular-xiaomi-redmi-note-17-6256-ng-256-gb-6-gb-ram-negro-3264504/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 949900,
+          "url": "https://www.carulla.com/celular-xiaomi-redmi-note-17-6256-ng-256-gb-6-gb-ram-negro-3264504/p"
         }
       ]
     },
@@ -225,39 +219,27 @@
       ]
     },
     {
-      "ean": "6932554442958",
-      "nombre": "Celular REDMI Note 17, 256GB, 4G, Azul, RAM 6GB, Batería 7700mAh, Cámara 50Mpx",
-      "imagen": "https://cdn.dam.alkosto.com/products/6932554442958/6932554442958-001.webp/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria-7700mah-camara-50mpx?w=310",
+      "ean": "195950638998",
+      "nombre": "iPhone 17 Pro Max 5G 256GB 12GB RAM Naranja",
+      "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/36674400-400-400/Celular-APPLE-iPhone-17-Pro-Max-5G-256-GB-12-GB-RAM-Naranja-3755246_a.jpg?v=639287275241700000",
       "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 899050,
-          "url": "https://www.alkosto.com/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria/p/6932554442958"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 899050,
-          "url": "https://www.ktronix.com/celular-redmi-note-17-256gb-4g-azul-ram-6gb-bateria/p/6932554442958"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 899900,
-          "url": "https://www.jumbocolombia.com/celular-xiaomi-redmi-note-17-6gb-256gb-sky-teal-459630/p"
-        },
         {
           "tienda": "exito",
           "nombre": "Éxito",
-          "precio": 949900,
-          "url": "https://www.exito.com/celular-xiaomi-redmi-note-17-6256-az-256-gb-6-gb-ram-azul-3264502/p"
+          "precio": 5689000,
+          "url": "https://www.exito.com/celular-apple-iphone-17-pro-max-5g-256-gb-12-gb-ram-naranja-3226432/p"
         },
         {
           "tienda": "carulla",
           "nombre": "Carulla",
-          "precio": 949900,
-          "url": "https://www.carulla.com/celular-xiaomi-redmi-note-17-6256-az-256-gb-6-gb-ram-azul-3264502/p"
+          "precio": 5689000,
+          "url": "https://www.carulla.com/celular-apple-iphone-17-pro-max-5g-256-gb-12-gb-ram-naranja-3226432/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 5689000,
+          "url": "https://www.jumbocolombia.com/celular-iphone-17-pro-max-5g-12gb-ram-256gb-naranj-436454/p"
         }
       ]
     }
@@ -505,8 +487,14 @@
         {
           "tienda": "exito",
           "nombre": "Éxito",
-          "precio": 1699900,
+          "precio": 1649900,
           "url": "https://www.exito.com/televisor-lg-50-pulgadas-qned-uhd-4k-smart-tv-50qned70bsa-3256268/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 1649900,
+          "url": "https://www.carulla.com/televisor-lg-50-pulgadas-qned-uhd-4k-smart-tv-50qned70bsa-3256268/p"
         },
         {
           "tienda": "alkosto",
@@ -805,22 +793,22 @@
       "imagen": "https://cdn.dam.alkosto.com/products/828132113647/828132113647-001.webp/computador-portatil-lenovo-ideapad-slim-3-156-pulgadas-intel-u300-ram-8gb-disco-ssd-256gb-gris?w=310",
       "precios": [
         {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 1699900,
+          "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-intel-u300-8gb-256gb-447870/p"
+        },
+        {
           "tienda": "alkosto",
           "nombre": "Alkosto",
-          "precio": 1699070,
+          "precio": 1799070,
           "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-156-pulgadas/p/828132113647"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
-          "precio": 1699070,
+          "precio": 1799070,
           "url": "https://www.ktronix.com/computador-portatil-lenovo-ideapad-slim-3-156-pulgadas/p/828132113647"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1699900,
-          "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-intel-u300-8gb-256gb-447870/p"
         }
       ]
     },
@@ -829,18 +817,6 @@
       "nombre": "Computador Portátil Lenovo idepad Slim 3 15.6\" Tactil, AMD Ryzen 5, RAM 8GB, Disco SSD 512GB, Azul",
       "imagen": "https://cdn.dam.alkosto.com/products/199276612137/199276612137-001.webp/computador-portatil-lenovo-idepad-slim-3-156-pulgadas-tactil-amd-ryzen-5-ram-8gb-disco-ssd-512gb-azul?w=310",
       "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 2199070,
-          "url": "https://www.alkosto.com/computador-portatil-lenovo-idepad-slim-3-156-pulgadas/p/199276612137"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 2199070,
-          "url": "https://www.ktronix.com/computador-portatil-lenovo-idepad-slim-3-156-pulgadas/p/199276612137"
-        },
         {
           "tienda": "jumbo",
           "nombre": "Jumbo",
@@ -852,6 +828,18 @@
           "nombre": "Olímpica",
           "precio": 2207540,
           "url": "https://www.olimpica.com/computador-portatil-lenovo-sl3-15amn8-r5-8g-512g-11s-touch/p"
+        },
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 2299070,
+          "url": "https://www.alkosto.com/computador-portatil-lenovo-idepad-slim-3-156-pulgadas/p/199276612137"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 2299070,
+          "url": "https://www.ktronix.com/computador-portatil-lenovo-idepad-slim-3-156-pulgadas/p/199276612137"
         }
       ]
     },
@@ -889,37 +877,6 @@
           "nombre": "Carulla",
           "precio": 1602405,
           "url": "https://www.carulla.com/portatil-asus-vivobook-go-15-intel-celeron-n-150-ram-8-gb-256-gb-ssd-e1504ta-bq318w-3257480/p"
-        }
-      ]
-    },
-    {
-      "ean": "198990787213",
-      "nombre": "Computador Portátil HP 15\" fd0131la Táctil, Intel Core i3, RAM 8GB, Disco SSD 512GB, Azul",
-      "imagen": "https://cdn.dam.alkosto.com/products/198990787213/198990787213-001.webp/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel-core-i3-ram-8gb-disco-ssd-512gb-azul?w=310",
-      "precios": [
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 1849070,
-          "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 1849070,
-          "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1999000,
-          "url": "https://www.jumbocolombia.com/portatil-hp-15-fd0131la-touch-intel-core-i3-465686/p"
-        },
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 1999600,
-          "url": "https://www.olimpica.com/computador-portatil-hp-15-fd0131la-core-i3-n305-8gb-512gb-ssd-15-6-fhd-tactil-windows-11/p"
         }
       ]
     },
@@ -1020,6 +977,31 @@
           "nombre": "Jumbo",
           "precio": 2349900,
           "url": "https://www.jumbocolombia.com/computador-portatil-asus-vivobook-15-x1504ma-bq919w-469072/p"
+        }
+      ]
+    },
+    {
+      "ean": "198990787213",
+      "nombre": "Computador Portátil HP 15\" fd0131la Táctil, Intel Core i3, RAM 8GB, Disco SSD 512GB, Azul",
+      "imagen": "https://cdn.dam.alkosto.com/products/198990787213/198990787213-001.webp/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel-core-i3-ram-8gb-disco-ssd-512gb-azul?w=310",
+      "precios": [
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 1849070,
+          "url": "https://www.alkosto.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 1849070,
+          "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fd0131la-tactil-intel/p/198990787213"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 1999000,
+          "url": "https://www.jumbocolombia.com/portatil-hp-15-fd0131la-touch-intel-core-i3-465686/p"
         }
       ]
     }
@@ -1440,6 +1422,49 @@
       ]
     },
     {
+      "ean": "8806096671344",
+      "nombre": "Lavadora LG Carga Superior 13 Kilos WT13NVTB Negro",
+      "imagen": "https://cdn.dam.alkosto.com/products/8806096671344/8806096671344-001.webp/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro?w=310",
+      "precios": [
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 1419900,
+          "url": "https://www.jumbocolombia.com/lavadora-carga-superior-automatica-13-kg-lg-wt13nvtb-negro-421247/p"
+        },
+        {
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "precio": 1449000,
+          "url": "https://www.exito.com/lavadora-c-superior-13-k-negra-lg-carga-superior-13-kg-29-lb-wt13nvtbdnbecol-3242517/p"
+        },
+        {
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "precio": 1449000,
+          "url": "https://www.carulla.com/lavadora-c-superior-13-k-negra-lg-carga-superior-13-kg-29-lb-wt13nvtbdnbecol-3242517/p"
+        },
+        {
+          "tienda": "alkosto",
+          "nombre": "Alkosto",
+          "precio": 1449900,
+          "url": "https://www.alkosto.com/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro/p/8806096671344"
+        },
+        {
+          "tienda": "ktronix",
+          "nombre": "Ktronix",
+          "precio": 1449900,
+          "url": "https://www.ktronix.com/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro/p/8806096671344"
+        },
+        {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 1449950,
+          "url": "https://www.olimpica.com/lavadora-lg-13-kg-carga-superior-automatica-wt13nvtb-negro/p"
+        }
+      ]
+    },
+    {
       "ean": "8806091466976",
       "nombre": "Lavadora LG Carga Frontal 22 Kilos WM22VV26R Gris",
       "imagen": "https://cdn.dam.alkosto.com/products/8806091466976/8806091466976-001.webp/lavadora-lg-carga-frontal-22-kilos-wm22vv26r-gris?w=310",
@@ -1483,45 +1508,39 @@
       ]
     },
     {
-      "ean": "8806096671344",
-      "nombre": "Lavadora LG Carga Superior 13 Kilos WT13NVTB Negro",
-      "imagen": "https://cdn.dam.alkosto.com/products/8806096671344/8806096671344-001.webp/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro?w=310",
+      "ean": "7501545599729",
+      "nombre": "Lavadora WHIRLPOOL Carga Superior 22 Kilos 8MWTW2244WSG Xpert System Gris",
+      "imagen": "https://cdn.dam.alkosto.com/products/7501545599729/7501545599729-001.webp/lavadora-whirlpool-carga-superior-22-kilos-8mwtw2244wsg-xpert-system-gris?w=310",
       "precios": [
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1419900,
-          "url": "https://www.jumbocolombia.com/lavadora-carga-superior-automatica-13-kg-lg-wt13nvtb-negro-421247/p"
-        },
         {
           "tienda": "exito",
           "nombre": "Éxito",
-          "precio": 1449000,
-          "url": "https://www.exito.com/lavadora-c-superior-13-k-negra-lg-carga-superior-13-kg-29-lb-wt13nvtbdnbecol-3242517/p"
+          "precio": 2249900,
+          "url": "https://www.exito.com/lavadora-whirlpool-carga-superior-22-kg-48lb-8mwtw2244wsg-3236787/p"
         },
         {
           "tienda": "carulla",
           "nombre": "Carulla",
-          "precio": 1449000,
-          "url": "https://www.carulla.com/lavadora-c-superior-13-k-negra-lg-carga-superior-13-kg-29-lb-wt13nvtbdnbecol-3242517/p"
+          "precio": 2249900,
+          "url": "https://www.carulla.com/lavadora-whirlpool-carga-superior-22-kg-48lb-8mwtw2244wsg-3236787/p"
+        },
+        {
+          "tienda": "jumbo",
+          "nombre": "Jumbo",
+          "precio": 2299900,
+          "url": "https://www.jumbocolombia.com/lavadora-whirlpool-carga-superior-22-kilos-8mwtw2244wsg-xpert-system-gris-471566/p"
         },
         {
           "tienda": "alkosto",
           "nombre": "Alkosto",
-          "precio": 1449900,
-          "url": "https://www.alkosto.com/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro/p/8806096671344"
+          "precio": 2299900,
+          "url": "https://www.alkosto.com/lavadora-whirlpool-carga-superior-22-kilos-8mwtw2244wsg/p/7501545599729"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
-          "precio": 1449900,
-          "url": "https://www.ktronix.com/lavadora-lg-carga-superior-13-kilos-wt13nvtb-negro/p/8806096671344"
-        },
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 1449950,
-          "url": "https://www.olimpica.com/lavadora-lg-13-kg-carga-superior-automatica-wt13nvtb-negro/p"
+          "precio": 2299900,
+          "url": "https://www.ktronix.com/lavadora-whirlpool-carga-superior-22-kilos-8mwtw2244wsg/p/7501545599729"
         }
       ]
     },
@@ -1586,22 +1605,22 @@
           "url": "https://www.ktronix.com/lavadora-haceb-carga-superior-18-kilos-ivy-digital-gris/p/7704353446654"
         },
         {
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "precio": 1631296,
+          "url": "https://www.olimpica.com/lavadora-haceb-ivy-18-kg/p"
+        },
+        {
           "tienda": "exito",
           "nombre": "Éxito",
-          "precio": 1624285,
+          "precio": 1649274,
           "url": "https://www.exito.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
         },
         {
           "tienda": "carulla",
           "nombre": "Carulla",
-          "precio": 1624285,
+          "precio": 1649274,
           "url": "https://www.carulla.com/lavadora-haceb-carga-superior-18-kg-40-lb-9002781-3118007/p"
-        },
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 1631296,
-          "url": "https://www.olimpica.com/lavadora-haceb-ivy-18-kg/p"
         },
         {
           "tienda": "jumbo",
@@ -1639,49 +1658,6 @@
           "nombre": "Ktronix",
           "precio": 1099900,
           "url": "https://www.ktronix.com/lavadora-mabe-carga-superior-11-kilos-lma1120wdgab0/p/757638430708"
-        }
-      ]
-    },
-    {
-      "ean": "7861106359729",
-      "nombre": "Lavadora ELECTROLUX Carga Superior 12 Kilos EWIW12F6USVG Gris",
-      "imagen": "https://cdn.dam.alkosto.com/products/7861106359729/7861106359729-001.webp/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg-gris?w=310",
-      "precios": [
-        {
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "precio": 1088133,
-          "url": "https://www.olimpica.com/lavadora-electrolux-impeller-digital-12-kilos-gris/p"
-        },
-        {
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "precio": 1149900,
-          "url": "https://www.jumbocolombia.com/lavadora-electrolux-cargsup-12kg-ewiw12f6usvs-gris-469378/p"
-        },
-        {
-          "tienda": "alkosto",
-          "nombre": "Alkosto",
-          "precio": 1149900,
-          "url": "https://www.alkosto.com/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg/p/7861106359729"
-        },
-        {
-          "tienda": "ktronix",
-          "nombre": "Ktronix",
-          "precio": 1149900,
-          "url": "https://www.ktronix.com/lavadora-electrolux-carga-superior-12-kilos-ewiw12f6usvg/p/7861106359729"
-        },
-        {
-          "tienda": "exito",
-          "nombre": "Éxito",
-          "precio": 1151952,
-          "url": "https://www.exito.com/lavadora-electrolux-carga-superior-12-kg-26-lb-ewiw12f6usvs-3148326/p"
-        },
-        {
-          "tienda": "carulla",
-          "nombre": "Carulla",
-          "precio": 1151952,
-          "url": "https://www.carulla.com/lavadora-electrolux-carga-superior-12-kg-26-lb-ewiw12f6usvs-3148326/p"
         }
       ]
     }
@@ -1731,21 +1707,21 @@
       ]
     },
     {
-      "ean": "195951409405",
+      "ean": "195951409382",
       "nombre": "iPhone 18 Pro Max, 256 GB",
-      "imagen": "https://cdn.dam.alkosto.com/products/195951409405/195951409405-001.webp/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx?w=310",
+      "imagen": "https://cdn.dam.alkosto.com/products/195951409382/195951409382-001.webp/iphone-18-pro-max-256gb-5g-negro-camara-48mpx?w=310",
       "precios": [
         {
           "tienda": "alkosto",
           "nombre": "Alkosto",
           "precio": 5899010,
-          "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405"
+          "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-negro-camara-48mpx/p/195951409382"
         },
         {
           "tienda": "ktronix",
           "nombre": "Ktronix",
           "precio": 5899010,
-          "url": "https://www.ktronix.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405"
+          "url": "https://www.ktronix.com/iphone-18-pro-max-256gb-5g-negro-camara-48mpx/p/195951409382"
         },
         {
           "tienda": "jumbo",

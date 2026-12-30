@@ -49,7 +49,7 @@ const fechaVitrinas = vitrinas && fechaCorta(vitrinas.medido_en);
 const elegir = (eans: string[]) => eans.map((ean) => datos?.productos.get(ean)).filter(comparable);
 const canasta = CANASTA.map((ean) => datos?.productos.get(ean)).filter((p) => p !== undefined && TIENDAS_HOME.every((id) => p.precios.some((o) => o.tienda === id)));
 const vitrina = VITRINA.map(([nombre, eans]) => ({ nombre, productos: elegir(eans) })).filter((g) => g.productos.length > 0);
-// Portada: todo lo que el inicio ya compara y tiene una diferencia que valga la pena. El iPhone 18 sale de su vitrina.
+// Ofertas del día: todo lo que el inicio ya compara y tiene una diferencia que valga la pena. El iPhone 18 sale de su vitrina.
 const enVitrina = new Set(VITRINA.flatMap(([, eans]) => eans));
 const ofertas = mezclarOfertas([
   ...vitrina.map((g) => g.productos),
@@ -103,7 +103,7 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
         <HomeOfertas productos={ofertas} fecha={fechasOfertas} ciudad={ciudad} ciudadId={conPrecios} />
       )}
       <div class="home-buscar">
-      <h1 class="home-titulo">El mismo producto <em>no cuesta lo mismo</em> <span class="titulo-resto">en todas partes</span></h1>
+      <h1 class="home-titulo"><em>Comparador de precios:</em> <span>encuentra dónde cuesta menos</span></h1>
       <p class="lead" id="lead">Compara el precio de hoy en {tiendasCiudad.length} tiendas de {elegida.name}.</p>
 
       <div class="tabs" role="tablist">
@@ -397,7 +397,7 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
       @media (max-width: 720px) { :global(:root) { --t-precio: 1.25rem; --t-titulo: 1.5rem; --t-portada: 2.125rem; } }
       :global(.home-nota) { max-width: 70ch; margin: 0.4rem 0 0; color: var(--muted); font-size: var(--t-base); }
       /* Fondo de lado a lado sin salir del ancho de la página. */
-      .home-top { position: relative; padding-block: 1rem clamp(1.5rem, 3vw, 2.5rem); }
+      .home-top { position: relative; padding-block: 0 clamp(1.5rem, 3vw, 2.5rem); }
       .home-top::before {
         content: '';
         position: absolute;
@@ -406,6 +406,7 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
         background: #e3f3ea;
       }
       .home-titulo em { color: var(--pine); font-style: normal; }
+      .home-titulo span { display: block; }
       .home-aviso { margin: 1.5rem 0 0; padding: 0.8rem 1rem; background: #fff; border: 1px solid var(--line, #dbe4de); border-radius: 12px; font-size: var(--t-base); }
       .home-tiendas { min-width: 0; margin-top: clamp(1.5rem, 3vw, 2.2rem); }
       .home-top:not(:has(#tab-local.is-active)) .home-tiendas { display: none; }
@@ -448,7 +449,6 @@ const fechasOfertas = [...new Set([datos?.fecha, fechaVitrinas].filter(Boolean))
         .home-top :global(.ofertas) { order: 1; margin-top: 1.2rem; }
         .home-tiendas { order: 2; }
         .home-titulo, .home-buscar .lead { text-align: center; }
-        .titulo-resto { display: none; }
         .home-titulo { margin-bottom: 0.4rem; font-size: 1.75rem; }
         .home-buscar .lead { margin: 0 0 0.9rem; font-size: var(--t-base); line-height: 1.4; }
         .home-buscar .tabs { display: flex; margin: 0 0 0.6rem; border-radius: 14px; }

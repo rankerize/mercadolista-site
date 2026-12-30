@@ -22,7 +22,7 @@ export function copiaPorCiudad<T extends { medido_en: string }>(
   const copias = new Map(
     CIUDADES_HOME.map((c) => [
       c,
-      copiaDiaria(`${nombre} de ${c}`, c === 'bogota' ? bogota : (INICIALES[c][bloque] as T), (previa) => consultar(c, previa)),
+      copiaDiaria(`${nombre} de ${c}`, c === 'bogota' ? bogota : (INICIALES[c][bloque] as T), (previa) => consultar(c, previa), { adelantar: true }),
     ]),
   );
   return (ciudad: CiudadHome) => copias.get(ciudad)!();

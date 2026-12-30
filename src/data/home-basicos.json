@@ -1,5 +1,5 @@
 {
-  "medido_en": "2026-12-29T01:55:34.047Z",
+  "medido_en": "2026-12-30T00:44:43.849Z",
   "basicos": [
     {
       "id": "leche-litro",
@@ -17,22 +17,13 @@
           "url": "https://www.exito.com/leche-frescampo-uht-entera-1100-ml-3225370/p"
         },
         {
-          "ean": "7701002106648",
-          "tienda": "carulla",
-          "nombre": "Carulla",
-          "producto": "Leche FRESCAMPO entera UHT bolsa maxilitro (1100 ml)",
-          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28246445-400-400/Leche-FRESCAMPO-Uht-Entera-1100-ml-3750919_a.jpg?v=639330071454070000",
-          "precio": 3850,
-          "url": "https://www.carulla.com/leche-frescampo-uht-entera-1100-ml-3225370/p"
-        },
-        {
-          "ean": "7702129001052",
+          "ean": "7702129003551",
           "tienda": "olimpica",
           "nombre": "Olímpica",
-          "producto": "Leche Colanta Entera 1 Lt",
-          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1491262-400-400/7702129001052.jpg?v=638633868094930000",
-          "precio": 4400,
-          "url": "https://www.olimpica.com/leche-refrig-colanta-ent-1-l/p"
+          "producto": "Leche Colanta Uht Entera 1000 Ml",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1423491-400-400/7702129003551.jpg?v=638815560628070000",
+          "precio": 4360,
+          "url": "https://www.olimpica.com/leche-uht-colanta-entera-1000ml/p"
         },
         {
           "ean": "7702129001052",
@@ -42,6 +33,15 @@
           "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/927649-400-400/7702129001052-1.jpg?v=639155856925430000",
           "precio": 4590,
           "url": "https://www.jumbocolombia.com/leche-entera-colanta-pasteurizada-x1lt-0019171/p"
+        },
+        {
+          "ean": "7702129003551",
+          "tienda": "carulla",
+          "nombre": "Carulla",
+          "producto": "Leche COLANTA uht entera (1000 ml)",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28280722-400-400/Leche-Uht-Entera-COLANTA-1000-ml-3202767_a.jpg?v=639330498662900000",
+          "precio": 6000,
+          "url": "https://www.carulla.com/leche-uht-entera-colanta-1000-ml-3069105/p"
         }
       ]
     },
@@ -70,6 +70,15 @@
           "url": "https://www.carulla.com/aa-rojo-de-30-amarr-avicola-triple-a-30-und-662450/p"
         },
         {
+          "ean": "7700624102038",
+          "tienda": "olimpica",
+          "nombre": "Olímpica",
+          "producto": "Huevo Nápoles Rojo AA X30 Unds",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/645420-400-400/7700624102038.jpg?v=638948477213470000",
+          "precio": 18403,
+          "url": "https://www.olimpica.com/huevo-napoles-aar-x30-vitafilado-7700624102038-2037326/p"
+        },
+        {
           "ean": "7703616300818",
           "tienda": "jumbo",
           "nombre": "Jumbo",
@@ -77,15 +86,6 @@
           "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/202407-400-400/7703616300818.jpg?v=637814158527500000",
           "precio": 18690,
           "url": "https://www.jumbocolombia.com/huevos-cuisine-co-aa-rojo-x30und-3339473/p"
-        },
-        {
-          "ean": "7700624102038",
-          "tienda": "olimpica",
-          "nombre": "Olímpica",
-          "producto": "Huevo Nápoles Rojo AA X30 Unds",
-          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/645420-400-400/7700624102038.jpg?v=638948477213470000",
-          "precio": 26290,
-          "url": "https://www.olimpica.com/huevo-napoles-aar-x30-vitafilado-7700624102038-2037326/p"
         }
       ]
     },
@@ -112,6 +112,15 @@
           "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28287281-400-400/Pan-FRESCAMPO-450-gr-3848252_a.jpg?v=639330546245530000",
           "precio": 2980,
           "url": "https://www.carulla.com/pan-frescampo-450-gr-3252766/p"
+        },
+        {
+          "ean": "7700304916313",
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Pan Tajado Blanco Horneaditos 450 Grs",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198872-400-400/pan-tajado-blanco-horneaditos-450gr-12000050-01.png.png?v=639179628525000000",
+          "precio": 2990,
+          "url": "https://www.d1.com.co/pan-tajado-blanco-horneaditos-450g-12000050/p"
         },
         {
           "ean": "7701008835955",
@@ -210,6 +219,15 @@
       "buscar": "huevos",
       "opciones": [
         {
+          "ean": "781159420344",
+          "tienda": "d1",
+          "nombre": "D1",
+          "producto": "Huevo Tipo A Sol Naciente 30 Und",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199498-400-400/huevo-tipo-a-sol-naciente-30und-12000344-01.png.png?v=639179641011170000",
+          "precio": 14490,
+          "url": "https://www.d1.com.co/huevo-tipo-a-sol-naciente-30-und-12000344/p"
+        },
+        {
           "ean": "7703039403257",
           "tienda": "exito",
           "nombre": "Éxito",
@@ -226,15 +244,6 @@
           "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2506180-400-400/7706772100469.webp?v=639291445536800000",
           "precio": 16490,
           "url": "https://www.olimpica.com/huevo-x-30-un-t-a/p"
-        },
-        {
-          "ean": "7702420912033",
-          "tienda": "jumbo",
-          "nombre": "Jumbo",
-          "producto": "Huevos A rojos Santa Reyes x30und",
-          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/817956-400-400/7702420912033-1.jpg?v=638877715410230000",
-          "precio": 23590,
-          "url": "https://www.jumbocolombia.com/huevo-gigante-a-rojo-santa-reyes-x-30-und/p"
         }
       ]
     },
@@ -277,7 +286,7 @@
           "nombre": "Olímpica",
           "producto": "ACEITE BONLIFE GIRASOL 900ML",
           "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2491850-400-400/7707335288358_1.jpg?v=639275904217030000",
-          "precio": 11790,
+          "precio": 8842,
           "url": "https://www.olimpica.com/aceite-bonlife-girasol-900ml/p"
         },
         {
@@ -360,13 +369,13 @@
           "url": "https://www.d1.com.co/azucar-blanca-1000g-12000249/p"
         },
         {
-          "ean": "7701008661387",
+          "ean": "7707007200459",
           "tienda": "olimpica",
           "nombre": "Olímpica",
-          "producto": "AZUCAR BLANCA OLIMPICA X 1KG",
-          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2522854-400-400/7701008661387.jpg?v=639310470190770000",
-          "precio": 4100,
-          "url": "https://www.olimpica.com/azucar-blanca-olimpica-x-1kg/p"
+          "producto": "Azúcar Mayagüez Blanca 1 Kg",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1125574-400-400/7707007200459.jpg?v=638252084541000000",
+          "precio": 3825,
+          "url": "https://www.olimpica.com/azucar-mayaguez-bca-1kg/p"
         },
         {
           "ean": "7702406000143",
@@ -378,13 +387,13 @@
           "url": "https://www.carulla.com/azucar-alta-pureza-1-kg-64924/p"
         },
         {
-          "ean": "7707007200411",
+          "ean": "7702406000143",
           "tienda": "jumbo",
           "nombre": "Jumbo",
-          "producto": "Azúcar Mayaguez morena x1000g",
-          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/829992-400-400/7707007200411-1.jpg?v=638913840573970000",
-          "precio": 5080,
-          "url": "https://www.jumbocolombia.com/azucar-morena-mayaguez-x-1000-g/p"
+          "producto": "Azúcar Manuelita alta pureza x1kg",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/900044-400-400/7702406000143-1.jpg?v=639100520619970000",
+          "precio": 5790,
+          "url": "https://www.jumbocolombia.com/azucar-manuelita-alta-pureza-x-1-kilo/p"
         }
       ]
     },
@@ -417,7 +426,7 @@
           "tienda": "d1",
           "nombre": "D1",
           "producto": "Café Tostado/Molido Viejo Molino 500 Grs",
-          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199098-400-400/cafe-tostado-y-molido-viejo-molino-500g-12000184-01.png.png?v=639179633287930000",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/199098-400-400/cafe-tostado-y-molido-viejo-molino-500g-12000184-01.png.png?v=639341520565830000",
           "precio": 19450,
           "url": "https://www.d1.com.co/cafe-tostado-molido-viejo-molino-12000184/p"
         },
@@ -479,7 +488,7 @@
           "tienda": "d1",
           "nombre": "D1",
           "producto": "Lenteja el Estío 500 Grs",
-          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198845-400-400/lenteja-el-estio-500grs-12000042-01.png.png?v=639340898217800000",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/208704-400-400/lenteja-el-estio-500g-12000042-vista frontal.png?v=639341580688930000",
           "precio": 1590,
           "url": "https://www.d1.com.co/lenteja-el-estio-500g-12000042/p"
         },
@@ -515,7 +524,7 @@
           "nombre": "Olímpica",
           "producto": "PANELA MEDALLA DE ORO PULVERIZADA 500 G",
           "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2317586-400-400/7700136627654.jpg?v=638990725143430000",
-          "precio": 5050,
+          "precio": 4292,
           "url": "https://www.olimpica.com/panela-medalla-de-oro-pulverizada-500-g/p"
         },
         {
@@ -554,15 +563,6 @@
       "buscar": "spaghetti",
       "opciones": [
         {
-          "ean": "7702084900094",
-          "tienda": "exito",
-          "nombre": "Éxito",
-          "producto": "Pastas PAN spaghetti (500 gr)",
-          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38631596-400-400/Pastas-PAN-Alimenticias-Spaghetti-500-gr-3669668_a.jpg?v=639330526415700000",
-          "precio": 2512,
-          "url": "https://www.exito.com/pastas-pan-alimenticias-spaghetti-500-gr-3204668/p"
-        },
-        {
           "ean": "7702020113014",
           "tienda": "jumbo",
           "nombre": "Jumbo",
@@ -570,6 +570,15 @@
           "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/478797-400-400/7702020113014.jpg?v=638173657448100000",
           "precio": 3950,
           "url": "https://www.jumbocolombia.com/pasta-spaghetti-pastas-la-muneca-x-500g/p"
+        },
+        {
+          "ean": "7702020113014",
+          "tienda": "exito",
+          "nombre": "Éxito",
+          "producto": "Pastas LA MUNECA spaghetti (500 gr)",
+          "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38531348-400-400/Espaguetti-La-Muneca-500-gr-25273_a.jpg?v=639329800844170000",
+          "precio": 3990,
+          "url": "https://www.exito.com/espaguetti-la-muneca-500-gr-459650/p"
         },
         {
           "ean": "7709539834843",
@@ -612,7 +621,7 @@
           "nombre": "Olímpica",
           "producto": "Mantequilla Colanta sin Sal Barra 250 G",
           "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/1423073-400-400/7702129030250.jpg?v=638963040446400000",
-          "precio": 16200,
+          "precio": 12960,
           "url": "https://www.olimpica.com/mantequilla-colanta-250-g-7702129030250-80805/p"
         },
         {

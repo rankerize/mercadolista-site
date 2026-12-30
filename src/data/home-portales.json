@@ -1,17 +1,17 @@
 {
-  "medido_en": "2026-12-29T01:55:24.648Z",
+  "medido_en": "2026-12-30T00:44:39.379Z",
   "portales": [
     {
       "id": "exito",
       "nombre": "Éxito",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
         {
           "ean": "1241401050000",
           "nombre": "5 x Bananos",
           "marca": "SM",
           "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/29424717-400-400/Banano.jpg?v=638893300681300000",
-          "precio": 5049,
+          "precio": 3534,
           "url": "https://www.exito.com/bananos-x-5-124210755/p",
           "otras": []
         },
@@ -54,16 +54,9 @@
           "nombre": "Banano 1 und",
           "marca": "SM",
           "imagen": "https://exitocol.vteximg.com.br/arquivos/ids/38535073-400-400/Banano-Unidad-639180_a.jpg?v=639329813234370000",
-          "precio": 860,
+          "precio": 602,
           "url": "https://www.exito.com/banano-unidad-937109/p",
-          "otras": [
-            {
-              "tienda": "carulla",
-              "nombre": "Carulla",
-              "precio": 980,
-              "url": "https://www.carulla.com/banano-unidad-937109/p"
-            }
-          ]
+          "otras": []
         },
         {
           "ean": "7702535007914",
@@ -118,7 +111,7 @@
     {
       "id": "jumbo",
       "nombre": "Jumbo",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
         {
           "ean": "7703616329383",
@@ -134,35 +127,8 @@
           "nombre": "Tomate chonto x 500gr",
           "marca": "A GRANEL",
           "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/204905-400-400/TOMATE-CHONTO.jpg?v=637814198665930000",
-          "precio": 6580,
+          "precio": 5592,
           "url": "https://www.jumbocolombia.com/tomate-chonto-x-500-g/p",
-          "otras": []
-        },
-        {
-          "ean": "7702129003445",
-          "nombre": "Leche Colanta Entera Bolsa x12Und x1100ml c/u",
-          "marca": "COLANTA",
-          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/944965-400-400/7702129003445-1.png?v=639216256585600000",
-          "precio": 69990,
-          "url": "https://www.jumbocolombia.com/leche-colanta-entera-bolsa-12und-451192/p",
-          "otras": []
-        },
-        {
-          "ean": "21322785",
-          "nombre": "Ancheta Luces del Bosque, 2026",
-          "marca": "ANCHETAS 2026",
-          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/972194-400-400/21322785-1.jpg?v=639286991421130000",
-          "precio": 83990,
-          "url": "https://www.jumbocolombia.com/ancheta-luces-del-bosque-2026-447180/p",
-          "otras": []
-        },
-        {
-          "ean": "21322761",
-          "nombre": "Ancheta Estrella de Belen, 2026",
-          "marca": "ANCHETAS 2026",
-          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/972193-400-400/21322761-1.jpg?v=639286991304600000",
-          "precio": 72990,
-          "url": "https://www.jumbocolombia.com/ancheta-estrella-de-belen-2026-447177/p",
           "otras": []
         },
         {
@@ -173,6 +139,12 @@
           "precio": 22650,
           "url": "https://www.jumbocolombia.com/papel-higienico-scott-cuidado-completo-triple-hoja-12-rollos-365961/p",
           "otras": [
+            {
+              "tienda": "exito",
+              "nombre": "Éxito",
+              "precio": 18120,
+              "url": "https://www.exito.com/papel-scott-triple-hoja-cuidado-12-unidad-3206441/p"
+            },
             {
               "tienda": "carulla",
               "nombre": "Carulla",
@@ -226,7 +198,7 @@
             {
               "tienda": "olimpica",
               "nombre": "Olímpica",
-              "precio": 33200,
+              "precio": 26560,
               "url": "https://www.olimpica.com/leche-uht-colanta-deslactosada-1000ml-x6/p"
             },
             {
@@ -242,13 +214,78 @@
               "url": "https://www.carulla.com/leche-uht-deslactosada-colanta-6000-ml-3069108/p"
             }
           ]
+        },
+        {
+          "ean": "7702129004961",
+          "nombre": "Leche Entera Colanta Bolsa x6 Und x1000ml",
+          "marca": "COLANTA",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/927678-400-400/7702129004961-1.jpg?v=639155856976870000",
+          "precio": 35350,
+          "url": "https://www.jumbocolombia.com/leche-entera-colanta-bolsa-x6-und-x1000ml-3509862/p",
+          "otras": [
+            {
+              "tienda": "olimpica",
+              "nombre": "Olímpica",
+              "precio": 26080,
+              "url": "https://www.olimpica.com/leche-uht-colanta-entera-1000ml-x6/p"
+            },
+            {
+              "tienda": "exito",
+              "nombre": "Éxito",
+              "precio": 35350,
+              "url": "https://www.exito.com/leche-uht-entera-colanta-6000-ml-3069107/p"
+            },
+            {
+              "tienda": "carulla",
+              "nombre": "Carulla",
+              "precio": 35700,
+              "url": "https://www.carulla.com/leche-uht-entera-colanta-6000-ml-3069107/p"
+            }
+          ]
+        },
+        {
+          "ean": "7501007528434",
+          "nombre": "Crema Corporal Lubriderm Reparación Intensiva 946 ml",
+          "marca": "LUBRIDERM",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/849365-400-400/7501007528434-1.jpg?v=638941446586100000",
+          "precio": 82900,
+          "url": "https://www.jumbocolombia.com/crema-corporal-lubriderm-reparacion-intensiva-946-ml-3399165/p",
+          "otras": [
+            {
+              "tienda": "olimpica",
+              "nombre": "Olímpica",
+              "precio": 61867,
+              "url": "https://www.olimpica.com/crem-lubriderm-repar-intensiva-946ml/p"
+            },
+            {
+              "tienda": "carulla",
+              "nombre": "Carulla",
+              "precio": 81900,
+              "url": "https://www.carulla.com/cr-corporal-reparacion-intensi-869499/p"
+            },
+            {
+              "tienda": "exito",
+              "nombre": "Éxito",
+              "precio": 82900,
+              "url": "https://www.exito.com/cr-corporal-reparacion-intensi-869499/p"
+            }
+          ]
+        },
+        {
+          "ean": "2900077000003",
+          "nombre": "Carne Pulpa de Cerdo Congelado x 500g",
+          "marca": "CENCOSUD",
+          "imagen": "https://jumbocolombiaio.vteximg.com.br/arquivos/ids/201151-400-400/2900077000003.jpg?v=637814151181670000",
+          "precio": 18980,
+          "url": "https://www.jumbocolombia.com/carne-pulpa-de-cerdo-congelado/p",
+          "otras": []
         }
       ]
     },
     {
       "id": "alkosto",
       "nombre": "Alkosto",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
         {
           "ean": "7705946477086",
@@ -282,15 +319,6 @@
           "otras": []
         },
         {
-          "ean": "195951409405",
-          "nombre": "iPhone 18 Pro Max, 256GB, 5G, Borgoña, Cámara 48Mpx",
-          "marca": "APPLE",
-          "imagen": "https://cdn.dam.alkosto.com/products/195951409405/195951409405-001.webp/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx?w=310",
-          "precio": 5899010,
-          "url": "https://www.alkosto.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405",
-          "otras": []
-        },
-        {
           "ean": "7705946482448",
           "nombre": "TV KALLEY 50\" 50GQ200 FHD QLED Smart TV Google",
           "marca": "KALLEY",
@@ -298,6 +326,22 @@
           "precio": 1149900,
           "url": "https://www.alkosto.com/tv-kalley-50-pulgadas-126-cm-50gq200-fhd-qled-smart-tv/p/7705946482448",
           "otras": []
+        },
+        {
+          "ean": "199276692870",
+          "nombre": "Computador Portátil LENOVO Ideapad Slim 3, 14\" OLED, Intel Core Ultra 5, RAM 16GB, Disco SSD 512GB, Azul",
+          "marca": "LENOVO",
+          "imagen": "https://cdn.dam.alkosto.com/products/199276692870/199276692870-001.webp/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled-intel-core-ultra-5-ram-16gb-disco-ssd-512gb-azul?w=310",
+          "precio": 2618070,
+          "url": "https://www.alkosto.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276692870",
+          "otras": [
+            {
+              "tienda": "jumbo",
+              "nombre": "Jumbo",
+              "precio": 2618000,
+              "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-intel-core-u5-ia-16gb-512gb-447843/p"
+            }
+          ]
         },
         {
           "ean": "826581474418",
@@ -309,22 +353,6 @@
           "otras": []
         },
         {
-          "ean": "4711636625630",
-          "nombre": "Computador Portátil ASUS Vivobook 15.6\" X1504MA, Intel Core 5 Serie 3, RAM 8GB, Disco SSD 512GB, Azul",
-          "marca": "ASUS",
-          "imagen": "https://cdn.dam.alkosto.com/products/4711636625630/4711636625630-001.webp/computador-portatil-asus-vivobook-156-pulgadas-x1504ma-intel-core-5-serie-3--ram-8gb--disco-ssd-512gb--azul?w=310",
-          "precio": 2149050,
-          "url": "https://www.alkosto.com/computador-portatil-asus-vivobook-156-pulgadas-x1504ma/p/4711636625630",
-          "otras": [
-            {
-              "tienda": "jumbo",
-              "nombre": "Jumbo",
-              "precio": 2349900,
-              "url": "https://www.jumbocolombia.com/computador-portatil-asus-vivobook-15-x1504ma-bq919w-469072/p"
-            }
-          ]
-        },
-        {
           "ean": "7705946307406",
           "nombre": "Ventilador 3 en 1 KALLEY K-V31N02 Negro",
           "marca": "KALLEY",
@@ -334,20 +362,61 @@
           "otras": []
         },
         {
-          "ean": "7705946482677",
-          "nombre": "Freidora de Aire Digital KALLEY 9 Litros K-MAF9IN Negro",
-          "marca": "KALLEY",
-          "imagen": "https://cdn.dam.alkosto.com/products/7705946482677/7705946482677-001.webp/freidora-aire-digital-kalley-9-litros-k-maf9in-negro?w=310",
-          "precio": 179900,
-          "url": "https://www.alkosto.com/freidora-aire-digital-kalley-9-litros-k-maf9in-negro/p/7705946482677",
-          "otras": []
+          "ean": "1200130024184",
+          "nombre": "Parlante JBL Inalámbrico Bluetooth Boombox 4 200W Negro",
+          "marca": "JBL",
+          "imagen": "https://cdn.dam.alkosto.com/products/1200130024184/1200130024184-001.webp/parlante-jbl-inalambrico-bluetooth-boombox-4-200w-negro?w=310",
+          "precio": 1999000,
+          "url": "https://www.alkosto.com/parlante-jbl-inalambrico-bluetooth-boombox-4-200w-negro/p/1200130024184",
+          "otras": [
+            {
+              "tienda": "exito",
+              "nombre": "Éxito",
+              "precio": 2199900,
+              "url": "https://www.exito.com/parlantes-jbl-jblboombox4blkam-200w-negro-negro-3245757/p"
+            },
+            {
+              "tienda": "carulla",
+              "nombre": "Carulla",
+              "precio": 2199900,
+              "url": "https://www.carulla.com/parlantes-jbl-jblboombox4blkam-200w-negro-negro-3245757/p"
+            }
+          ]
+        },
+        {
+          "ean": "7704712454955",
+          "nombre": "Nevera MABE No Frost Congelador Superior 394 Litros RMP415GCG Negro Grafito",
+          "marca": "MABE",
+          "imagen": "https://cdn.dam.alkosto.com/products/7704712454955/7704712454955-001.webp/nevera-mabe-no-frost-congelador-superior-394-litros-rmp415gcg-negro-grafito?w=310",
+          "precio": 1849900,
+          "url": "https://www.alkosto.com/nevera-mabe-no-frost-congelador-superior-394-litros/p/7704712454955",
+          "otras": [
+            {
+              "tienda": "olimpica",
+              "nombre": "Olímpica",
+              "precio": 1832900,
+              "url": "https://www.olimpica.com/nevera-no-frost-415-l-brutos-grafito-mabe-rmp415gcg/p"
+            },
+            {
+              "tienda": "exito",
+              "nombre": "Éxito",
+              "precio": 1847881,
+              "url": "https://www.exito.com/nevera-mabe-no-frost-congelador-superior-394-l-rmp415gcg-rmp415gcg-grafito-3208410/p"
+            },
+            {
+              "tienda": "jumbo",
+              "nombre": "Jumbo",
+              "precio": 1849900,
+              "url": "https://www.jumbocolombia.com/nevera-no-frost-415-l-brutos-grafito-mabe-rmp415gcg-368618/p"
+            }
+          ]
         }
       ]
     },
     {
       "id": "falabella",
       "nombre": "Falabella",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
         {
           "nombre": "Celular 18 Pro Max, 5G, 512 GB, 12GB RAM",
@@ -358,6 +427,22 @@
           "tarjeta": 6599900
         },
         {
+          "nombre": "COMBO LZ40ME7977103",
+          "marca": "LAZO",
+          "imagen": "https://media.falabella.com.co/falabellaCO/73461768_1/w=400,h=400,fit=pad",
+          "precio": 80690,
+          "url": "https://www.falabella.com.co/falabella-co/product/73461766/combo-lz40me7977103",
+          "tarjeta": null
+        },
+        {
+          "nombre": "Juego de ollas antiadherente Aluminio 15 piezas",
+          "marca": "UNIVERSAL",
+          "imagen": "https://media.falabella.com.co/falabellaCO/73171801_1/w=400,h=400,fit=pad",
+          "precio": 249990,
+          "url": "https://www.falabella.com.co/falabella-co/product/73171801/juego-de-ollas-antiadherente-universal-l39737-en-aluminio-15-piezas",
+          "tarjeta": 219990
+        },
+        {
           "nombre": "Portátil Lenovo, Intel Core 5, 16GB de RAM, 512GB SSD de Almacenamiento, Pantalla 15,3 pulgadas, Computador Portátil",
           "marca": "Lenovo",
           "imagen": "https://media.falabella.com.co/falabellaCO/73717840_1/w=400,h=400,fit=pad",
@@ -366,59 +451,43 @@
           "tarjeta": null
         },
         {
-          "nombre": "Tenis Mujer Moda Taekwondo",
-          "marca": "ADIDAS ORIGINALS",
-          "imagen": "https://media.falabella.com.co/falabellaCO/73540900_1/w=400,h=400,fit=pad",
-          "precio": 278990,
-          "url": "https://www.falabella.com.co/falabella-co/product/73540899/tenis-adidas-adidas-taekwondo-am3",
-          "tarjeta": null
-        },
-        {
-          "nombre": "Combo Televisor + Barra, 65 Pulgadas, Hi-QLED 4K, 65Q6QV, Barra de Sonido HS1000",
-          "marca": "HISENSE",
-          "imagen": "https://media.falabella.com.co/falabellaCO/73530576_1/w=400,h=400,fit=pad",
-          "precio": 2399900,
-          "url": "https://www.falabella.com.co/falabella-co/product/73530576/televisor-hisense-65-pulgadas-4k-uhd-led-65q6qv",
-          "tarjeta": 2299900
-        },
-        {
-          "nombre": "IPhone 18 Pro Max, 5G, 256GB, 12GB RAM",
+          "nombre": "IPhone 18 Pro, 5G, 256GB, 12GB RAM",
           "marca": "APPLE",
-          "imagen": "https://media.falabella.com.co/falabellaCO/73730330_1/w=400,h=400,fit=pad",
-          "precio": 6199900,
-          "url": "https://www.falabella.com.co/falabella-co/product/73730330/iphone-18-pro-max-256gb-azul",
-          "tarjeta": 5859900
+          "imagen": "https://media.falabella.com.co/falabellaCO/73730313_1/w=400,h=400,fit=pad",
+          "precio": 5639900,
+          "url": "https://www.falabella.com.co/falabella-co/product/73730314/iphone-18-pro-256gb-azul",
+          "tarjeta": 5299900
         },
         {
-          "nombre": "Celular Moto Gmax, 5G, 256GB, 8GB RAM",
-          "marca": "MOTOROLA",
-          "imagen": "https://media.falabella.com.co/falabellaCO/73645748_1/w=400,h=400,fit=pad",
-          "precio": 999900,
-          "url": "https://www.falabella.com.co/falabella-co/product/73645747/moto-gmax-256gb-celeste",
-          "tarjeta": 899900
-        },
-        {
-          "nombre": "Tenis Moda V-90 Mujer",
-          "marca": "VEJA",
-          "imagen": "https://media.falabella.com.co/falabellaCO/73451146_1/w=400,h=400,fit=pad",
-          "precio": 524990,
-          "url": "https://www.falabella.com.co/falabella-co/product/73451145/Tenis-Veja-Moda-V-90-Mujer",
+          "nombre": "Morral Hombre De hombro BP EXPLOR S26",
+          "marca": "BEARCLIFF",
+          "imagen": "https://media.falabella.com.co/falabellaCO/883583108_1/w=400,h=400,fit=pad",
+          "precio": 119990,
+          "url": "https://www.falabella.com.co/falabella-co/product/883583107/morral-hombre-bearcliff-de-hombro-bp-explor-s26",
           "tarjeta": null
         },
         {
-          "nombre": "Televisor, 75 Pulgadas, ULED MiniLED 4K, 75U6ESV",
-          "marca": "HISENSE",
-          "imagen": "https://media.falabella.com.co/falabellaCO/73568546_1/w=400,h=400,fit=pad",
-          "precio": 3299900,
-          "url": "https://www.falabella.com.co/falabella-co/product/73568546/tv-miniled-75-hisense-4k-75u6esv",
-          "tarjeta": 3029900
+          "nombre": "Juego de ollas Tramontina: Victoria. Bateria Antiadherente 38 piezas",
+          "marca": "TRAMONTINA",
+          "imagen": "https://media.falabella.com.co/falabellaCO/882891850_1/w=400,h=400,fit=pad",
+          "precio": 249990,
+          "url": "https://www.falabella.com.co/falabella-co/product/882891850/juego-de-ollas-tramontina-victoria-bateria-antiadherente-38-piezas",
+          "tarjeta": null
+        },
+        {
+          "nombre": "Portátil Aspire Acer, AMD Ryzen 5, 16GB de RAM, 512GB SSD de Almacenamiento, Windows 11, Pantalla 15,6 pulgadas, AL15-21P-R28Q, Computador Portátil",
+          "marca": "ACER",
+          "imagen": "https://media.falabella.com.co/falabellaCO/73723238_1/w=400,h=400,fit=pad",
+          "precio": 2499000,
+          "url": "https://www.falabella.com.co/falabella-co/product/73723238/port-15-6-fhd-r5-r28q-16gb-512gb",
+          "tarjeta": null
         }
       ]
     },
     {
       "id": "olimpica",
       "nombre": "Olímpica",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
         {
           "ean": "24030526",
@@ -474,16 +543,16 @@
           "url": "https://www.olimpica.com/huevo-aa-rojo-pet-kikes-30un-7707304621100-1353948/p",
           "otras": [
             {
+              "tienda": "exito",
+              "nombre": "Éxito",
+              "precio": 18650,
+              "url": "https://www.exito.com/huevo-aa-rojo-30und-pet-744836/p"
+            },
+            {
               "tienda": "jumbo",
               "nombre": "Jumbo",
               "precio": 24590,
               "url": "https://www.jumbocolombia.com/huevos-kikes-rojo-tipo-aa-x30und/p"
-            },
-            {
-              "tienda": "exito",
-              "nombre": "Éxito",
-              "precio": 24900,
-              "url": "https://www.exito.com/huevo-aa-rojo-30und-pet-744836/p"
             },
             {
               "tienda": "carulla",
@@ -498,7 +567,7 @@
           "nombre": "CHOCOLATE CORONA 450G",
           "marca": "CORONA",
           "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2424831-400-400/7702007084535_1.jpg?v=639203310537530000",
-          "precio": 16250,
+          "precio": 13000,
           "url": "https://www.olimpica.com/chocolate-corona-450g/p",
           "otras": [
             {
@@ -522,12 +591,12 @@
           ]
         },
         {
-          "ean": "7700136909460",
-          "nombre": "HUEVO X 30 UNDS TIPO A",
-          "marca": "Acondesa",
-          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2506180-400-400/7706772100469.webp?v=639291445536800000",
-          "precio": 16490,
-          "url": "https://www.olimpica.com/huevo-x-30-un-t-a/p",
+          "ean": "7701008844513",
+          "nombre": "Toalla de Cocina Ultralimp Doble Hoja X80 Hojas",
+          "marca": "Ultralimp",
+          "imagen": "https://olimpica.vteximg.com.br/arquivos/ids/2405394-400-400/7701008844513_1.jpg?v=639159286737430000",
+          "precio": 2800,
+          "url": "https://www.olimpica.com/toalla-coc-ultralimp-dob-hoj-x80-hojas/p",
           "otras": []
         }
       ]
@@ -535,7 +604,7 @@
     {
       "id": "d1",
       "nombre": "D1",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
         {
           "ean": "7702511000014",
@@ -581,15 +650,6 @@
           "otras": []
         },
         {
-          "ean": "7700304855339",
-          "nombre": "Leche Deslactosada Bolsa UHT Latti 900 Ml",
-          "marca": "LATTI",
-          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/208164-400-400/leche-deslactosada-bolsa-uht-latti-900ml-12005757-1.png?v=639307856042400000",
-          "precio": 3250,
-          "url": "https://www.d1.com.co/leche-deslactosada-bolsa-uht-latti-900ml-12005757/p",
-          "otras": []
-        },
-        {
           "ean": "7709760447539",
           "nombre": "Leche Entera Tetrapak UHT Latti 900 Ml",
           "marca": "LATTI",
@@ -602,7 +662,7 @@
           "ean": "7700304769025",
           "nombre": "Lenteja el Estío 500 Grs",
           "marca": "EL ESTÍO",
-          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/198845-400-400/lenteja-el-estio-500grs-12000042-01.png.png?v=639340898217800000",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/208704-400-400/lenteja-el-estio-500g-12000042-vista frontal.png?v=639341580688930000",
           "precio": 1590,
           "url": "https://www.d1.com.co/lenteja-el-estio-500g-12000042/p",
           "otras": []
@@ -633,36 +693,29 @@
           "precio": 2600,
           "url": "https://www.d1.com.co/lavaloza-liquido-brilla-king-500ml-12000231/p",
           "otras": []
+        },
+        {
+          "ean": "7700304934744",
+          "nombre": "Bolsa Papelera Tidy House 30 Und",
+          "marca": "TIDY HOUSE",
+          "imagen": "https://d1tiendas.vteximg.com.br/arquivos/ids/207442-400-400/bolsa-blanca-tidy-house-10-und-12000275-01.png?v=639286483867470000",
+          "precio": 2300,
+          "url": "https://www.d1.com.co/bolsa-papelera-tidy-house-30-und-12000276/p",
+          "otras": []
         }
       ]
     },
     {
       "id": "carulla",
       "nombre": "Carulla",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
-        {
-          "ean": "7701001051086",
-          "nombre": "Banano 1 und",
-          "marca": "SM",
-          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28216110-400-400/Banano-Unidad-639180_a.jpg?v=639329813221270000",
-          "precio": 980,
-          "url": "https://www.carulla.com/banano-unidad-937109/p",
-          "otras": [
-            {
-              "tienda": "exito",
-              "nombre": "Éxito",
-              "precio": 860,
-              "url": "https://www.exito.com/banano-unidad-937109/p"
-            }
-          ]
-        },
         {
           "ean": "7701001824253",
           "nombre": "Tomate Chonto 1 und",
           "marca": "SM",
           "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28220983-400-400/TOMATE-CHONTO-UNIDAD-SEL-CARUL-1617141_a.jpg?v=639329839883570000",
-          "precio": 960,
+          "precio": 672,
           "url": "https://www.carulla.com/tomate-chonto-unidad-sel-carul-919757/p",
           "otras": []
         },
@@ -671,7 +724,7 @@
           "nombre": "Aguacate Hass 1 und",
           "marca": "SM",
           "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28221016-400-400/AGUACATE-HASS-UNIDAD-SEL-CARUL-1617149_a.jpg?v=639329840014670000",
-          "precio": 2040,
+          "precio": 1428,
           "url": "https://www.carulla.com/aguacate-hass-unidad-sel-carul-919796/p",
           "otras": []
         },
@@ -679,7 +732,7 @@
           "ean": "7701001757049",
           "nombre": "Agua FRESCAMPO sin gas (1100 ml)",
           "marca": "FRESCAMPO",
-          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28219266-400-400/AGUA-PURA-SIN-GAS-1375498_a.jpg?v=639329829358870000",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28509161-400-400/AGUA-PURA-SIN-GAS-1375498_a.jpg?v=639341586961700000",
           "precio": 1080,
           "url": "https://www.carulla.com/agua-pura-sin-gas-985802/p",
           "otras": [
@@ -696,14 +749,30 @@
           "nombre": "Limón Tahití 1 und",
           "marca": "SM",
           "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28219601-400-400/LIMON-TAHITI-UNIDAD-706500_a.jpg?v=639329831182830000",
-          "precio": 500,
+          "precio": 350,
           "url": "https://www.carulla.com/limon-tahiti-unidad-956930/p",
           "otras": [
             {
               "tienda": "exito",
               "nombre": "Éxito",
-              "precio": 380,
+              "precio": 266,
               "url": "https://www.exito.com/limon-tahiti-unidad-956930/p"
+            }
+          ]
+        },
+        {
+          "ean": "7701001051147",
+          "nombre": "Granadilla 1 und",
+          "marca": "SM",
+          "imagen": "https://carulla.vteximg.com.br/arquivos/ids/28219910-400-400/GRANADILLA-UNIDAD-639420_a.jpg?v=639329833012370000",
+          "precio": 1470,
+          "url": "https://www.carulla.com/granadilla-unidad-937112/p",
+          "otras": [
+            {
+              "tienda": "exito",
+              "nombre": "Éxito",
+              "precio": 2534,
+              "url": "https://www.exito.com/granadilla-unidad-937112/p"
             }
           ]
         },
@@ -771,7 +840,7 @@
     {
       "id": "ktronix",
       "nombre": "Ktronix",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
         {
           "ean": "198157015135",
@@ -783,13 +852,20 @@
           "otras": []
         },
         {
-          "ean": "195951409405",
-          "nombre": "iPhone 18 Pro Max, 256GB, 5G, Borgoña, Cámara 48Mpx",
-          "marca": "APPLE",
-          "imagen": "https://cdn.dam.ktronix.com/products/195951409405/195951409405-001.webp/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx?w=310",
-          "precio": 5899010,
-          "url": "https://www.ktronix.com/iphone-18-pro-max-256gb-5g-borgona-camara-48mpx/p/195951409405",
-          "otras": []
+          "ean": "199276692870",
+          "nombre": "Computador Portátil LENOVO Ideapad Slim 3, 14\" OLED, Intel Core Ultra 5, RAM 16GB, Disco SSD 512GB, Azul",
+          "marca": "LENOVO",
+          "imagen": "https://cdn.dam.ktronix.com/products/199276692870/199276692870-001.webp/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled-intel-core-ultra-5-ram-16gb-disco-ssd-512gb-azul?w=310",
+          "precio": 2618070,
+          "url": "https://www.ktronix.com/computador-portatil-lenovo-ideapad-slim-3-14-pulgadas-oled/p/199276692870",
+          "otras": [
+            {
+              "tienda": "jumbo",
+              "nombre": "Jumbo",
+              "precio": 2618000,
+              "url": "https://www.jumbocolombia.com/portatil-lenovo-slim3-intel-core-u5-ia-16gb-512gb-447843/p"
+            }
+          ]
         },
         {
           "ean": "4711636625630",
@@ -868,22 +944,6 @@
           ]
         },
         {
-          "ean": "199642458734",
-          "nombre": "Computador Portátil HP 15\" fc0287la, AMD Ryzen 7, RAM 8GB, Disco SSD 512GB, Plateado",
-          "marca": "HP",
-          "imagen": "https://cdn.dam.ktronix.com/products/199642458734/199642458734-001.webp/computador-portatil-hp-15-pulgadas-fc0287la-amd-ryzen-7-ram-8gb-disco-ssd-512gb-plateado?w=310",
-          "precio": 2299070,
-          "url": "https://www.ktronix.com/computador-portatil-hp-15-pulgadas-fc0287la-amd-ryzen-7/p/199642458734",
-          "otras": [
-            {
-              "tienda": "jumbo",
-              "nombre": "Jumbo",
-              "precio": 2399000,
-              "url": "https://www.jumbocolombia.com/portatil-hp-15-fc0287-amd-ryzen-7-ram-8gb-512gb-431186/p"
-            }
-          ]
-        },
-        {
           "ean": "8806097665427",
           "nombre": "Tablet SAMSUNG 10.9\" Tab S10 Lite 128GB WiFi Gris",
           "marca": "SAMSUNG",
@@ -904,57 +964,85 @@
               "url": "https://www.carulla.com/tablet-samsung-galaxy-galaxy-tab-s10-lite-109-pulgadas-wifi-128-gb-6-gb-ram-gris-3225556/p"
             }
           ]
+        },
+        {
+          "ean": "4894947121685",
+          "nombre": "Celular INFINIX Hot 70, 256GB, 4G, Azul Buceo, RAM 4GB, Batería 5600mAh, Cámara 50Mpx",
+          "marca": "INFINIX",
+          "imagen": "https://cdn.dam.ktronix.com/products/4894947121685/4894947121685-001.webp/celular-infinix-hot-70-256gb-4g-azul-buceo-ram-4gb-bateria-5600mah-camara-50mpx?w=310",
+          "precio": 749050,
+          "url": "https://www.ktronix.com/celular-infinix-hot-70-256gb-4g-azul-buceo-ram-4gb-bateria/p/4894947121685",
+          "otras": [
+            {
+              "tienda": "exito",
+              "nombre": "Éxito",
+              "precio": 740961,
+              "url": "https://www.exito.com/celular-infinix-hot-70-256-gb-4-gb-ram-azul-buceo-3267271/p"
+            },
+            {
+              "tienda": "carulla",
+              "nombre": "Carulla",
+              "precio": 740961,
+              "url": "https://www.carulla.com/celular-infinix-hot-70-256-gb-4-gb-ram-azul-buceo-3267271/p"
+            },
+            {
+              "tienda": "jumbo",
+              "nombre": "Jumbo",
+              "precio": 749900,
+              "url": "https://www.jumbocolombia.com/celular-infinix-hot-70-4gb-ram-256gb-azul-3747206/p"
+            }
+          ]
         }
       ]
     },
     {
       "id": "easy",
       "nombre": "Easy",
-      "medido_en": "2026-12-29T01:55:24.648Z",
+      "medido_en": "2026-12-30T00:44:39.379Z",
       "productos": [
         {
           "ean": "2090000016857",
-          "nombre": "Bloque Tradicional N.5 33x23x11,5 Santafé",
+          "nombre": "Bloque Tradicional N.5 33 x 23 x 11,5 Santafé",
           "marca": "SANTAFE",
           "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/176827-400-400/bloque-tradicional-n.5-33x23x11-2C5-santafe-1.jpg?v=638066276696100000",
           "precio": 2500,
-          "url": "https://www.easy.com.co/bloque-tradicional-n-5-33x23x11-5-santaf/p",
+          "url": "https://www.easy.com.co/bloque-tradicional-n-5-33-x-23-x-11-5-santafe-2184635/p",
           "otras": []
         },
         {
           "ean": "7707116192829",
-          "nombre": "Cerámica para piso Mármol westen beige 50x50 cm 2.75 m2 San Lorenzo",
+          "nombre": "Piso Cerámico Mármol Westen Beige 50 x 2.75 m² San Lorenzo",
           "marca": "CERAMICA SAN LORENZO",
           "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/269824-400-400/7707116192829-1.jpg?v=638968263733470000",
           "precio": 68500,
-          "url": "https://www.easy.com.co/ceramica-para-piso-marmol-westen-beige-50x50-cm-2-75-m2-san-lorenzo-1499570/p",
+          "url": "https://www.easy.com.co/piso-ceramico-marmol-westen-beige-50-x-50-cm-2-75-m-san-lorenzo-1499570/p",
           "otras": []
         },
         {
           "ean": "7800155498010",
-          "nombre": "Sanitario one piece Vessanti Fiorella II blanco",
+          "nombre": "Sanitario One Piece Vessanti Fiorella II Blanco -Ahorrador",
           "marca": "VESSANTI",
           "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/254354-400-400/7800155498010-1.jpg?v=638845836253700000",
           "precio": 349900,
-          "url": "https://www.easy.com.co/sanitario-one-piece-vessanti-fiorella-ii-blanco-1449288/p",
+          "url": "https://www.easy.com.co/sanitario-one-piece-vessanti-fiorella-ii-blanco-ahorrador-1449288/p",
           "otras": []
         },
         {
           "ean": "2082005799149",
-          "nombre": "Barra corrugada 12 mm Reyna",
+          "nombre": "Barra De Acero Corrugada 12 mm Reyna",
           "marca": "REYNA",
           "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/239315-400-400/2082005799149-1.jpg?v=638653218010200000",
           "precio": 20990,
-          "url": "https://www.easy.com.co/barra-corrugada-12-mm-600-cm-reyna-1444803/p",
+          "url": "https://www.easy.com.co/barra-de-acero-corrugada-12-mm-600-cm-reyna-1444803/p",
           "otras": []
         },
         {
           "ean": "7701280014765",
-          "nombre": "Teja Colonial Proteja",
+          "nombre": "Teja Colonial Proteja tipo barro",
           "marca": "PROTEJA",
           "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/191733-400-400/teja-colonial-proteja-1.jpg?v=638066302627870000",
           "precio": 100188,
-          "url": "https://www.easy.com.co/teja-proteja-colonial-pintada-160cm/p",
+          "url": "https://www.easy.com.co/teja-colonial-proteja-tipo-barro-1306951/p",
           "otras": []
         },
         {
@@ -962,26 +1050,26 @@
           "nombre": "Colchón Inflable Doble Best Way más 2 Almohadas e Inflador Manual",
           "marca": "BESTWAY",
           "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/171349-400-400/colchon-inflable-doble-best-way-mas-2-almohadas-e-inflador-1.jpg?v=638066272779330000",
-          "precio": 59940,
+          "precio": 99900,
           "url": "https://www.easy.com.co/cbo-colchon-infl-dbalmohadainflador-bw/p",
           "otras": []
         },
         {
-          "ean": "7707343041525",
-          "nombre": "Adhesivo Cerámica Interior Maestro gris x25kg",
-          "marca": "PEGO PERFECTO",
-          "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/181906-400-400/adhesivo-ceramica-interior-maestro-gris-x25kg-1.jpg?v=638066281849970000",
-          "precio": 25900,
-          "url": "https://www.easy.com.co/adhesivo-pegomaestro-grisx25kilos/p",
-          "otras": []
-        },
-        {
           "ean": "2600000161879",
-          "nombre": "Barra Corrugada G-60 1/2 Pg x 6Mts Diaco",
+          "nombre": "Barra De Acero Corrugada G-60 1/2 Pg X 6 M Diaco",
           "marca": "DIACO",
           "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/221359-400-400/2600000161879-1.jpg?v=638405934387200000",
           "precio": 25350,
-          "url": "https://www.easy.com.co/barra-corrugada-g-60-12-pg-x-6mts-diaco/p",
+          "url": "https://www.easy.com.co/barra-de-acero-corrugada-g-60-1-2-pg-x-6-m-diaco-2202054/p",
+          "otras": []
+        },
+        {
+          "ean": "7701154823950",
+          "nombre": "Piso Pared Cerámico Jungle Gris 45 x 2.02 m² Alfa tipo madera",
+          "marca": "ALFA",
+          "imagen": "https://easycolombia.vteximg.com.br/arquivos/ids/1120255-400-400/7701154823950-1.jpg?v=639259440050300000",
+          "precio": 50000,
+          "url": "https://www.easy.com.co/piso-pared-ceramico-jungle-gris-45-x-45-cm-2-02-m-alfa-tipo-madera-1540156/p",
           "otras": []
         }
       ]

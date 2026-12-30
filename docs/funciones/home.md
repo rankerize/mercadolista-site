@@ -8,7 +8,7 @@ Recibe a la persona con el buscador y productos reales comparados entre tiendas.
 
 | Sección | Qué muestra | Componente |
 |---|---|---|
-| Productos en movimiento | Todo lo que el inicio ya compara con 2 % o más de diferencia, uno de cada categoría por turno (`src/lib/ofertasHome.ts`), con la tienda más barata y cuánto menos cuestan. En celular van debajo del buscador y se pasan con el dedo | `src/components/HomeOfertas.astro` |
+| Ofertas del día | Franja con lo que el inicio ya compara y cuesta al menos 5 % menos que en la tienda más cara, primero las mayores rebajas (`src/lib/ofertasHome.ts`). El porcentaje es entre tiendas, no un descuento de la tienda. Con la tienda más barata y cuánto menos cuestan. En celular van debajo del buscador y se pasan con el dedo | `src/components/HomeOfertas.astro` |
 | Portada | Título y buscador con cuatro pestañas, centrados | `src/pages/index.astro` |
 | Tiendas | Dos filas en sentidos contrarios con las tiendas de la ciudad elegida (salen de las [fichas](../tecnica/agregar-una-tienda.md)) | `src/components/HomeTiendas.astro` |
 | Mercado básico | 14 básicos (leche, huevos, pan…): la opción más barata de cada tienda | `src/components/HomeBasicos.astro` |
@@ -25,8 +25,8 @@ La página es `src/pages/index.astro` y su comportamiento está en `src/scripts/
 No usa base de datos ni tarea programada. `src/lib/copiaDiaria.ts` hace lo siguiente:
 
 1. El servidor arranca con las copias guardadas en `src/data/home-*.json`: cuatro archivos para Bogotá y uno por cada ciudad adicional.
-2. Si la copia tiene **más de 24 horas** y alguien visita el home, consulta las tiendas y la reemplaza en memoria.
-3. Si la consulta falla, conserva la anterior con su fecha y vuelve a intentar a la media hora.
+2. Si la copia **no es de hoy** (hora de Bogotá), consulta las tiendas y la reemplaza en memoria. Lo hace al empezar el día en las ciudades visitadas en los últimos dos días, o con la primera visita. Una vez al día por ciudad.
+3. Si la consulta falla, conserva la anterior con su fecha y vuelve a intentar a los diez minutos.
 4. Si pasan **7 días** sin poder renovarla, la sección se oculta.
 
 Las cuatro renovaciones van **una tras otra**. Todas a la vez hacían que las tiendas respondieran con error 500 ([ERR-009](../BITACORA_DE_ERRORES.md)).
@@ -49,7 +49,7 @@ Las cuatro renovaciones van **una tras otra**. Todas a la vez hacían que las ti
 
 ## Carruseles de la portada
 
-Se mueven solo con `transform` en CSS; las reglas comunes están en `HomeTiendas.astro` (`.carrusel`). Siempre se mueven, por decisión de César: sin botón de pausa y sin detenerse con el ratón. Solo paran mientras se recorren con el teclado. Con «reducir movimiento» quedan quietos y se deslizan. Las copias que cierran la vuelta llevan `aria-hidden` y `tabindex="-1"`.
+Se mueven solo con `transform` en CSS; las reglas comunes están en `HomeTiendas.astro` (`.carrusel`). Siempre se mueven, por decisión de César: sin botón de pausa y sin detenerse con el ratón. Solo paran mientras se arrastran o se recorren con el teclado. Las ofertas se devuelven o adelantan con las flechas, arrastrando o con dos dedos en el panel táctil; al soltar siguen solas. Con «reducir movimiento» quedan quietos y se deslizan. Las copias que cierran la vuelta llevan `aria-hidden` y `tabindex="-1"`.
 
 ## Distintivos de tienda
 

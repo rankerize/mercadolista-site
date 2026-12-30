@@ -36,18 +36,85 @@ const copiasDe = (n: number) => 1 + Math.ceil(1168 / (n * 90));
 </nav>
 
 <script>
-  // Con el teclado se puede llegar a un enlace que va fuera de la vista: la pista se mueve hasta él.
+  // La pista se mueve con una animación CSS. Para devolverla o adelantarla se cambia el momento en que va,
+  // y desde ahí sigue sola.
   document.querySelectorAll<HTMLElement>('.carrusel').forEach((ventana) => {
+    const pista = ventana.querySelector<HTMLElement>('.carrusel-pista')!;
+    const sentido = pista.classList.contains('carrusel-pista--derecha') ? 1 : -1;
+    const giro = () => pista.getAnimations()[0];
+    const ancho = () => pista.firstElementChild!.getBoundingClientRect().width;
+
+    /** Mueve el contenido `px` hacia la derecha (negativo: hacia la izquierda). */
+    const mover = (px: number) => {
+      const a = giro();
+      if (!a) return ventana.scrollBy({ left: -px });
+      const vuelta = Number(a.effect!.getComputedTiming().duration);
+      const t = Number(a.currentTime) + (sentido * px * vuelta) / ancho();
+      a.currentTime = ((t % vuelta) + vuelta) % vuelta;
+    };
+
+    // Flechas: el recorrido pendiente se reparte en varios cuadros para que se vea el movimiento.
+    let falta = 0;
+    const deslizar = () => {
+      const paso = Math.abs(falta) < 2 ? falta : falta * 0.16;
+      falta -= paso;
+      mover(paso);
+      if (falta) requestAnimationFrame(deslizar);
+    };
+    ventana.parentElement!.querySelectorAll<HTMLButtonElement>('[data-mover]').forEach((b) => b.addEventListener('click', () => {
+      const tarjeta = pista.querySelector('li')!.getBoundingClientRect().width + 12;
+      const px = Number(b.dataset.mover) * tarjeta * 2;
+      if (!giro()) return ventana.scrollBy({ left: -px, behavior: 'smooth' });
+      const quieta = !falta;
+      falta += px;
+      if (quieta) requestAnimationFrame(deslizar);
+    }));
+
+    // Arrastre con el ratón o el dedo. Donde no hay animación, el navegador ya la desliza.
+    let agarre: { id: number; x: number; movido: boolean } | null = null;
+    let arrastro = false;
+    ventana.addEventListener('dragstart', (e) => e.preventDefault());
+    ventana.addEventListener('pointerdown', (e) => {
+      arrastro = false;
+      if (e.button === 0 && giro()) agarre = { id: e.pointerId, x: e.clientX, movido: false };
+    });
+    ventana.addEventListener('pointermove', (e) => {
+      if (!agarre || e.pointerId !== agarre.id) return;
+      const px = e.clientX - agarre.x;
+      if (!agarre.movido) {
+        if (Math.abs(px) < 6) return;
+        agarre.movido = arrastro = true;
+        falta = 0;
+        ventana.setPointerCapture(e.pointerId);
+        ventana.classList.add('carrusel--agarrado');
+      }
+      agarre.x = e.clientX;
+      mover(px);
+    });
+    const soltar = () => { agarre = null; ventana.classList.remove('carrusel--agarrado'); };
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+    // Soltar después de arrastrar no debe abrir el producto.
+    ventana.addEventListener('click', (e) => {
+      if (!arrastro) return;
+      e.preventDefault();
+      arrastro = false;
+    }, true);
+    // Deslizar con dos dedos en el panel táctil.
+    ventana.addEventListener('wheel', (e) => {
+      if (!giro() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      mover(-e.deltaX);
+    }, { passive: false });
+
+    // Con el teclado se puede llegar a un enlace que va fuera de la vista: la pista se mueve hasta él.
     ventana.addEventListener('focusin', (e) => {
       const enlace = e.target as HTMLElement;
-      const pista = ventana.querySelector<HTMLElement>('.carrusel-pista')!;
-      const giro = pista.getAnimations()[0];
-      if (!giro || !enlace.matches(':focus-visible')) return;
-      const ancho = pista.firstElementChild!.getBoundingClientRect().width;
+      const a = giro();
+      if (!a || !enlace.matches(':focus-visible')) return;
       const x = enlace.getBoundingClientRect().left - pista.getBoundingClientRect().left;
-      const parte = Math.min(Math.max((x - 60) / ancho, 0), 0.999);
-      const { duration } = giro.effect!.getComputedTiming();
-      giro.currentTime = Number(duration) * (pista.classList.contains('carrusel-pista--derecha') ? 1 - parte : parte);
+      const parte = Math.min(Math.max((x - 60) / ancho(), 0), 0.999);
+      a.currentTime = Number(a.effect!.getComputedTiming().duration) * (sentido === 1 ? 1 - parte : parte);
     });
   });
 </script>
@@ -55,27 +122,33 @@ const copiasDe = (n: number) => 1 + Math.ceil(1168 / (n * 90));
 <style is:global>
   .carrusel {
     position: relative;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
     overflow: hidden;
     overflow: clip;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
     mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
   }
+  .carrusel--agarrado, .carrusel--agarrado a { cursor: grabbing; }
   .carrusel-pista { display: flex; width: max-content; animation: carrusel var(--vuelta) linear infinite; will-change: transform; }
   .carrusel-pista--derecha { animation-direction: reverse; }
   .carrusel ul { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
   /* Al avanzar una copia entera todo queda igual que al empezar: la vuelta no se nota. */
   @keyframes carrusel { to { transform: translateX(calc(-100% / var(--copias))); } }
-  /* Siempre se mueve, salvo mientras alguien lo recorre con el teclado. */
+  /* Siempre se mueve, salvo mientras alguien lo arrastra o lo recorre con el teclado. */
+  .carrusel--agarrado .carrusel-pista,
   .carrusel:has(:focus-visible) .carrusel-pista { animation-play-state: paused; }
   /* Sin movimiento: una sola copia que se desliza a mano. */
   @media (prefers-reduced-motion: reduce) {
-    .carrusel { overflow-x: auto; scrollbar-width: thin; -webkit-mask-image: none; mask-image: none; }
+    .carrusel { touch-action: auto; cursor: auto; overflow-x: auto; scrollbar-width: thin; -webkit-mask-image: none; mask-image: none; }
     .carrusel-pista { animation: none; will-change: auto; }
     .carrusel ul[aria-hidden] { display: none; }
   }
   /* Celular: los productos se pasan con el dedo. */
   @media (max-width: 680px) {
-    .ofertas-ventana { margin-inline: -1rem; padding-inline: 1rem; overflow-x: auto; scroll-padding: 1rem; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
+    .ofertas-ventana { touch-action: auto; margin-inline: -1rem; padding-inline: 1rem; overflow-x: auto; scroll-padding: 1rem; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
     .ofertas-ventana::-webkit-scrollbar { display: none; }
     .ofertas-ventana .carrusel-pista { animation: none; will-change: auto; }
     .ofertas-ventana ul[aria-hidden] { display: none; }

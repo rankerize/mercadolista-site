@@ -379,3 +379,5 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 - **Páginas de producto:** todos los productos del buscador abren en Mercado Lista, tengan o no código de barras (ERR-034).
 - **Portada nueva (rama `feat/inicio-carruseles`):** productos en movimiento arriba, título y buscador centrados y tiendas en doble fila. Salió el módulo con un producto y sus tiendas (`HomeDuelo.astro`). Decisión de César: los carruseles no llevan botón de pausa y siempre se mueven; el de productos pasó de 16 a 57.
 - **Marca «LG» falsa:** salía en todo lo que decía «pulgadas». Ahora se busca la palabra completa.
+- **Ofertas del día (rama `feat/ofertas-del-dia`):** el carrusel de la portada pasó a ser una franja verde con el porcentaje de rebaja frente a la tienda más cara, desde 5 %. Es la diferencia entre tiendas, no un descuento anunciado por ellas.
+- **Precios del inicio, del día en curso (decisión de César, reemplaza las 24 horas exactas):** se renuevan al cambiar el día en Bogotá. Después de publicar, el servidor arranca con la copia del código y tarda alrededor de un minuto en traer la de hoy.

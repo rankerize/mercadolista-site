@@ -4,7 +4,7 @@
 import SelloTienda from './SelloTienda.astro';
 import { enlaceProducto } from '../lib/enlaceProducto';
 import { pesos, tiendasEn } from '../lib/homePrecios';
-import type { OfertaHome } from '../lib/ofertasHome';
+import { rebaja, type OfertaHome } from '../lib/ofertasHome';
 
 interface Props {
   productos: OfertaHome[];
@@ -21,7 +21,15 @@ const mini = (url: string) => url.replace(/(\/ids\/\d+)(-\d+-\d+)?/, '$1-200-200
 
 <section class="ofertas" aria-labelledby="ofertas-titulo">
   <div class="ofertas-cabeza">
-    <p><strong id="ofertas-titulo">Hoy cuesta menos en…</strong> <span>Precios de {ciudad}, {fecha}</span></p>
+    <h2 id="ofertas-titulo">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>
+      Ofertas del día
+    </h2>
+    <p>Lo que hoy cuesta menos de una tienda a otra. {ciudad}, {fecha}</p>
+  </div>
+  <div class="ofertas-flechas">
+    <button type="button" data-mover="1" aria-label="Devolver las ofertas" title="Devolver">‹</button>
+    <button type="button" data-mover="-1" aria-label="Adelantar las ofertas" title="Adelantar">›</button>
   </div>
   <div class="carrusel ofertas-ventana">
     <div class="carrusel-pista" style={`--copias:${copias};--vuelta:${productos.length * SEGUNDOS_POR_TARJETA}s`}>
@@ -30,18 +38,23 @@ const mini = (url: string) => url.replace(/(\/ids\/\d+)(-\d+-\d+)?/, '$1-200-200
           {productos.map((p, i) => {
             const min = p.precios[0].precio;
             const max = p.precios.at(-1)!.precio;
+            const ganan = p.precios.filter((o) => o.precio === min);
             return (
               <li>
                 <a href={enlaceProducto(p.ean, p.nombre, ciudadId, p.precios[0])} tabindex={copia ? -1 : undefined}>
+                  <span class="ofertas-foto">
                   <img src={mini(p.imagen)} alt="" width="76" height="76" decoding="async" loading={copia || i > 5 ? 'lazy' : 'eager'} />
+                  <b aria-hidden="true">-{rebaja(p)} %</b>
+                  </span>
                   <span class="ofertas-datos">
                     <span class="ofertas-nombre">{p.nombre}</span>
                     <span class="ofertas-precio">
                       {pesos(min)}
-                      {p.precios.filter((o) => o.precio === min).slice(0, 4).map((o) => <SelloTienda tienda={o.tienda} lado={22} />)}
+                      {ganan.slice(0, 2).map((o) => <SelloTienda tienda={o.tienda} lado={22} />)}
+                      {ganan.length > 2 && <small aria-hidden="true">+{ganan.length - 2}</small>}
                       <span class="ofertas-oculto">en {tiendasEn(p.precios, min)}</span>
                     </span>
-                    <span class="ofertas-menos">{pesos(max - min)} menos que en {tiendasEn(p.precios, max)}</span>
+                    <span class="ofertas-menos"><span class="ofertas-oculto">{rebaja(p)} % menos que</span> <s>{pesos(max)}</s> en {tiendasEn(p.precios, max)}</span>
                   </span>
                 </a>
               </li>
@@ -61,11 +74,17 @@ const mini = (url: string) => url.replace(/(\/ids\/\d+)(-\d+-\d+)?/, '$1-200-200
 </script>
 
 <style>
-  .ofertas { min-width: 0; }
-  .ofertas-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.25rem; margin-bottom: 0.5rem; }
-  .ofertas-cabeza p { margin: 0; line-height: 1.3; }
-  .ofertas-cabeza strong { margin-right: 0.5rem; font-size: 1.0625rem; font-weight: 600; }
-  .ofertas-cabeza span { color: var(--muted); font-size: var(--t-chica); }
+  /* Franja de lado a lado: es lo primero que se ve. */
+  .ofertas { position: relative; min-width: 0; padding-block: 0.75rem 1.1rem; }
+  .ofertas::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(100deg, #063d2a, #0e6a45 60%, #11805a); }
+  .ofertas-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; min-height: 2.5rem; margin-bottom: 0.6rem; padding-right: 6rem; color: #fff; }
+  .ofertas-cabeza h2 { display: flex; align-items: center; gap: 0.5rem; margin: 0; color: #ffd84d; font-family: inherit; font-size: 1.625rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .ofertas-flechas { position: absolute; top: 0.75rem; right: 0; display: flex; gap: 0.5rem; }
+  .ofertas-flechas button { width: 2.5rem; height: 2.5rem; padding: 0 0 0.2rem; background: #ffd84d; border: 0; border-radius: 50%; color: #063d2a; font: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+  .ofertas-flechas button:hover { background: #fff; }
+  .ofertas-flechas button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  @media (max-width: 680px) { .ofertas-flechas { display: none; } .ofertas-cabeza { padding-right: 0; } }
+  .ofertas-cabeza p { margin: 0; color: #d9efe4; font-size: var(--t-chica); line-height: 1.3; }
   .ofertas li { flex: none; width: 320px; margin-right: 12px; }
   .ofertas a {
     display: grid;
@@ -77,18 +96,21 @@ const mini = (url: string) => url.replace(/(\/ids\/\d+)(-\d+-\d+)?/, '$1-200-200
     padding: 0 14px;
     background: #fff;
     border: 1px solid #d5e6dc;
+    box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.45);
     border-radius: 16px;
     color: inherit;
     font-variant-numeric: tabular-nums;
     text-decoration: none;
   }
-  .ofertas a:hover { border-color: #11694a; }
-  .ofertas a:focus-visible { outline: 3px solid #11694a; outline-offset: -3px; }
+  .ofertas a:hover { border-color: #ffd84d; }
+  .ofertas a:focus-visible { outline: 3px solid #ffd84d; outline-offset: -3px; }
   .ofertas img { width: 76px; height: 76px; object-fit: contain; }
   .ofertas-datos { display: grid; gap: 3px; min-width: 0; }
   .ofertas-nombre { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 0.875rem; line-height: 1.25; }
-  .ofertas-precio { display: flex; align-items: center; gap: 5px; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-  .ofertas-menos { color: #11694a; font-size: 0.75rem; font-weight: 500; line-height: 1.25; }
+  .ofertas-foto { position: relative; }
+  .ofertas-foto b { position: absolute; top: -12px; left: -6px; padding: 3px 7px; background: #d1301a; border-radius: 8px; color: #fff; font-size: 0.875rem; font-weight: 600; line-height: 1.15; }
+  .ofertas-precio { color: #11694a; display: flex; align-items: center; gap: 5px; font-size: 1.3125rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .ofertas-precio small { color: var(--muted); font-size: 0.75rem; font-weight: 500; letter-spacing: 0; }
+  .ofertas-menos { color: var(--muted); font-size: 0.75rem; line-height: 1.25; }
   .ofertas-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  @media (max-width: 680px) { .ofertas-cabeza span { display: block; } }
 </style>
