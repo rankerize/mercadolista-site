@@ -25,14 +25,23 @@ const destino = (f: Ficha) => {
   <h2 id={`${id}-title`}>{enlace ? <a href={enlace}>{titulo} <span aria-hidden="true">›</span></a> : titulo}</h2>
   <p class="home-nota">{nota}</p>
   {grupos.length > 1 && (
-    <div class="fichas-filtros" role="group" aria-label="Elegir producto">
+    <div class="fichas-filtros" role="group" aria-label="Elegir categoría">
       {grupos.map((g, i) => (
-        <button type="button" data-ficha-grupo={g.nombre} aria-pressed={i === 0 ? 'true' : 'false'}>{g.nombre}</button>
+        <button type="button" data-ficha-grupo={g.nombre} aria-pressed={i === 0 ? 'true' : 'false'}>
+          <span class="fichas-circulo"><img src={g.fichas[0].imagen} alt="" width="64" height="64" loading="lazy" /></span>
+          {g.nombre}
+        </button>
       ))}
     </div>
   )}
   {grupos.map((g, i) => (
     <div data-ficha-panel={g.nombre} hidden={i > 0}>
+      {grupos.length > 1 && (
+        <div class="fichas-cabeza">
+          <h3>{g.nombre}<span>: precios de hoy</span></h3>
+          <a href={g.verTodos.url}>{g.verTodos.texto} <span aria-hidden="true">›</span></a>
+        </div>
+      )}
       <Fila nombre={g.nombre}>
       <ul class="fichas-lista">
         {g.fichas.map((f) => (
@@ -57,7 +66,7 @@ const destino = (f: Ficha) => {
         ))}
       </ul>
       </Fila>
-      <a class="fichas-todos" href={g.verTodos.url}>{g.verTodos.texto}</a>
+      {grupos.length === 1 && <a class="fichas-todos" href={g.verTodos.url}>{g.verTodos.texto}</a>}
     </div>
   ))}
 </section>
@@ -78,20 +87,19 @@ const destino = (f: Ficha) => {
   .fichas h2 a span { color: var(--pine); }
   .fichas h2 a:hover { color: var(--pine); text-decoration: underline; text-underline-offset: 4px; }
   .fichas .fichas-tiendas { list-style: none; margin: 0; }
-  .fichas-filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
-  .fichas-filtros button {
-    min-height: 2.75rem;
-    padding: 0.45rem 1rem;
-    background: none;
-    border: 1px solid #cfc3ae;
-    border-radius: 99px;
-    color: inherit;
-    font: inherit;
-    font-size: var(--t-base);
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .fichas-filtros button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .fichas-filtros { display: flex; gap: 0.4rem; margin: 1rem -1rem 0; padding: 0.3rem 1rem 0.5rem; overflow-x: auto; scrollbar-width: none; }
+  .fichas-filtros::-webkit-scrollbar { display: none; }
+  .fichas-filtros button { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; width: 7rem; padding: 0; background: none; border: 0; color: inherit; font: inherit; font-size: var(--t-chica); font-weight: 500; line-height: 1.2; cursor: pointer; }
+  .fichas-circulo { display: grid; place-items: center; width: 84px; height: 84px; background: #fff; border: 3px solid transparent; border-radius: 50%; box-shadow: var(--relieve); }
+  .fichas-circulo img { width: 56px; height: 56px; object-fit: contain; mix-blend-mode: multiply; }
+  .fichas-filtros button:hover .fichas-circulo { border-color: #b9dcc9; }
+  .fichas-filtros button[aria-pressed='true'] { color: var(--pine); font-weight: 600; }
+  .fichas-filtros button[aria-pressed='true'] .fichas-circulo { border-color: var(--pine); }
+  .fichas-filtros button:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; border-radius: 12px; }
+  .fichas-cabeza { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.8rem; }
+  .fichas-cabeza h3 { margin: 0; font-family: inherit; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+  .fichas-cabeza a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0 1.1rem; background: var(--pine); border-radius: 99px; color: #fff; font-size: var(--t-base); font-weight: 500; text-decoration: none; }
+  .fichas-cabeza a:hover { background: #0b5236; }
   .fichas [data-ficha-panel] { margin-top: 0.7rem; }
   .fichas-lista > li { display: flex; flex-direction: column; background: #fff; border-radius: 18px; box-shadow: var(--relieve); font-variant-numeric: tabular-nums; }
   .fichas-producto { padding: 1rem 1rem 0.7rem; color: inherit; font-size: var(--t-base); font-weight: 500; line-height: 1.35; text-decoration: none; }
@@ -121,6 +129,13 @@ const destino = (f: Ficha) => {
   .fichas-tiendas a > span:last-child { white-space: nowrap; letter-spacing: -0.02em; }
   @media (max-width: 680px) {
     .fichas-lista > li { border-radius: 14px; }
+    .fichas-filtros { gap: 0.1rem; }
+    .fichas-filtros button { width: 5.2rem; font-size: 0.75rem; }
+    .fichas-circulo { width: 66px; height: 66px; }
+    .fichas-circulo img { width: 44px; height: 44px; }
+    .fichas-cabeza h3 { font-size: 1.0625rem; }
+    .fichas-cabeza h3 span { display: none; }
+    .fichas-cabeza a { min-height: 2.4rem; padding: 0 0.9rem; font-size: var(--t-chica); }
     .fichas-producto { padding: 0.7rem 0.6rem 0.5rem; font-size: var(--t-chica); line-height: 1.3; }
     .fichas-producto img { height: 92px; margin-bottom: 0.5rem; }
     .fichas-producto strong { margin-top: 0.3rem; font-size: 1.0625rem; }
@@ -130,4 +145,6 @@ const destino = (f: Ficha) => {
     .fichas-lista :global(.sello) { --lado: 18px !important; }
     .con-sello { gap: 0.3rem; min-width: 0; }
   }
+  /* En celular va en una sola línea: la letra se ajusta al ancho. */
+  @media (max-width: 480px) { .fichas h2 { font-size: min(1.5rem, calc((100vw - 2rem) / 17.5)); white-space: nowrap; } }
 </style>
