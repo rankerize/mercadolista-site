@@ -52,7 +52,8 @@ const destino = (o: OpcionBasico) => {
 </section>
 
 <style>
-  #basicos-title { text-wrap: balance; }
+  /* En celular va en una sola línea: la letra se ajusta al ancho. */
+  @media (max-width: 480px) { #basicos-title { font-size: min(1.5rem, calc((100vw - 2rem) / 16)); white-space: nowrap; } }
   .basicos li ul { list-style: none; margin: 0; padding: 0; }
   .basicos-lista > li { display: flex; flex-direction: column; padding: 1.1rem; background: #fff; border-radius: 16px; box-shadow: var(--relieve); font-variant-numeric: tabular-nums; }
   .basicos-mejor { display: flex; flex-direction: column; color: inherit; text-decoration: none; }

@@ -110,6 +110,10 @@ const destino = (f: Ficha) => {
   .fichas-tiendas a:hover { color: var(--ink); }
   .con-sello { display: flex; align-items: center; gap: 0.5rem; }
   .fichas-todos { display: inline-block; margin-top: 0.6rem; padding: 0.5rem 0; color: var(--pine); font-size: var(--t-base); font-weight: 500; text-underline-offset: 3px; }
+  /* Los precios de siete cifras no caben junto a «Olímpica» en tarjetas angostas: cede el espacio, no el precio. */
+  .fichas-tiendas a { gap: 0.3rem; }
+  .fichas-tiendas .con-sello { min-width: 0; gap: 0.35rem; }
+  .fichas-tiendas a > span:last-child { white-space: nowrap; letter-spacing: -0.02em; }
   @media (max-width: 680px) {
     .fichas-lista > li { border-radius: 14px; }
     .fichas-producto { padding: 0.7rem 0.6rem 0.5rem; font-size: var(--t-chica); line-height: 1.3; }
