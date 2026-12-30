@@ -51,8 +51,8 @@ const BUSCAR = {
   'ferreteria/cerraduras-y-herrajes': 'cerradura',
   'ferreteria/cerraduras-y-herrajes/herrajes-para-muebles-y-closet': 'bisagra',
   'ferreteria/ropa-y-proteccion/zapatos-de-seguridad': 'bota seguridad',
-  'gasfiteria/canerias-tubos-y-fitting/canerias': 'tubo pvc',
-  'gasfiteria/cocina': 'griferia lavaplatos',
+  'plomeria/canerias-tubos-y-fitting/canerias': 'tubo pvc',
+  'plomeria/cocina': 'griferia lavaplatos',
   'musica-y-pasatiempos/arte-y-manualidades': 'acuarela',
   'musica-y-pasatiempos/instrumentos-musicales': 'guitarra',
   'tecnologia/fotografia/accesorios-de-fotografia': 'tripode',
@@ -130,9 +130,9 @@ electricidad/enchufes/adaptadores
 electrohogar/equipamiento-industrial/electrodomesticos-industrial/cafetera-profesional
 ferreteria/cerraduras-y-herrajes/chapas-de-puerta-y-cerraduras/cerraduras-de-interior
 ferreteria/cerraduras-y-herrajes/llaves
-gasfiteria/bombas-de-agua-y-motobombas/bombas-presurizadoras
-gasfiteria/bombas-de-agua-y-motobombas/equipos-hidroneumaticos
-gasfiteria/herramientas-y-complementos/congeladores
+plomeria/bombas-de-agua-y-motobombas/bombas-presurizadoras
+plomeria/bombas-de-agua-y-motobombas/equipos-hidroneumaticos
+plomeria/herramientas-y-complementos/congeladores
 herramientas-y-maquinas/accesorios-de-herramientas-electricas/accesorios-para-taladros-y-atornilladores/sierra-copa
 herramientas-y-maquinas/herramientas-electricas-e-inalambricas/esmeriles/esmeril-angular
 herramientas-y-maquinas/herramientas-manuales/caimanes
