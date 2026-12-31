@@ -11,7 +11,7 @@ umask 077
 
 BASE_DIR="/opt/catalogo"
 IMAGE="node:22-alpine"
-TIENDAS=(jumbo olimpica exito carulla pricesmart)
+TIENDAS=(jumbo olimpica exito carulla pricesmart d1)
 
 sql() { docker exec -i supabase-db psql -U postgres -d postgres -X -q -At -v ON_ERROR_STOP=1 "$@"; }
 

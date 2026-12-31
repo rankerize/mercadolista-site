@@ -10,10 +10,10 @@ const oferta = (store_id: string, name: string, price: number, extra: Partial<Of
 });
 const guardados = [
   { slug: 'leche', title: 'Leche', refreshed_at: '2026-12-29T09:00:00Z', offers: [
-    oferta('d1', 'Leche entera 1 L', 4000, { ean: EAN }), oferta('jumbo', 'Leche entera 1 L', 5000, { ean: EAN }),
-    oferta('d1', 'Leche deslactosada 1 L', 3000), oferta('d1', 'Leche light 1 L', 3500, { brand: 'Otra', list_price: 4000 }),
+    oferta('makro', 'Leche entera 1 L', 4000, { ean: EAN }), oferta('jumbo', 'Leche entera 1 L', 5000, { ean: EAN }),
+    oferta('makro', 'Leche deslactosada 1 L', 3000), oferta('makro', 'Leche light 1 L', 3500, { brand: 'Otra', list_price: 4000 }),
   ] },
-  { slug: 'arroz', title: 'Arroz', refreshed_at: '2026-12-29T09:00:00Z', offers: [1, 2, 3].map((n) => oferta('d1', `Arroz ${n} kg`, n * 4000)) },
+  { slug: 'arroz', title: 'Arroz', refreshed_at: '2026-12-29T09:00:00Z', offers: [1, 2, 3].map((n) => oferta('makro', `Arroz ${n} kg`, n * 4000)) },
 ];
 const catalogo = {
   copiados: 2, fecha: '2026-12-29T06:30:00Z', total: 1, marcas: [], categorias: [{ id: 'CATG1', cuenta: 1 }],
@@ -51,15 +51,15 @@ describe('productos de una tienda', () => {
   });
 
   it('las demás salen de los precios guardados y se navegan por tema', async () => {
-    const todo = (await paginaTienda('d1'))!;
+    const todo = (await paginaTienda('makro'))!;
     expect(rpc).not.toHaveBeenCalled();
     expect(todo.total).toBe(6);
-    // Primero donde D1 es la más barata.
+    // Primero donde Makro es la más barata.
     expect(todo.offers[0]).toMatchObject({ name: 'Leche entera 1 L', others: [{ store_name: 'Jumbo', price: 5000 }] });
     expect(todo.categorias.map((c) => [c.seccion, c.cuenta])).toEqual([['arroz', 3], ['leche', 3]]);
-    const leche = (await paginaTienda('d1', { seccion: 'leche', orden: 'price-asc' }))!;
+    const leche = (await paginaTienda('makro', { seccion: 'leche', orden: 'price-asc' }))!;
     expect(leche.offers.map((o) => o.price)).toEqual([3000, 3500, 4000]);
-    expect(await paginaTienda('d1', { seccion: 'no-existe' })).toBeNull();
+    expect(await paginaTienda('makro', { seccion: 'no-existe' })).toBeNull();
   });
 
   it('sin la función instalada usa lo guardado y no apaga el resto del catálogo', async () => {

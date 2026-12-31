@@ -223,7 +223,8 @@ node scripts/catalogo/cargar-local.mjs <carpeta> <contenedor>   # ahora con cate
 ```
 
 Los conectores y los mapeos de D1 (126 categorías), Easy (607), Alkosto (271) y Ktronix (161) están
-revisados. **Estas cinco tiendas todavía no se copian en el VPS**, así que la web las busca en vivo.
+revisados. **D1 se copia en el VPS desde el 30 de diciembre de 2026**: publica 2.002 productos en todo el país
+y 1.272 disponibles para el código postal de Bogotá que consultamos (11001). **Las otras cuatro todavía no**, así que la web las busca en vivo.
 Falta, en este orden:
 
 1. ~~Leer los términos de uso de las cinco.~~ César confirmó el 29 de diciembre de 2026 que ya hay permiso de todas las tiendas.
@@ -270,7 +271,7 @@ CATALOGO_URL=http://127.0.0.1:54399 npm run dev
   «Protectores de madera»). En «Baldes y escurridores» sí baja, de 40 a 13.
 - Una tarjeta por producto, con la tienda más barata y el precio de las demás. Filtros, orden y
   páginas se resuelven en la base (`/api/categoria`): 0,1 s en una hoja y 0,3 s en Moda (25.169).
-- D1, Easy, Alkosto, Ktronix y Falabella se buscan en vivo (10 min en memoria) y se unen por
+- Easy, Alkosto, Ktronix y Falabella se buscan en vivo (10 min en memoria) y se unen por
   código de barras. Si tardan más de 1,5 s la página sale sin ellas y el navegador las suma.
 - El árbol antepone la sección a 684 términos de búsqueda («semillas arroz») y las tiendas no
   titulan así. `consultaLimpia` la quita en 639, para el catálogo y para la búsqueda en vivo; en
@@ -350,7 +351,7 @@ ssh vps-fala systemctl disable --now catalogo.timer    # apagarla
 ## Estado y pendientes
 
 - Decidido y hecho: la base es el Supabase autoalojado y la web lo usa desde el 2026-12-29.
-- Falta decidir si se suman D1, Easy, Alkosto, Ktronix y Falabella. Antes hay que leer sus términos.
+- Falta decidir si se suman Easy, Alkosto, Ktronix y Falabella. D1 ya se copia.
 
 ## PriceSmart (29 de diciembre de 2026)
 

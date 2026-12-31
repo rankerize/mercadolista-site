@@ -432,3 +432,12 @@ No se tocaron las cuentas, las listas de usuarios, las bases de datos ni las var
 **Pendientes**
 1. César: solicitar la revisión en AdSense y mirar el inicio en un teléfono real.
 2. Revisar la pasada de las 4 a. m. del VPS y decidir si el tope sube de 600 a 1.000 páginas.
+
+## 2026-12-30 — D1 completo en el catálogo propio
+
+- **Pedido:** faltaban productos de D1 y de Ara.
+- **D1:** su página mostraba 231 porque salía de las búsquedas guardadas. Ahora el VPS copia todo su catálogo cada noche: 2.006 referencias, 1.272 disponibles en Bogotá. La página muestra 1.165; las demás están en categorías sin equivalente en el sitio. La consulta sin ciudad da 1.932, pero incluye lo que solo hay en otras zonas.
+- **Servidor:** respaldo en `/opt/catalogo/respaldo-d1-20261231` (programa y esquema `catalogo`), ensayo sin guardar, carga y `d1` en `TIENDAS` de `copiar.sh`. Las cifras de las otras cinco tiendas no cambiaron.
+- **Web:** `d1` en `TIENDAS_COPIADAS` (`src/lib/catalogoPlp.ts`).
+- **Ara:** no está en el sitio. En la portada y en las páginas de Navidad y de su app no hay productos con precio, y su `robots.txt` pide no leer las secciones de ofertas. Falta que Ara entregue un archivo o un acceso.
+- **Pendiente:** la copia de Éxito del 30 quedó incompleta por 50 productos de 42.886. Se usa la del día anterior como referencia de «al día», que vence a los 3 días. En el VPS el árbol de categorías aún dice «Gasfitería».

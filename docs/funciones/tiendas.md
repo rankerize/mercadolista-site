@@ -18,11 +18,11 @@ La primera página y las siguientes, hasta la 50, están abiertas a Google. Las 
 
 | Tienda | Fuente | Categorías |
 |---|---|---|
-| Éxito, Carulla, Jumbo y Olímpica | Catálogo propio, completo: `public.catalogo_tienda` ([catálogo](../CATALOGO_PROPIO.md)) | El árbol del sitio |
+| Éxito, Carulla, Jumbo, Olímpica, PriceSmart y D1 | Catálogo propio, completo: `public.catalogo_tienda` ([catálogo](../CATALOGO_PROPIO.md)) | El árbol del sitio |
 | Megatiendas, y cualquiera que no esté en los precios guardados de Bogotá | Una muestra de su ciudad: unas 14 búsquedas, una vez al día (`leerMuestra`) | Los temas de la muestra |
 | Las demás | Precios guardados cada día ([búsquedas guardadas](busquedas-guardadas.md)): una parte de su surtido | Los temas guardados con tres productos o más: «Leche», «Arroz» |
 
-Los precios son de Bogotá o, si la tienda no vende allí, de su primera ciudad. Salvo la muestra diaria, abrir estas páginas no consulta a las tiendas. Si el catálogo falla, está apagado o no tiene la función instalada, las cuatro primeras también usan los precios guardados.
+Los precios son de Bogotá o, si la tienda no vende allí, de su primera ciudad. Salvo la muestra diaria, abrir estas páginas no consulta a las tiendas. Si el catálogo falla, está apagado o no tiene la función instalada, las seis primeras también usan los precios guardados.
 
 Sobre los precios guardados:
 
